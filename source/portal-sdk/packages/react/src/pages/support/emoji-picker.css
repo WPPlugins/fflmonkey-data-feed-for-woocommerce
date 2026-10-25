@@ -1,0 +1,195 @@
+/**
+ * FFL Monkey merchant screens (@fflmonkey/portal-sdk).
+ *
+ * The merchant's admin screens for Data Feed and FFL Checkout, compiled into
+ * the plugins and the backend.
+ *
+ * This program is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by the Free
+ * Software Foundation; either version 2 of the License, or (at your option)
+ * any later version.
+ *
+ * This program is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for
+ * more details.
+ *
+ * @author    FFL Monkey <support@fflmonkey.com>
+ * @copyright 2026 FFL Monkey
+ * @license   https://www.gnu.org/licenses/gpl-2.0.html GPL-2.0-or-later
+ * @link      https://fflmonkey.com
+ */
+
+/* Support: every emoji, behind the reaction bar's "+". Its size is PICKER_SIZE in lib/placement.ts. */
+
+.ffl-support .ffl-emoji-picker {
+    position: absolute;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    width: 344px;
+    height: 392px;
+    overflow: hidden;
+    border: 1px solid var(--ffl-border);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 12px 32px rgba(26, 24, 21, .18);
+    outline: none;
+}
+
+.ffl-support .ffl-emoji-picker__search {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin: 10px 10px 6px;
+}
+
+.ffl-support .ffl-emoji-picker__search .ffl-icon {
+    position: absolute;
+    left: 10px;
+    width: 16px;
+    height: 16px;
+    color: var(--ffl-chat-faint);
+    pointer-events: none;
+}
+
+.ffl-support .ffl-emoji-picker__search input {
+    width: 100%;
+    height: 36px;
+    min-height: 36px;
+    margin: 0;
+    padding: 0 10px 0 32px;
+    border: 1px solid var(--ffl-border-strong);
+    border-radius: 9px;
+    background: var(--ffl-chat-wash);
+    color: var(--ffl-text);
+    font-size: 13.5px;
+    box-shadow: none;
+}
+
+.ffl-support .ffl-emoji-picker__search input:focus {
+    border-color: var(--ffl-tan);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(181, 136, 88, .14);
+    outline: none;
+}
+
+.ffl-support .ffl-emoji-picker__tabs {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 8px 4px;
+    border-bottom: 1px solid var(--ffl-border);
+}
+
+.ffl-support .ffl-emoji-picker__tab {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: var(--ffl-chat-faint);
+    cursor: pointer;
+}
+
+.ffl-support .ffl-emoji-picker__tab:hover {
+    background: var(--ffl-chat-hover);
+    color: var(--ffl-text);
+}
+
+.ffl-support .ffl-emoji-picker__tab[aria-current='true'] {
+    background: var(--ffl-chat-tint);
+    color: var(--ffl-tan-ink);
+}
+
+.ffl-support .ffl-emoji-picker__tab:focus-visible {
+    outline: 2px solid var(--ffl-tan);
+    outline-offset: -2px;
+}
+
+.ffl-support .ffl-emoji-picker__tab .ffl-icon {
+    width: 17px;
+    height: 17px;
+}
+
+.ffl-support .ffl-emoji-picker__list {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 0 10px 8px;
+}
+
+.ffl-support .ffl-emoji-picker__section {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 300px;
+}
+
+.ffl-support .ffl-emoji-picker__heading {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: 8px 2px 4px;
+    background: #fff;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--ffl-chat-faint);
+}
+
+.ffl-support .ffl-emoji-picker__grid {
+    display: grid;
+    grid-template-columns: repeat(8, 36px);
+    justify-content: space-between;
+}
+
+.ffl-support .ffl-emoji-picker__option {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    user-select: none;
+}
+
+.ffl-support .ffl-emoji-picker__option.is-active {
+    background: var(--ffl-chat-hover);
+    box-shadow: inset 0 0 0 1px var(--ffl-border-strong);
+}
+
+.ffl-support .ffl-emoji-picker__note {
+    margin: 24px 6px;
+    font-size: 13px;
+    text-align: center;
+    color: var(--ffl-chat-faint);
+}
+
+.ffl-support .ffl-emoji-picker__foot {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    flex-shrink: 0;
+    padding: 0 12px;
+    border-top: 1px solid var(--ffl-border);
+    background: var(--ffl-chat-wash);
+}
+
+.ffl-support .ffl-emoji-picker__preview {
+    font-size: 20px;
+    line-height: 1;
+}
+
+.ffl-support .ffl-emoji-picker__name {
+    overflow: hidden;
+    font-size: 12.5px;
+    color: var(--ffl-dim);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}

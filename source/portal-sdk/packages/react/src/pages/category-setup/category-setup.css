@@ -1,0 +1,550 @@
+/**
+ * FFL Monkey merchant screens (@fflmonkey/portal-sdk).
+ *
+ * The merchant's admin screens for Data Feed and FFL Checkout, compiled into
+ * the plugins and the backend.
+ *
+ * This program is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by the Free
+ * Software Foundation; either version 2 of the License, or (at your option)
+ * any later version.
+ *
+ * This program is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for
+ * more details.
+ *
+ * @author    FFL Monkey <support@fflmonkey.com>
+ * @copyright 2026 FFL Monkey
+ * @license   https://www.gnu.org/licenses/gpl-2.0.html GPL-2.0-or-later
+ * @link      https://fflmonkey.com
+ */
+
+/* The categories setup: the form, the proposal being drafted, and the proposal's table and pickers. */
+
+.cs-body {
+    display: grid;
+    gap: 14px;
+}
+
+.cs-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.cs-space {
+    flex: 1;
+}
+
+.cs-link {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ffl-tan-ink);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.cs-link:hover {
+    text-decoration: underline;
+}
+
+.cs-count {
+    color: var(--ffl-dim);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ── the form ── */
+
+.cs-form {
+    border: 1px solid var(--ffl-border);
+    border-radius: 4px;
+    background: #fff;
+}
+
+.cs-row {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+    padding: 14px 16px;
+    border-top: 1px solid var(--ffl-border);
+}
+
+.cs-row:first-child {
+    border-top: 0;
+}
+
+.cs-row__label b {
+    display: block;
+    font-size: 14px;
+}
+
+.cs-row__label span {
+    font-size: 12.5px;
+    color: var(--ffl-dim);
+}
+
+.cs-seg {
+    display: inline-flex;
+    flex-wrap: wrap;
+    border: 1px solid var(--ffl-border-strong);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.cs-seg button {
+    padding: 7px 14px;
+    border: 0;
+    border-left: 1px solid var(--ffl-border-strong);
+    background: #fff;
+    color: var(--ffl-text);
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.cs-seg button:first-child {
+    border-left: 0;
+}
+
+.cs-seg button:hover {
+    background: var(--ffl-surface-raised);
+}
+
+.cs-seg button[aria-checked='true'] {
+    background: var(--ffl-tan-ink);
+    color: #fff;
+    font-weight: 600;
+}
+
+.cs-seg button.is-danger {
+    color: var(--ffl-error);
+}
+
+.cs-seg button.is-danger[aria-checked='true'] {
+    background: var(--ffl-error);
+    color: #fff;
+}
+
+.cs-says {
+    margin: 6px 0 0;
+    font-size: 12.5px;
+    color: var(--ffl-dim);
+}
+
+.cs-says.is-danger {
+    color: var(--ffl-error);
+}
+
+/* ── the proposal being drafted ── */
+
+.cs-thinking {
+    padding: 22px;
+    border: 1px solid var(--ffl-border);
+    border-radius: 4px;
+    background: #fff;
+}
+
+.cs-thinking__steps {
+    display: grid;
+    gap: 8px;
+    margin: 0 0 18px;
+    padding: 0;
+    list-style: none;
+    font-size: 13.5px;
+    color: var(--ffl-faint);
+}
+
+.cs-thinking__steps li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cs-thinking__steps li.is-now {
+    color: var(--ffl-text);
+}
+
+.cs-thinking__steps li.is-done {
+    color: var(--ffl-dim);
+}
+
+.cs-step-icon {
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--ffl-border);
+    border-radius: 50%;
+    box-sizing: border-box;
+}
+
+.is-now .cs-step-icon {
+    border-color: var(--ffl-border-strong);
+    border-top-color: var(--ffl-tan-ink);
+    animation: cs-spin 0.8s linear infinite;
+}
+
+.is-done .cs-step-icon {
+    border-color: var(--ffl-ok);
+    background: var(--ffl-ok);
+    box-shadow: inset 0 0 0 3px #fff;
+}
+
+.cs-skeleton {
+    display: grid;
+    gap: 10px;
+    padding-top: 14px;
+    border-top: 1px solid var(--ffl-border);
+}
+
+.cs-skeleton span,
+.cs-shimmer {
+    display: block;
+    height: 12px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--ffl-surface-raised) 0%, #fff 50%, var(--ffl-surface-raised) 100%);
+    background-size: 200% 100%;
+    animation: cs-shimmer 1.2s linear infinite;
+}
+
+@keyframes cs-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes cs-shimmer {
+    from {
+        background-position: 200% 0;
+    }
+
+    to {
+        background-position: -200% 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .is-now .cs-step-icon,
+    .cs-skeleton span,
+    .cs-shimmer {
+        animation: none;
+    }
+}
+
+/* ── the proposal ── */
+
+.cs-result {
+    display: grid;
+    gap: 12px;
+}
+
+.cs-unplaced {
+    margin: 0;
+}
+
+.cs-search {
+    margin: 0;
+}
+
+.cs-empty {
+    margin: 0;
+    color: var(--ffl-dim);
+}
+
+.cs-note {
+    margin: 0;
+    padding: 10px 12px;
+    border: 1px solid var(--ffl-border);
+    background: var(--ffl-surface-raised);
+    color: var(--ffl-dim);
+    font-size: 13px;
+}
+
+.cs-danger {
+    padding: 12px 14px;
+    border: 1px solid var(--ffl-error-border);
+    border-left: 3px solid var(--ffl-error);
+    background: var(--ffl-error-tint);
+    font-size: 13.5px;
+}
+
+.cs-danger b {
+    color: var(--ffl-error);
+}
+
+.cs-danger ul {
+    margin: 6px 0 10px;
+    padding-left: 18px;
+    list-style: disc;
+}
+
+.cs-danger__confirm {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.cs-table {
+    border: 1px solid var(--ffl-border);
+}
+
+.cs-tr {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr) 16px 320px;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 10px;
+    border-top: 1px solid var(--ffl-border);
+    background: #fff;
+}
+
+.cs-tr:first-child {
+    border-top: 0;
+}
+
+.cs-tr--head {
+    padding-top: 8px;
+    padding-bottom: 8px;
+    background: var(--ffl-surface-raised);
+    color: var(--ffl-dim);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.cs-tr.is-openable {
+    cursor: pointer;
+}
+
+.cs-tr.is-openable:hover {
+    background: var(--ffl-bg);
+}
+
+.cs-tr.is-kind {
+    background: var(--ffl-bg);
+}
+
+.cs-what {
+    display: flex;
+    align-items: center;
+    font-size: 13.5px;
+    font-weight: 600;
+}
+
+.cs-ico {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    margin-right: 10px;
+    background: var(--ffl-tan-tint);
+    color: var(--ffl-tan-ink);
+}
+
+.cs-ico svg {
+    width: 19px;
+    height: 19px;
+}
+
+.cs-what .cs-count {
+    margin-left: 6px;
+    font-size: 12px;
+}
+
+.cs-tr.is-kind .cs-what {
+    padding-left: 14px;
+    font-size: 13px;
+    font-weight: 400;
+}
+
+.cs-to {
+    color: var(--ffl-faint);
+}
+
+.cs-shimmer--icon {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    margin-right: 10px;
+    border-radius: 0;
+}
+
+.cs-shimmer--select {
+    height: 32px;
+}
+
+.cs-caret {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ffl-dim);
+    font-size: 16px;
+    cursor: pointer;
+    transition: transform 0.12s;
+}
+
+.cs-caret[aria-expanded='true'] {
+    transform: rotate(90deg);
+}
+
+/* ── the tree pickers ── */
+
+.cs-select .ts-rs__control {
+    min-height: 32px;
+}
+
+/* The base picker sets its colours with !important over react-select's own, so these do too. */
+.cs-select.is-empty .ts-rs__control {
+    border-color: var(--ffl-warn-border) !important;
+    background: var(--ffl-warn-tint) !important;
+}
+
+.cs-select.is-empty .ts-rs__placeholder {
+    color: var(--ffl-warn-ink) !important;
+}
+
+.cs-select.is-new .ts-rs__control {
+    border-color: var(--ffl-ok-border) !important;
+    background: var(--ffl-ok-tint) !important;
+}
+
+.cs-option,
+.cs-value {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    max-width: 100%;
+}
+
+.cs-name.is-new {
+    color: var(--ffl-ok);
+    font-weight: 600;
+}
+
+.cs-name.is-new .cs-count {
+    color: inherit;
+    font-weight: 400;
+    opacity: 0.85;
+}
+
+.ts-rs__option--is-focused .cs-name.is-new,
+.ts-rs__option--is-selected .cs-name.is-new {
+    color: inherit;
+}
+
+/* The selected option is white on tan ink: its count follows, as grey on tan cannot be read. */
+.ts-rs__option--is-selected .cs-count {
+    color: inherit;
+}
+
+.cs-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    margin-right: 4px;
+    padding: 0;
+    border: 0;
+    border-radius: 3px;
+    background: none;
+    color: var(--ffl-dim);
+    font-size: 13px;
+    cursor: pointer;
+    transition: transform 0.12s;
+}
+
+/* Its arrow too; pointed at, it shows dark on light as any other. */
+.ts-rs__option--is-selected .cs-arrow {
+    color: inherit;
+}
+
+.cs-arrow:hover {
+    background: var(--ffl-surface-raised);
+    color: var(--ffl-text);
+}
+
+.cs-arrow[aria-expanded='true'] {
+    transform: rotate(90deg);
+}
+
+.cs-rename {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin-left: 6px;
+    padding: 0;
+    border: 0;
+    border-radius: 3px;
+    background: none;
+    color: var(--ffl-ok);
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.cs-rename:hover {
+    background: var(--ffl-ok-tint);
+}
+
+/* ── the category modal ── */
+
+.cs-modal {
+    display: grid;
+    gap: 14px;
+}
+
+.cs-modal .cs-says {
+    margin: 0;
+}
+
+.cs-field {
+    display: grid;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.cs-field input[type='text'] {
+    height: 34px;
+    padding: 0 10px;
+    border: 1px solid var(--ffl-border-strong);
+    border-radius: 3px;
+    font: inherit;
+    font-weight: 400;
+}
+
+@media (max-width: 782px) {
+    .cs-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .cs-tr {
+        grid-template-columns: 24px minmax(0, 1fr);
+    }
+
+    .cs-tr > [role='cell']:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .cs-to {
+        display: none;
+    }
+}

@@ -1,0 +1,244 @@
+/**
+ * FFL Monkey merchant screens (@fflmonkey/portal-sdk).
+ *
+ * The merchant's admin screens for Data Feed and FFL Checkout, compiled into
+ * the plugins and the backend.
+ *
+ * This program is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by the Free
+ * Software Foundation; either version 2 of the License, or (at your option)
+ * any later version.
+ *
+ * This program is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for
+ * more details.
+ *
+ * @author    FFL Monkey <support@fflmonkey.com>
+ * @copyright 2026 FFL Monkey
+ * @license   https://www.gnu.org/licenses/gpl-2.0.html GPL-2.0-or-later
+ * @link      https://fflmonkey.com
+ */
+
+/* The Exclusions tab, the full width of the panel. */
+.ex-page {
+    width: 100%;
+}
+
+.ex-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.ex-dim {
+    color: var(--ffl-dim);
+}
+
+.ex-num-col {
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.ex-on-col {
+    width: 64px;
+}
+
+.ex-actions-col {
+    width: 1%;
+    white-space: nowrap;
+    text-align: right;
+}
+
+.ex-actions-col > * + * {
+    margin-left: 6px;
+}
+
+/* The page while it loads: the count under the title and the table's cells as bars. */
+.cs-shimmer.ex-skeleton-facts {
+    width: 160px;
+    height: 14px;
+}
+
+.cs-shimmer.ex-skeleton-count {
+    width: 70px;
+    margin-left: auto;
+}
+
+.cs-shimmer.ex-skeleton-actions {
+    width: 112px;
+    height: 28px;
+}
+
+.ex-list .cs-shimmer.dp-skeleton-switch {
+    width: 36px;
+    height: 20px;
+}
+
+/* ── the list ── */
+/* The title with its one fact on the right, then one sentence with the department buttons at its end. */
+.ex-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.ex-head__fact {
+    font-size: 13.5px;
+    color: var(--ffl-dim);
+}
+
+.ex-head__fact strong {
+    font-weight: 600;
+    color: var(--ffl-text);
+    font-variant-numeric: tabular-nums;
+}
+
+.ex-intro {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin: 0 0 14px;
+}
+
+.ex-intro__words {
+    margin: 0;
+    color: var(--ffl-dim);
+}
+
+.ex-section--departments {
+    margin-top: 0;
+}
+
+/* The line under the title: how many advanced exclusions there are, the way to them, and a new one. */
+.ex-jump {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin: 0 0 16px;
+    padding: 10px 0;
+    border-top: 1px solid var(--ffl-border);
+    border-bottom: 1px solid var(--ffl-border);
+}
+
+.ex-jump__facts {
+    flex: 1;
+    color: var(--ffl-dim);
+}
+
+.ex-jump__facts b {
+    font-weight: 600;
+    color: var(--ffl-text);
+}
+
+/* Small department tiles, five a row. */
+.ex-section--departments .dp-tiles {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.ex-section--departments .dp-tile__row {
+    gap: 8px;
+    padding: 5px 8px;
+}
+
+.ex-section--departments .dp-ico {
+    width: 24px;
+    height: 24px;
+}
+
+.ex-section--departments .dp-ico svg {
+    width: 16px;
+    height: 16px;
+}
+
+.ex-section--departments .dp-tile__name small {
+    display: none;
+}
+
+@media (max-width: 1100px) {
+    .ex-section--departments .dp-tiles {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .ex-section--departments .dp-tiles {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .ex-section--departments .dp-tiles {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.ex-list .ex-title {
+    font-weight: 600;
+}
+
+.ex-list tr.is-off > td:not(.ex-on-col) {
+    opacity: 0.6;
+}
+
+.ex-tag {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 0 6px;
+    border: 1px solid var(--ffl-border-strong);
+    background: var(--ffl-surface-raised);
+    color: var(--ffl-dim);
+    font-size: 11px;
+    font-weight: 600;
+    vertical-align: 1px;
+}
+
+.ex-title {
+    display: block;
+    font-weight: 600;
+    color: var(--ffl-text);
+}
+
+/* The tab's two sections: the department switches, then the advanced exclusions. */
+.ex-section {
+    margin-top: 22px;
+}
+
+.ex-section__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+
+.ex-section__head h4 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.ex-section__head p {
+    margin: 2px 0 0;
+    max-width: 640px;
+    font-size: 13px;
+    color: var(--ffl-dim);
+}
+
+.ex-section__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}

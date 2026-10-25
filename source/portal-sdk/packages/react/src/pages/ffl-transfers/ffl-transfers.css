@@ -1,0 +1,84 @@
+/**
+ * FFL Monkey merchant screens (@fflmonkey/portal-sdk).
+ *
+ * The merchant's admin screens for Data Feed and FFL Checkout, compiled into
+ * the plugins and the backend.
+ *
+ * This program is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by the Free
+ * Software Foundation; either version 2 of the License, or (at your option)
+ * any later version.
+ *
+ * This program is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for
+ * more details.
+ *
+ * @author    FFL Monkey <support@fflmonkey.com>
+ * @copyright 2026 FFL Monkey
+ * @license   https://www.gnu.org/licenses/gpl-2.0.html GPL-2.0-or-later
+ * @link      https://fflmonkey.com
+ */
+
+/* The Transfers tab (route `ffl-checkout.transfers`), from its approved prototype's soft card. */
+
+.transfers { max-width: 1100px; font-size: 14px; line-height: 1.5; color: var(--ffl-text); }
+.transfers-card { overflow: hidden; border: 1px solid var(--ffl-border); border-radius: 8px; background: #fff; box-shadow: 0 1px 3px rgba(26, 24, 21, .06); }
+.transfers-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; padding: 18px 24px; border-bottom: 1px solid var(--ffl-border); }
+.transfers-card-head h2 { margin: 0; font-size: 17px; font-weight: 600; }
+.transfers-sub { margin: 2px 0 0; font-size: 13px; color: var(--ffl-dim); }
+.transfers-card-head input { width: 240px; height: 36px; padding: 0 12px; border: 1px solid var(--ffl-border-strong); border-radius: 6px; font: inherit; font-size: 13.5px; }
+.transfers-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 1px solid var(--ffl-border); }
+.transfers-tiles button { display: flex; flex-direction: column; justify-content: flex-start; padding: 14px 24px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.transfers-tiles button + button { border-left: 1px solid var(--ffl-border); }
+.transfers-tile-count { display: block; font-size: 24px; font-weight: 600; }
+.transfers-tile-label { font-size: 13px; color: var(--ffl-dim); }
+.transfers-tile-hint { display: block; margin-top: 2px; font-size: 12px; color: var(--ffl-dim); opacity: .85; }
+.transfers-tiles .is-merchant .transfers-tile-count { color: var(--ffl-error); }
+.transfers-group h3 { margin: 0; padding: 14px 24px 6px; border-bottom: 1px solid var(--ffl-border); background: var(--ffl-bg); font-size: 12px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--ffl-dim); }
+.transfers-group-count { margin-left: 6px; color: var(--ffl-text); }
+.transfers-group + .transfers-group h3 { border-top: 1px solid var(--ffl-border); }
+.transfers-rows { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.transfers-rows td { padding: 12px 16px; border-bottom: 1px solid #f0ede7; vertical-align: middle; font-size: 13.5px; }
+.transfers-rows tr:last-child td { border-bottom: 0; }
+.transfers-rows td:first-child { width: 20%; padding-left: 24px; }
+.transfers-rows td:nth-child(2) { width: 34%; }
+.transfers-rows td:nth-child(3) { width: 18%; }
+.transfers-rows td:nth-child(4) { width: 10%; }
+.transfers-rows td:last-child { width: 18%; padding-right: 24px; text-align: right; white-space: nowrap; }
+.transfers-rows tr.is-linked:hover td { background: #fcfbf9; cursor: pointer; }
+.transfers-order { font-weight: 600; }
+.transfers-buyer, .transfers-why { display: block; font-size: 12.5px; color: var(--ffl-dim); }
+.transfers-dealer { display: block; }
+.transfers-age { font-size: 12.5px; color: var(--ffl-dim); white-space: nowrap; }
+.transfers-age.is-late { font-weight: 600; color: #8a5f12; }
+.transfers-pill { display: inline-flex; align-items: center; max-width: 100%; padding: 0 10px; border-radius: 4px; font-size: 12.5px; line-height: 2.2; white-space: nowrap; }
+.transfers-pill.is-ok { background: #c6e1c6; color: #5b841b; }
+.transfers-pill.is-wait { background: #f8dda7; color: #94660c; }
+.transfers-pill.is-bad { background: #eba3a3; color: #761919; }
+.transfers-pill.is-done { background: #c8d7e1; color: #2e4453; }
+.transfers-pill.is-neutral { background: #e5e5e5; color: #777; }
+.transfers-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 34px; padding: 0 14px; border: 1px solid var(--ffl-border-strong); border-radius: 6px; background: #fff; color: var(--ffl-text); font: inherit; font-size: 13px; font-weight: 500; text-decoration: none; white-space: nowrap; cursor: pointer; }
+.transfers-btn:hover { border-color: #bfb9ad; background: #faf9f7; color: var(--ffl-text); }
+.transfers-btn.is-primary { border-color: var(--ffl-tan-ink); background: var(--ffl-tan-ink); color: #fff; font-weight: 600; }
+.transfers-btn.is-primary:hover { background: #82592f; color: #fff; }
+.transfers-empty { margin: 0; padding: 24px; color: var(--ffl-dim); }
+.transfers-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; padding: 12px 24px; border-top: 1px solid var(--ffl-border); background: var(--ffl-bg); font-size: 13px; color: var(--ffl-dim); }
+.transfers-card-foot a { font-weight: 500; color: var(--ffl-tan-ink); text-decoration: none; }
+
+/* While the transfers load: the card's head over tiles and rows shaped like the real ones. */
+.transfers-skeleton-tile { padding: 14px 24px; }
+.transfers-skeleton-tile + .transfers-skeleton-tile { border-left: 1px solid var(--ffl-border); }
+.transfers-skeleton-tile .cs-shimmer + .cs-shimmer { margin-top: 8px; }
+.transfers-skeleton .transfers-group h3 .cs-shimmer { margin: 2px 0 4px; }
+.transfers-skeleton .transfers-rows td:last-child .transfers-skeleton-next { margin-left: auto; }
+
+@media (max-width: 760px) {
+    .transfers-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .transfers-tiles button:nth-child(3) { border-top: 1px solid var(--ffl-border); border-left: 0; }
+    .transfers-tiles button:nth-child(4) { border-top: 1px solid var(--ffl-border); }
+    .transfers-skeleton-tile:nth-child(3) { border-top: 1px solid var(--ffl-border); border-left: 0; }
+    .transfers-skeleton-tile:nth-child(4) { border-top: 1px solid var(--ffl-border); }
+    .transfers-rows td:nth-child(3) { display: none; }
+    .transfers-card-head input { width: 100%; }
+}

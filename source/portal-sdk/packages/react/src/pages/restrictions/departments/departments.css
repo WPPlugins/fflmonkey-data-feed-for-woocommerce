@@ -1,0 +1,430 @@
+/**
+ * FFL Monkey merchant screens (@fflmonkey/portal-sdk).
+ *
+ * The merchant's admin screens for Data Feed and FFL Checkout, compiled into
+ * the plugins and the backend.
+ *
+ * This program is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by the Free
+ * Software Foundation; either version 2 of the License, or (at your option)
+ * any later version.
+ *
+ * This program is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for
+ * more details.
+ *
+ * @author    FFL Monkey <support@fflmonkey.com>
+ * @copyright 2026 FFL Monkey
+ * @license   https://www.gnu.org/licenses/gpl-2.0.html GPL-2.0-or-later
+ * @link      https://fflmonkey.com
+ */
+
+/* The department switches, on the Exclusions tab and in onboarding. */
+
+.dp-tools {
+    display: flex;
+    gap: 14px;
+    margin: 0 0 10px;
+}
+
+.dp-link {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ffl-tan-ink);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.dp-link:hover {
+    text-decoration: underline;
+}
+
+/* The same two as buttons, at the right of the Exclusions tab's "What do you sell?". */
+.dp-bulk {
+    display: flex;
+    flex-shrink: 0;
+    gap: 8px;
+}
+
+.dp-bulk .button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.dp-bulk .cm-i {
+    flex: none;
+    width: 18px;
+    height: 18px;
+}
+
+.dp-tiles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    align-items: start;
+}
+
+.dp-tile {
+    border: 1px solid var(--ffl-border);
+    background: #fff;
+}
+
+.dp-tile.is-off {
+    background: var(--ffl-surface-raised);
+}
+
+.dp-tile__row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px;
+}
+
+.dp-tile__row.is-openable {
+    cursor: pointer;
+}
+
+.dp-ico {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    background: var(--ffl-tan-tint);
+    color: var(--ffl-tan-ink);
+}
+
+.dp-ico svg {
+    width: 24px;
+    height: 24px;
+}
+
+.dp-tile.is-off .dp-ico {
+    background: var(--ffl-tab);
+    color: var(--ffl-faint);
+}
+
+.dp-tile__name {
+    flex: 1;
+    min-width: 0;
+}
+
+.dp-tile__name b {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ffl-text);
+}
+
+.dp-tile.is-off .dp-tile__name b {
+    font-weight: 500;
+    color: var(--ffl-dim);
+}
+
+.dp-tile__name small {
+    font-size: 12px;
+    color: var(--ffl-dim);
+}
+
+/* The tiles while the departments load: a bar in the icon's square, the name and the switch. */
+.dp-skeleton-ico {
+    background: none;
+}
+
+.dp-skeleton-ico .cs-shimmer {
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+}
+
+.cs-shimmer.dp-skeleton-switch {
+    flex-shrink: 0;
+    width: 32px;
+    height: 18px;
+    border-radius: 999px;
+}
+
+.dp-switch {
+    position: relative;
+    flex-shrink: 0;
+    width: 32px;
+    height: 18px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: var(--ffl-border-strong);
+    cursor: pointer;
+    transition: background 0.12s;
+}
+
+.dp-switch::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    transition: left 0.12s;
+}
+
+.dp-switch[aria-checked="true"] {
+    background: var(--ffl-ok);
+}
+
+.dp-switch[aria-checked="true"]::after {
+    left: 16px;
+}
+
+.dp-switch[aria-checked="mixed"] {
+    background: #9cc6ad;
+}
+
+.dp-switch[aria-checked="mixed"]::after {
+    left: 9px;
+}
+
+.dp-caret {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ffl-dim);
+    cursor: pointer;
+}
+
+.dp-caret svg {
+    width: 14px;
+    height: 14px;
+    transform: rotate(-90deg);
+    transition: transform 0.12s;
+}
+
+.dp-sheet {
+    position: fixed;
+    inset: 0;
+    /* Above wp-admin's bar and menu, as the modal shell is. */
+    z-index: 100000;
+}
+
+.dp-sheet__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(26, 24, 21, 0.35);
+    cursor: pointer;
+    animation: dp-sheet-fade-in 0.25s ease both;
+}
+
+.dp-sheet__panel {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    bottom: 10px;
+    display: flex;
+    flex-direction: column;
+    width: min(400px, calc(100vw - 20px));
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 18px 48px rgba(26, 24, 21, 0.22);
+    animation: dp-sheet-slide-in 0.34s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.dp-sheet.is-closing .dp-sheet__backdrop {
+    animation: dp-sheet-fade-out 0.25s ease both;
+}
+
+.dp-sheet.is-closing .dp-sheet__panel {
+    animation: dp-sheet-slide-out 0.34s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes dp-sheet-slide-in {
+    from { transform: translateX(110%); }
+    to { transform: translateX(0); }
+}
+
+@keyframes dp-sheet-slide-out {
+    from { transform: translateX(0); }
+    to { transform: translateX(110%); }
+}
+
+@keyframes dp-sheet-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes dp-sheet-fade-out {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dp-sheet__backdrop,
+    .dp-sheet__panel {
+        animation: none;
+    }
+}
+
+.dp-sheet__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 20px 6px;
+}
+
+.dp-sheet__head h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ffl-text);
+}
+
+.dp-sheet__head p {
+    margin: 4px 0 0;
+    color: var(--ffl-dim);
+    font-size: 13px;
+}
+
+.dp-sheet__close {
+    border: 0;
+    background: none;
+    color: var(--ffl-dim);
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.dp-sheet__search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 12px 20px 4px;
+    padding: 7px 10px;
+    border: 1px solid var(--ffl-border-strong);
+    border-radius: 8px;
+    color: var(--ffl-dim);
+}
+
+.dp-sheet__search .cm-i {
+    flex: none;
+    width: 15px;
+    height: 15px;
+}
+
+.dp-sheet__search input {
+    flex: 1;
+    min-width: 0;
+    border: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    background: none;
+    font: inherit;
+    font-size: 13px;
+    outline: none;
+}
+
+.dp-sheet__body {
+    flex: 1;
+    overflow: auto;
+    padding: 4px 20px 12px;
+}
+
+.dp-sheet__body section {
+    padding: 12px 0 4px;
+}
+
+.dp-sheet__body section + section {
+    border-top: 1px solid var(--ffl-border);
+}
+
+.dp-sheet__body h4 {
+    margin: 0 0 6px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ffl-text);
+}
+
+.dp-sheet__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.dp-sheet__list label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 0;
+    font-size: 13.5px;
+    color: var(--ffl-text);
+    cursor: pointer;
+}
+
+.dp-sheet__list input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    border-radius: 4px;
+    accent-color: var(--ffl-tan-ink);
+}
+
+.dp-sheet__list span {
+    flex: 1;
+}
+
+.dp-sheet__list small {
+    color: var(--ffl-dim);
+    font-size: 12px;
+}
+
+.dp-sheet__more {
+    padding: 4px 0;
+    border: 0;
+    background: none;
+    color: var(--ffl-tan-ink);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.dp-sheet__empty {
+    margin: 12px 0;
+    color: var(--ffl-dim);
+    font-size: 13px;
+}
+
+.dp-sheet__foot {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border-top: 1px solid var(--ffl-border);
+}
+
+.dp-sheet__grow {
+    flex: 1;
+}
+
+@media (max-width: 900px) {
+    .dp-tiles {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .dp-tiles {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

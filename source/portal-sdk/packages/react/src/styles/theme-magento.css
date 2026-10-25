@@ -1,0 +1,403 @@
+/**
+ * FFL Monkey merchant screens (@fflmonkey/portal-sdk).
+ *
+ * The merchant's admin screens for Data Feed and FFL Checkout, compiled into
+ * the plugins and the backend.
+ *
+ * This program is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by the Free
+ * Software Foundation; either version 2 of the License, or (at your option)
+ * any later version.
+ *
+ * This program is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for
+ * more details.
+ *
+ * @author    FFL Monkey <support@fflmonkey.com>
+ * @copyright 2026 FFL Monkey
+ * @license   https://www.gnu.org/licenses/gpl-2.0.html GPL-2.0-or-later
+ * @link      https://fflmonkey.com
+ */
+
+/**
+ * Magento (Adobe Commerce) theme override.
+ *
+ * Designed to layer ON TOP of theme-wordpress.css, only redefines
+ * the visible color palette, fonts, and accent borders, so the layout
+ * keeps working without rewriting 800+ lines.
+ *
+ * Palette: Adobe Commerce admin orange #eb5202, near-black text
+ * #303030, panel borders #cacaca, background #efefef, font 'Open
+ * Sans'.
+ */
+
+/* The base file's tokens in this platform's palette. The base wears the
+   FFLMonkey palette now and every portal stylesheet reads these names, so
+   anything this delta does not restyle by selector falls back to Adobe
+   Commerce colours rather than to tan. Orange text needs the darker shade to
+   stay readable, the same split the base makes between tan and tan ink. */
+:root, :host {
+    --ffl-bg: #efefef;
+    --ffl-surface-raised: #f8f8f8;
+    --ffl-tab: #e3e3e3;
+    --ffl-border: #e3e3e3;
+    --ffl-border-strong: #cacaca;
+    --ffl-tan: #eb5202;
+    --ffl-tan-ink: #c14400;
+    --ffl-tan-ink-hover: #a33a00;
+    --ffl-tan-tint: #fff4ec;
+    --ffl-focus-ring: rgba(235, 82, 2, 0.14);
+    --ffl-text: #303030;
+    --ffl-dim: #514943;
+}
+
+html,
+body, :host {
+    background: #efefef;
+    font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: #303030;
+}
+
+/* Page chrome */
+.page-header {
+    background: #514943;
+    border-bottom: 1px solid #41383a;
+    color: #fff;
+}
+
+.brand-name,
+.page-header * {
+    color: #fff;
+}
+
+.platform-badge {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Navigation tabs */
+.nav-tab-wrapper {
+    background: #fff;
+    border-bottom: 1px solid #cacaca;
+    padding: 0 24px;
+}
+
+.nav-tab {
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: #555;
+    font-weight: 500;
+    margin-right: 16px;
+    padding: 12px 8px;
+}
+
+.nav-tab:hover {
+    background: transparent;
+    color: #eb5202;
+    border-bottom: 2px solid transparent;
+}
+
+.nav-tab-active {
+    background: transparent;
+    color: #eb5202;
+    border-bottom: 2px solid #eb5202;
+    margin-bottom: 0;
+}
+
+.tab-content {
+    background: #fff;
+    border: 1px solid #cacaca;
+    border-top: none;
+    border-radius: 0 0 3px 3px;
+}
+
+/* Headings + descriptions */
+.content-header {
+    border-bottom: 1px solid #e3e3e3;
+}
+
+.content-header h3 {
+    color: #303030;
+    font-weight: 600;
+}
+
+.content-description {
+    color: #7d7d7d;
+}
+
+.content-description a {
+    color: #eb5202;
+}
+
+.content-description a:hover {
+    color: #c14101;
+}
+
+/* Tables */
+.table {
+    background: #fff;
+    border: 1px solid #e3e3e3;
+}
+
+.table thead th {
+    background: #f5f5f5;
+    color: #303030;
+    border-bottom: 1px solid #cacaca;
+    font-weight: 600;
+}
+
+.table tbody tr:hover {
+    background: #fff7f0;
+}
+
+.table tbody td {
+    border-bottom: 1px solid #ebebeb;
+}
+
+/* In-house inventory's grid, drawn as the table above. */
+.ag-theme-quartz.inv-grid {
+    --ag-header-background-color: #f5f5f5;
+    --ag-header-foreground-color: #303030;
+    --ag-row-border-color: #ebebeb;
+    --ag-row-hover-color: #fff7f0;
+}
+
+.ag-theme-quartz.inv-grid .ag-root-wrapper {
+    border: 1px solid #e3e3e3;
+}
+
+.ag-theme-quartz.inv-grid .ag-header {
+    border-bottom-color: #cacaca;
+}
+
+/* Buttons */
+.button,
+.button-primary {
+    background: #eb5202;
+    border-color: #eb5202;
+    color: #fff;
+    border-radius: 3px;
+}
+
+.button:hover,
+.button-primary:hover {
+    background: #c14101;
+    border-color: #c14101;
+    color: #fff;
+}
+
+.button-secondary {
+    background: #fff;
+    border-color: #cacaca;
+    color: #514943;
+}
+
+.button-secondary:hover {
+    background: #f5f5f5;
+    border-color: #eb5202;
+    color: #eb5202;
+}
+
+/* Notices */
+.notice {
+    border-left-width: 4px;
+    border-radius: 3px;
+}
+
+.notice-success {
+    border-left-color: #79a22e;
+    background: #f3fbe7;
+}
+
+.notice-error {
+    border-left-color: #e22626;
+    background: #fae5e5;
+}
+
+.notice-info {
+    border-left-color: #eb5202;
+    background: #fff7f0;
+}
+
+/* Forms */
+.form-table th {
+    color: #303030;
+}
+
+input[type='text'],
+input[type='search'],
+input[type='number'],
+select,
+textarea {
+    border: 1px solid #adadad;
+    border-radius: 1px;
+    background: #fff;
+    color: #303030;
+}
+
+input[type='text']:focus,
+input[type='search']:focus,
+input[type='number']:focus,
+select:focus,
+textarea:focus {
+    border-color: #eb5202;
+    box-shadow: 0 0 0 3px rgba(235, 82, 2, 0.15);
+    outline: none;
+}
+
+.search-box input[type='search']:focus {
+    border-color: #eb5202;
+    box-shadow: 0 0 0 3px rgba(235, 82, 2, 0.15);
+}
+
+/* Distributor card grid */
+.distributor-card {
+    border-color: #cacaca;
+    border-radius: 3px;
+}
+
+.distributor-card.is-enabled {
+    border-color: #eb5202;
+    box-shadow: 0 0 0 1px #eb5202, 0 2px 8px rgba(235, 82, 2, 0.15);
+}
+
+.distributor-link {
+    color: #eb5202;
+}
+
+.distributor-link:hover {
+    color: #c14101;
+}
+
+/* Pagination */
+.pagination-btn {
+    color: #eb5202;
+    border-color: #cacaca;
+    border-radius: 3px;
+}
+
+.pagination-btn:hover:not(:disabled) {
+    background: #fff7f0;
+    border-color: #eb5202;
+}
+
+.pagination-btn.is-active {
+    background: #eb5202;
+    border-color: #eb5202;
+}
+
+/* A pressed button keeps its colours under the pointer. */
+.pagination-btn.is-active:hover:not(:disabled) {
+    background: #eb5202;
+    border-color: #eb5202;
+    color: #fff;
+}
+
+.pf-row .pf-cell-link:focus-visible {
+    outline-color: #eb5202;
+}
+
+.pf-source-badge {
+    background: #fff7f0;
+    color: #c14101;
+    border-color: #f4c8a7;
+}
+
+/* ─────────────────── Toast overrides ─────────────────── */
+
+[data-sonner-toast] {
+    background: #fff;
+    color: #303030;
+    border: 1px solid #cacaca;
+    border-left-width: 4px;
+    border-radius: 3px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    font-family: 'Open Sans', sans-serif;
+}
+
+[data-sonner-toast][data-type='success'] {
+    border-left-color: #79a22e;
+    background: #f3fbe7;
+    color: #2e4711;
+}
+
+[data-sonner-toast][data-type='error'] {
+    border-left-color: #e22626;
+    background: #fae5e5;
+    color: #5c0d0d;
+}
+
+[data-sonner-toast][data-type='info'] {
+    border-left-color: #eb5202;
+    background: #fff7f0;
+    color: #6a2400;
+}
+
+[data-sonner-toast][data-type='warning'] {
+    border-left-color: #fa9b1c;
+    background: #fff5e6;
+    color: #634000;
+}
+
+/* Sonner draws its close button on the toast's top-left corner, half outside
+ * it, over the state stripe and the icon. Inside the top-right corner instead,
+ * a plain cross like WordPress's own notices, with room kept so a long message
+ * never runs under it. Sonner's own rules are `:where()`, so these win. */
+[data-sonner-toast] [data-close-button] {
+    left: auto;
+    right: 8px;
+    top: 8px;
+    width: 24px;
+    height: 24px;
+    transform: none;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    opacity: 0.6;
+}
+
+[data-sonner-toast] [data-close-button]:hover,
+[data-sonner-toast] [data-close-button]:focus-visible {
+    background: transparent;
+    opacity: 1;
+}
+
+[data-sonner-toast]:has([data-close-button]) {
+    padding-right: 40px;
+}
+
+/* The sync warning above the Data Feed tabs: Adobe Commerce's red, and its squarer card. */
+:root, :host {
+    --ffl-sync-alert: #e22626;
+    --ffl-sync-alert-tint: #fae5e5;
+}
+
+.sync-warning {
+    margin: 0 0 20px;
+    border-radius: 3px;
+}
+
+/* The Account and Settings pages, and More actions: Adobe Commerce's 3px corners and its grey-ink secondary buttons. */
+.account-page {
+    --account-radius-control: 3px;
+    --account-radius-box: 3px;
+    --account-radius-row: 3px;
+}
+
+.account-pill {
+    border-radius: 3px;
+}
+
+:is(.account-head__actions, .account-subscribe, .sp-store__actions, .account-row) .button:not(.button-primary, .button-danger) {
+    color: #514943;
+    font-weight: 600;
+}
+
+.actions-menu__list,
+.actions-menu__item {
+    border-radius: 3px;
+}

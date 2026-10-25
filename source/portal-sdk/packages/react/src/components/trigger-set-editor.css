@@ -1,0 +1,136 @@
+/**
+ * FFL Monkey merchant screens (@fflmonkey/portal-sdk).
+ *
+ * The merchant's admin screens for Data Feed and FFL Checkout, compiled into
+ * the plugins and the backend.
+ *
+ * This program is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by the Free
+ * Software Foundation; either version 2 of the License, or (at your option)
+ * any later version.
+ *
+ * This program is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for
+ * more details.
+ *
+ * @author    FFL Monkey <support@fflmonkey.com>
+ * @copyright 2026 FFL Monkey
+ * @license   https://www.gnu.org/licenses/gpl-2.0.html GPL-2.0-or-later
+ * @link      https://fflmonkey.com
+ */
+
+/*
+ * TriggerSetEditor: react-select in WP admin chrome.
+ *
+ * Self-contained rather than reusing product-feed.css's `pf-rs` block: that
+ * file is imported by the product-feed page only, and an axis picker on the
+ * pricing-rules form must not depend on whether the merchant has visited
+ * another page in the same session.
+ */
+
+.ts-rs {
+    max-width: 640px;
+}
+
+.ts-rs__control {
+    border: 1px solid var(--ffl-border-strong) !important;
+    border-radius: 0;
+    min-height: 32px !important;
+    box-shadow: none !important;
+    background: #fff !important;
+    font-size: 13px;
+}
+
+.ts-rs__control:hover {
+    border-color: var(--ffl-dim) !important;
+}
+
+.ts-rs__control--is-focused {
+    border-color: var(--ffl-tan-ink) !important;
+    box-shadow: 0 0 0 3px var(--ffl-focus-ring) !important;
+}
+
+.ts-rs__value-container {
+    padding: 2px 6px !important;
+}
+
+.ts-rs__placeholder {
+    color: var(--ffl-faint) !important;
+}
+
+.ts-rs__indicator {
+    padding: 4px !important;
+}
+
+.ts-rs__indicator-separator {
+    background: var(--ffl-tab) !important;
+}
+
+.ts-rs__menu {
+    border: 1px solid var(--ffl-border-strong) !important;
+    border-radius: 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
+    margin-top: 2px !important;
+    z-index: 50 !important;
+}
+
+.ts-rs__option {
+    font-size: 13px !important;
+    padding: 6px 12px !important;
+    cursor: pointer !important;
+}
+
+.ts-rs__option--is-focused {
+    background: var(--ffl-tan-tint) !important;
+    color: var(--ffl-text) !important;
+}
+
+.ts-rs__option--is-selected {
+    background: var(--ffl-tan-ink) !important;
+    color: #fff !important;
+}
+
+.ts-rs__multi-value {
+    background: var(--ffl-tan-tint) !important;
+    border: 1px solid var(--ffl-border-strong) !important;
+    border-radius: 0;
+}
+
+.ts-rs__multi-value__label {
+    font-size: 12px !important;
+    color: var(--ffl-text) !important;
+    padding: 2px 4px 2px 6px !important;
+}
+
+.ts-rs__multi-value__remove:hover {
+    background: var(--ffl-error) !important;
+    color: #fff !important;
+}
+
+/*
+ * Regulatory flags on a product class, and the "not in your catalogue"
+ * marker on a value whose option we could not resolve. Both exist to be
+ * noticed at a glance: the first is how a merchant finds NFA without
+ * knowing the word, the second is how they spot an axis that would
+ * otherwise look like an empty box.
+ */
+.ts-rs__badge {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 0 5px;
+    border-radius: 0;
+    background: var(--ffl-tab);
+    color: var(--ffl-text);
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    vertical-align: middle;
+}
+
+.ts-rs__option--is-selected .ts-rs__badge {
+    background: rgba(255, 255, 255, 0.85);
+    color: var(--ffl-text);
+}

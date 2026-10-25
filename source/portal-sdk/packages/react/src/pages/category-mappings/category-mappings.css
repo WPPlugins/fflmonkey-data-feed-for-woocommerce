@@ -1,0 +1,101 @@
+/**
+ * FFL Monkey merchant screens (@fflmonkey/portal-sdk).
+ *
+ * The merchant's admin screens for Data Feed and FFL Checkout, compiled into
+ * the plugins and the backend.
+ *
+ * This program is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by the Free
+ * Software Foundation; either version 2 of the License, or (at your option)
+ * any later version.
+ *
+ * This program is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for
+ * more details.
+ *
+ * @author    FFL Monkey <support@fflmonkey.com>
+ * @copyright 2026 FFL Monkey
+ * @license   https://www.gnu.org/licenses/gpl-2.0.html GPL-2.0-or-later
+ * @link      https://fflmonkey.com
+ */
+
+/* The Categories tab: its title, its notes and its Save. The setup inside it is category-setup.css. */
+.cm {
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--ffl-text);
+}
+
+.cm-title {
+    margin: 0 0 10px;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--ffl-text);
+}
+
+.cm .cm-title-skeleton {
+    width: 260px;
+    height: 22px;
+    margin: 6px 0 29px;
+}
+
+.cm-orphans {
+    margin: 12px 0 0;
+}
+
+.cm-note {
+    margin: -8px 0 14px;
+    font-size: 14px;
+    color: var(--ffl-dim);
+}
+
+/* Save stays at the bottom of the window while the table scrolls, across the panel's padding, under the pickers' open lists. */
+.cm-foot {
+    position: sticky;
+    bottom: 0;
+    z-index: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 18px -20px -20px;
+    padding: 12px 20px;
+    border-top: 1px solid var(--ffl-border);
+    background: #fff;
+}
+
+.cm-foot p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--ffl-dim);
+}
+
+/* The prototype's primary button (44px, 15px semibold, in the page's font),
+   over the portal's 30px one, which a browser draws in its own control font.
+   Colours stay the theme's `.button-primary`. */
+.cm .cm-save {
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    min-height: 44px;
+    padding: 0 18px;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.cm .cm-save:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+@media screen and (max-width: 782px) {
+    .cm-foot {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

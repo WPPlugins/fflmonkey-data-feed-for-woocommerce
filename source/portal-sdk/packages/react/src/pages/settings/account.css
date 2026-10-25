@@ -1,0 +1,443 @@
+/**
+ * FFL Monkey merchant screens (@fflmonkey/portal-sdk).
+ *
+ * The merchant's admin screens for Data Feed and FFL Checkout, compiled into
+ * the plugins and the backend.
+ *
+ * This program is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by the Free
+ * Software Foundation; either version 2 of the License, or (at your option)
+ * any later version.
+ *
+ * This program is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for
+ * more details.
+ *
+ * @author    FFL Monkey <support@fflmonkey.com>
+ * @copyright 2026 FFL Monkey
+ * @license   https://www.gnu.org/licenses/gpl-2.0.html GPL-2.0-or-later
+ * @link      https://fflmonkey.com
+ */
+
+/*
+ * FFL Checkout's Account screen and Data Feed's Settings: the plan's header
+ * with one main button and the account's, its facts, This store as a section,
+ * and cancelling beside leaving in one box at the foot.
+ */
+
+.account-page {
+    --account-radius-control: 6px;
+    --account-radius-box: 10px;
+    --account-radius-row: 8px;
+    max-width: 1000px;
+}
+
+.tab-content:has(> .account-page) {
+    padding: 28px 30px 36px;
+}
+
+.account-page > * + *,
+.account-page slot[name='store']::slotted(*) {
+    margin-top: 44px;
+}
+
+.account-part {
+    scroll-margin-top: 48px;
+}
+
+/* The page's own buttons; the connection's dialog keeps its own. */
+:is(.account-head__actions, .account-subscribe, .sp-store__actions, .account-row) .button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+    padding: 0 14px;
+    border-radius: var(--account-radius-control);
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 34px;
+}
+
+:is(.account-head__actions, .account-subscribe, .sp-store__actions, .account-row) .button-primary {
+    font-weight: 600;
+}
+
+:is(.account-head__actions, .account-subscribe, .sp-store__actions, .account-row) .button:not(.button-primary, .button-danger) {
+    background: #fff;
+    border-color: var(--ffl-border-strong);
+    color: var(--ffl-text);
+}
+
+:is(.account-head__actions, .account-subscribe, .sp-store__actions, .account-row) .button:not(.button-primary, .button-danger):hover {
+    background: var(--ffl-surface-raised);
+    border-color: var(--ffl-dim);
+}
+
+.account-row > .button-danger {
+    background: #fff;
+    border-color: var(--ffl-error-border);
+    color: var(--ffl-error-ink);
+}
+
+.account-row > .button-danger:hover {
+    background: var(--ffl-error-tint);
+    border-color: var(--ffl-error);
+}
+
+.account-head__actions form,
+.account-subscribe form,
+.sp-store__actions form {
+    display: contents;
+}
+
+/* ── The plan's header ── */
+
+.account-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px 20px;
+}
+
+.account-kicker {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ffl-dim);
+}
+
+.account-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin-top: 4px;
+}
+
+.account-title h4 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 650;
+    line-height: 1.2;
+    letter-spacing: -0.022em;
+    color: var(--ffl-text);
+}
+
+.account-head__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding-top: 6px;
+}
+
+.account-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 22px;
+    padding: 0 9px 0 8px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.account-pill::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.account-pill > span {
+    display: inline-block;
+}
+
+.account-pill > span::first-letter {
+    text-transform: uppercase;
+}
+
+.account-pill--good {
+    background: var(--ffl-ok-tint);
+    color: var(--ffl-ok-ink);
+}
+
+.account-pill--warn {
+    background: var(--ffl-warn-tint);
+    color: var(--ffl-warn-ink);
+}
+
+.account-pill--bad {
+    background: var(--ffl-error-tint);
+    color: var(--ffl-error-ink);
+}
+
+.account-pill--neutral {
+    background: var(--ffl-surface-raised);
+    color: var(--ffl-dim);
+    box-shadow: inset 0 0 0 1px var(--ffl-border-strong);
+}
+
+/* The facts: one strip of label over value, between two hairlines. */
+.account-facts {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    margin: 26px 0 0;
+    border-top: 1px solid var(--ffl-border);
+    border-bottom: 1px solid var(--ffl-border);
+}
+
+.account-facts > div {
+    padding: 16px 24px 18px;
+}
+
+.account-facts > div:first-child {
+    padding-left: 0;
+}
+
+.account-facts > div + div {
+    border-left: 1px solid var(--ffl-border);
+}
+
+.account-facts dt {
+    font-size: 12.5px;
+    color: var(--ffl-dim);
+}
+
+.account-facts .cs-shimmer + .cs-shimmer {
+    margin-top: 6px;
+}
+
+.account-facts dd {
+    margin: 4px 0 0;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+    color: var(--ffl-text);
+}
+
+.account-callout {
+    margin: 18px 0 0;
+    padding: 13px 16px;
+    border: 1px solid var(--ffl-warn-border);
+    border-radius: var(--account-radius-row);
+    background: var(--ffl-warn-tint);
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ffl-warn-ink);
+}
+
+.account-callout::first-letter {
+    text-transform: uppercase;
+}
+
+.account-note {
+    margin: 14px 0 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ffl-dim);
+}
+
+.account-note--lead {
+    margin-top: 20px;
+}
+
+/* ── The plans, before subscribing ── */
+
+.account-choose {
+    margin: 26px 0 0;
+    padding: 0;
+    border: 0;
+}
+
+.account-choose__legend {
+    margin: 0 0 10px;
+    padding: 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ffl-text);
+}
+
+.account-options {
+    display: grid;
+    max-width: 640px;
+    overflow: hidden;
+    border: 1px solid var(--ffl-border-strong);
+    border-radius: var(--account-radius-box);
+}
+
+.account-option {
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 4px 12px;
+    padding: 15px 18px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.account-option + .account-option {
+    border-top: 1px solid var(--ffl-border);
+}
+
+.account-option:hover {
+    background: var(--ffl-surface-raised);
+}
+
+.account-option:has(input:checked) {
+    background: var(--ffl-tan-tint);
+}
+
+.account-option input {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: var(--ffl-tan-ink);
+}
+
+.account-option__name {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--ffl-text);
+}
+
+.account-option__extras {
+    grid-column: 2;
+    font-size: 13px;
+    color: var(--ffl-ok-ink);
+}
+
+.account-option__price {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    font-size: 17px;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    color: var(--ffl-text);
+}
+
+.account-subscribe {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+    margin-top: 18px;
+}
+
+.account-fine {
+    margin: 0;
+    font-size: 13px;
+    color: var(--ffl-dim);
+}
+
+/* ── A section: This store ── */
+
+.account-section__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--ffl-border);
+}
+
+.account-section__title,
+.account-box__title {
+    margin: 0;
+    padding: 0;
+    font-size: 17px;
+    font-weight: 650;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: var(--ffl-text);
+}
+
+.sp-store__actions {
+    align-items: center;
+}
+
+.sp-store__actions:empty {
+    display: none;
+}
+
+/* ── The box at the foot: cancelling and leaving ── */
+
+.account-box__title {
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--ffl-border);
+}
+
+.account-box__rows {
+    overflow: hidden;
+    border: 1px solid var(--ffl-error-border);
+    border-radius: var(--account-radius-row);
+    background: #fff;
+}
+
+.account-row,
+.account-box__rows slot[name='leave']::slotted(*) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    margin: 0;
+    padding: 16px 18px;
+}
+
+.account-row + .account-row,
+.account-row + slot[name='leave']::slotted(*) {
+    border-top: 1px solid var(--ffl-error-border);
+}
+
+.account-row__title {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ffl-text);
+}
+
+.account-row__text {
+    max-width: 600px;
+    margin: 3px 0 0;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--ffl-dim);
+}
+
+.account-row > .button {
+    flex: none;
+}
+
+.account-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+@media (max-width: 782px) {
+    .account-facts {
+        grid-auto-flow: row;
+    }
+
+    .account-facts > div,
+    .account-facts > div:first-child {
+        padding: 12px 0;
+    }
+
+    .account-facts > div + div {
+        border-top: 1px solid var(--ffl-border);
+        border-left: 0;
+    }
+}

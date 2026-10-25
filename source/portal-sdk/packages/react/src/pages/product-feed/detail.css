@@ -1,0 +1,931 @@
+/**
+ * FFL Monkey merchant screens (@fflmonkey/portal-sdk).
+ *
+ * The merchant's admin screens for Data Feed and FFL Checkout, compiled into
+ * the plugins and the backend.
+ *
+ * This program is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by the Free
+ * Software Foundation; either version 2 of the License, or (at your option)
+ * any later version.
+ *
+ * This program is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for
+ * more details.
+ *
+ * @author    FFL Monkey <support@fflmonkey.com>
+ * @copyright 2026 FFL Monkey
+ * @license   https://www.gnu.org/licenses/gpl-2.0.html GPL-2.0-or-later
+ * @link      https://fflmonkey.com
+ */
+
+/*
+ * Merchant portal Product Detail page (/data-feed/product-feed/:id).
+ * Self-contained styles; reuses WP-native .table / .button surfaces
+ * where they help and overrides where they don't.
+ */
+
+.pf-back-link {
+    display: inline-block;
+    margin-bottom: 16px;
+    color: var(--ffl-tan-ink);
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.pf-back-link:hover {
+    text-decoration: underline;
+}
+
+/* ───────────────────── two columns ───────────────────── */
+
+/* The photographs and attributes on the left; the product, its price and its sources on the right. */
+.pf-detail-columns {
+    display: grid;
+    grid-template-columns: 380px minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+}
+
+.pf-detail-side,
+.pf-detail-main {
+    min-width: 0;
+}
+
+.pf-detail-hero {
+    padding: 10px;
+    background: #fff;
+    border: 1px solid var(--ffl-border);
+}
+
+.pf-detail-hero img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 0;
+}
+
+.pf-detail-hero-empty {
+    width: 100%;
+    aspect-ratio: 1;
+    background: linear-gradient(135deg, var(--ffl-surface-raised) 50%, var(--ffl-surface-raised) 50%);
+    border-radius: 0;
+    border: 1px solid var(--ffl-border);
+}
+
+.pf-detail-meta {
+    min-width: 0;
+}
+
+.pf-detail-breadcrumb {
+    font-size: 12px;
+    color: var(--ffl-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 8px;
+}
+
+.pf-detail-breadcrumb-sep {
+    margin: 0 6px;
+    color: var(--ffl-faint);
+}
+
+.pf-detail-title {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--ffl-text);
+    margin: 0 0 8px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.pf-detail-open {
+    margin-top: 14px;
+}
+
+.pf-detail-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+}
+
+.pf-detail-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    font-size: 13px;
+}
+
+/* Available to a screen reader, never drawn.
+ *
+ * Its own class rather than WordPress's `screen-reader-text`: that class is
+ * defined by wp-admin's stylesheet, which does NOT load inside this iframe --
+ * the portal ships its own `theme-wordpress.css`. Borrowing the name would
+ * have rendered the live-region text visibly beside the chip on every copy. */
+.pf-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* The copyable ones. Same box as a plain chip so the row reads as one set;
+   what marks them is the cursor, the hover and the icon. */
+.pf-detail-chip-copy {
+    font-family: inherit;
+    color: inherit;
+    cursor: pointer;
+    /* The icon occupies its slot from the start, hidden rather than absent, so
+       revealing it on hover does not reflow the chips beside it. */
+    text-align: left;
+}
+
+.pf-detail-chip-copy:hover,
+.pf-detail-chip-copy:focus-visible {
+    border-color: var(--ffl-tan);
+    background: var(--ffl-tan-tint);
+}
+
+.pf-detail-chip-copy.is-copied {
+    border-color: var(--ffl-ok);
+    background: var(--ffl-ok-tint);
+}
+
+.pf-detail-chip-icon {
+    color: var(--ffl-dim);
+    opacity: 0;
+    transition: opacity 0.12s ease;
+}
+
+.pf-detail-chip-copy:hover .pf-detail-chip-icon,
+.pf-detail-chip-copy:focus-visible .pf-detail-chip-icon {
+    opacity: 1;
+}
+
+/* The confirmation is not a hover state: it has to be visible after the
+   pointer leaves, which on a touch screen it already has. */
+.pf-detail-chip-copy.is-copied .pf-detail-chip-icon {
+    opacity: 1;
+    color: var(--ffl-ok-ink);
+}
+
+/* No hover on a touch screen to reveal it with, so it is simply always there. */
+@media (hover: none) {
+    .pf-detail-chip-icon {
+        opacity: 1;
+    }
+}
+
+.pf-detail-chip-label {
+    color: var(--ffl-dim);
+    font-size: 13px;
+}
+
+.pf-detail-chip-value {
+    padding: 1px 5px;
+    background: var(--ffl-surface-raised);
+    color: var(--ffl-text);
+    font-size: 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* ───────────────────── totals under the sources ───────────────────── */
+
+.pf-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+    padding: 8px 10px;
+    background: var(--ffl-bg);
+    border: 1px solid var(--ffl-border);
+    border-top: 0;
+    font-size: 12.5px;
+}
+
+.pf-stat-cell {
+    display: inline-flex;
+    gap: 6px;
+}
+
+.pf-stat-label {
+    color: var(--ffl-dim);
+}
+
+.pf-stat-value {
+    font-weight: 600;
+    color: var(--ffl-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.pf-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+/* ───────────────────── headed parts ───────────────────── */
+
+.pf-detail-section-title,
+.pf-detail-bare-title {
+    margin: 28px 0 10px;
+    padding: 0 0 8px;
+    border-bottom: 1px solid var(--ffl-border-strong);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ffl-text);
+}
+
+/* AI description */
+.pf-detail-description p {
+    margin: 0 0 12px;
+    line-height: 1.6;
+    color: var(--ffl-text);
+    font-size: 14px;
+}
+
+.pf-detail-description p:last-child {
+    margin-bottom: 0;
+}
+
+.pf-detail-description.is-folded {
+    max-height: 9em;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(#000 55%, transparent);
+    mask-image: linear-gradient(#000 55%, transparent);
+}
+
+.pf-detail-more {
+    margin-top: 6px;
+}
+
+.pf-detail-back {
+    margin: 24px 0;
+    text-align: center;
+}
+
+/* Sources table */
+.pf-sources-table .pf-source-name {
+    font-weight: 600;
+    color: var(--ffl-text);
+}
+
+.pf-source-name-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pf-source-logo {
+    width: 60px;
+    height: 28px;
+    object-fit: contain;
+    object-position: left center;
+    flex-shrink: 0;
+}
+
+.pf-sources-table .pf-source-sku {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    color: var(--ffl-dim);
+}
+
+.pf-sources-table .pf-source-money {
+    text-align: right;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-weight: 600;
+    color: var(--ffl-text);
+}
+
+.pf-sources-table .pf-source-money.pf-source-money-muted {
+    font-weight: 500;
+    color: var(--ffl-dim);
+}
+
+.pf-sources-table .pf-source-meta {
+    color: var(--ffl-dim);
+    font-size: 12px;
+}
+
+/* ───────────────────── responsive ───────────────────── */
+
+@media screen and (max-width: 900px) {
+    .pf-detail-columns {
+        grid-template-columns: 1fr;
+    }
+    .pf-detail-side {
+        max-width: 420px;
+    }
+    .pf-stat-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ───────────────────── why this price ───────────────────── */
+
+.pf-why {
+    margin: 18px 0 0;
+}
+
+.pf-why-head {
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.pf-why-title {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ffl-dim);
+}
+
+.pf-why-price {
+    margin-top: 2px;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--ffl-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.pf-why-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 3px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.pf-why-badge::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+}
+
+.pf-why-badge.is-live {
+    color: var(--ffl-ok);
+}
+
+.pf-why-badge.is-live::before {
+    background: var(--ffl-ok);
+}
+
+.pf-why-badge.is-hidden {
+    color: var(--ffl-error);
+}
+
+.pf-why-badge.is-hidden::before {
+    background: var(--ffl-error);
+}
+
+.pf-why-note {
+    margin: 12px 0 0;
+    padding: 10px 12px;
+    background: var(--ffl-surface-raised);
+    border-radius: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ffl-text);
+}
+
+/* The one a merchant can fix on their own gets the highlight. */
+.pf-why-note.is-actionable {
+    background: var(--ffl-warn-tint);
+    border: 1px solid var(--ffl-warn-border);
+}
+
+.pf-why-empty {
+    margin: 8px 0 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ffl-dim);
+}
+
+.pf-why-chain {
+    list-style: none;
+    margin: 14px 0 0;
+    padding: 0;
+    border-top: 1px solid var(--ffl-border);
+}
+
+.pf-why-step {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--ffl-border);
+}
+
+.pf-why-step-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ffl-dim);
+    padding-top: 1px;
+}
+
+.pf-why-step-body {
+    font-size: 13px;
+    color: var(--ffl-text);
+    min-width: 0;
+}
+
+.pf-why-source {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.pf-why-source-logo {
+    height: 18px;
+    width: auto;
+    max-width: 80px;
+    object-fit: contain;
+}
+
+.pf-why-detail {
+    margin-top: 3px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--ffl-dim);
+}
+
+.pf-why-muted {
+    color: var(--ffl-dim);
+}
+
+.pf-why-warn {
+    color: var(--ffl-error);
+    font-weight: 600;
+}
+
+.pf-why-rule-link {
+    font-weight: 600;
+}
+
+.pf-why-stamp {
+    margin: 6px 0 0;
+    font-size: 11.5px;
+    color: var(--ffl-faint);
+}
+
+@media screen and (max-width: 900px) {
+    .pf-why-step {
+        grid-template-columns: 1fr;
+        gap: 2px;
+    }
+}
+
+/* ─────────────────────── Gallery + lightbox ───────────────────────────────
+ *
+ * The hero is a button now, so it needs stripping back to looking like the
+ * image it wraps: wp-admin's `.button` rules do not reach it, but the UA's
+ * own button styling does.
+ */
+.pf-detail-hero-button {
+    display: block;
+    position: relative;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+}
+
+.pf-detail-hero-button img {
+    display: block;
+}
+
+/* The affordance. Without it a clickable image looks exactly like a
+   decorative one, and nothing about a product photo suggests it opens. */
+.pf-detail-hero-zoom {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0;
+    background: rgba(0, 0, 0, 0.55);
+    color: #fff;
+    font-size: 13px;
+    line-height: 1;
+    opacity: 0;
+    transition: opacity 0.12s ease;
+}
+
+/* Shown on hover for a mouse, and ALWAYS on a keyboard focus or a touch
+   screen. `:focus-visible` covers the first; the media query covers the
+   second, where there is no hover to reveal it and the control would
+   otherwise be invisible. */
+.pf-detail-hero-button:hover .pf-detail-hero-zoom,
+.pf-detail-hero-button:focus-visible .pf-detail-hero-zoom {
+    opacity: 1;
+}
+
+@media (hover: none) {
+    .pf-detail-hero-zoom {
+        opacity: 1;
+    }
+}
+
+.pf-detail-thumbs {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.pf-detail-thumb {
+    aspect-ratio: 1;
+    padding: 2px;
+    border: 1px solid var(--ffl-border);
+    border-radius: 0;
+    background: #fff;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.pf-detail-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.pf-detail-thumb:hover,
+.pf-detail-thumb:focus-visible {
+    border-color: var(--ffl-tan);
+}
+
+.pf-detail-thumb.is-current {
+    border-color: var(--ffl-tan-ink);
+    box-shadow: 0 0 0 1px var(--ffl-tan-ink);
+}
+
+.pf-lightbox {
+    /* Centred in the viewport by the top layer, and as tall as most of it:
+       the stage fills what the bar and the strip leave via `flex: 1`, which
+       needs a definite height to distribute. */
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: #fff;
+    box-shadow: 0 6px 32px rgba(0, 0, 0, 0.28);
+    width: min(920px, calc(100vw - 32px));
+    height: max(320px, calc(100vh - 48px));
+    overflow: hidden;
+}
+
+/* The flex column lives on the dialog itself so the stage can claim the space
+   the bar and strip do not, and the image is bounded by the dialog's own
+   max-height rather than by a second guess at the viewport.
+
+   Guarded on `[open]`, because an unguarded `display` on a <dialog> beats the
+   UA's `dialog:not([open]) { display: none }` and would leave it on screen. */
+.pf-lightbox[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+.pf-lightbox::backdrop {
+    background: rgba(0, 0, 0, 0.6);
+}
+
+.pf-lightbox-panel {
+    display: flex;
+    flex-direction: column;
+    /* min-height:0 is what lets the stage shrink instead of pushing the strip
+       out of the bottom of the dialog. */
+    min-height: 0;
+    flex: 1;
+}
+
+.pf-lightbox-bar {
+    /* Never squeezed by the stage: the counter and the close button are the
+       two things that must survive a very tall photograph. */
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 8px 6px 14px;
+    border-bottom: 1px solid var(--ffl-border);
+}
+
+.pf-lightbox-count {
+    font-size: 12px;
+    color: var(--ffl-dim);
+    font-variant-numeric: tabular-nums;
+}
+
+.pf-lightbox-close {
+    border: 0;
+    background: none;
+    color: var(--ffl-dim);
+    font-size: 22px;
+    line-height: 1;
+    padding: 2px 8px;
+    cursor: pointer;
+    border-radius: 0;
+}
+
+.pf-lightbox-close:hover,
+.pf-lightbox-close:focus-visible {
+    background: var(--ffl-bg);
+    color: var(--ffl-text);
+}
+
+.pf-lightbox-stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Claims whatever the bar and the strip leave, and shrinks rather than
+       pushing them out. The floor lives on the DIALOG, not here: a min-height
+       on the stage fights a dialog sized to a small visible band and overflows
+       it, which clipped the photograph against `overflow: hidden`. */
+    flex: 1 1 auto;
+    min-height: 0;
+    background: var(--ffl-surface-raised);
+}
+
+/* ABSOLUTELY POSITIONED, and that is not decoration.
+   `max-height: 100%` on a flex item's child resolves against a parent whose
+   height is itself being computed from its content, so it does not constrain:
+   the photograph rendered at full size, overflowed the stage, and pushed the
+   bar and the thumbnail strip out of the dialog entirely. Filling an
+   absolutely-positioned box instead gives `object-fit` a definite box to work
+   against, and `margin: auto` with `inset: 0` centres whatever shape is left.
+
+   No `vh` in this chain, deliberately: the stage is bounded by the dialog and
+   the dialog's height is set from the host's reported band, because in a
+   content-sized frame `vh` is the whole document. */
+.pf-lightbox-stage img {
+    display: block;
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+.pf-lightbox-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 56px;
+    border: 0;
+    background: rgba(255, 255, 255, 0.86);
+    color: var(--ffl-text);
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.pf-lightbox-nav.is-prev {
+    left: 0;
+    border-radius: 0;
+}
+
+.pf-lightbox-nav.is-next {
+    right: 0;
+    border-radius: 0;
+}
+
+.pf-lightbox-nav:hover,
+.pf-lightbox-nav:focus-visible {
+    background: #fff;
+}
+
+.pf-lightbox-strip {
+    display: flex;
+    gap: 6px;
+    padding: 8px 10px;
+    overflow-x: auto;
+    border-top: 1px solid var(--ffl-border);
+    flex: none;
+}
+
+.pf-lightbox-thumb {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 1px solid var(--ffl-border);
+    border-radius: 0;
+    background: #fff;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.pf-lightbox-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+/* The current one, marked by more than colour: `aria-current` carries it for a
+   screen reader and the ring carries it for everyone else. */
+.pf-lightbox-thumb.is-current {
+    border-color: var(--ffl-tan-ink);
+    box-shadow: 0 0 0 3px var(--ffl-focus-ring);
+}
+
+/* ── Specifications ────────────────────────────────────────────────────────
+ *
+ * One list, two columns, one row per spec. It replaced three stacked visual
+ * languages -- four highlighted cards, four plain cards, then a striped table
+ * -- in which the cards were carrying emphasis and the table below them read
+ * as a footnote. Order carries "these matter" now, which costs nothing when a
+ * product does not have them.
+ *
+ * `column-count` rather than a grid, so the list fills the first column and
+ * then the second. Two independent columns of pairs is what a spec sheet looks
+ * like; a row-major grid puts unrelated specs side by side and invites the
+ * reader to compare across the gap.
+ */
+.pf-specs {
+    margin: 0;
+    column-count: 2;
+    column-gap: 36px;
+}
+
+.pf-spec {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--ffl-border);
+    /* A row split across the column boundary reads as two half-rows, one of
+       them apparently unlabelled. */
+    break-inside: avoid;
+}
+
+.pf-specs dt {
+    color: var(--ffl-dim);
+    font-size: 12px;
+    /* Never squeezed by a long value: the label is what the eye scans, and a
+       wrapped "Barrel description" beside an unwrapped value is the wrong way
+       round. */
+    flex: none;
+}
+
+.pf-specs dd {
+    margin: 0;
+    font-weight: 600;
+    color: var(--ffl-text);
+    text-align: right;
+    /* Digits line up down the column, which is most of what this list is. */
+    font-variant-numeric: tabular-nums;
+    /* Long unbroken values -- a URL, a part number -- shrink the column rather
+       than overflowing it. */
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Prose rather than a value. `bullet-features` runs to 400 characters on some
+   products; beside a label in a half-width column it wraps to a dozen ragged
+   lines, so it takes the full column width under its label instead. */
+.pf-spec.is-long {
+    display: block;
+}
+
+.pf-spec.is-long dd {
+    text-align: left;
+    font-weight: 400;
+    margin-top: 2px;
+    line-height: 1.5;
+}
+
+@media (max-width: 782px) {
+    .pf-specs {
+        column-count: 1;
+    }
+}
+
+/* ───────────────────── log ───────────────────── */
+
+.pf-log {
+    margin-top: 12px;
+}
+
+.pf-log-note {
+    margin: 0;
+    color: var(--ffl-dim);
+    font-size: 13px;
+}
+
+.pf-log-table td {
+    vertical-align: top;
+}
+
+.pf-log-table .pf-log-when {
+    width: 190px;
+    white-space: nowrap;
+}
+
+.pf-log-table td.pf-log-when {
+    color: var(--ffl-dim);
+    font-size: 12.5px;
+}
+
+.pf-log-why {
+    color: var(--ffl-dim);
+}
+
+.pf-log-foot {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 10px 0 0;
+    color: var(--ffl-dim);
+    font-size: 12.5px;
+}
+
+/* The page while the product loads: the photograph's square, and bars stacked where the right column's parts will be. */
+.cs-shimmer.pf-skeleton-photo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+}
+
+.pf-detail-skeleton .pf-detail-main .cs-shimmer + .cs-shimmer {
+    margin-top: 14px;
+}
+
+.cs-shimmer.pf-skeleton-block {
+    width: 100%;
+}
+
+/* The Compliance part: one short line per verdict and reason, the note, and the law folded under "Show the law". */
+.pf-compliance-lines {
+    font-size: 13.5px;
+    line-height: 1.55;
+}
+
+.pf-compliance-line {
+    margin: 0 0 4px;
+}
+
+.pf-compliance-verdict.is-prohibited {
+    color: var(--ffl-error-ink);
+}
+
+.pf-compliance-verdict.is-review {
+    color: var(--ffl-warn-ink);
+}
+
+.pf-compliance-note {
+    margin: 6px 0 0;
+    color: var(--ffl-dim);
+    font-size: 13px;
+}
+
+.pf-compliance-law {
+    margin: 4px 0 0;
+    font-size: 13px;
+}
+
+.pf-compliance-law summary {
+    cursor: pointer;
+    color: var(--ffl-tan-ink);
+    font-weight: 500;
+}
+
+.pf-compliance-law-table {
+    margin-top: 8px;
+}
+
+.pf-compliance-law-table .pf-compliance-law-state {
+    width: 48px;
+    font-weight: 600;
+}

@@ -1,0 +1,106 @@
+/**
+ * Data Feed by FFL Monkey.
+ *
+ * Fills a WooCommerce store with its distributors' catalogs at the shop's own
+ * prices and keeps price, stock and availability current.
+ *
+ * This program is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by the Free
+ * Software Foundation; either version 2 of the License, or (at your option)
+ * any later version.
+ *
+ * This program is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for
+ * more details.
+ *
+ * @author    FFL Monkey <support@fflmonkey.com>
+ * @copyright 2026 FFL Monkey
+ * @license   https://www.gnu.org/licenses/gpl-2.0.html GPL-2.0-or-later
+ * @link      https://fflmonkey.com
+ */
+
+/*
+ * The order's sourcing box: the cheapest way to buy the order, one line per item opening onto its distributors, and how it ships.
+ */
+.fflmonkey-sourcing {
+    --wp-text: #3c434a;
+    --wp-head: #1d2327;
+    --wp-muted: #646970;
+    --wp-line: #dcdcde;
+    --wp-edge: #c3c4c7;
+    --wp-blue: #2271b1;
+    --wp-blue-soft: #f0f6fc;
+    --wp-green: #00752d;
+    --wp-amber: #8a4b00;
+    color: var(--wp-text);
+}
+
+.fflmonkey-sourcing__status {
+    color: #646970;
+}
+
+.fflmonkey-sourcing .muted { color: var(--wp-muted); }
+.fflmonkey-sourcing .small { font-size: 12px; }
+.fflmonkey-sourcing .strong { color: var(--wp-head); font-weight: 600; }
+.fflmonkey-sourcing .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.fflmonkey-sourcing .logo { display: inline-flex; flex: none; align-items: center; justify-content: center; }
+.fflmonkey-sourcing .logo img { display: block; max-width: 100%; max-height: 100%; }
+.fflmonkey-sourcing .logo-sm { width: 64px; height: 24px; }
+.fflmonkey-sourcing .logo-md { width: 84px; height: 30px; }
+.fflmonkey-sourcing .logo-lg { width: 120px; height: 42px; }
+.fflmonkey-sourcing .store-mark { display: inline-flex; flex: none; align-items: center; justify-content: center; color: var(--wp-muted); }
+.fflmonkey-sourcing .store-mark svg { width: 20px; height: 20px; }
+.fflmonkey-sourcing .thumb { flex: none; width: 40px; height: 40px; padding: 2px; border: 1px solid var(--wp-line); background: #fff; object-fit: contain; box-sizing: border-box; }
+.fflmonkey-sourcing .flash { animation: fflmonkey-sourcing-flash 1.4s ease-out; }
+@keyframes fflmonkey-sourcing-flash { from { background: #fcf0c3; } to { background: transparent; } }
+
+/* The answer the box opens on. */
+.fflmonkey-sourcing .answer { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin: -2px 0 14px; padding-bottom: 12px; border-bottom: 1px solid var(--wp-line); }
+.fflmonkey-sourcing .answer-total { color: var(--wp-head); font-size: 14px; }
+.fflmonkey-sourcing .answer-total b { margin-right: 4px; font-size: 22px; font-weight: 600; }
+.fflmonkey-sourcing .keep { margin-left: 12px; color: var(--wp-green); font-weight: 600; }
+.fflmonkey-sourcing .answer-sub { margin-top: 3px; color: var(--wp-muted); }
+.fflmonkey-sourcing .answer-off { margin-top: 3px; color: var(--wp-amber); }
+.fflmonkey-sourcing .answer-off .button-link { margin-left: 4px; }
+.fflmonkey-sourcing .quote { display: flex; align-items: center; gap: 8px; color: var(--wp-muted); white-space: nowrap; }
+
+/* How it ships, on demand. */
+.fflmonkey-sourcing details.ships { margin-top: 14px; }
+.fflmonkey-sourcing details.ships summary { display: inline-block; color: var(--wp-blue); cursor: pointer; }
+.fflmonkey-sourcing details.ships summary:hover { color: #0a4b78; }
+.fflmonkey-sourcing .ships table { width: 100%; margin-top: 8px; border-collapse: collapse; }
+.fflmonkey-sourcing .ships td { padding: 7px 8px; border-top: 1px solid var(--wp-line); vertical-align: middle; }
+.fflmonkey-sourcing .ships td:first-child { width: 70px; padding-left: 0; }
+.fflmonkey-sourcing .ships tr:last-child td { border-bottom: 1px solid var(--wp-line); }
+.fflmonkey-sourcing .ships p { margin: 8px 0 0; }
+
+/* One line per item; click one to open its distributors. */
+.fflmonkey-sourcing .f-list { margin: 0; padding: 0; border: 1px solid var(--wp-edge); list-style: none; }
+.fflmonkey-sourcing .f-list > li { margin: 0; }
+.fflmonkey-sourcing .f-list > li + li { border-top: 1px solid var(--wp-line); }
+.fflmonkey-sourcing .f-row { display: grid; grid-template-columns: minmax(0, 1fr) 230px 110px 26px; gap: 14px; align-items: center; width: 100%; padding: 10px 12px; border: 0; border-radius: 0; background: #fff; color: var(--wp-text); font: inherit; text-align: left; cursor: pointer; box-sizing: border-box; }
+.fflmonkey-sourcing .f-row:hover { background: #f6f7f7; }
+.fflmonkey-sourcing .f-row[aria-expanded="true"] { background: var(--wp-blue-soft); }
+.fflmonkey-sourcing .f-row.is-fixed { cursor: default; }
+.fflmonkey-sourcing .f-row.is-fixed:hover { background: #fff; }
+.fflmonkey-sourcing .f-row .item { display: flex; gap: 10px; align-items: center; }
+.fflmonkey-sourcing .f-row .title { color: var(--wp-head); }
+.fflmonkey-sourcing .f-row .from { display: flex; gap: 10px; align-items: center; }
+.fflmonkey-sourcing .f-row .chev { width: 8px; height: 8px; margin-left: 6px; border-right: 2px solid #50575e; border-bottom: 2px solid #50575e; transform: rotate(-45deg); transition: transform .15s; }
+.fflmonkey-sourcing .f-row[aria-expanded="true"] .chev { transform: rotate(45deg); }
+.fflmonkey-sourcing .f-opts { margin: 0; padding: 4px 12px 10px 62px; border: 0; background: var(--wp-blue-soft); }
+.fflmonkey-sourcing .f-opts[hidden] { display: none; }
+.fflmonkey-sourcing .f-opts legend { padding: 6px 0; }
+.fflmonkey-sourcing .f-opt { display: grid; grid-template-columns: 18px 84px minmax(0, 1fr) 110px 120px; gap: 12px; align-items: center; padding: 8px 10px; border: 1px solid transparent; border-radius: 4px; background: #fff; cursor: pointer; }
+.fflmonkey-sourcing .f-opt + .f-opt { margin-top: 4px; }
+.fflmonkey-sourcing .f-opt:hover { border-color: var(--wp-blue); }
+.fflmonkey-sourcing .f-opt:has(input:checked) { border-color: var(--wp-blue); }
+.fflmonkey-sourcing .f-opt.is-off { background: transparent; color: #8c8f94; cursor: default; }
+.fflmonkey-sourcing .f-opt.is-off:hover { border-color: transparent; }
+.fflmonkey-sourcing .f-opt.is-off .logo { opacity: .4; filter: grayscale(1); }
+.fflmonkey-sourcing .f-opt input { margin: 0; }
+.fflmonkey-sourcing .f-opt .name { color: var(--wp-head); font-weight: 600; }
+.fflmonkey-sourcing .f-opt.is-off .name { color: #8c8f94; font-weight: 400; }
+.fflmonkey-sourcing .f-opt .diff.is-down { color: var(--wp-green); }
+.fflmonkey-sourcing .f-opt input:checked ~ .diff { color: var(--wp-blue); font-weight: 600; }

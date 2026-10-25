@@ -1,0 +1,50 @@
+{
+  "../../node_modules/@fflmonkey/portal-sdk/packages/react/src/i18n/es/index.ts": {
+    "file": "chunks/index-B9MX2dkc.js",
+    "name": "index",
+    "src": "../../node_modules/@fflmonkey/portal-sdk/packages/react/src/i18n/es/index.ts",
+    "isDynamicEntry": true
+  },
+  "../../node_modules/@fflmonkey/portal-sdk/packages/react/src/pages/home/us-states.json": {
+    "file": "chunks/us-states-vcqtM58q.js",
+    "name": "us-states",
+    "src": "../../node_modules/@fflmonkey/portal-sdk/packages/react/src/pages/home/us-states.json",
+    "isDynamicEntry": true
+  },
+  "../../node_modules/@fflmonkey/portal-sdk/packages/react/src/pages/inventory/page.tsx": {
+    "file": "chunks/page-CqByp3Ks.js",
+    "name": "page",
+    "src": "../../node_modules/@fflmonkey/portal-sdk/packages/react/src/pages/inventory/page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "portal.ts"
+    ]
+  },
+  "../../node_modules/@fflmonkey/portal-sdk/packages/react/src/pages/support/lib/emoji-data.json": {
+    "file": "chunks/emoji-data-9EWExUK4.js",
+    "name": "emoji-data",
+    "src": "../../node_modules/@fflmonkey/portal-sdk/packages/react/src/pages/support/lib/emoji-data.json",
+    "isDynamicEntry": true
+  },
+  "admin.js": {
+    "file": "admin-CRKErgDC.js",
+    "name": "admin",
+    "src": "admin.js",
+    "isEntry": true,
+    "css": [
+      "assets/admin-C6_N1x_J.css"
+    ]
+  },
+  "portal.ts": {
+    "file": "portal-B1S4Mx_B.js",
+    "name": "portal",
+    "src": "portal.ts",
+    "isEntry": true,
+    "dynamicImports": [
+      "../../node_modules/@fflmonkey/portal-sdk/packages/react/src/i18n/es/index.ts",
+      "../../node_modules/@fflmonkey/portal-sdk/packages/react/src/pages/support/lib/emoji-data.json",
+      "../../node_modules/@fflmonkey/portal-sdk/packages/react/src/pages/home/us-states.json",
+      "../../node_modules/@fflmonkey/portal-sdk/packages/react/src/pages/inventory/page.tsx"
+    ]
+  }
+}

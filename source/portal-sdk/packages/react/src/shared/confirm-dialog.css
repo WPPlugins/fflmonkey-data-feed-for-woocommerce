@@ -1,0 +1,138 @@
+/**
+ * FFL Monkey merchant screens (@fflmonkey/portal-sdk).
+ *
+ * The merchant's admin screens for Data Feed and FFL Checkout, compiled into
+ * the plugins and the backend.
+ *
+ * This program is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by the Free
+ * Software Foundation; either version 2 of the License, or (at your option)
+ * any later version.
+ *
+ * This program is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for
+ * more details.
+ *
+ * @author    FFL Monkey <support@fflmonkey.com>
+ * @copyright 2026 FFL Monkey
+ * @license   https://www.gnu.org/licenses/gpl-2.0.html GPL-2.0-or-later
+ * @link      https://fflmonkey.com
+ */
+
+/**
+ * Styles for the app's confirmation dialog.
+ *
+ * Deliberately mirrors `.credentials-dialog` in pages/distributors, same
+ * border, radius, shadow and backdrop: because a merchant should not be able
+ * to tell that two different components drew them. If that file's positioning
+ * ever changes, this one changes with it.
+ */
+.confirm-dialog {
+    padding: 0;
+    border: 1px solid var(--ffl-border-strong, #d8d1c4);
+    border-radius: 4px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.18);
+    width: min(420px, calc(100vw - 32px));
+
+    /* Centred in the viewport by the top layer: `fixed` with `inset: 0` and
+       an automatic margin. The margin is stated because `theme-wordpress.css`
+       has `* { margin: 0 }`, an author rule that beats the browser's own
+       `margin: auto` for a modal dialog. */
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    height: fit-content;
+    max-height: calc(100vh - 32px);
+    overflow: auto;
+}
+
+.confirm-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.45);
+}
+
+.confirm-dialog-inner {
+    padding: 20px;
+}
+
+.confirm-dialog-title {
+    margin: 0 0 8px;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.confirm-dialog-body {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ffl-dim, #6a6661);
+}
+
+.confirm-dialog-lines {
+    display: grid;
+    gap: 8px;
+}
+
+.confirm-dialog-lines p {
+    margin: 0;
+}
+
+/* Right-aligned, with Cancel first in both the DOM and the tab order so the
+   safe answer is the one reached by reflex. */
+.confirm-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+/* Destructive confirmations read as destructive. Matches the delete styling
+   already used for row actions on the distributors table. */
+.confirm-dialog .button-danger {
+    background: var(--ffl-error, #b14545);
+    border-color: var(--ffl-error, #b14545);
+    color: #fff;
+}
+
+.confirm-dialog .button-danger:hover,
+.confirm-dialog .button-danger:focus {
+    background: var(--ffl-error-ink, #7d2f2f);
+    border-color: var(--ffl-error-ink, #7d2f2f);
+    color: #fff;
+}
+
+/* The theme's disabled look, again here: the two rules above outrank the
+   theme's `.button-danger:disabled`, so a red button waiting for REMOVE to be
+   typed stayed red and looked ready to press. */
+.confirm-dialog .button-danger:disabled,
+.confirm-dialog .button-danger:disabled:hover,
+.confirm-dialog .button-danger:disabled:focus {
+    background: var(--ffl-surface-raised);
+    border-color: var(--ffl-border-strong);
+    color: var(--ffl-dim);
+    cursor: not-allowed;
+}
+
+/*
+ * The typed-confirmation field.
+ *
+ * Fills the dialog rather than sitting in it: a short box floating in a 30em
+ * panel, under a label running wider than the field it names, reads as
+ * unfinished. Same call the WordPress-native version arrived at.
+ */
+.confirm-dialog-field {
+    margin: 0 0 4px;
+}
+
+.confirm-dialog-field label {
+    display: block;
+    margin: 0 0 6px;
+    font-weight: 600;
+}
+
+.confirm-dialog-field input {
+    width: 100%;
+    box-sizing: border-box;
+    text-transform: uppercase;
+}

@@ -1,0 +1,341 @@
+/**
+ * FFL Monkey merchant screens (@fflmonkey/portal-sdk).
+ *
+ * The merchant's admin screens for Data Feed and FFL Checkout, compiled into
+ * the plugins and the backend.
+ *
+ * This program is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by the Free
+ * Software Foundation; either version 2 of the License, or (at your option)
+ * any later version.
+ *
+ * This program is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for
+ * more details.
+ *
+ * @author    FFL Monkey <support@fflmonkey.com>
+ * @copyright 2026 FFL Monkey
+ * @license   https://www.gnu.org/licenses/gpl-2.0.html GPL-2.0-or-later
+ * @link      https://fflmonkey.com
+ */
+
+/* Support: the bar over a message, its reactions, and quoted replies. */
+
+.ffl-support .ffl-group {
+    margin-bottom: 26px;
+}
+
+.ffl-support .ffl-bubble {
+    position: relative;
+}
+
+.ffl-support .ffl-bubble:focus {
+    outline: none;
+}
+
+.ffl-support .ffl-bubble:focus-visible {
+    outline: 2px solid var(--ffl-tan);
+    outline-offset: 2px;
+}
+
+.ffl-support .ffl-bubble.has-reactions:not(:last-child) {
+    margin-bottom: 14px;
+}
+
+/* ── The bar ─────────────────────────────────────────────────────────────── */
+
+.ffl-support .ffl-react-bar {
+    position: absolute;
+    z-index: 5;
+    display: none;
+    align-items: center;
+    gap: 2px;
+    padding: 4px;
+    border: 1px solid var(--ffl-border);
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(26, 24, 21, .14);
+    white-space: nowrap;
+}
+
+.ffl-support .ffl-bubble:hover > .ffl-react-bar,
+.ffl-support .ffl-bubble:focus-visible > .ffl-react-bar,
+.ffl-support .ffl-bubble:has(:focus-visible) > .ffl-react-bar,
+.ffl-support .ffl-bubble.is-picking > .ffl-react-bar {
+    display: flex;
+}
+
+.ffl-support .ffl-react-bar button {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    font-size: 17px;
+    line-height: 1;
+    cursor: pointer;
+    transition: transform .1s, background .1s;
+}
+
+.ffl-support .ffl-react-bar button:hover {
+    background: var(--ffl-chat-hover);
+    transform: scale(1.18);
+}
+
+.ffl-support .ffl-react-bar button:focus-visible {
+    outline: 2px solid var(--ffl-tan);
+    outline-offset: 0;
+}
+
+.ffl-support .ffl-react-bar .ffl-react-bar__more,
+.ffl-support .ffl-react-bar .ffl-react-bar__reply {
+    color: var(--ffl-dim);
+}
+
+.ffl-support .ffl-react-bar .ffl-icon {
+    width: 18px;
+    height: 18px;
+}
+
+/* Beside the message, away from the sender's avatar. The ::before keeps the pointer on the message across the gap. */
+.ffl-support .ffl-react-bar--beside {
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.ffl-support .ffl-react-bar::before {
+    content: '';
+    position: absolute;
+}
+
+.ffl-support .ffl-group--theirs .ffl-react-bar--beside {
+    left: calc(100% + 8px);
+}
+
+.ffl-support .ffl-group--theirs .ffl-react-bar--beside::before {
+    top: 0;
+    bottom: 0;
+    left: -10px;
+    width: 10px;
+}
+
+.ffl-support .ffl-group--mine .ffl-react-bar--beside {
+    right: calc(100% + 8px);
+}
+
+.ffl-support .ffl-group--mine .ffl-react-bar--beside::before {
+    top: 0;
+    right: -10px;
+    bottom: 0;
+    width: 10px;
+}
+
+/* Above or below a message too wide to have the bar beside it. */
+.ffl-support .ffl-react-bar--above {
+    bottom: calc(100% + 6px);
+}
+
+.ffl-support .ffl-react-bar--above::before {
+    right: 0;
+    bottom: -8px;
+    left: 0;
+    height: 8px;
+}
+
+.ffl-support .ffl-react-bar--below {
+    top: calc(100% + 6px);
+}
+
+.ffl-support .ffl-react-bar--below::before {
+    top: -8px;
+    right: 0;
+    left: 0;
+    height: 8px;
+}
+
+.ffl-support .ffl-group--theirs .ffl-react-bar--above,
+.ffl-support .ffl-group--theirs .ffl-react-bar--below {
+    left: 0;
+}
+
+.ffl-support .ffl-group--mine .ffl-react-bar--above,
+.ffl-support .ffl-group--mine .ffl-react-bar--below {
+    right: 0;
+}
+
+/* ── Reactions, on the message's corner ──────────────────────────────────── */
+
+.ffl-support .ffl-reactions {
+    position: absolute;
+    right: 10px;
+    bottom: -14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.ffl-support .ffl-group--mine .ffl-reactions {
+    right: auto;
+    left: 10px;
+}
+
+.ffl-support .ffl-reaction {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 22px;
+    padding: 0 6px;
+    border: 1px solid var(--ffl-border);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--ffl-text);
+    font: inherit;
+    font-size: 13px;
+    line-height: 1;
+    box-shadow: 0 1px 3px rgba(26, 24, 21, .12);
+    cursor: pointer;
+}
+
+.ffl-support .ffl-reaction span {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ffl-dim);
+}
+
+.ffl-support .ffl-reaction.is-mine {
+    border-color: #d9c09b;
+    background: var(--ffl-chat-tint);
+}
+
+.ffl-support .ffl-reaction.is-mine span {
+    color: var(--ffl-tan-ink);
+}
+
+.ffl-support .ffl-reaction:focus-visible {
+    outline: 2px solid var(--ffl-tan);
+    outline-offset: 1px;
+}
+
+/* ── A reply's quote, in the message and above the reply box ─────────────── */
+
+.ffl-support .ffl-quote {
+    display: grid;
+    gap: 1px;
+    width: 100%;
+    margin: 0 0 8px;
+    padding: 6px 10px;
+    border: 0;
+    border-left: 3px solid var(--ffl-tan);
+    border-radius: 6px;
+    background: rgba(26, 24, 21, .05);
+    color: inherit;
+    font: inherit;
+    font-size: 12.5px;
+    line-height: 1.4;
+    text-align: left;
+    cursor: pointer;
+}
+
+.ffl-support .ffl-bubble--media .ffl-quote {
+    width: calc(100% - 8px);
+    margin: 4px 4px 6px;
+}
+
+.ffl-support .ffl-quote b {
+    font-weight: 600;
+    color: var(--ffl-tan-ink);
+}
+
+.ffl-support .ffl-quote span {
+    overflow: hidden;
+    color: #4a463f;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ffl-support .ffl-quote:focus-visible {
+    outline: 2px solid var(--ffl-tan);
+    outline-offset: 1px;
+}
+
+.ffl-support .ffl-composer-quote {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 8px;
+    padding: 8px 12px;
+    border-left: 3px solid var(--ffl-tan);
+    border-radius: 10px;
+    background: var(--ffl-chat-tint);
+    font-size: 13px;
+}
+
+.ffl-support .ffl-composer-quote__text {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+}
+
+.ffl-support .ffl-composer-quote__text b {
+    font-size: 12.5px;
+    color: var(--ffl-tan-ink);
+}
+
+.ffl-support .ffl-composer-quote__text span {
+    overflow: hidden;
+    color: #4a463f;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ffl-support .ffl-composer-quote button {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--ffl-dim);
+    cursor: pointer;
+}
+
+.ffl-support .ffl-composer-quote button:hover {
+    background: var(--ffl-chat-hover);
+}
+
+.ffl-support .ffl-composer-quote .ffl-icon {
+    width: 16px;
+    height: 16px;
+}
+
+/* The message a quote led to, flashing once. */
+.ffl-support .ffl-bubble.is-flashing {
+    animation: ffl-flash-message 1.2s ease-out;
+}
+
+@keyframes ffl-flash-message {
+    0% {
+        box-shadow: 0 0 0 4px rgba(181, 136, 88, .45);
+    }
+
+    100% {
+        box-shadow: 0 0 0 4px rgba(181, 136, 88, 0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ffl-support .ffl-react-bar button {
+        transition: none;
+    }
+
+    .ffl-support .ffl-react-bar button:hover {
+        transform: none;
+    }
+}

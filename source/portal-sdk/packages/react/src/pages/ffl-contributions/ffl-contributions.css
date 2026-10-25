@@ -1,0 +1,76 @@
+/**
+ * FFL Monkey merchant screens (@fflmonkey/portal-sdk).
+ *
+ * The merchant's admin screens for Data Feed and FFL Checkout, compiled into
+ * the plugins and the backend.
+ *
+ * This program is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by the Free
+ * Software Foundation; either version 2 of the License, or (at your option)
+ * any later version.
+ *
+ * This program is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for
+ * more details.
+ *
+ * @author    FFL Monkey <support@fflmonkey.com>
+ * @copyright 2026 FFL Monkey
+ * @license   https://www.gnu.org/licenses/gpl-2.0.html GPL-2.0-or-later
+ * @link      https://fflmonkey.com
+ */
+
+/* The Dealer licences tab: the drop area, how the drop is going, the filters and a compact table, on the Transfers
+   tab's card. No colour: words, weight and the neutral greys carry the state. */
+.dl .transfers-card-head > div:first-child { flex: 1 1 420px; min-width: 0; }
+
+.dl-upload { padding: 16px 24px 4px; }
+.dl-drop { display: grid; justify-items: center; gap: 4px; padding: 20px; border: 1.5px dashed var(--ffl-border-strong); border-radius: 8px; background: #fcfcfc; text-align: center; }
+.dl-drop.is-over { border-color: var(--ffl-text); background: #f6f7f7; }
+.dl-drop-icon { display: grid; place-items: center; width: 36px; height: 36px; color: var(--ffl-dim); }
+.dl-drop-icon svg { width: 24px; height: 24px; }
+.dl-drop-title { margin: 0; font-size: 14.5px; font-weight: 600; }
+.dl-drop-or { margin: 6px 0 0; }
+.dl-drop-hint { margin: 2px 0 0; font-size: 12.5px; color: var(--ffl-dim); }
+.dl-choose { position: relative; overflow: hidden; }
+.dl-choose input[type="file"] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.dl-choose:focus-within { outline: 2px solid var(--ffl-focus-ring, #2271b1); outline-offset: 2px; }
+
+.dl-batch { margin: 10px 0 0; font-size: 13px; }
+.dl-bar { height: 3px; margin: 6px 0 0; background: var(--ffl-border); overflow: hidden; }
+.dl-bar span { display: block; height: 100%; background: var(--ffl-dim); transition: width .3s; }
+
+.dl-filters { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 12px 24px 8px; border-bottom: 1px solid var(--ffl-border); font-size: 13px; }
+.dl-filters button { padding: 0; border: 0; background: none; color: var(--ffl-dim); font: inherit; cursor: pointer; }
+.dl-filters button:hover { color: var(--ffl-text); text-decoration: underline; }
+.dl-filters button[aria-pressed="true"] { color: var(--ffl-text); font-weight: 600; }
+.dl-filters .dl-count { font-weight: 400; font-variant-numeric: tabular-nums; }
+
+.dl-rows { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 13px; }
+.dl-rows th { padding: 7px 10px; border-bottom: 1px solid var(--ffl-border); background: var(--ffl-bg); font-size: 11.5px; font-weight: 600; letter-spacing: .03em; text-align: left; text-transform: uppercase; color: var(--ffl-dim); white-space: nowrap; }
+.dl-rows td { padding: 6px 10px; border-bottom: 1px solid #f0f0f1; vertical-align: top; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dl-rows tr:last-child td { border-bottom: 0; }
+.dl-rows th:first-child, .dl-rows td:first-child { padding-left: 24px; }
+.dl-rows th:last-child, .dl-rows td:last-child { padding-right: 24px; }
+.dl-rows th:nth-child(2) { width: 150px; }
+.dl-rows th:nth-child(3) { width: 95px; }
+.dl-rows th:nth-child(4) { width: 125px; }
+.dl-rows th:nth-child(5) { width: 120px; }
+.dl-rows th:nth-child(6) { width: 230px; }
+.dl-rows th:nth-child(7) { width: 110px; }
+.dl-dealer { font-weight: 600; }
+.dl-dealer.is-file { font-weight: 400; color: var(--ffl-dim); }
+.dl-number { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+.dl-status { white-space: normal !important; }
+.dl-status-word { font-weight: 600; }
+.dl-why { display: block; font-size: 12px; color: var(--ffl-dim); }
+.dl-uploaded { color: var(--ffl-dim); }
+.dl-empty { padding: 22px 24px !important; color: var(--ffl-dim); white-space: normal !important; }
+.dl .pagination { padding: 10px 24px; }
+.dl .pagination-btn { color: var(--ffl-text); }
+.dl .pagination-btn:hover:not(:disabled) { border-color: var(--ffl-text); }
+.dl .pagination-btn.is-active { border-color: var(--ffl-text); background: var(--ffl-text); color: #fff; }
+
+@media (max-width: 900px) {
+    .dl-rows th:nth-child(3), .dl-rows td:nth-child(3), .dl-rows th:nth-child(4), .dl-rows td:nth-child(4) { display: none; }
+}

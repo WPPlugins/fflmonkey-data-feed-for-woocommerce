@@ -1,0 +1,96 @@
+/**
+ * FFL Monkey merchant screens (@fflmonkey/portal-sdk).
+ *
+ * The merchant's admin screens for Data Feed and FFL Checkout, compiled into
+ * the plugins and the backend.
+ *
+ * This program is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by the Free
+ * Software Foundation; either version 2 of the License, or (at your option)
+ * any later version.
+ *
+ * This program is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for
+ * more details.
+ *
+ * @author    FFL Monkey <support@fflmonkey.com>
+ * @copyright 2026 FFL Monkey
+ * @license   https://www.gnu.org/licenses/gpl-2.0.html GPL-2.0-or-later
+ * @link      https://fflmonkey.com
+ */
+
+/* The sync warning above the Data Feed tabs: a white card, an icon in a soft red circle, what is wrong, and the fix on the right. */
+:root, :host {
+    --ffl-sync-alert: #d63638;
+    --ffl-sync-alert-tint: #fcf0f1;
+}
+
+.sync-warning {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0 0 16px;
+    padding: 14px 16px;
+    border: 1px solid var(--ffl-border-strong);
+    border-radius: 6px;
+    background: #fff;
+}
+
+.sync-warning__icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--ffl-sync-alert-tint);
+    color: var(--ffl-sync-alert);
+}
+
+.sync-warning__icon svg {
+    width: 18px;
+    height: 18px;
+}
+
+.sync-warning__text {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.sync-warning__title {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--ffl-text);
+}
+
+.sync-warning__words {
+    margin: 2px 0 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ffl-dim);
+}
+
+.sync-warning__actions {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+}
+
+.sync-warning__actions a:not(.button) {
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .sync-warning {
+        flex-wrap: wrap;
+    }
+
+    .sync-warning__actions {
+        width: 100%;
+    }
+}

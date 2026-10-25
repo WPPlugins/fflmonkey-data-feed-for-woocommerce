@@ -1,0 +1,1151 @@
+/**
+ * Data Feed by FFL Monkey.
+ *
+ * Fills a WooCommerce store with its distributors' catalogs at the shop's own
+ * prices and keeps price, stock and availability current.
+ *
+ * This program is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by the Free
+ * Software Foundation; either version 2 of the License, or (at your option)
+ * any later version.
+ *
+ * This program is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for
+ * more details.
+ *
+ * @author    FFL Monkey <support@fflmonkey.com>
+ * @copyright 2026 FFL Monkey
+ * @license   https://www.gnu.org/licenses/gpl-2.0.html GPL-2.0-or-later
+ * @link      https://fflmonkey.com
+ */
+
+/*
+ * The Data Feed screen.
+ *
+ * ## Where this comes from
+ *
+ * The tokens and the shapes are `wordpress-checkout`'s `assets/css/admin.css`,
+ * carried over so the two products under one sidebar row open in one visual
+ * language: cream ground, tan rules, square corners, a header card with the
+ * lockup. Those tokens are in turn the backend's, from
+ * `core/backend/resources/views/portal/connect/layout.blade.php`, the hosted
+ * setup screens this page's own (`setup.css`) are drawn from. Change a colour
+ * there first, then here and in the Checkout plugin.
+ *
+ * Two copies rather than one shared file, because each plugin ships on its
+ * own and a store may run either without the other. Drift is the price, which
+ * is why this header names the file it has to agree with.
+ *
+ * ## What this page draws itself
+ *
+ * Very little. A connected store sees the merchant's screens, which style
+ * themselves inside their own shadow root. What is ours is the header above
+ * them, the ground around them, and the screens that render when the
+ * merchant's cannot: the boundary panels in
+ * `ConnectPage` and the local controls in `OfflineFallback`. Most of this file
+ * is for those, because they are what a merchant reads on a bad day.
+ *
+ * ## Contrast
+ *
+ * `--ffl-tan` is the brand and cannot carry white text: #b58858 on white is
+ * 3.17:1, under the 4.5:1 AA needs. `--ffl-tan-ink` is the same hue darkened
+ * until it passes, 4.70:1. So the brand tan is what you see on rules and focus
+ * rings, and `--ffl-tan-ink` is what sits under white text on a button. The
+ * warn and error colours split the same way: the plain token is an accent, the
+ * `-ink` one is for words.
+ *
+ * Inter is named and never fetched, as in Checkout and the portal. A webfont
+ * request from wp-admin is a third-party call on somebody else's dashboard.
+ *
+ * ## If this file does not load
+ *
+ * The page still works. The screens' mount keeps its geometry inline in the
+ * markup for exactly that reason (see `NativePortal::render()`), and
+ * everything else falls back to wp-admin's own look.
+ */
+
+.ffl-admin {
+    /* Surfaces */
+    --ffl-bg: #faf8f4;
+    --ffl-surface: #ffffff;
+    --ffl-surface-raised: #f4f1eb;
+    --ffl-border: #e6e1d8;
+    --ffl-border-strong: #d8d1c4;
+
+    /* Brand */
+    --ffl-tan: #b58858;
+    --ffl-tan-hover: #a07746;
+    --ffl-tan-ink: #966b3d;
+    --ffl-tan-ink-hover: #8a6234;
+
+    /* Type */
+    --ffl-text: #1a1815;
+    --ffl-dim: #6a6661;
+
+    /* States: the plain token marks, the `-ink` one is for words. */
+    --ffl-ok: #2f7a4f;
+    --ffl-warn: #a87a1f;
+    --ffl-warn-ink: #7a5714;
+    --ffl-error: #b14545;
+    --ffl-error-ink: #7d2f2f;
+
+    /*
+     * Core tints checkboxes, radios and link text from this one variable.
+     * `--ffl-tan-ink` and not the brand tan, because it also colours links.
+     */
+    --wp-admin-theme-color: #966b3d;
+    --wp-admin-theme-color-darker-10: #8a6234;
+    --wp-admin-theme-color-darker-20: #7d5830;
+
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ffl-text);
+    -webkit-font-smoothing: antialiased;
+
+    max-width: none;
+}
+
+/*
+ * The cream ground, not cream content on WordPress grey.
+ *
+ * Safe to reach outside `.wrap` because this stylesheet is enqueued on this
+ * one screen: `ConnectPage::enqueue()` returns early on every other hook, and
+ * the body class it keys on is added by the same method.
+ */
+body.ffl-feed-screen,
+body.ffl-feed-screen #wpcontent,
+body.ffl-feed-screen #wpbody-content {
+    background: #faf8f4;
+}
+
+/*
+ * Square, everywhere.
+ *
+ * Scoped through the body class as well as `.ffl-admin`, and that is
+ * load-bearing: `input[type=checkbox]` and `.wp-core-ui .button` both
+ * out-specify a single descendant selector, so without the extra class the
+ * buttons stay rounded and only the reset looks right in the file.
+ */
+body.ffl-feed-screen .ffl-admin,
+body.ffl-feed-screen .ffl-admin *,
+body.ffl-feed-screen .ffl-admin *::before,
+body.ffl-feed-screen .ffl-admin *::after {
+    border-radius: 0;
+}
+
+/* ── Header ──────────────────────────────────────────────────────────────── */
+
+/*
+ * The lockup, a rule, and the product's name, on a card with the tan stripe.
+ * Identical to the Checkout screen's header apart from the word, which is the
+ * point: the shape says one company, the word says which product.
+ */
+/*
+ * No bottom margin, unlike Checkout's. What follows the header here is either
+ * the portal, which opens with 20px of its own padding above its tabs, or a
+ * notice, which carries its own top margin. With 20px here as well, the tabs
+ * sat 50px under the header against Checkout's 30px, and the two screens
+ * stopped lining up at exactly the point a merchant compares them.
+ */
+.ffl-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0;
+    padding: 12px 20px;
+    background: var(--ffl-surface);
+    border: 1px solid var(--ffl-border-strong);
+    border-left: 4px solid var(--ffl-tan);
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+}
+
+/* The width/height attributes carry the 4.73:1 ratio, so setting the height
+   here sizes it without the row reflowing as the file arrives. 36px because
+   the traced mascot stops resolving below about 24px. */
+.ffl-head .ffl-lockup {
+    height: 36px;
+    width: auto;
+    flex: none;
+}
+
+.ffl-head .ffl-sep {
+    width: 1px;
+    align-self: stretch;
+    margin: 4px 0;
+    background: var(--ffl-border-strong);
+}
+
+/* A span, not a heading: the page's name is the screen-reader `<h1>` above. */
+.ffl-admin .ffl-head .ffl-head-title {
+    margin: 0;
+    padding: 0;
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.021em;
+    color: var(--ffl-text);
+}
+
+/* ── The Support button ──────────────────────────────────────────────────── */
+
+/*
+ * The header's right-hand corner: one link to FFLMonkey.com → Support, with
+ * the number of tickets where FFL Monkey replied and it is the merchant's
+ * turn. A link rather than a menu, because there is one thing to do there.
+ * Identical in both plugins.
+ */
+.ffl-admin .ffl-support-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+    padding: 7px 14px;
+    border: 1px solid var(--ffl-border-strong);
+    background: var(--ffl-surface);
+    color: var(--ffl-text);
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 1.45;
+    text-decoration: none;
+    transition: background 120ms ease-out, border-color 120ms ease-out;
+}
+
+.ffl-admin .ffl-support-btn:hover {
+    background: var(--ffl-surface-raised);
+    border-color: var(--ffl-dim);
+    color: var(--ffl-text);
+}
+
+.ffl-admin .ffl-support-btn:focus-visible {
+    outline: 2px solid var(--ffl-tan);
+    outline-offset: 2px;
+    box-shadow: none;
+}
+
+.ffl-admin .ffl-support-btn__icon {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* The count. Tan ink under white, which passes AA where the brand tan does not. */
+.ffl-badge {
+    display: inline-block;
+    min-width: 20px;
+    padding: 1px 6px;
+    background: var(--ffl-tan-ink);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 18px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ── The Support page ────────────────────────────────────────────────────── */
+
+.ffl-support-page .ffl-head {
+    margin-bottom: 20px;
+}
+
+/* ── The Support page of a store that cannot open tickets ────────────────── */
+
+/* This page drops core's room for the footer (below), so the screen keeps its own. */
+.ffl-support-unconnected {
+    container-type: inline-size;
+    padding-bottom: 60px;
+}
+
+.ffl-admin .ffl-support-title {
+    margin: 0 0 14px;
+    padding: 0;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.55;
+    letter-spacing: -0.015em;
+    color: var(--ffl-text);
+}
+
+.ffl-support-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 20px;
+    max-width: 1240px;
+}
+
+.ffl-support-card {
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    background: var(--ffl-surface);
+    border: 1px solid var(--ffl-border-strong);
+    border-top: 3px solid var(--ffl-tan);
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+}
+
+.ffl-support-icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    background: var(--ffl-surface-raised);
+    color: var(--ffl-tan-ink);
+}
+
+.ffl-support-icon svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.ffl-admin .ffl-support-card h3 {
+    margin: 14px 0 6px;
+    padding: 0;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--ffl-text);
+}
+
+.ffl-admin .ffl-support-card p {
+    margin: 0 0 10px;
+    color: var(--ffl-dim);
+    font-size: 13.5px;
+    line-height: 1.55;
+}
+
+.ffl-admin .ffl-support-card p.ffl-support-fine {
+    font-size: 12.5px;
+}
+
+.ffl-admin .ffl-support-steps {
+    list-style: none;
+    counter-reset: ffl-support-step;
+    margin: 2px 0 14px;
+    padding: 0;
+}
+
+.ffl-admin .ffl-support-steps li {
+    counter-increment: ffl-support-step;
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 10px;
+    margin: 0;
+    padding: 5px 0;
+    color: var(--ffl-text);
+    font-size: 13.5px;
+    line-height: 1.5;
+}
+
+.ffl-admin .ffl-support-steps li::before {
+    content: counter(ffl-support-step);
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    background: var(--ffl-tan-ink);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.ffl-support-spacer {
+    flex: 1;
+    min-height: 6px;
+}
+
+/* Core's own button rules set a minimum height, a bottom margin and no wrapping. */
+.ffl-admin .ffl-support-card .button {
+    align-self: flex-start;
+    max-width: 100%;
+    min-height: 0;
+    margin: auto 0 0;
+    text-align: center;
+    text-decoration: none;
+    white-space: normal;
+}
+
+.ffl-support-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.ffl-admin .ffl-support-buttons .button {
+    flex: 0 0 auto;
+    margin-top: 0;
+}
+
+.ffl-admin .ffl-support-buttons--pair .button {
+    flex: 1 1 auto;
+}
+
+@container (max-width: 900px) {
+    .ffl-support-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ffl-admin .ffl-support-buttons--pair .button {
+        flex: 0 0 auto;
+    }
+}
+
+@container (max-width: 640px) {
+    .ffl-admin .ffl-support-card .button {
+        align-self: stretch;
+    }
+
+    .ffl-admin .ffl-support-buttons .button,
+    .ffl-admin .ffl-support-buttons--pair .button {
+        flex: 1 1 100%;
+    }
+}
+
+/* The answers, opened from their card. */
+.ffl-support-faq {
+    max-width: 1240px;
+    scroll-margin-top: 16px;
+}
+
+.ffl-admin .ffl-support-faq {
+    margin-top: 24px;
+}
+
+/* Without the script, the card's link still shows them. */
+.ffl-support-page .ffl-support-faq:target {
+    display: block;
+}
+
+.ffl-support-question {
+    border-top: 1px solid var(--ffl-border);
+}
+
+.ffl-support-faq__list > .ffl-support-question:first-child {
+    border-top: 0;
+}
+
+.ffl-support-question > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 13px 0;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    cursor: pointer;
+    list-style: none;
+}
+
+.ffl-support-question > summary::-webkit-details-marker {
+    display: none;
+}
+
+.ffl-support-question > summary::after {
+    content: '';
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin: -4px 4px 0 0;
+    border: solid var(--ffl-tan-ink);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    transition: transform 120ms ease-out;
+}
+
+.ffl-support-question[open] > summary::after {
+    margin-top: 4px;
+    transform: rotate(-135deg);
+}
+
+.ffl-support-question > summary:hover {
+    color: var(--ffl-tan-ink);
+}
+
+.ffl-support-question > summary:focus-visible {
+    outline: 2px solid var(--ffl-tan);
+    outline-offset: 2px;
+}
+
+.ffl-support-answer {
+    padding: 0 28px 14px 0;
+}
+
+.ffl-admin .ffl-support-answer p {
+    margin: 0;
+    max-width: 75ch;
+    color: var(--ffl-dim);
+    font-size: 13.5px;
+    line-height: 1.6;
+}
+
+.ffl-admin .ffl-support-answer a {
+    color: var(--ffl-tan-ink);
+}
+
+.ffl-admin .ffl-support-top {
+    margin: 4px 0 0;
+    padding-top: 12px;
+    line-height: 1.55;
+    border-top: 1px solid var(--ffl-border);
+}
+
+.ffl-admin .ffl-support-top a {
+    color: var(--ffl-tan-ink);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+@container (max-width: 480px) {
+    .ffl-support-answer {
+        padding-right: 0;
+    }
+}
+
+/* ── Rows ────────────────────────────────────────────────────────────────── */
+
+/*
+ * Three columns across the full width: what it is, the control, why it matters.
+ *
+ * `table-layout: fixed` so the label column cannot be stretched by one long
+ * word and the hint column cannot collapse when a row has no hint. The middle
+ * column takes whatever is left, which is what makes this fill a 2560px screen
+ * without anything being centred.
+ */
+.ffl-rows {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    margin: 0;
+}
+
+.ffl-rows th,
+.ffl-rows td {
+    padding: 15px 28px 15px 0;
+    text-align: left;
+    vertical-align: top;
+}
+
+.ffl-rows tr + tr > th,
+.ffl-rows tr + tr > td {
+    border-top: 1px solid var(--ffl-border);
+}
+
+.ffl-rows > tbody > tr > th {
+    width: 210px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--ffl-dim);
+    padding-top: 17px;
+}
+
+.ffl-rows th label {
+    font-size: inherit;
+    font-weight: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    color: inherit;
+}
+
+.ffl-rows td.ffl-hint {
+    width: 32%;
+    padding-right: 0;
+    color: var(--ffl-dim);
+    font-size: 12.5px;
+    line-height: 1.55;
+}
+
+.ffl-rows td.ffl-hint p {
+    margin: 0 0 6px;
+}
+
+.ffl-rows td.ffl-hint p:last-child {
+    margin-bottom: 0;
+}
+
+.ffl-rows label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.ffl-rows label:last-child {
+    margin-bottom: 0;
+}
+
+/* A row of numbers reads as one control, not as two stacked ones. */
+.ffl-rows .ffl-inline label {
+    display: inline-block;
+    margin: 0 22px 0 0;
+}
+
+/* ── Notices and boundary panels ─────────────────────────────────────────── */
+
+/*
+ * The portal's notice, not WordPress's: a tinted face, a hairline, and a 4px
+ * stripe whose colour IS the state, so severity reads from the left edge
+ * before a word is read.
+ *
+ * One class deep, never `div.notice`. An element in the selector would
+ * outrank the two-class variants below and paint every one the base colour.
+ *
+ * This also catches notices other plugins print on this screen, because
+ * wp-admin moves them under `.wp-header-end`, inside `.ffl-admin`. They read as
+ * part of the page rather than as WordPress chrome dropped onto it.
+ */
+.ffl-admin .notice {
+    margin: 16px 0 0;
+    padding: 12px 16px;
+    border: 1px solid var(--ffl-border-strong);
+    border-left: 4px solid var(--ffl-border-strong);
+    background: var(--ffl-surface);
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+    font-size: 13px;
+    color: var(--ffl-text);
+}
+
+.ffl-admin .notice p {
+    margin: 0;
+    font-size: 13px;
+}
+
+.ffl-admin .notice p + p {
+    margin-top: 6px;
+}
+
+.ffl-admin .notice-error {
+    background: #fdf3f3;
+    border-color: #ecd2d2;
+    border-left-color: var(--ffl-error);
+    color: var(--ffl-error-ink);
+}
+
+.ffl-admin .notice-warning {
+    background: #fdf9ef;
+    border-color: #ecdfc2;
+    border-left-color: var(--ffl-warn);
+    color: var(--ffl-warn-ink);
+}
+
+.ffl-admin .notice-success {
+    background: #f2f9f5;
+    border-color: #cfe6d8;
+    border-left-color: var(--ffl-ok);
+    color: #245f3d;
+}
+
+.ffl-admin .notice-info {
+    background: var(--ffl-surface-raised);
+    border-color: var(--ffl-border);
+    border-left-color: var(--ffl-tan);
+}
+
+/* The dismiss cross is core's, and core colours it grey-blue. */
+.ffl-admin .notice-dismiss:before {
+    color: var(--ffl-dim);
+}
+
+/* ── Sections ────────────────────────────────────────────────────────────── */
+
+/*
+ * A white card with a raised head and a tan rule under it, as on the Checkout
+ * screen. The tan rule is the one place the brand colour sits at full
+ * strength, which is what makes a section boundary readable from across the
+ * room.
+ */
+.ffl-section {
+    margin: 20px 0 0;
+    padding: 20px;
+    background: var(--ffl-surface);
+    border: 1px solid var(--ffl-border-strong);
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+}
+
+.ffl-section__head {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    margin: -20px -20px 16px;
+    padding: 14px 20px 10px;
+    border-bottom: 2px solid var(--ffl-tan);
+    background: var(--ffl-surface-raised);
+}
+
+.ffl-admin .ffl-section__head h2 {
+    margin: 0;
+    padding: 0;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--ffl-text);
+}
+
+/* Leaving the store, and the one destructive control, under a red rule. */
+.ffl-section--danger > .ffl-section__head {
+    border-bottom-color: var(--ffl-error);
+}
+
+.ffl-section--danger > .ffl-section__head h2 {
+    color: var(--ffl-error-ink);
+}
+
+.ffl-admin .ffl-section h3 {
+    margin: 0 0 6px;
+    padding: 0;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--ffl-text);
+}
+
+.ffl-admin .ffl-rule {
+    height: 0;
+    margin: 18px 0;
+    border: 0;
+    border-top: 1px solid var(--ffl-border);
+}
+
+/* ── Tiles ───────────────────────────────────────────────────────────────── */
+
+/*
+ * The four local numbers. Same card as a section, with a stripe down the left
+ * whose colour is the state, as on a notice: neutral when there is nothing to
+ * report, the warn colour when work is waiting, so the one figure that needs
+ * attention is found before it is read.
+ *
+ * Neutral and not the brand tan. Tan and the warn amber sit a few degrees
+ * apart, and in a row of four they read as the same colour: the first preview
+ * had a waiting tile nobody could pick out. The number itself turns warn-ink
+ * as well, so the signal does not rest on a 4px edge alone.
+ */
+.ffl-tiles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0 0;
+}
+
+.ffl-tile {
+    flex: 1 1 200px;
+    min-width: 200px;
+    padding: 14px 18px;
+    background: var(--ffl-surface);
+    border: 1px solid var(--ffl-border-strong);
+    border-left: 4px solid var(--ffl-border-strong);
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+}
+
+.ffl-tile--warn {
+    border-left-color: var(--ffl-warn);
+}
+
+.ffl-tile--warn .ffl-tile__value {
+    color: var(--ffl-warn-ink);
+}
+
+.ffl-tile__label {
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--ffl-dim);
+}
+
+.ffl-tile__value {
+    margin: 4px 0;
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    color: var(--ffl-text);
+}
+
+.ffl-tile__note {
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--ffl-dim);
+}
+
+/* ── The facts list ──────────────────────────────────────────────────────── */
+
+/* Rows and hairlines, rather than WordPress's boxed and striped `widefat`. */
+.ffl-admin .ffl-facts {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    margin: 0;
+}
+
+.ffl-admin .ffl-facts th,
+.ffl-admin .ffl-facts td {
+    padding: 11px 28px 11px 0;
+    text-align: left;
+    vertical-align: top;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ffl-text);
+    overflow-wrap: anywhere;
+}
+
+.ffl-admin .ffl-facts tr + tr > th,
+.ffl-admin .ffl-facts tr + tr > td {
+    border-top: 1px solid var(--ffl-border);
+}
+
+.ffl-admin .ffl-facts th {
+    width: 210px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--ffl-dim);
+}
+
+.ffl-admin code {
+    padding: 2px 6px;
+    background: var(--ffl-surface-raised);
+    border: 1px solid var(--ffl-border);
+    color: var(--ffl-text);
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+}
+
+/* State words. The `-ink` shades, because these are words. */
+.ffl-admin .ffl-ok { color: var(--ffl-ok); font-weight: 500; }
+.ffl-admin .ffl-busy { color: var(--ffl-tan-ink); font-weight: 600; }
+.ffl-admin .ffl-warn { color: var(--ffl-warn-ink); font-weight: 600; }
+.ffl-admin .ffl-bad { color: var(--ffl-error-ink); font-weight: 600; }
+
+.ffl-admin .description {
+    color: var(--ffl-dim);
+    font-size: 12.5px;
+    line-height: 1.55;
+    font-style: normal;
+}
+
+/* ── Fields ──────────────────────────────────────────────────────────────── */
+
+.ffl-admin input[type=text] {
+    padding: 7px 10px;
+    border: 1px solid var(--ffl-border-strong);
+    background: var(--ffl-surface);
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--ffl-text);
+    box-shadow: none;
+    transition: border-color 120ms ease-out, box-shadow 120ms ease-out;
+}
+
+.ffl-admin input[type=text]:focus {
+    border-color: var(--ffl-tan-ink);
+    box-shadow: 0 0 0 3px rgba(150, 107, 61, .14);
+    outline: 2px solid transparent;
+}
+
+/* ── Buttons ─────────────────────────────────────────────────────────────── */
+
+.ffl-admin .button,
+.ffl-admin .button-secondary {
+    padding: 8px 16px;
+    height: auto;
+    border: 1px solid var(--ffl-border-strong);
+    background: var(--ffl-surface);
+    color: var(--ffl-text);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 1.45;
+    box-shadow: none;
+    transition: background 120ms ease-out, border-color 120ms ease-out;
+}
+
+.ffl-admin .button:hover {
+    background: var(--ffl-surface-raised);
+    border-color: var(--ffl-dim);
+    color: var(--ffl-text);
+}
+
+.ffl-admin .button:focus,
+.ffl-admin .button:focus-visible {
+    outline: 2px solid var(--ffl-tan);
+    outline-offset: 2px;
+    box-shadow: none;
+}
+
+/* White text, so `--ffl-tan-ink` rather than the brand tan. */
+.ffl-admin .button-primary {
+    background: var(--ffl-tan-ink);
+    border-color: var(--ffl-tan-ink);
+    color: #fff;
+    text-shadow: none;
+}
+
+.ffl-admin .button-primary:hover,
+.ffl-admin .button-primary:focus {
+    background: var(--ffl-tan-ink-hover);
+    border-color: var(--ffl-tan-ink-hover);
+    color: #fff;
+}
+
+/*
+ * Disabled, in this palette. Core's own disabled rule is three classes deep
+ * (`.wp-core-ui .button:disabled`) and would otherwise win with a cool grey
+ * that belongs to neither product. Test connection and Send heartbeat sit
+ * disabled on every store without credentials, so this is not a rare state.
+ */
+body.ffl-feed-screen .ffl-admin .button:disabled,
+body.ffl-feed-screen .ffl-admin .button[disabled] {
+    background: var(--ffl-surface-raised);
+    border-color: var(--ffl-border);
+    color: #a8a29a;
+    cursor: default;
+}
+
+/* ── Narrow screens ──────────────────────────────────────────────────────── */
+
+/* wp-admin's own breakpoint. Below it a facts row becomes label over value. */
+@media screen and (max-width: 782px) {
+    .ffl-admin .ffl-facts,
+    .ffl-admin .ffl-facts > tbody,
+    .ffl-admin .ffl-facts > tbody > tr,
+    .ffl-admin .ffl-facts > tbody > tr > th,
+    .ffl-admin .ffl-facts > tbody > tr > td {
+        display: block;
+        width: auto;
+    }
+
+    .ffl-admin .ffl-facts > tbody > tr > th {
+        padding: 14px 0 4px;
+    }
+
+    .ffl-admin .ffl-facts > tbody > tr > td {
+        padding: 0 0 14px;
+        border-top: 0;
+    }
+
+    .ffl-head {
+        flex-wrap: wrap;
+    }
+}
+
+/* ── wp-admin's footer ───────────────────────────────────────────────────── */
+
+/*
+ * "Thank you for creating with WordPress", hidden on THIS page only, and the
+ * room core reserves for it, which is a SEPARATE rule.
+ *
+ * Every state this page can be in (the setup screens, the merchant's
+ * screens, the offline fallback) is a full-height panel built to feel like one
+ * continuous surface, so a merchant who scrolls to the end of our content
+ * would land, one footer later, on chrome that belongs to the platform rather
+ * than to what they came to do. Every OTHER admin screen keeps the footer: it
+ * is a real WordPress convention, and hiding it everywhere would be the kind
+ * of plugin-wide interference `CoreUpdateNag` argues against for the update
+ * nag. The body class is what scopes it, added only on this page by
+ * `ConnectPage::enqueue()`, which is also the only place this file loads.
+ *
+ * `display: none` on `#wpfooter` removes the footer's own box and nothing
+ * else. `#wpbody-content { padding-bottom: 65px; }` in core's common.css is
+ * core reserving room for the footer on its SIBLING, whether or not the footer
+ * is there, so the first version of this fix traded the words for an empty
+ * band the same height. Two more copies of that reservation sit behind media
+ * queries later in the same stylesheet, which is why the override is
+ * `!important`: a plain one would lose to whichever breakpoint the viewport
+ * matches, and chasing core's exact media queries would break the day a
+ * WordPress release changes them.
+ *
+ * CSS because nothing else exists for either half: `admin-footer.php` prints
+ * `#wpfooter` unconditionally, its hooks only swap the text inside it, and the
+ * padding is a plain rule on every admin screen. It used to be a `<style>` tag
+ * printed by `ConnectPage::render()`; WordPress.org's Plugin Check wants
+ * styles enqueued, and this file already is, on exactly this page.
+ */
+body.ffl-feed-screen #wpfooter {
+    display: none;
+}
+
+body.ffl-feed-screen #wpbody-content {
+    padding-bottom: 0 !important;
+}
+
+/* ── Remove synced products (the teardown dialog) ───────────────────────── */
+
+/*
+ * The teardown control in `OfflineFallback::teardownForm()`, and the dialog
+ * `assets/js/teardown-dialog.js` folds it into.
+ *
+ * Why the destructive button is red: it was a default button, identical in
+ * weight to Cancel beside it, and a control that drafts a merchant's whole
+ * catalogue has to read as destructive before it is read at all. `#b14545` is
+ * the product's error colour, the one the rule over this section and every
+ * error notice on the page already use, and it carries white text at 5.5:1.
+ * Paired with the order in the markup (Cancel first, destructive last) so the
+ * eye does not land on the irreversible one. The colour is not the only
+ * signal: it is also the only filled control in the dialog.
+ *
+ * The colours are literals rather than the variables above because these
+ * rules were written to be printed inline, standing without this file. They
+ * are the same values as the tokens (`--ffl-error`, `--ffl-error-ink`).
+ *
+ * Last in the file on purpose: these used to be a `<style>` tag printed after
+ * this stylesheet, so they won ties by source order, and they still do. Moved
+ * here because WordPress.org's Plugin Check wants styles enqueued.
+ */
+.ffl-teardown-danger.button {
+    background: #b14545;
+    border-color: #b14545;
+    color: #fff;
+    text-shadow: none;
+}
+.ffl-teardown-danger.button:hover,
+.ffl-teardown-danger.button:focus {
+    background: #7d2f2f;
+    border-color: #7d2f2f;
+    color: #fff;
+}
+.ffl-teardown-danger.button:focus {
+    box-shadow: 0 0 0 1px #fff, 0 0 0 3px #7d2f2f;
+    outline: 2px solid transparent;
+}
+.ffl-teardown-field {
+    margin: 0 0 20px;
+}
+.ffl-teardown-field label {
+    display: block;
+    margin: 0 0 6px;
+    font-weight: 600;
+}
+#ffl-teardown-confirm {
+    text-transform: uppercase;
+    /* Fills the dialog rather than sitting in it.
+       It used to be `size="10"`, sized to the six characters it holds,
+       which was the right call while the form sat inline on a status
+       page among other controls. Inside a modal whose only subject is
+       this one decision it reads as unfinished: a short box floating in
+       a 30em panel, with the label above it running wider than the
+       field it names. Nothing about the input's PURPOSE changed, so the
+       uppercase transform and the placeholder stay. */
+    width: 100%;
+    box-sizing: border-box;
+}
+/* One row, one baseline, a real gap. These three were the collision. */
+.ffl-teardown-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+#ffl-teardown-inline,
+#ffl-teardown-open-wrap {
+    margin: 12px 0 0;
+}
+/* The window that asks before Disconnect posts (assets/js/confirm-submit.js). */
+.ffl-confirm {
+    width: min(440px, calc(100vw - 32px));
+    padding: 22px 24px 20px;
+    border: 1px solid var(--ffl-border-strong);
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 14px 36px rgba(26, 24, 21, .18);
+    color: var(--ffl-text);
+}
+
+.ffl-confirm::backdrop {
+    background: rgba(26, 24, 21, .44);
+}
+
+.ffl-confirm__title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.ffl-confirm__text {
+    margin: 10px 0 0;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ffl-dim);
+}
+
+.ffl-confirm__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.ffl-confirm .ffl-confirm__go {
+    border-color: var(--ffl-error);
+    background: var(--ffl-error);
+    color: #fff;
+    font-weight: 600;
+}
+
+.ffl-confirm .ffl-confirm__go:hover,
+.ffl-confirm .ffl-confirm__go:focus {
+    border-color: var(--ffl-error-ink);
+    background: var(--ffl-error-ink);
+    color: #fff;
+}
+
+#ffl-teardown-dialog {
+    /* Explicit, not inherited from the user agent. A modal <dialog> is
+       centred by the UA rule `dialog:modal { margin: auto }`, and any
+       author-level `* { margin: 0 }` beats it: margin computes to 0,
+       the UA's `inset: 0` then pins the dialog to the top-left corner
+       in both axes, and the modal looks broken rather than centred.
+       wp-admin ships no such reset, but a merchant's admin carries
+       whatever CSS their other plugins bring. Measured in Chromium
+       both ways rather than assumed. */
+    margin: auto;
+    max-width: 30em;
+    padding: 0;
+    border: 1px solid #d8d1c4;
+    border-top: 2px solid #b14545;
+    border-radius: 0;
+    background: #fff;
+    box-shadow: 0 4px 24px rgba(26, 24, 21, .18);
+    color: #1a1815;
+}
+#ffl-teardown-dialog::backdrop {
+    background: rgba(26, 24, 21, .45);
+}
+.ffl-teardown-body {
+    padding: 20px 24px 24px;
+}
+#ffl-teardown-title {
+    margin: 0 0 12px;
+    font-size: 1.3em;
+    line-height: 1.4;
+}
+.ffl-teardown-copy {
+    margin: 0 0 20px;
+    color: #6a6661;
+}
+/* A dialog footer: the actions sit apart from the decision above them,
+   and further from it than the field is from its label. */
+#ffl-teardown-dialog .ffl-teardown-actions {
+    justify-content: flex-end;
+    margin-top: 24px;
+}

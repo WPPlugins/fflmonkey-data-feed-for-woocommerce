@@ -1,0 +1,1762 @@
+/**
+ * FFL Monkey merchant screens (@fflmonkey/portal-sdk).
+ *
+ * The merchant's admin screens for Data Feed and FFL Checkout, compiled into
+ * the plugins and the backend.
+ *
+ * This program is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by the Free
+ * Software Foundation; either version 2 of the License, or (at your option)
+ * any later version.
+ *
+ * This program is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for
+ * more details.
+ *
+ * @author    FFL Monkey <support@fflmonkey.com>
+ * @copyright 2026 FFL Monkey
+ * @license   https://www.gnu.org/licenses/gpl-2.0.html GPL-2.0-or-later
+ * @link      https://fflmonkey.com
+ */
+
+/* Support, as chat. Bubbles, tiles and the viewer are rounded where the rest of the screens are square. */
+
+/* The screen fills the panel: no second frame inside the shell's. */
+.tab-content:has(> .ffl-support) {
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+}
+
+.ffl-support {
+    --ffl-chat-wash: #f7f4ee;
+    --ffl-chat-hover: #f3efe8;
+    --ffl-chat-faint: #8a847b;
+    --ffl-chat-mine: #f4ebdf;
+    --ffl-chat-mine-line: #ebdcc7;
+    --ffl-chat-tint: #f6efe6;
+    --ffl-chat-warn: #b7791f;
+    --ffl-chat-warn-ink: #7a5714;
+    --ffl-chat-ok: #2f7a4f;
+}
+
+.ffl-support .ffl-icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+/* ── The two panes ───────────────────────────────────────────────────────── */
+
+.ffl-support .ffl-chat {
+    display: flex;
+    height: calc(100vh - 200px);
+    min-height: 540px;
+    border: 1px solid var(--ffl-border);
+    background: var(--ffl-surface);
+}
+
+/* ── Inbox ───────────────────────────────────────────────────────────────── */
+
+/* A mail list: the heading and New ticket, Open and Solved, then two lines a ticket. */
+.ffl-support .ffl-inbox {
+    display: flex;
+    flex-direction: column;
+    width: 360px;
+    flex-shrink: 0;
+    min-height: 0;
+    border-right: 1px solid var(--ffl-border);
+}
+
+.ffl-support .ffl-inbox__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    height: 64px;
+    flex-shrink: 0;
+    padding: 0 16px 0 20px;
+}
+
+.ffl-support .ffl-inbox__head h2 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 650;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: var(--ffl-text);
+}
+
+.ffl-support .ffl-inbox__new {
+    display: inline-flex;
+    align-items: center;
+    min-height: 34px;
+    padding: 0 14px;
+    border-radius: 6px;
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 32px;
+}
+
+.ffl-support .ffl-inbox__views {
+    display: flex;
+    gap: 22px;
+    flex-shrink: 0;
+    padding: 0 20px;
+    border-bottom: 1px solid var(--ffl-border);
+}
+
+.ffl-support .ffl-inbox__views button {
+    margin: 0 0 -1px;
+    padding: 2px 0 11px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    background: none;
+    color: var(--ffl-dim);
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.ffl-support .ffl-inbox__views button:hover {
+    color: var(--ffl-text);
+}
+
+.ffl-support .ffl-inbox__views button[aria-pressed="true"] {
+    border-bottom-color: var(--ffl-text);
+    color: var(--ffl-text);
+}
+
+.ffl-support .ffl-inbox__views button:focus-visible {
+    outline: 2px solid var(--ffl-tan);
+    outline-offset: 2px;
+}
+
+.ffl-support .ffl-inbox__count {
+    margin-left: 3px;
+    color: var(--ffl-dim);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+}
+
+.ffl-support .ffl-inbox__rows {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.ffl-support .ffl-inbox__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ffl-support .ffl-inbox__list > li {
+    margin: 0;
+}
+
+.ffl-support .ffl-inbox__empty,
+.ffl-support .ffl-inbox__error {
+    margin: 16px 20px;
+    color: var(--ffl-dim);
+    font-size: 13px;
+}
+
+.ffl-support .ffl-inbox__empty strong {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--ffl-text);
+}
+
+.ffl-support .ffl-inbox__hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* A ticket: its subject and when, then who spoke last and what they said. A tan dot in the gutter, a heavier subject and a tan time mark the merchant's turn. */
+.ffl-support .ffl-ticket {
+    position: relative;
+    display: grid;
+    grid-template-columns: 16px minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 3px 6px;
+    padding: 13px 20px 14px 8px;
+    color: inherit;
+    text-decoration: none;
+    transition: background-color 120ms ease-out;
+}
+
+.ffl-support .ffl-inbox__list > li + li > .ffl-ticket::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 30px;
+    right: 0;
+    border-top: 1px solid var(--ffl-border);
+}
+
+.ffl-support .ffl-ticket:hover {
+    background: var(--ffl-surface-raised);
+    color: inherit;
+}
+
+.ffl-support .ffl-ticket[aria-current="true"] {
+    background: var(--ffl-tan-tint);
+}
+
+.ffl-support .ffl-ticket:hover::before,
+.ffl-support .ffl-ticket[aria-current="true"]::before,
+.ffl-support .ffl-inbox__list > li:has(> .ffl-ticket:hover) + li > .ffl-ticket::before,
+.ffl-support .ffl-inbox__list > li:has(> .ffl-ticket[aria-current="true"]) + li > .ffl-ticket::before {
+    border-top-color: transparent;
+}
+
+.ffl-support .ffl-ticket:focus {
+    box-shadow: none;
+}
+
+.ffl-support .ffl-ticket:focus-visible {
+    outline: 2px solid var(--ffl-tan);
+    outline-offset: -2px;
+}
+
+.ffl-support .ffl-ticket__mark {
+    align-self: center;
+    justify-self: center;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--ffl-tan-ink);
+}
+
+.ffl-support .ffl-ticket__subject {
+    grid-column: 2;
+    min-width: 0;
+    overflow: hidden;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ffl-text);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.ffl-support .ffl-ticket.is-turn .ffl-ticket__subject {
+    font-weight: 650;
+}
+
+.ffl-support .ffl-ticket__time {
+    grid-column: 3;
+    font-size: 12.5px;
+    color: var(--ffl-dim);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.ffl-support .ffl-ticket.is-turn .ffl-ticket__time {
+    color: var(--ffl-tan-ink);
+    font-weight: 600;
+}
+
+.ffl-support .ffl-ticket__line {
+    grid-column: 2 / 4;
+    min-width: 0;
+    overflow: hidden;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--ffl-dim);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.ffl-support .ffl-ticket__line b {
+    margin-right: 2px;
+    color: var(--ffl-text);
+    font-weight: 500;
+}
+
+/* Whose turn it is: a word, with a dot only when it is the merchant's. */
+.ffl-support .ffl-status {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--ffl-chat-faint);
+    white-space: nowrap;
+}
+
+.ffl-support .ffl-status--you {
+    color: var(--ffl-chat-warn-ink);
+    font-weight: 500;
+}
+
+.ffl-support .ffl-status--you::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ffl-chat-warn);
+}
+
+.ffl-support .ffl-status--done {
+    color: var(--ffl-chat-ok);
+}
+
+/* ── Conversation ────────────────────────────────────────────────────────── */
+
+.ffl-support .ffl-conv {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    overflow: clip;
+    background: var(--ffl-bg);
+}
+
+.ffl-support .ffl-conv__head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 60px;
+    flex-shrink: 0;
+    padding: 8px 16px 8px 24px;
+    border-bottom: 1px solid var(--ffl-border);
+    background: var(--ffl-surface);
+}
+
+.ffl-support .ffl-conv__back {
+    display: none;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    margin-left: -8px;
+    border-radius: 9px;
+    color: var(--ffl-dim);
+}
+
+.ffl-support .ffl-conv__back:hover {
+    background: var(--ffl-chat-hover);
+    color: var(--ffl-text);
+}
+
+.ffl-support .ffl-conv__title {
+    flex: 1;
+    min-width: 0;
+}
+
+.ffl-support .ffl-conv__title h2 {
+    margin: 0;
+    overflow: hidden;
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.ffl-support .ffl-conv__sub {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: 2px;
+    font-size: 12.5px;
+    color: var(--ffl-dim);
+}
+
+.ffl-support .ffl-conv__sub code {
+    padding: 0;
+    background: none;
+    font-size: 11.5px;
+    color: var(--ffl-chat-faint);
+    letter-spacing: .02em;
+}
+
+.ffl-support .ffl-conv__sub > span[aria-hidden] {
+    color: var(--ffl-border-strong);
+}
+
+.ffl-support .ffl-conv__solve {
+    flex-shrink: 0;
+    margin: 0;
+}
+
+.ffl-support .ffl-conv__solve .button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.ffl-support .ffl-conv__solve .ffl-icon {
+    width: 15px;
+    height: 15px;
+}
+
+.ffl-support .ffl-conv__empty {
+    display: grid;
+    flex: 1;
+    place-items: center;
+    padding: 24px;
+    text-align: center;
+}
+
+.ffl-support .ffl-conv__empty > div {
+    max-width: 440px;
+}
+
+.ffl-support .ffl-conv__empty-icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 14px;
+    border-radius: 14px;
+    background: var(--ffl-chat-tint);
+    color: var(--ffl-tan-ink);
+}
+
+.ffl-support .ffl-conv__empty-icon .ffl-icon {
+    width: 24px;
+    height: 24px;
+}
+
+.ffl-support .ffl-conv__empty strong {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 15px;
+}
+
+.ffl-support .ffl-conv__empty p {
+    margin: 0 0 16px;
+    color: var(--ffl-dim);
+}
+
+/* The new-ticket form in the right pane, scrolling on its own. */
+.ffl-support .ffl-newticket {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 8px 24px 24px;
+    background: var(--ffl-surface);
+}
+
+/* ── Thread ──────────────────────────────────────────────────────────────── */
+
+.ffl-support .ffl-thread {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 8px 32px 12px;
+    outline: none;
+}
+
+.ffl-support .ffl-thread__in {
+    display: flex;
+    flex-direction: column;
+}
+
+.ffl-support .ffl-day {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 20px 0 16px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ffl-chat-faint);
+}
+
+.ffl-support .ffl-day::before,
+.ffl-support .ffl-day::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--ffl-border);
+}
+
+.ffl-support .ffl-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.ffl-support .ffl-group__lane {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.ffl-support .ffl-group--mine .ffl-group__lane {
+    flex-direction: row-reverse;
+}
+
+.ffl-support .ffl-group__stack {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    min-width: 0;
+    max-width: min(560px, 82%);
+}
+
+.ffl-support .ffl-group--mine .ffl-group__stack {
+    align-items: flex-end;
+}
+
+.ffl-support .ffl-av {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .02em;
+    user-select: none;
+}
+
+.ffl-support .ffl-av--theirs {
+    background: var(--ffl-chat-tint);
+    color: var(--ffl-tan-ink);
+    box-shadow: inset 0 0 0 1px #e8d8c2;
+}
+
+.ffl-support .ffl-av--mine {
+    background: #e0e7ef;
+    color: #42607d;
+}
+
+.ffl-support .ffl-group__meta {
+    margin-top: 6px;
+    padding-left: 40px;
+    font-size: 11.5px;
+    color: var(--ffl-chat-faint);
+}
+
+.ffl-support .ffl-group--mine .ffl-group__meta {
+    padding: 0 40px 0 0;
+    text-align: right;
+}
+
+.ffl-support .ffl-group__meta b {
+    font-weight: 500;
+    color: var(--ffl-dim);
+}
+
+.ffl-support .ffl-group__org {
+    margin-left: 4px;
+}
+
+.ffl-support .ffl-bubble {
+    max-width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--ffl-border);
+    border-radius: 18px;
+    background: #fff;
+    font-size: 14px;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+.ffl-support .ffl-group--theirs .ffl-bubble {
+    border-bottom-left-radius: 6px;
+}
+
+.ffl-support .ffl-group--theirs .ffl-bubble + .ffl-bubble {
+    border-top-left-radius: 6px;
+}
+
+.ffl-support .ffl-group--mine .ffl-bubble {
+    border-color: var(--ffl-chat-mine-line);
+    border-bottom-right-radius: 6px;
+    background: var(--ffl-chat-mine);
+}
+
+.ffl-support .ffl-group--mine .ffl-bubble + .ffl-bubble {
+    border-top-right-radius: 6px;
+}
+
+/* With pictures or videos the bubble is their width, the words under them. */
+.ffl-support .ffl-bubble--media {
+    width: 306px;
+    padding: 3px;
+}
+
+.ffl-support .ffl-bubble--media .ffl-bubble__body {
+    padding: 8px 11px 7px;
+}
+
+.ffl-support .ffl-bubble__body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ffl-support .ffl-media-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.ffl-support .ffl-media-grid--1 {
+    grid-template-columns: 1fr;
+}
+
+.ffl-support .ffl-media {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    background: #efe9df;
+    aspect-ratio: 1;
+}
+
+.ffl-support .ffl-media-grid--1 .ffl-media {
+    aspect-ratio: auto;
+}
+
+.ffl-support .ffl-media-grid--3 .ffl-media:first-child {
+    grid-column: span 2;
+    aspect-ratio: 2 / 1;
+}
+
+.ffl-support .ffl-media:hover {
+    filter: brightness(.95);
+}
+
+.ffl-support .ffl-media img,
+.ffl-support .ffl-media video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ffl-support .ffl-media-grid--1 .ffl-media img,
+.ffl-support .ffl-media-grid--1 .ffl-media video {
+    height: auto;
+    min-height: 120px;
+    max-height: 360px;
+}
+
+.ffl-support .ffl-media--video video {
+    background: #1f1d1a;
+}
+
+.ffl-support .ffl-media__play,
+.ffl-support .ffl-play {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+}
+
+.ffl-support .ffl-media__play .ffl-icon {
+    box-sizing: content-box;
+    width: 18px;
+    height: 18px;
+    padding: 15px 14px 15px 16px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, .55);
+    color: #fff;
+}
+
+.ffl-support .ffl-media__more {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: rgba(0, 0, 0, .45);
+    font-size: 24px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.ffl-support .ffl-filecard {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 280px;
+    max-width: 100%;
+    padding: 7px 12px 7px 7px;
+    border: 1px solid var(--ffl-border);
+    border-radius: 12px;
+    background: var(--ffl-chat-wash);
+    color: inherit;
+    text-decoration: none;
+}
+
+.ffl-support .ffl-group--mine .ffl-filecard {
+    border-color: #e6d4bc;
+    background: rgba(255, 255, 255, .6);
+}
+
+.ffl-support .ffl-filecard:hover {
+    border-color: var(--ffl-border-strong);
+    background: #fff;
+    color: inherit;
+}
+
+.ffl-support .ffl-filecard .ffl-icon {
+    box-sizing: content-box;
+    width: 17px;
+    height: 17px;
+    padding: 8px;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--ffl-tan-ink);
+    box-shadow: inset 0 0 0 1px var(--ffl-border);
+}
+
+.ffl-support .ffl-filecard__text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.ffl-support .ffl-filecard__name {
+    overflow: hidden;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.ffl-support .ffl-filecard__meta {
+    font-size: 11.5px;
+    color: var(--ffl-chat-faint);
+}
+
+.ffl-support .ffl-sysline {
+    display: inline-flex;
+    align-self: center;
+    align-items: center;
+    gap: 8px;
+    margin: 4px 0 20px;
+    padding: 7px 14px;
+    border: 1px solid var(--ffl-border);
+    border-radius: 999px;
+    background: var(--ffl-surface);
+    font-size: 12.5px;
+    color: var(--ffl-dim);
+}
+
+.ffl-support .ffl-sysline .ffl-icon {
+    width: 14px;
+    height: 14px;
+    color: var(--ffl-chat-ok);
+}
+
+.ffl-support .ffl-sysline b {
+    color: var(--ffl-text);
+}
+
+.ffl-support .ffl-sysline time {
+    color: var(--ffl-chat-faint);
+}
+
+/* ── Reply box ───────────────────────────────────────────────────────────── */
+
+.ffl-support .ffl-composer {
+    flex-shrink: 0;
+    margin: 0;
+    padding: 4px 32px 14px;
+}
+
+.ffl-support .ffl-composer__box {
+    border: 1px solid var(--ffl-border-strong);
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(26, 24, 21, .04), 0 6px 20px rgba(26, 24, 21, .05);
+    transition: border-color 150ms, box-shadow 150ms;
+}
+
+.ffl-support .ffl-composer__box:focus-within {
+    border-color: var(--ffl-tan);
+    box-shadow: 0 0 0 3px rgba(181, 136, 88, .14), 0 6px 20px rgba(26, 24, 21, .05);
+}
+
+.ffl-support .ffl-composer__row {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    padding: 6px;
+}
+
+.ffl-support .ffl-composer__attach,
+.ffl-support .ffl-composer__send {
+    display: grid;
+    place-items: center;
+    width: 37px;
+    height: 37px;
+    flex-shrink: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.ffl-support .ffl-composer__attach {
+    color: var(--ffl-dim);
+}
+
+.ffl-support .ffl-composer__attach:hover {
+    background: var(--ffl-chat-hover);
+    color: var(--ffl-text);
+}
+
+.ffl-support .ffl-composer__attach:focus-visible,
+.ffl-support .ffl-composer__send:focus-visible {
+    outline: 2px solid var(--ffl-tan);
+    outline-offset: 2px;
+}
+
+.ffl-support .ffl-composer__send {
+    background: var(--ffl-tan-ink);
+    color: #fff;
+}
+
+.ffl-support .ffl-composer__send:hover {
+    background: var(--ffl-tan-ink-hover);
+}
+
+.ffl-support .ffl-composer__send .ffl-icon {
+    width: 16px;
+    height: 16px;
+}
+
+.ffl-support .ffl-composer textarea {
+    flex: 1;
+    min-width: 0;
+    height: 37px;
+    max-height: 220px;
+    padding: 8px 4px;
+    border: 0;
+    background: none;
+    font-size: 14px;
+    line-height: 1.5;
+    resize: none;
+    box-shadow: none;
+    outline: none;
+}
+
+.ffl-support .ffl-composer textarea:focus {
+    border: 0;
+    box-shadow: none;
+    outline: none;
+}
+
+.ffl-support .ffl-composer__hint {
+    display: flex;
+    gap: 12px;
+    margin: 0;
+    padding: 8px 8px 0;
+    font-size: 12px;
+    color: var(--ffl-chat-faint);
+}
+
+.ffl-support .ffl-composer__hint > span:first-child {
+    flex: 1;
+}
+
+/* ── Files waiting to be sent ────────────────────────────────────────────── */
+
+.ffl-support .ffl-attachments__list {
+    display: flex;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    overflow-x: auto;
+    list-style: none;
+}
+
+.ffl-support .ffl-attachments__list:not(:empty) {
+    padding: 12px 12px 4px;
+}
+
+.ffl-support .ffl-newticket .ffl-attachments__list:not(:empty) {
+    padding: 12px 0 0;
+}
+
+.ffl-support .ffl-attachment {
+    position: relative;
+    width: 92px;
+    flex-shrink: 0;
+    margin: 0;
+}
+
+.ffl-support .ffl-attachment__preview {
+    position: relative;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: 92px;
+    height: 92px;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--ffl-border);
+    border-radius: 12px;
+    background: var(--ffl-chat-wash);
+    color: var(--ffl-tan-ink);
+    cursor: default;
+}
+
+.ffl-support button.ffl-attachment__preview {
+    cursor: zoom-in;
+}
+
+.ffl-support button.ffl-attachment__preview:hover {
+    filter: brightness(.95);
+}
+
+.ffl-support .ffl-attachment__preview img,
+.ffl-support .ffl-attachment__preview video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ffl-support .ffl-attachment__preview--video {
+    background: #1f1d1a;
+}
+
+.ffl-support .ffl-play::after {
+    content: '';
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, .55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpolygon points='8 5 19 12 8 19 8 5' fill='%23fff'/%3E%3C/svg%3E") center / 14px no-repeat;
+}
+
+.ffl-support .ffl-attachment__preview--file {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+}
+
+.ffl-support .ffl-attachment svg,
+.ffl-viewer svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.ffl-support .ffl-attachment__doc {
+    width: 28px;
+    height: 28px;
+}
+
+.ffl-support .ffl-attachment__ext {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .04em;
+}
+
+.ffl-support .ffl-attachment__name {
+    display: block;
+    margin-top: 4px;
+    overflow: hidden;
+    font-size: 11.5px;
+    font-weight: 500;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.ffl-support .ffl-attachment__size {
+    display: block;
+    font-size: 11px;
+    color: var(--ffl-chat-faint);
+}
+
+.ffl-support .ffl-attachment__remove {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: var(--ffl-text);
+    color: #fff;
+    cursor: pointer;
+}
+
+.ffl-support .ffl-attachment__remove:hover {
+    background: #3a3631;
+}
+
+.ffl-support .ffl-attachment__remove svg {
+    width: 12px;
+    height: 12px;
+    stroke-width: 2.6;
+}
+
+.ffl-support .ffl-attachment__preview:focus-visible,
+.ffl-support .ffl-attachment__remove:focus-visible {
+    outline: 2px solid var(--ffl-tan);
+    outline-offset: 2px;
+}
+
+.ffl-support .ffl-attachments__note {
+    margin: 6px 12px 0;
+    font-size: 12.5px;
+    color: var(--ffl-error-ink, #9f1239);
+}
+
+.ffl-support .ffl-attachments__note:empty {
+    display: none;
+}
+
+/* ── Dropping files ──────────────────────────────────────────────────────── */
+
+.ffl-support .ffl-has-dropzone {
+    position: relative;
+}
+
+.ffl-support .ffl-dropzone {
+    position: absolute;
+    inset: 12px;
+    z-index: 30;
+    display: grid;
+    place-items: center;
+    border: 2px dashed var(--ffl-tan);
+    border-radius: 16px;
+    background: rgba(250, 248, 244, .95);
+    text-align: center;
+    pointer-events: none;
+}
+
+.ffl-support .ffl-dropzone strong {
+    display: block;
+    font-size: 16px;
+}
+
+.ffl-support .ffl-dropzone span:last-child {
+    font-size: 13px;
+    color: var(--ffl-dim);
+}
+
+.ffl-support .ffl-dropzone__icon {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 12px;
+    border-radius: 16px;
+    background: var(--ffl-chat-tint);
+    color: var(--ffl-tan-ink);
+}
+
+.ffl-support .ffl-dropzone__icon svg {
+    width: 26px;
+    height: 26px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ── The full-screen viewer ──────────────────────────────────────────────── */
+/* A modal dialog in the top layer, so it carries its own colours. */
+
+.ffl-viewer {
+    box-sizing: border-box;
+    width: 100vw;
+    max-width: none;
+    height: 100vh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: #151311;
+    color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.ffl-viewer[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+.ffl-viewer::backdrop {
+    background: #151311;
+}
+
+.ffl-viewer__head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 64px;
+    flex-shrink: 0;
+    padding: 0 20px;
+}
+
+.ffl-viewer__av {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .15);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.ffl-viewer__av svg {
+    width: 16px;
+    height: 16px;
+}
+
+.ffl-viewer__who {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.ffl-viewer__who strong {
+    font-size: 14px;
+}
+
+.ffl-viewer__who span {
+    font-size: 12px;
+    color: rgba(255, 255, 255, .6);
+}
+
+.ffl-viewer__count {
+    font-size: 12px;
+    color: rgba(255, 255, 255, .6);
+}
+
+.ffl-viewer__remove,
+.ffl-viewer__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 40px;
+    min-width: 40px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, .8);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.ffl-viewer__btn {
+    padding: 0;
+}
+
+.ffl-viewer__remove:hover,
+.ffl-viewer__btn:hover {
+    background: rgba(255, 255, 255, .1);
+    color: #fff;
+}
+
+.ffl-viewer__btn:disabled,
+.ffl-viewer__btn:disabled:hover {
+    background: none;
+    color: rgba(255, 255, 255, .8);
+    opacity: .35;
+    cursor: default;
+}
+
+/* Zoom out, the zoom now, zoom in: a picture's own controls. */
+.ffl-viewer__zoom {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.ffl-viewer__level {
+    min-width: 44px;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    color: rgba(255, 255, 255, .6);
+    text-align: center;
+}
+
+.ffl-viewer__remove[hidden],
+.ffl-viewer__btn[hidden],
+.ffl-viewer__nav[hidden],
+.ffl-viewer__strip[hidden] {
+    display: none;
+}
+
+.ffl-viewer__remove svg,
+.ffl-viewer__btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+.ffl-viewer__body {
+    position: relative;
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+    padding: 0 80px;
+}
+
+.ffl-viewer__stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+
+.ffl-viewer__stage img {
+    -webkit-user-drag: none;
+    cursor: zoom-in;
+    transition: transform .15s ease-out;
+}
+
+/* A zoomed picture is clipped to the stage, and moves under a hand. */
+.ffl-viewer__stage.is-zoomed {
+    overflow: hidden;
+}
+
+.ffl-viewer__stage img.is-zoomed {
+    cursor: grab;
+    touch-action: none;
+}
+
+.ffl-viewer__stage img.is-dragging {
+    cursor: grabbing;
+    transition: none;
+}
+
+.ffl-viewer__stage img,
+.ffl-viewer__stage video {
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 2px;
+    object-fit: contain;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .45);
+}
+
+.ffl-viewer__stage video {
+    background: #000;
+}
+
+.ffl-viewer__doc,
+.ffl-viewer__text {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1000px;
+    height: 100%;
+    margin: 0;
+    border: 0;
+    border-radius: 2px;
+    background: #fff;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .45);
+}
+
+.ffl-viewer__text {
+    -webkit-user-select: text;
+    user-select: text;
+    padding: 20px;
+    overflow: auto;
+    font: 12.5px/1.6 ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+    color: #1a1815;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.ffl-viewer__card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+}
+
+.ffl-viewer__card svg {
+    width: 40px;
+    height: 40px;
+}
+
+.ffl-viewer__card span {
+    font-size: 12px;
+    color: rgba(255, 255, 255, .6);
+}
+
+.ffl-viewer__nav {
+    position: absolute;
+    top: 50%;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .1);
+    color: #fff;
+    cursor: pointer;
+    transform: translateY(-50%);
+}
+
+.ffl-viewer__nav:hover {
+    background: rgba(255, 255, 255, .2);
+}
+
+.ffl-viewer__nav svg {
+    width: 24px;
+    height: 24px;
+}
+
+.ffl-viewer__nav--prev {
+    left: 16px;
+}
+
+.ffl-viewer__nav--next {
+    right: 16px;
+}
+
+.ffl-viewer__caption {
+    margin: 12px 24px 0;
+    overflow: hidden;
+    font-size: 12px;
+    color: rgba(255, 255, 255, .6);
+    text-align: center;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.ffl-viewer__strip {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-shrink: 0;
+    padding: 12px 16px 20px;
+    overflow-x: auto;
+}
+
+.ffl-viewer__thumb {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, .1);
+    color: rgba(255, 255, 255, .8);
+    opacity: .6;
+    cursor: pointer;
+}
+
+.ffl-viewer__thumb:hover,
+.ffl-viewer__thumb.is-current {
+    opacity: 1;
+}
+
+.ffl-viewer__thumb.is-current {
+    box-shadow: 0 0 0 2px #fff;
+}
+
+.ffl-viewer__thumb img,
+.ffl-viewer__thumb video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ffl-viewer__thumb svg {
+    width: 24px;
+    height: 24px;
+}
+
+.ffl-viewer__thumb .ffl-play::after {
+    width: 22px;
+    height: 22px;
+    background-size: 10px;
+}
+
+.ffl-viewer .ffl-play {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+}
+
+.ffl-viewer .ffl-play::after {
+    content: '';
+    border-radius: 50%;
+    background: rgba(0, 0, 0, .55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpolygon points='8 5 19 12 8 19 8 5' fill='%23fff'/%3E%3C/svg%3E") center no-repeat;
+}
+
+.ffl-viewer :focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+/* ── Phone ───────────────────────────────────────────────────────────────── */
+
+@media screen and (max-width: 782px) {
+    .ffl-support .ffl-chat {
+        height: calc(100vh - 190px);
+        min-height: 480px;
+    }
+
+    .ffl-support .ffl-inbox {
+        width: 100%;
+        border-right: 0;
+    }
+
+    .ffl-support .ffl-chat--open .ffl-inbox,
+    .ffl-support .ffl-chat:not(.ffl-chat--open) .ffl-conv {
+        display: none;
+    }
+
+    .ffl-support .ffl-conv__back {
+        display: grid;
+    }
+
+    .ffl-support .ffl-conv__head {
+        padding-left: 12px;
+    }
+
+    .ffl-support .ffl-thread {
+        padding: 4px 14px 8px;
+    }
+
+    .ffl-support .ffl-composer {
+        padding: 4px 10px 10px;
+    }
+
+    .ffl-support .ffl-group .ffl-av {
+        display: none;
+    }
+
+    .ffl-support .ffl-group__meta,
+    .ffl-support .ffl-group--mine .ffl-group__meta {
+        padding: 0 4px;
+    }
+
+    .ffl-support .ffl-group__stack {
+        max-width: 88%;
+    }
+
+    .ffl-support .ffl-composer__keys {
+        display: none;
+    }
+
+    /* The tick alone: the title needs the width. The button keeps its name. */
+    .ffl-support .ffl-conv__solve-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+    }
+
+    .ffl-viewer__body {
+        padding: 0 12px;
+    }
+
+    .ffl-viewer__nav {
+        display: none;
+    }
+}
+
+
+/* ── Added with the move into the screens ────────────────────────────────── */
+
+.ffl-support {
+    --ffl-surface: #fff;
+}
+
+/* The drop target wrapping a conversation or the new-ticket form. */
+.ffl-support .ffl-conv__in {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+}
+
+/* The ticket's pane while it loads: the header, bubbles and reply box as grey shapes. */
+.ffl-support .ffl-conv__skeleton {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.ffl-support .ffl-conv__skeleton .ffl-thread {
+    overflow: hidden;
+}
+
+.ffl-support .cs-shimmer.ffl-conv__skeleton-sub {
+    margin-top: 6px;
+}
+
+.ffl-support .cs-shimmer.ffl-conv__skeleton-bubble {
+    max-width: 100%;
+    border-radius: 18px;
+}
+
+.ffl-support .cs-shimmer.ffl-conv__skeleton-composer {
+    width: 100%;
+    border-radius: 18px;
+}
+
+.ffl-support .ffl-conv__error {
+    margin: 12px 32px 0;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: var(--ffl-error-tint);
+    color: var(--ffl-error-ink);
+    font-size: 13px;
+}
+
+.ffl-support .ffl-bubble__text {
+    white-space: pre-wrap;
+}
+
+/* A reply or "Mark as solved" on its way: the box stays as written, the button waits. */
+.ffl-support .ffl-composer.is-sending .ffl-composer__send,
+.ffl-support .ffl-conv__solve.is-sending .button {
+    opacity: .55;
+    cursor: progress;
+}
+
+.ffl-support .ffl-composer__send:disabled {
+    background: var(--ffl-chat-hover);
+    color: var(--ffl-chat-faint);
+    cursor: default;
+}
+
+/* Why a reply did not go, above the reply box. */
+.ffl-support .ffl-composer__error {
+    margin: 0 0 8px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: var(--ffl-error-tint);
+    color: var(--ffl-error-ink);
+    font-size: 13px;
+}
+
+/* A file going up: a ring over its tile. */
+.ffl-support .ffl-attachment__progress {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: rgba(0, 0, 0, .4);
+}
+
+.ffl-support .ffl-attachment__progress svg {
+    width: 40px;
+    height: 40px;
+    transform: rotate(-90deg);
+}
+
+.ffl-support .ffl-attachment__progress circle {
+    fill: none;
+    stroke-width: 3;
+}
+
+.ffl-support .ffl-attachment__progress-track {
+    stroke: rgba(255, 255, 255, .3);
+}
+
+.ffl-support .ffl-attachment__progress-bar {
+    stroke: #fff;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 200ms;
+}
+
+.ffl-support .ffl-attachment__progress span {
+    position: absolute;
+    font-size: 10px;
+    font-weight: 600;
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+}
+
+/* A file that did not go up: Retry over its tile. */
+.ffl-support .ffl-attachment__retry {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: 92px;
+    height: 92px;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: rgba(125, 47, 47, .75);
+    font-size: 11px;
+    font-weight: 600;
+    color: #fff;
+    cursor: pointer;
+}
+
+.ffl-support .ffl-attachment__retry svg {
+    width: 20px;
+    height: 20px;
+}
+
+.ffl-support .ffl-attachment__size.is-failed {
+    overflow: hidden;
+    color: var(--ffl-error-ink);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* ── The new-ticket form: the plugins' three-column rows ─────────────────── */
+
+.ffl-support .ffl-rows {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    margin: 0;
+}
+
+.ffl-support .ffl-rows th,
+.ffl-support .ffl-rows td {
+    padding: 15px 28px 15px 0;
+    text-align: left;
+    vertical-align: top;
+}
+
+.ffl-support .ffl-rows tr + tr > th,
+.ffl-support .ffl-rows tr + tr > td {
+    border-top: 1px solid var(--ffl-border);
+}
+
+.ffl-support .ffl-rows > tbody > tr > th {
+    width: 210px;
+    padding-top: 17px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--ffl-dim);
+}
+
+.ffl-support .ffl-rows td.ffl-hint {
+    width: 32%;
+    padding-right: 0;
+    color: var(--ffl-dim);
+    font-size: 12.5px;
+    line-height: 1.55;
+}
+
+.ffl-support .ffl-newticket input[type=text],
+.ffl-support .ffl-newticket textarea,
+.ffl-support .ffl-newticket select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--ffl-border-strong);
+    background-color: var(--ffl-surface);
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--ffl-text);
+    box-shadow: none;
+}
+
+.ffl-support .ffl-newticket textarea {
+    resize: vertical;
+}
+
+.ffl-support .ffl-newticket select {
+    width: auto;
+    min-width: 14em;
+}
+
+.ffl-support .ffl-newticket input[type=text]:focus,
+.ffl-support .ffl-newticket textarea:focus,
+.ffl-support .ffl-newticket select:focus {
+    border-color: var(--ffl-tan-ink);
+    box-shadow: 0 0 0 3px rgba(150, 107, 61, .14);
+    outline: 2px solid transparent;
+}
+
+.ffl-support .ffl-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin: 16px 0 0;
+}
+
+.ffl-support .ffl-newticket .notice {
+    margin: 12px 0 4px;
+}
+
+@media screen and (max-width: 782px) {
+    .ffl-support .ffl-rows,
+    .ffl-support .ffl-rows tbody,
+    .ffl-support .ffl-rows tr,
+    .ffl-support .ffl-rows th,
+    .ffl-support .ffl-rows td {
+        display: block;
+        width: auto;
+    }
+
+    /* The wide widths are set by more specific selectors than the ones above, so they are reset by those same
+       selectors: the hint takes the whole width under its field, and the label (whose top border is the line
+       between rows) runs edge to edge. */
+    .ffl-support .ffl-rows > tbody > tr > th,
+    .ffl-support .ffl-rows td.ffl-hint {
+        width: auto;
+    }
+
+    .ffl-support .ffl-rows th,
+    .ffl-support .ffl-rows td {
+        padding: 6px 0;
+    }
+
+    .ffl-support .ffl-rows tr + tr > td,
+    .ffl-support .ffl-rows td {
+        border-top: 0;
+    }
+
+    .ffl-support .ffl-conv__error {
+        margin: 10px 12px 0;
+    }
+}

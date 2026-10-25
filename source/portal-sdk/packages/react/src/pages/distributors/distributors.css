@@ -1,0 +1,887 @@
+/**
+ * FFL Monkey merchant screens (@fflmonkey/portal-sdk).
+ *
+ * The merchant's admin screens for Data Feed and FFL Checkout, compiled into
+ * the plugins and the backend.
+ *
+ * This program is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by the Free
+ * Software Foundation; either version 2 of the License, or (at your option)
+ * any later version.
+ *
+ * This program is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for
+ * more details.
+ *
+ * @author    FFL Monkey <support@fflmonkey.com>
+ * @copyright 2026 FFL Monkey
+ * @license   https://www.gnu.org/licenses/gpl-2.0.html GPL-2.0-or-later
+ * @link      https://fflmonkey.com
+ */
+
+/*
+ * The Distributors page:
+ *   .stat-hero, .stat-card: the catalogue-wide totals row
+ *   .dist-toolbar: the search
+ *   .distributors-table: one row per distributor, one action column
+ *   .cred-*: the credentials dialog
+ *   .connect-*: its connecting and connected states
+ */
+
+/* ───────────────────── totals hero ───────────────────── */
+
+.stat-hero {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+    margin: 20px 0 4px;
+}
+
+.stat-card {
+    background: #fff;
+    border: 1px solid var(--ffl-border-strong);
+    border-radius: 0;
+    padding: 14px 16px;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.stat-card-head {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--ffl-dim);
+}
+
+.stat-icon {
+    display: inline-flex;
+    color: var(--ffl-tan-ink);
+}
+
+.stat-label {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+
+.stat-value {
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--ffl-text);
+}
+
+.stat-sub {
+    font-size: 12px;
+    color: var(--ffl-dim);
+}
+
+/* ───────────────────── distributors table ───────────────────── */
+
+/* Count on the left, search on the right, one line above the table. */
+.dist-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 0 0 12px;
+}
+
+.dist-toolbar .search-box {
+    margin: 0;
+    flex: 0 1 300px;
+}
+
+.dist-toolbar .search-box input {
+    width: 100%;
+}
+
+.distributors-table {
+    width: 100%;
+}
+
+.distributors-table th.num,
+.distributors-table td.num {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.distributors-table td {
+    vertical-align: middle;
+    padding-top: 14px;
+    padding-bottom: 14px;
+}
+
+.distributors-table th.actions-col,
+.distributors-table td.actions-col {
+    width: 1%;
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* The search, echoed back. A long unbroken string has to wrap here: in a
+   table cell it sets the table's minimum width and pushes Actions out past
+   the card. `anywhere`, not `break-word`, because only `anywhere` lowers that
+   minimum. */
+.distributors-table td.dist-no-match {
+    text-align: center;
+    color: var(--ffl-dim);
+    padding: 32px;
+    overflow-wrap: anywhere;
+}
+
+.distributors-table tbody tr {
+    transition: background 120ms ease-out;
+}
+
+.distributors-table tbody tr:hover {
+    background: var(--ffl-bg);
+}
+
+/* identity: tile, then name over a two-line description */
+.dist-cell {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.dist-tile {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--ffl-border);
+}
+
+.dist-tile-md {
+    width: 52px;
+    height: 52px;
+}
+
+.dist-tile-lg {
+    width: 48px;
+    height: 48px;
+}
+
+.dist-tile img {
+    max-width: 80%;
+    max-height: 80%;
+    object-fit: contain;
+}
+
+.dist-tile-initials {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--ffl-dim);
+}
+
+.dist-name {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.dist-name strong {
+    font-size: 14px;
+    color: var(--ffl-text);
+}
+
+.dist-name small {
+    display: -webkit-box;
+    overflow: hidden;
+    color: var(--ffl-dim);
+    font-size: 12px;
+    line-height: 1.45;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+/* status: a pill with a dot. Connected rows are not tinted as well: the pill
+   already says it, and two signals for one fact was one too many. */
+.dist-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 9px 3px 8px;
+    border: 1px solid transparent;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 16px;
+    white-space: nowrap;
+}
+
+.dist-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.dist-status-ok {
+    background: var(--ffl-ok-tint);
+    border-color: var(--ffl-ok-border);
+    color: var(--ffl-ok-ink);
+}
+
+.dist-status-warn {
+    background: var(--ffl-warn-tint);
+    border-color: var(--ffl-warn-border);
+    color: var(--ffl-warn-ink);
+}
+
+.dist-status-error {
+    background: var(--ffl-error-tint);
+    border-color: var(--ffl-error-border);
+    color: var(--ffl-error-ink);
+}
+
+/* Off is not a problem, so it gets no colour: a hollow dot on plain text. */
+.dist-status-off {
+    padding-left: 0;
+    color: var(--ffl-dim);
+    font-weight: 500;
+}
+
+.dist-status-off .dist-dot {
+    background: transparent;
+    border: 1.5px solid var(--ffl-faint);
+}
+
+/* actions: one set of same-sized buttons, right-aligned so they line up */
+.dist-actions {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.dist-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 32px;
+    min-width: 96px;
+    padding: 0 12px;
+    background: #fff;
+    border: 1px solid var(--ffl-border-strong);
+    border-radius: 0;
+    color: var(--ffl-text);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 120ms ease-out, border-color 120ms ease-out, color 120ms ease-out;
+}
+
+.dist-btn:hover {
+    background: var(--ffl-surface-raised);
+    border-color: var(--ffl-dim);
+}
+
+.dist-btn:focus-visible {
+    outline: 2px solid var(--ffl-tan);
+    outline-offset: 2px;
+}
+
+.dist-btn:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+/* Connect: an outline in the accent, filling on hover. Nine solid blocks down
+   the column all shouted at once. */
+.dist-btn-connect {
+    border-color: var(--ffl-tan-ink);
+    color: var(--ffl-tan-ink);
+    font-weight: 600;
+}
+
+.dist-btn-connect:hover {
+    background: var(--ffl-tan-ink);
+    border-color: var(--ffl-tan-ink);
+    color: #fff;
+}
+
+.dist-btn-danger {
+    color: var(--ffl-error);
+}
+
+.dist-btn-danger:hover {
+    background: var(--ffl-error-tint);
+    border-color: var(--ffl-error);
+    color: var(--ffl-error-ink);
+}
+
+.dist-icon {
+    flex: none;
+}
+
+.dist-spinner {
+    width: 12px;
+    height: 12px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: dist-spin 700ms linear infinite;
+}
+
+@keyframes dist-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* numeric cell: primary value + faint sub-line */
+.num-primary {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ffl-text);
+}
+
+.num-sub {
+    display: block;
+    font-size: 11px;
+    color: var(--ffl-dim);
+    margin-top: 1px;
+}
+
+
+/* ───────────────────── responsive ───────────────────── */
+
+@media screen and (max-width: 1200px) {
+    .stat-hero {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media screen and (max-width: 782px) {
+    .stat-hero {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .distributors-table .num-sub {
+        display: none;
+    }
+    /* Narrow: the description goes, and the buttons may stack. */
+    .dist-name small {
+        display: none;
+    }
+    .dist-actions {
+        flex-wrap: wrap;
+    }
+    .dist-toolbar {
+        flex-wrap: wrap;
+    }
+    .dist-toolbar .search-box {
+        flex-basis: 100%;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .stat-hero {
+        grid-template-columns: 1fr;
+    }
+}
+
+/*
+ * The credentials dialog.
+ *
+ * `::backdrop` rather than an overlay div of our own: the browser paints it in
+ * the top layer with the dialog, so it covers the page without any z-index
+ * arithmetic against the portal chrome: which is the thing that usually goes
+ * wrong when a modal is hand-rolled inside someone else's admin.
+ */
+.credentials-dialog {
+    padding: 0;
+    border: 1px solid var(--ffl-border-strong);
+    border-radius: 0;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.18);
+
+    width: min(460px, calc(100vw - 32px));
+
+    /* Centred in the viewport by the top layer, as confirm-dialog.css is. */
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    height: fit-content;
+    max-height: calc(100vh - 32px);
+    overflow: auto;
+}
+
+.credentials-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.45);
+}
+
+.credentials-dialog .account-form {
+    margin: 0;
+}
+
+/* ───────────────────── credentials form ─────────────────────
+ *
+ * Header (tile, title, one line, close), body (fields, error, the security
+ * note), footer (Cancel, Connect) on a raised band. The dialog draws the only
+ * border; the form inside has none, so there is no box in a box.
+ */
+
+.cred-form {
+    background: #fff;
+}
+
+.cred-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 18px 16px 20px;
+    border-bottom: 1px solid var(--ffl-border);
+}
+
+.cred-head-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.cred-head h4 {
+    margin: 0 0 2px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ffl-text);
+}
+
+.cred-head p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--ffl-dim);
+}
+
+.cred-close {
+    display: flex;
+    align-self: flex-start;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    background: none;
+    border: 1px solid transparent;
+    color: var(--ffl-dim);
+    cursor: pointer;
+}
+
+.cred-close:hover {
+    background: var(--ffl-surface-raised);
+    color: var(--ffl-text);
+}
+
+.cred-close:focus-visible {
+    outline: 2px solid var(--ffl-tan);
+    outline-offset: 1px;
+}
+
+.cred-body {
+    padding: 18px 20px 4px;
+}
+
+.cred-field {
+    margin: 0 0 14px;
+}
+
+.cred-field label {
+    display: block;
+    margin: 0 0 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ffl-text);
+}
+
+.cred-input-wrap {
+    position: relative;
+    display: flex;
+}
+
+.cred-input-wrap .credential-input {
+    width: 100%;
+    height: 38px;
+    padding: 0 12px;
+    background: #fff;
+    border: 1px solid var(--ffl-border-strong);
+    border-radius: 0;
+    font-size: 14px;
+    color: var(--ffl-text);
+    transition: border-color 120ms ease-out, box-shadow 120ms ease-out;
+}
+
+/* Room for the show/hide button inside the field. */
+.cred-input-wrap .credential-input.has-reveal {
+    padding-right: 46px;
+}
+
+.cred-input-wrap .credential-input:focus {
+    outline: none;
+    border-color: var(--ffl-tan-ink);
+    box-shadow: 0 0 0 3px var(--ffl-focus-ring);
+}
+
+.cred-reveal {
+    position: absolute;
+    top: 1px;
+    right: 1px;
+    bottom: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    padding: 0;
+    background: none;
+    border: 0;
+    border-left: 1px solid var(--ffl-border);
+    color: var(--ffl-dim);
+    cursor: pointer;
+}
+
+.cred-reveal:hover {
+    background: var(--ffl-surface-raised);
+    color: var(--ffl-text);
+}
+
+.cred-reveal:focus-visible {
+    outline: 2px solid var(--ffl-tan);
+    outline-offset: -2px;
+}
+
+.cred-hint {
+    margin: 5px 0 0;
+    font-size: 11px;
+    color: var(--ffl-dim);
+}
+
+.cred-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0 0 14px;
+    padding: 9px 12px;
+    background: var(--ffl-error-tint);
+    border: 1px solid var(--ffl-error-border);
+    border-left: 3px solid var(--ffl-error);
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--ffl-error-ink);
+}
+
+.cred-error .dist-icon {
+    margin-top: 1px;
+}
+
+.cred-guide {
+    margin: 0 0 14px;
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+.cred-foot {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 12px 20px;
+    background: var(--ffl-surface-raised);
+    border-top: 1px solid var(--ffl-border);
+}
+
+.cred-foot .button-secondary,
+.cred-foot .button-primary {
+    min-height: 34px;
+    padding: 0 16px;
+}
+
+.cred-submit {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/*
+ * A secret credential, masked without being a password field.
+ *
+ * The input is `type="text"` on purpose (see AccountForm in page.tsx): any
+ * submitted `type="password"` makes the browser offer to save it, whatever
+ * autocomplete says. This draws the dots instead. Supported by Chrome, Edge,
+ * Safari and, since 114, Firefox.
+ */
+.credential-secret {
+    -webkit-text-security: disc;
+}
+
+/* ───────────────────── connecting state ─────────────────────
+ *
+ * ConnectingPanel in page.tsx: the distributor's tile, a line with traffic
+ * travelling to our mark, and an indeterminate bar while the server logs in to
+ * the distributor; then a solid line and a tick. Theme tokens only, so it
+ * follows the WordPress, BigCommerce and Magento palettes. Square except the
+ * circles.
+ */
+
+.connect-progress {
+    /* The bar is the last thing in the dialog, so this bottom padding is the
+       gap between it and the dialog's edge. 2px read as the bar falling off. */
+    padding: 6px 0 22px;
+    text-align: center;
+}
+
+.connect-track {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 10px 0 18px;
+}
+
+.connect-node {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    background: #fff;
+    border: 1px solid var(--ffl-border-strong);
+    transition: border-color 200ms ease-out;
+}
+
+.connect-node img {
+    max-width: 40px;
+    max-height: 40px;
+    object-fit: contain;
+}
+
+.connect-initials {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ffl-dim);
+}
+
+/* The distributor's side breathes: that is where the waiting is. */
+.connect-node-them {
+    animation: connect-breathe 1.6s ease-in-out infinite;
+}
+
+.connect-line {
+    position: relative;
+    width: 120px;
+    height: 2px;
+    background: repeating-linear-gradient(
+        90deg,
+        var(--ffl-border-strong) 0 6px,
+        transparent 6px 10px
+    );
+    transition: background 250ms ease-out;
+}
+
+.connect-pulse {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 8px;
+    height: 8px;
+    margin-top: -4px;
+    border-radius: 50%;
+    background: var(--ffl-tan-ink);
+    opacity: 0;
+    animation: connect-travel 1.5s ease-in-out infinite;
+}
+
+.connect-pulse:nth-child(2) {
+    animation-delay: 0.5s;
+}
+
+.connect-pulse:nth-child(3) {
+    animation-delay: 1s;
+}
+
+.connect-check {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    margin: -14px 0 0 -14px;
+    border-radius: 50%;
+    background: var(--ffl-ok);
+    color: #fff;
+    box-shadow: 0 0 0 4px var(--ffl-ok-tint);
+    transform: scale(0);
+}
+
+.connect-title {
+    margin: 0 0 4px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ffl-text);
+}
+
+/* Height reserved so the line changing from "a few seconds" to "still
+   waiting" does not move the dialog. */
+.connect-sub {
+    min-height: 34px;
+    margin: 0 0 14px;
+    font-size: 12px;
+    color: var(--ffl-dim);
+}
+
+.connect-bar {
+    position: relative;
+    height: 4px;
+    margin: 0 24px;
+    overflow: hidden;
+    background: var(--ffl-tan-tint);
+    box-shadow: inset 0 0 0 1px var(--ffl-border);
+}
+
+.connect-bar span {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 35%;
+    background: var(--ffl-tan-ink);
+    animation: connect-indeterminate 1.2s ease-in-out infinite;
+}
+
+/* Done: the line goes solid green, the traffic stops, the tick lands. */
+.connect-progress.is-done .connect-line {
+    background: var(--ffl-ok);
+}
+
+.connect-progress.is-done .connect-pulse {
+    display: none;
+}
+
+.connect-progress.is-done .connect-node {
+    border-color: var(--ffl-ok-border);
+    animation: none;
+}
+
+.connect-progress.is-done .connect-check {
+    animation: connect-pop 350ms cubic-bezier(0.2, 1.4, 0.4, 1) forwards;
+}
+
+/* Refused: the form shakes once as the message appears. */
+.account-form.is-refused {
+    animation: connect-shake 400ms ease-in-out;
+}
+
+@keyframes connect-travel {
+    0% {
+        transform: translateX(0);
+        opacity: 0;
+    }
+    15%,
+    85% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(112px);
+        opacity: 0;
+    }
+}
+
+@keyframes connect-breathe {
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 var(--ffl-focus-ring);
+    }
+    50% {
+        box-shadow: 0 0 0 6px var(--ffl-focus-ring);
+    }
+}
+
+@keyframes connect-indeterminate {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(290%);
+    }
+}
+
+@keyframes connect-pop {
+    from {
+        transform: scale(0);
+    }
+    to {
+        transform: scale(1);
+    }
+}
+
+@keyframes connect-shake {
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+    20% {
+        transform: translateX(-6px);
+    }
+    40% {
+        transform: translateX(6px);
+    }
+    60% {
+        transform: translateX(-4px);
+    }
+    80% {
+        transform: translateX(4px);
+    }
+}
+
+/* Still states for anyone who has asked for less motion: three dots on the
+   line, a half-filled bar, the tick already in place. */
+@media (prefers-reduced-motion: reduce) {
+    .connect-node-them,
+    .connect-pulse,
+    .connect-bar span,
+    .account-form.is-refused {
+        animation: none;
+    }
+
+    .connect-pulse {
+        opacity: 1;
+    }
+
+    .connect-pulse:nth-child(1) {
+        left: 22%;
+    }
+
+    .connect-pulse:nth-child(2) {
+        left: 46%;
+    }
+
+    .connect-pulse:nth-child(3) {
+        left: 70%;
+    }
+
+    .connect-bar span {
+        width: 50%;
+    }
+
+    .connect-progress.is-done .connect-check {
+        animation: none;
+        transform: scale(1);
+    }
+}
+
+/* The board while it loads: the search box's place and each row's buttons, on the right. */
+.cs-shimmer.dist-skeleton-search {
+    width: 100%;
+}
+
+.cs-shimmer.dist-skeleton-actions {
+    margin-left: auto;
+}

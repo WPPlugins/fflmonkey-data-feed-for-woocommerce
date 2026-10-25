@@ -1,0 +1,195 @@
+/**
+ * Data Feed by FFL Monkey.
+ *
+ * Fills a WooCommerce store with its distributors' catalogs at the shop's own
+ * prices and keeps price, stock and availability current.
+ *
+ * This program is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by the Free
+ * Software Foundation; either version 2 of the License, or (at your option)
+ * any later version.
+ *
+ * This program is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for
+ * more details.
+ *
+ * @author    FFL Monkey <support@fflmonkey.com>
+ * @copyright 2026 FFL Monkey
+ * @license   https://www.gnu.org/licenses/gpl-2.0.html GPL-2.0-or-later
+ * @link      https://fflmonkey.com
+ */
+
+/*
+ * The FFL Monkey box on a product's edit screen: tabs down the left, drawn like Product data's.
+ */
+
+#fflmonkey-feed-product .inside {
+    margin: 0;
+    padding: 0;
+}
+
+.fflmonkey-product-box {
+    display: flex;
+}
+
+.fflmonkey-product-box__tabs {
+    flex: none;
+    width: 20%;
+    min-width: 150px;
+    margin: 0;
+    padding: 0 0 10px;
+    list-style: none;
+    background: #fafafa;
+    border-right: 1px solid #eee;
+    line-height: 1em;
+}
+
+.fflmonkey-product-box__tabs li {
+    display: block;
+    margin: 0;
+    padding: 0;
+    border-bottom: 1px solid #eee;
+}
+
+.fflmonkey-product-box__tabs a {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0;
+    padding: 10px;
+    line-height: 20px;
+    text-decoration: none;
+    color: #2271b1;
+    box-shadow: none;
+}
+
+.fflmonkey-product-box__tabs a svg {
+    flex: none;
+    width: 14px;
+    height: 14px;
+}
+
+.fflmonkey-product-box__tabs li.active a {
+    color: #50575e;
+    background: #eee;
+}
+
+.fflmonkey-product-box__panels {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 14px 14px;
+}
+
+.fflmonkey-product-box__panel[hidden] {
+    display: none;
+}
+
+.fflmonkey-product-sources__table .num {
+    text-align: right;
+}
+
+.fflmonkey-product-sources__table .is-source td {
+    color: #1d2327;
+}
+
+.fflmonkey-product-sources__table td .description {
+    margin: 2px 0 0;
+}
+
+.fflmonkey-product-box__line {
+    margin: 12px 0 0;
+    color: #3c434a;
+}
+
+.fflmonkey-product-box p.description.fflmonkey-product-box__note,
+.fflmonkey-product-box p.description.fflmonkey-product-sources__status,
+.fflmonkey-product-box p.description.fflmonkey-product-history__status {
+    margin: 8px 0 0;
+}
+
+.fflmonkey-product-box__facts {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.fflmonkey-product-box__facts th {
+    width: 170px;
+    padding: 5px 10px 5px 0;
+    text-align: left;
+    font-weight: 600;
+    color: #1d2327;
+    vertical-align: top;
+}
+
+.fflmonkey-product-box__facts td {
+    padding: 5px 0;
+    color: #3c434a;
+    word-break: break-word;
+}
+
+.fflmonkey-product-history__lines {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.fflmonkey-product-history__lines td {
+    padding: 7px 10px 7px 0;
+    vertical-align: top;
+    border-bottom: 1px solid #f0f0f1;
+    font-size: 12.5px;
+}
+
+td.fflmonkey-product-history__when {
+    width: 150px;
+    color: #646970;
+    white-space: nowrap;
+}
+
+.fflmonkey-product-history__why {
+    color: #646970;
+}
+
+.fflmonkey-product-box__line .button,
+.fflmonkey-product-box__line .button-link {
+    margin-right: 10px;
+}
+
+.fflmonkey-product-box__sub {
+    margin: 16px 0 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #1d2327;
+}
+
+pre.fflmonkey-product-box__log {
+    margin: 10px 0 0;
+    padding: 8px;
+    max-height: 160px;
+    overflow-y: auto;
+    border: 1px solid #dcdcde;
+    background: #f6f7f7;
+    font-size: 12px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+@media screen and (max-width: 782px) {
+    .fflmonkey-product-box {
+        display: block;
+    }
+
+    .fflmonkey-product-box__tabs {
+        width: auto;
+        padding: 0;
+        border-right: 0;
+        border-bottom: 1px solid #eee;
+    }
+
+    .fflmonkey-product-sources__table {
+        display: block;
+        overflow-x: auto;
+    }
+}

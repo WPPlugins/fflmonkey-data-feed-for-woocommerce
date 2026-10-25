@@ -1,0 +1,2878 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: FFL Monkey Data Feed for WooCommerce\n"
+"Report-Msgid-Bugs-To: support@fflmonkey.com\n"
+"Last-Translator: FFL Monkey <support@fflmonkey.com>\n"
+"Language-Team: Spanish\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-10-09T09:54:06+00:00\n"
+"PO-Revision-Date: 2026-10-09 00:00+0000\n"
+"Language: es_ES\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: fflmonkey-data-feed-for-woocommerce\n"
+
+#. Plugin Name of the plugin
+#: fflmonkey-data-feed-for-woocommerce.php
+msgid "FFL Monkey Data Feed for WooCommerce"
+msgstr "FFL Monkey Data Feed para WooCommerce"
+
+#. Plugin URI of the plugin
+#: fflmonkey-data-feed-for-woocommerce.php
+msgid "https://fflmonkey.com/products/data-feed"
+msgstr "https://fflmonkey.com/products/data-feed"
+
+#. Description of the plugin
+#: fflmonkey-data-feed-for-woocommerce.php
+msgid "Sell RSR Group, Lipsey's, Sports South, Davidson's, Chattanooga, Zanders and more from your store, at your prices, with live stock and images, through your own dealer accounts."
+msgstr "Vende RSR Group, Lipsey's, Sports South, Davidson's, Chattanooga, Zanders y más desde tu tienda, a tus precios, con existencias e imágenes al día, a través de tus propias cuentas de distribuidor."
+
+#. Author of the plugin
+#: fflmonkey-data-feed-for-woocommerce.php
+#: src/Admin/ProductMetaBoxes.php:108
+msgid "FFL Monkey"
+msgstr "FFL Monkey"
+
+#. Author URI of the plugin
+#: fflmonkey-data-feed-for-woocommerce.php
+msgid "https://fflmonkey.com"
+msgstr "https://fflmonkey.com"
+
+#: fflmonkey-data-feed-for-woocommerce.php:61
+#: src/Boot/WooCommerceMissingNotice.php:71
+msgid "FFL Data Feed:"
+msgstr "FFL Data Feed:"
+
+#: fflmonkey-data-feed-for-woocommerce.php:62
+msgid "dependencies are not installed. Run \"composer install\" in the plugin directory."
+msgstr "las dependencias no están instaladas. Ejecuta \"composer install\" en la carpeta del plugin."
+
+#: src/Admin/Views/BoundaryViews.php:78
+msgid "Your catalogue and settings are untouched. This is a connection problem between your store and our servers, not a problem with your licence."
+msgstr "Tu catálogo y tus ajustes siguen intactos. Es un problema de conexión entre tu tienda y nuestros servidores, no un problema con tu licencia."
+
+#: src/Admin/Views/BoundaryViews.php:76
+msgid "Cannot reach FFL Monkey"
+msgstr "No se puede conectar con FFL Monkey"
+
+#: src/Admin/BoundaryScreen.php:107
+msgid "This licence belongs to another store"
+msgstr "Esta licencia pertenece a otra tienda"
+
+#: src/Admin/BoundaryScreen.php:110
+msgid "This licence is not active"
+msgstr "Esta licencia no está activa"
+
+#: src/Admin/BoundaryScreen.php:112
+msgid "This licence is for FFL Checkout"
+msgstr "Esta licencia es de FFL Checkout"
+
+#: src/Admin/BoundaryScreen.php:114
+msgid "This licence was not recognised"
+msgstr "No se reconoció esta licencia"
+
+#: src/Admin/Views/BoundaryViews.php:116
+msgid "Set this store up again"
+msgstr "Configurar esta tienda de nuevo"
+
+#: src/Admin/Connection/ActionDispatcher.php:81
+msgid "Import started. Products appear as pages are processed."
+msgstr "Importación iniciada. Los productos aparecen a medida que se procesan las páginas."
+
+#: src/Admin/Connection/ActionDispatcher.php:93
+msgid "Paused. The page in flight will finish; no further pages are queued."
+msgstr "En pausa. La página en curso terminará; no se pondrán más páginas en cola."
+
+#: src/Admin/Connection/ActionDispatcher.php:105
+msgid "Resumed from the saved cursor."
+msgstr "Reanudada desde el cursor guardado."
+
+#: src/Admin/Connection/ActionDispatcher.php:117
+msgid "Import state cleared. Products already imported were left alone."
+msgstr "Estado de la importación borrado. Los productos ya importados no se tocaron."
+
+#: src/Admin/Connection/ActionDispatcher.php:131
+msgid "Heartbeat failed: "
+msgstr "Falló la comprobación: "
+
+#. translators: 1: number of events behind, 2: catalog total reported by the backend.
+#: src/Admin/Connection/ActionDispatcher.php:138
+#, php-format
+msgid "Heartbeat sent. %1$d update(s) behind; the backend reports %2$s products."
+msgstr "Comprobación enviada. %1$d actualización(es) pendiente(s); el servidor informa de %2$s productos."
+
+#: src/Admin/Connection/ActionDispatcher.php:157
+msgid "Disconnected. Your products and history were left alone. Your subscription is not cancelled: it is billed separately, in your FFL Monkey account."
+msgstr "Desconectada. Tus productos y tu historial no se tocaron. Tu suscripción no se cancela: se factura aparte, en tu cuenta de FFL Monkey."
+
+#: src/Admin/Connection/ActionDispatcher.php:160
+msgid "Disconnected. Your products and sync history were left alone; reconnecting will not re-import them."
+msgstr "Desconectada. Tus productos y tu historial de sincronización no se tocaron; volver a conectar no los importará de nuevo."
+
+#: src/Admin/Connection/ActionDispatcher.php:172
+msgid "Credentials cleared. Press Connect to set this store up again; you can choose a different licence."
+msgstr "Credenciales borradas. Pulsa Conectar para configurar esta tienda de nuevo; puedes elegir otra licencia."
+
+#: src/Admin/Connection/ActionHandler.php:68
+msgid "That action can only be run from the WordPress admin."
+msgstr "Esa acción solo se puede ejecutar desde la administración de WordPress."
+
+#: src/Admin/Connection/PostedAction.php:80
+#: src/Admin/ConnectPage.php:123
+#: src/Admin/Setup/SetupActions.php:157
+#: src/Admin/SharedMenu.php:118
+#: src/Admin/Subscribe/RenewalCheckout.php:55
+#: src/Admin/SupportPage.php:188
+msgid "Insufficient permissions."
+msgstr "Permisos insuficientes."
+
+#: src/Admin/Connection/ConnectionTest.php:50
+msgid "Not connected: there is no licence and token on this store yet."
+msgstr "Sin conexión: esta tienda todavía no tiene licencia ni token."
+
+#. translators: %s: number of products in this store's feed, already formatted.
+#: src/Admin/Connection/ConnectionTest.php:61
+#, php-format
+msgid "Connected. Your feed has about %s products."
+msgstr "Conectada. Tu feed tiene unos %s productos."
+
+#: src/Admin/Connection/ConnectionTest.php:78
+msgid "Connected. Updates are paused for this store, so no product changes arrive until you resume them."
+msgstr "Conectada. Las actualizaciones están en pausa para esta tienda, así que no llegan cambios de productos hasta que las reanudes."
+
+#: src/Admin/Connection/ConnectionTest.php:82
+msgid "Connected, but this store's plan is not active, so FFL Monkey is not sending products."
+msgstr "Conectada, pero el plan de esta tienda no está activo, así que FFL Monkey no está enviando productos."
+
+#: src/Admin/Connection/ConnectionTest.php:86
+msgid "FFL Monkey did not accept this store's connection. Reconnect the store to fix it."
+msgstr "FFL Monkey no aceptó la conexión de esta tienda. Vuelve a conectar la tienda para solucionarlo."
+
+#: src/Admin/Connection/ConnectionTest.php:89
+msgid "FFL Monkey could not be reached just now. Nothing was changed. Try again in a few minutes."
+msgstr "No se pudo contactar con FFL Monkey en este momento. No se cambió nada. Inténtalo de nuevo en unos minutos."
+
+#: src/Admin/Connection/TeardownRequest.php:49
+msgid "Nothing was removed: type REMOVE in the box to confirm."
+msgstr "No se eliminó nada: escribe REMOVE en la casilla para confirmar."
+
+#: src/Admin/Connection/TeardownRequest.php:53
+msgid "A teardown is already running, or WooCommerce's scheduler is unavailable. Nothing new was queued."
+msgstr "Ya hay una retirada en curso, o el programador de WooCommerce no está disponible. No se puso nada nuevo en cola."
+
+#: src/Admin/Connection/TeardownRequest.php:56
+msgid "Removing synced products in the background. They are set to draft, not deleted: reconnecting and re-syncing brings them back."
+msgstr "Retirando en segundo plano los productos sincronizados. Pasan a borrador, no se eliminan: volver a conectar y sincronizar los recupera."
+
+#: src/Admin/ConnectPageAssets.php:180
+msgid "That did not go through. Nothing was changed. Check your connection and try again."
+msgstr "No se pudo completar. No se cambió nada. Revisa tu conexión e inténtalo de nuevo."
+
+#: src/Admin/ConnectPageAssets.php:181
+msgid "Working…"
+msgstr "Procesando…"
+
+#: src/Admin/ConnectPageAssets.php:182
+msgid "Type REMOVE in the box above to enable this."
+msgstr "Escribe REMOVE en la casilla de arriba para activar esto."
+
+#: src/Admin/ConnectSetup.php:159
+msgid "The email field is required."
+msgstr "El campo correo electrónico es obligatorio."
+
+#: src/Admin/ConnectSetup.php:160
+msgid "The email field must be a valid email address."
+msgstr "El campo correo electrónico debe ser una dirección de correo válida."
+
+#: src/Admin/ConnectSetup.php:161
+msgid "The email field must not be greater than 255 characters."
+msgstr "El campo correo electrónico no debe tener más de 255 caracteres."
+
+#: src/Admin/ConnectSetup.php:162
+msgid "The password field is required."
+msgstr "El campo contraseña es obligatorio."
+
+#. translators: %d: the shortest password allowed, in characters.
+#: src/Admin/ConnectSetup.php:164
+#, php-format
+msgid "The password field must be at least %d characters."
+msgstr "El campo contraseña debe tener al menos %d caracteres."
+
+#: src/Admin/ConnectSetup.php:165
+msgid "The password field confirmation does not match."
+msgstr "La confirmación de la contraseña no coincide."
+
+#: src/Admin/ConnectSetup.php:166
+msgid "Show password"
+msgstr "Mostrar contraseña"
+
+#: src/Admin/ConnectSetup.php:167
+msgid "Hide password"
+msgstr "Ocultar contraseña"
+
+#: src/Admin/ConnectSetup.php:168
+msgid "Could not reach the server. Check your connection and try again."
+msgstr "No se pudo conectar con el servidor. Revisa tu conexión e inténtalo de nuevo."
+
+#: src/Admin/ConnectSetup.php:169
+msgid "Something went wrong creating the account. Please try again."
+msgstr "Algo salió mal al crear la cuenta. Inténtalo de nuevo."
+
+#: src/Admin/Dashboard/AttentionList.php:55
+msgid "Your site's scheduled tasks stopped"
+msgstr "Las tareas programadas de tu sitio se detuvieron"
+
+#: src/Admin/DashboardWidget.php:75
+msgid "FFLMonkey Data Feed"
+msgstr "FFLMonkey Data Feed"
+
+#: src/Admin/DashboardWidget.php:106
+msgid "Connect your store to start importing products."
+msgstr "Conecta tu tienda para empezar a importar productos."
+
+#: src/Admin/DashboardWidget.php:107
+msgid "Connect your store"
+msgstr "Conecta tu tienda"
+
+#: src/Admin/DashboardWidget.php:118
+msgid "Connected. Choose your distributors and set your markup, and products start arriving."
+msgstr "Conectada. Elige tus distribuidores y fija tu recargo, y los productos empezarán a llegar."
+
+#: src/Admin/DashboardWidget.php:119
+msgid "Continue setup"
+msgstr "Continuar la configuración"
+
+#: src/Admin/DashboardWidget.php:180
+msgid "products in your store"
+msgstr "productos en tu tienda"
+
+#: src/Admin/DashboardWidget.php:183
+msgid "products updated, last 24 hours"
+msgstr "productos actualizados, últimas 24 horas"
+
+#: src/Admin/DashboardWidget.php:186
+msgid "updates applied today"
+msgstr "actualizaciones aplicadas hoy"
+
+#: src/Admin/DashboardWidget.php:187
+msgid "out of stock, drafted"
+msgstr "sin existencias, en borrador"
+
+#: src/Admin/DashboardWidget.php:163
+msgid "Fix these"
+msgstr "Resolver"
+
+#: src/Admin/DashboardWidget.php:163
+msgid "Open FFLMonkey"
+msgstr "Abrir FFLMonkey"
+
+#: src/Admin/Views/FallbackViews.php:352
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: src/Admin/Fallback/Controls.php:47
+msgid "Test connection"
+msgstr "Probar la conexión"
+
+#: src/Admin/Fallback/Controls.php:48
+msgid "Send heartbeat"
+msgstr "Enviar comprobación"
+
+#: src/Admin/Fallback/Controls.php:65
+msgid "Re-import everything"
+msgstr "Volver a importar todo"
+
+#: src/Admin/Fallback/Controls.php:66
+msgid "Start first import"
+msgstr "Iniciar la primera importación"
+
+#: src/Admin/Fallback/Controls.php:70
+msgid "Pause"
+msgstr "Pausar"
+
+#: src/Admin/Fallback/Controls.php:71
+msgid "Nudge (re-queue a page)"
+msgstr "Empujar (volver a poner una página en cola)"
+
+#: src/Admin/Fallback/Controls.php:75
+msgid "Resume"
+msgstr "Reanudar"
+
+#: src/Admin/Fallback/Controls.php:79
+msgid "Clear import state"
+msgstr "Borrar el estado de la importación"
+
+#: src/Admin/Fallback/Controls.php:96
+#: src/Admin/Views/FallbackViews.php:200
+msgid "Reconnect or switch store"
+msgstr "Volver a conectar o cambiar de tienda"
+
+#: src/Admin/Fallback/Controls.php:97
+msgid "Set this store up"
+msgstr "Configurar esta tienda"
+
+#: src/Admin/Fallback/Controls.php:110
+#: src/Admin/Views/FallbackViews.php:238
+msgid "Disconnect this store"
+msgstr "Desconectar esta tienda"
+
+#. translators: %s: number of drafted products.
+#: src/Admin/Fallback/Tiles.php:112
+#, php-format
+msgid "published · %s drafted"
+msgstr "publicados · %s en borrador"
+
+#: src/Admin/Fallback/Tiles.php:115
+msgid "products published from this feed"
+msgstr "productos publicados desde este feed"
+
+#: src/Admin/Fallback/Tiles.php:117
+msgid "Products imported"
+msgstr "Productos importados"
+
+#: src/Admin/Fallback/Tiles.php:129
+#: src/Admin/Fallback/Tiles.php:136
+msgid "Available to you"
+msgstr "Disponibles para ti"
+
+#: src/Admin/Fallback/Tiles.php:131
+msgid "in our catalogue at the last check"
+msgstr "en nuestro catálogo en la última comprobación"
+
+#: src/Admin/Fallback/Tiles.php:138
+msgid "no heartbeat recorded yet"
+msgstr "todavía no hay ninguna comprobación registrada"
+
+#: src/Admin/Fallback/Tiles.php:150
+msgid "Updates applied"
+msgstr "Actualizaciones aplicadas"
+
+#: src/Admin/Fallback/Tiles.php:152
+msgid "in the last 24 hours"
+msgstr "en las últimas 24 horas"
+
+#. translators: %s: number of updates the backend says this store has not received.
+#: src/Admin/Fallback/Tiles.php:166
+#, php-format
+msgid "queued here · %s not received"
+msgstr "en cola aquí · %s sin recibir"
+
+#: src/Admin/Fallback/Tiles.php:169
+msgid "queued on this store"
+msgstr "en cola en esta tienda"
+
+#: src/Admin/Fallback/Tiles.php:172
+msgid "Waiting to apply"
+msgstr "Pendientes de aplicar"
+
+#: src/Admin/LicenseNotices.php:151
+msgid "FFL Monkey: this licence has been canceled."
+msgstr "FFL Monkey: esta licencia se ha cancelado."
+
+#: src/Admin/LicenseNotices.php:153
+msgid "Catalog products have been set to draft and catalog images removed. Your own products and media are untouched. Re-subscribing restores the catalog automatically."
+msgstr "Los productos del catálogo pasaron a borrador y se retiraron sus imágenes. Tus propios productos y medios siguen intactos. Al volver a suscribirte, el catálogo se restaura automáticamente."
+
+#: src/Admin/LicenseNotices.php:154
+msgid "Catalog sync has stopped and catalog products are being set to draft. Your own products and media are untouched. Re-subscribing restores the catalog automatically."
+msgstr "La sincronización del catálogo se detuvo y sus productos están pasando a borrador. Tus propios productos y medios siguen intactos. Al volver a suscribirte, el catálogo se restaura automáticamente."
+
+#: src/Admin/LicenseNotices.php:129
+msgid "FFL Monkey: this licence is not activated yet."
+msgstr "FFL Monkey: esta licencia todavía no está activada."
+
+#: src/Admin/LicenseNotices.php:130
+msgid "Catalog sync is waiting for the licence to finish activation. Open the FFL Monkey page to complete setup."
+msgstr "La sincronización del catálogo espera a que la licencia termine de activarse. Abre la página de FFL Monkey para completar la configuración."
+
+#: src/Admin/LicenseNotices.php:135
+msgid "FFL Monkey: this licence is suspended. Catalog sync is paused."
+msgstr "FFL Monkey: esta licencia está suspendida y la sincronización del catálogo está en pausa."
+
+#: src/Admin/LicenseNotices.php:136
+msgid "Products remain exactly as last synced; nothing has been removed. This is usually a billing issue: once the subscription is settled, sync resumes on its own."
+msgstr "Los productos siguen exactamente como en la última sincronización; no se ha eliminado nada. Suele ser un problema de facturación: en cuanto se regulariza la suscripción, la sincronización se reanuda sola."
+
+#: src/Admin/NativePortal.php:118
+msgid "This copy of the plugin was installed without its built files, so its screens cannot load. Install the plugin from its release zip."
+msgstr "Esta copia del plugin se instaló sin sus archivos compilados, así que sus pantallas no pueden cargarse. Instala el plugin desde su zip de publicación."
+
+#: src/Admin/NativePortal.php:124
+msgid "FFL Monkey did not sign this page in. Reload it; if it keeps happening, contact support from the Support button above."
+msgstr "FFL Monkey no pudo iniciar la sesión de esta página. Vuelve a cargarla; si sigue pasando, contacta con soporte desde el botón Soporte de arriba."
+
+#: src/Admin/NativePortal.php:183
+#: src/Admin/NativePortal.php:210
+msgid "This store could not be signed in again. Reload the page."
+msgstr "No se pudo volver a iniciar la sesión de esta tienda. Vuelve a cargar la página."
+
+#: src/Admin/NativePortal.php:184
+msgid "The store did not answer. Reload this page and try again."
+msgstr "La tienda no respondió. Vuelve a cargar esta página e inténtalo de nuevo."
+
+#: src/Admin/NativePortal.php:185
+msgid "The sales report could not be built."
+msgstr "No se pudo generar el informe de ventas."
+
+#: src/Admin/NativePortal.php:201
+msgid "You are not allowed to manage this store."
+msgstr "No tienes permiso para gestionar esta tienda."
+
+#: src/Admin/OrderFulfillmentBox.php:140
+msgid "FFL Data Feed: sourcing"
+msgstr "FFL Data Feed: origen"
+
+#: src/Admin/Views/OrderFulfillmentBoxViews.php:46
+msgid "Item"
+msgstr "Artículo"
+
+#: src/Admin/ProductBoxes/SyncIdentity.php:49
+#: src/Admin/Views/OrderFulfillmentBoxViews.php:47
+msgid "UPC"
+msgstr "UPC"
+
+#: src/Admin/ProductBoxes/SyncIdentity.php:48
+#: src/Admin/Views/OrderFulfillmentBoxViews.php:48
+msgid "Source"
+msgstr "Origen"
+
+#: src/Admin/Views/OrderFulfillmentBoxViews.php:49
+msgid "Qty"
+msgstr "Cant."
+
+#: src/Admin/Views/OrderFulfillmentBoxViews.php:50
+msgid "Cost now"
+msgstr "Costo actual"
+
+#: src/Admin/Views/OrderFulfillmentBoxViews.php:51
+msgid "Sold for"
+msgstr "Vendido a"
+
+#: src/Admin/Views/OrderFulfillmentBoxViews.php:75
+msgid "Source and cost are what sync knows TODAY, not what was true when the order was placed. A distributor may have repriced, or the cheapest source may have changed since. Check before raising a purchase order."
+msgstr "El origen y el costo son lo que la sincronización sabe HOY, no lo que era cierto cuando se hizo el pedido. Desde entonces, un distribuidor puede haber cambiado su precio o el origen más barato puede ser otro. Compruébalo antes de emitir una orden de compra."
+
+#: src/Admin/Views/OrderFulfillmentBoxViews.php:87
+msgid "\"Not known\" means this product no longer carries a cost from sync, usually because nothing currently stocks it."
+msgstr "\"Desconocido\" significa que este producto ya no tiene costo de la sincronización, normalmente porque ahora nadie lo tiene en existencias."
+
+#: src/Admin/ProductBoxes/SyncIdentity.php:47
+msgid "Canonical id"
+msgstr "ID canónico"
+
+#: src/Admin/ProductBoxes/SyncIdentity.php:50
+msgid "Manufacturer"
+msgstr "Fabricante"
+
+#: src/Admin/ProductBoxes/SyncIdentity.php:51
+msgid "Product class"
+msgstr "Clase de producto"
+
+#: src/Admin/ProductBoxes/SyncIdentity.php:52
+#: src/Admin/Views/ProductSourcesViews.php:81
+msgid "Cost"
+msgstr "Costo"
+
+#: src/Admin/ProductBoxes/History/DistributorWords.php:109
+#: src/Admin/ProductBoxes/SyncIdentity.php:53
+#: src/Admin/Views/ProductSourcesViews.php:82
+msgid "MAP"
+msgstr "MAP"
+
+#: src/Admin/ProductBoxes/History/DistributorWords.php:110
+#: src/Admin/ProductBoxes/SyncIdentity.php:54
+#: src/Admin/Views/ProductSourcesViews.php:83
+msgid "MSRP"
+msgstr "MSRP"
+
+#: src/Admin/ProductBoxes/SyncIdentity.php:55
+msgid "Requires FFL"
+msgstr "Requiere FFL"
+
+#: src/Admin/ProductBoxes/SyncIdentity.php:56
+msgid "Requires SOT"
+msgstr "Requiere SOT"
+
+#: src/Admin/ProductBoxes/SyncIdentity.php:57
+msgid "Ammunition"
+msgstr "Munición"
+
+#: src/Admin/ProductBoxes/SyncIdentity.php:58
+msgid "Last applied event"
+msgstr "Último evento aplicado"
+
+#: src/Admin/CatalogueBridge.php:71
+msgid "You are not allowed to change this store's catalogue."
+msgstr "No tienes permiso para cambiar el catálogo de esta tienda."
+
+#: src/Admin/CatalogueBridge.php:87
+#: src/Admin/NativePortal.php:186
+msgid "Your store could not make that change. Reload the page and try again."
+msgstr "Tu tienda no pudo hacer ese cambio. Recarga la página e inténtalo de nuevo."
+
+#: src/Admin/CatalogueBridge.php:177
+msgid "Your store changed its categories but could not tell FFL Monkey. Try again."
+msgstr "Tu tienda cambió sus categorías pero no pudo avisar a FFL Monkey. Inténtalo de nuevo."
+
+#: src/Admin/SalesBridge.php:63
+msgid "You are not allowed to see sales."
+msgstr "No tienes permiso para ver las ventas."
+
+#: src/Admin/SalesBridge.php:69
+msgid "WooCommerce is not active."
+msgstr "WooCommerce no está activo."
+
+#: src/Admin/SalesBridge.php:77
+msgid "Your store could not add up its sales."
+msgstr "Tu tienda no pudo sumar sus ventas."
+
+#: src/Admin/Scheduler/SchedulerNoticeCopy.php:42
+msgid "FFL Monkey: WordPress's scheduled tasks are not running."
+msgstr "FFL Monkey: las tareas programadas de WordPress no se están ejecutando."
+
+#: src/Admin/Scheduler/SchedulerNoticeCopy.php:66
+msgid "FFL Monkey: product updates are stuck in the queue."
+msgstr "FFL Monkey: las actualizaciones de productos están atascadas en la cola."
+
+#. translators: 1: how long, e.g. "2 hours". 2: URL of the Scheduled Actions screen.
+#: src/Admin/Scheduler/SchedulerNoticeCopy.php:80
+#, php-format
+msgid "An update has been waiting %1$s to run, so prices and stock in your store are falling behind. WooCommerce's Action Scheduler runs this queue and has stopped working through it. <a href=\"%2$s\">See the past-due actions</a> under WooCommerce &rarr; Status &rarr; Scheduled Actions."
+msgstr "Una actualización lleva %1$s esperando para ejecutarse, así que los precios y las existencias de tu tienda se están quedando atrás. El Action Scheduler de WooCommerce ejecuta esta cola y ha dejado de procesarla. <a href=\"%2$s\">Consulta las acciones vencidas</a> en WooCommerce &rarr; Estado &rarr; Acciones programadas."
+
+#. translators: %s: how long, e.g. "4 hours".
+#: src/Admin/Scheduler/SchedulerNoticeCopy.php:101
+#, php-format
+msgid "The hourly task that catches up changes your store missed was due %s ago and has not run."
+msgstr "La tarea horaria que recupera los cambios que tu tienda se perdió debía ejecutarse hace %s y no se ha ejecutado."
+
+#. translators: %s: how long, e.g. "4 hours".
+#: src/Admin/Scheduler/SchedulerNoticeCopy.php:108
+#, php-format
+msgid "Your products have not been imported: the import starts from an hourly task that was due %s ago and has not run."
+msgstr "Tus productos no se han importado: la importación arranca con una tarea horaria que debía ejecutarse hace %s y no se ha ejecutado."
+
+#. translators: %s: the wp-cron.php URL.
+#: src/Admin/Scheduler/SchedulerNoticeCopy.php:127
+#, php-format
+msgid "WP-Cron is turned off on this site (<code>DISABLE_WP_CRON</code> in wp-config.php), so a server cron job has to run it instead. Have one request %s every 5 minutes, or ask your host to set that up."
+msgstr "WP-Cron está desactivado en este sitio (<code>DISABLE_WP_CRON</code> en wp-config.php), así que una tarea cron del servidor tiene que ejecutarlo en su lugar. Configura una que solicite %s cada 5 minutos, o pídele a tu proveedor de alojamiento que lo haga."
+
+#. translators: %s: the wp-cron.php URL.
+#: src/Admin/Scheduler/SchedulerNoticeCopy.php:134
+#, php-format
+msgid "WordPress runs these tasks by calling its own address when someone visits, and that call is not getting through. A security plugin, a firewall or password protection on the site is the usual cause. A server cron job that requests %s every 5 minutes works around it, and Tools &rarr; Site Health shows the same problem."
+msgstr "WordPress ejecuta estas tareas llamando a su propia dirección cuando alguien visita el sitio, y esa llamada no llega. La causa habitual es un plugin de seguridad, un cortafuegos o una protección con contraseña en el sitio. Una tarea cron del servidor que solicite %s cada 5 minutos lo soluciona, y Herramientas &rarr; Salud del sitio muestra el mismo problema."
+
+#: src/Admin/Setup/AccountViews.php:49
+#: src/Admin/Setup/LandingView.php:86
+msgid "Create an account"
+msgstr "Crear una cuenta"
+
+#: src/Admin/Setup/LandingView.php:89
+msgid "I already have an account"
+msgstr "Ya tengo una cuenta"
+
+#: src/Admin/Setup/AccountViews.php:49
+#: src/Admin/Setup/AccountViews.php:74
+#: src/Admin/Setup/RegisterView.php:49
+msgid "Sign in"
+msgstr "Iniciar sesión"
+
+#: src/Admin/Setup/RetryView.php:54
+#: src/Admin/Setup/TakeoverView.php:52
+msgid "Connecting"
+msgstr "Conectando"
+
+#: src/Admin/Setup/AccountCardViews.php:98
+#: src/Admin/Setup/AccountViews.php:62
+msgid "Email"
+msgstr "Correo electrónico"
+
+#: src/Admin/Setup/AccountViews.php:68
+#: src/Admin/Setup/RegisterView.php:220
+msgid "Password"
+msgstr "Contraseña"
+
+#: src/Admin/Setup/RegisterView.php:49
+msgid "Create your account"
+msgstr "Crea tu cuenta"
+
+#: src/Admin/Setup/RegisterView.php:110
+msgid "Please fix the following:"
+msgstr "Corrige lo siguiente:"
+
+#: src/Admin/Setup/RegisterView.php:226
+msgid "At least 8 characters."
+msgstr "Al menos 8 caracteres."
+
+#: src/Admin/Setup/RegisterView.php:230
+msgid "Confirm password"
+msgstr "Confirmar contraseña"
+
+#: src/Admin/Setup/ConnectView.php:73
+msgid "Store setup"
+msgstr "Configuración de la tienda"
+
+#: src/Admin/Setup/Landing.php:159
+msgid "FFL Monkey answered in a way this version of the plugin does not understand. Nothing was changed."
+msgstr "FFL Monkey respondió de una forma que esta versión del plugin no entiende. No se cambió nada."
+
+#: src/Admin/Setup/PlanChoiceView.php:93
+#: src/Admin/Setup/RetryView.php:74
+#: src/Admin/Setup/TakeoverView.php:92
+msgid "Sign out"
+msgstr "Cerrar sesión"
+
+#: src/Admin/Setup/UnreachableView.php:54
+msgid "We cannot reach your store"
+msgstr "No podemos conectar con tu tienda"
+
+#: src/Admin/Setup/UnreachableView.php:55
+msgid "Nothing has been set up yet. Fix this and press the button again."
+msgstr "Todavía no se ha configurado nada. Soluciona esto y vuelve a pulsar el botón."
+
+#: src/Admin/Setup/UnreachableView.php:59
+msgid "Tried"
+msgstr "Probado"
+
+#: src/Admin/Setup/UnreachableView.php:64
+msgid "The store did not answer."
+msgstr "La tienda no respondió."
+
+#. translators: %s: how long the check waited, in milliseconds.
+#: src/Admin/Setup/UnreachableView.php:68
+#, php-format
+msgid "No response after %s ms."
+msgstr "Sin respuesta tras %s ms."
+
+#: src/Admin/Setup/UnreachableView.php:77
+msgid "Our servers send your catalogue TO your store, so this has to work before a licence is worth issuing. Common causes, most likely first:"
+msgstr "Nuestros servidores envían tu catálogo A tu tienda, así que esto tiene que funcionar antes de que valga la pena emitir una licencia. Causas habituales, de la más probable a la menos:"
+
+#: src/Admin/Setup/UnreachableView.php:116
+msgid "The store is not reachable from the public internet."
+msgstr "La tienda no es accesible desde internet."
+
+#: src/Admin/Setup/UnreachableView.php:117
+msgid "A local address, a staging box on a VPN, or a site behind a password wall cannot receive anything from us."
+msgstr "Una dirección local, un servidor de pruebas en una VPN o un sitio protegido con contraseña no pueden recibir nada de nosotros."
+
+#: src/Admin/Setup/UnreachableView.php:120
+msgid "A firewall or security plugin is blocking us."
+msgstr "Un cortafuegos o un plugin de seguridad nos está bloqueando."
+
+#. translators: %s: the REST API's path.
+#: src/Admin/Setup/UnreachableView.php:123
+#, php-format
+msgid "Wordfence, Cloudflare and most managed hosts block unknown POST requests to %s by default."
+msgstr "Wordfence, Cloudflare y la mayoría de los alojamientos gestionados bloquean por defecto las peticiones POST desconocidas a %s."
+
+#: src/Admin/Setup/UnreachableView.php:127
+msgid "The REST API is disabled or permalinks are off."
+msgstr "La API REST está desactivada o los enlaces permanentes están apagados."
+
+#. translators: 1: the REST API's path, 2: "from WordPress", emphasised.
+#: src/Admin/Setup/UnreachableView.php:131
+#, php-format
+msgid "Some hardening plugins switch off %1$s entirely. Opening the address above in a browser should return an error %2$s; a blank page or a 404 from the web server means the route is not registered."
+msgstr "Algunos plugins de seguridad desactivan %1$s por completo. Al abrir la dirección de arriba en un navegador debería aparecer un error %2$s; una página en blanco o un 404 del servidor web significa que la ruta no está registrada."
+
+#: src/Admin/Setup/UnreachableView.php:133
+msgid "from WordPress"
+msgstr "de WordPress"
+
+#: src/Admin/Setup/UnreachableView.php:139
+msgid "Allow our address."
+msgstr "Permite nuestra dirección."
+
+#: src/Admin/Setup/UnreachableView.php:140
+msgid "We connect from"
+msgstr "Nos conectamos desde"
+
+#: src/Admin/Setup/UnreachableView.php:142
+msgid "Add it to any IP allow-list your host or firewall uses."
+msgstr "Añádela a cualquier lista de IP permitidas que use tu alojamiento o tu cortafuegos."
+
+#: src/Admin/OrderFulfillmentBox.php:106
+#: src/Admin/Setup/RetryView.php:67
+#: src/Admin/Setup/UnreachableView.php:85
+#: src/Admin/Views/BoundaryViews.php:79
+#: src/Admin/Views/ProductHistoryViews.php:140
+#: src/Admin/Views/ProductSourcesViews.php:216
+#: src/Admin/Views/SourcingPlanViews.php:93
+msgid "Try again"
+msgstr "Intentar de nuevo"
+
+#: src/Admin/Setup/UnreachableView.php:89
+msgid "Skip for now"
+msgstr "Omitir por ahora"
+
+#. translators: %s: this page's address.
+#: src/Admin/Setup/UnreachableView.php:96
+#, php-format
+msgid "Still stuck? Send your host this page's address (%s) and ask whether inbound POST requests to it are permitted."
+msgstr "¿Sigues atascado? Envía a tu proveedor de alojamiento la dirección de esta página (%s) y pregúntale si permite peticiones POST entrantes a ella."
+
+#: src/Admin/Setup/TakeoverView.php:58
+msgid "This store is already connected to another account"
+msgstr "Esta tienda ya está conectada a otra cuenta"
+
+#. translators: 1: the product's name, 2: the store's domain, 3: the date the other licence started serving it.
+#: src/Admin/Setup/TakeoverView.php:63
+#, php-format
+msgid "%1$s for %2$s is being served by a licence on a different FFL&nbsp;Plugin account since %3$s."
+msgstr "%1$s para %2$s funciona con una licencia de otra cuenta de FFL&nbsp;Plugin desde %3$s."
+
+#: src/Admin/Setup/TakeoverView.php:76
+msgid "You can move it here."
+msgstr "Puedes traerla aquí."
+
+#: src/Admin/Setup/TakeoverView.php:77
+msgid "The account that controls the store decides where it is connected, so you do not need the other account&rsquo;s permission, but the store moves only once a subscription for it has been paid for."
+msgstr "La cuenta que controla la tienda decide dónde se conecta, así que no necesitas el permiso de la otra cuenta. Eso sí, la tienda solo se mueve cuando se ha pagado una suscripción para ella."
+
+#: src/Admin/Setup/TakeoverView.php:108
+msgid "What comes with it"
+msgstr "Lo que viene con ella"
+
+#: src/Admin/Setup/TakeoverView.php:110
+msgid "Your pricing rules"
+msgstr "Tus reglas de precios"
+
+#: src/Admin/Setup/TakeoverView.php:111
+msgid "Your product restrictions"
+msgstr "Tus restricciones de productos"
+
+#: src/Admin/Setup/TakeoverView.php:112
+msgid "Which distributors you use, in the order you set"
+msgstr "Los distribuidores que usas, en el orden que fijaste"
+
+#: src/Admin/Setup/TakeoverView.php:113
+msgid "Any stock you entered by hand"
+msgstr "Las existencias que introdujiste a mano"
+
+#: src/Admin/Setup/TakeoverView.php:116
+msgid "Your products are not re-imported and nothing on the storefront is rebuilt: the catalogue already on this site keeps its place and simply starts being updated by this licence instead."
+msgstr "Tus productos no se vuelven a importar y no se reconstruye nada en la tienda: el catálogo que ya está en este sitio se queda donde está y simplemente pasa a actualizarse con esta licencia."
+
+#: src/Admin/Setup/TakeoverView.php:119
+msgid "What happens to the other account"
+msgstr "Qué le pasa a la otra cuenta"
+
+#: src/Admin/Setup/TakeoverView.php:121
+msgid "It stops serving this store immediately, and its access to it is revoked"
+msgstr "Deja de dar servicio a esta tienda de inmediato y se revoca su acceso a ella"
+
+#: src/Admin/Setup/TakeoverView.php:122
+msgid "Its widget keys for this store stop working: a live widget on the site will go quiet until you set one up here"
+msgstr "Sus claves de widget para esta tienda dejan de funcionar: un widget activo en el sitio dejará de responder hasta que configures uno aquí"
+
+#: src/Admin/Setup/TakeoverView.php:124
+msgid "Its subscription is not cancelled and keeps being charged."
+msgstr "Su suscripción no se cancela y se le sigue cobrando."
+
+#: src/Admin/Setup/TakeoverView.php:125
+msgid "We do not cancel a subscription on somebody&rsquo;s behalf. If it is yours as well, cancel it from that account."
+msgstr "No cancelamos una suscripción en nombre de nadie. Si también es tuya, cancélala desde esa cuenta."
+
+#: src/Admin/Setup/TakeoverView.php:129
+msgid "Their order history, support cases and sync history stay with them. We email them to say the store has moved."
+msgstr "Su historial de pedidos, sus casos de soporte y su historial de sincronización se quedan con ellos. Les enviamos un correo para avisarles de que la tienda se ha movido."
+
+#: src/Admin/Setup/TakeoverView.php:86
+msgid "Continue: choose a plan"
+msgstr "Continuar: elige un plan"
+
+#: src/Admin/Setup/TakeoverView.php:91
+msgid "Nothing has changed yet, and nothing will until a payment goes through."
+msgstr "Todavía no ha cambiado nada, y nada cambiará hasta que se complete un pago."
+
+#: src/Connect/BlockMessage.php:176
+msgid "active"
+msgstr "activa"
+
+#: src/Connect/BlockMessage.php:174
+msgid "pending"
+msgstr "pendiente"
+
+#: src/Connect/BlockMessage.php:170
+msgid "suspended"
+msgstr "suspendida"
+
+#: src/Connect/BlockMessage.php:172
+msgid "canceled"
+msgstr "cancelada"
+
+#: src/Admin/Setup/PlanWording.php:50
+msgid "Prices and stock pushed as they change"
+msgstr "Precios y existencias enviados en cuanto cambian"
+
+#: src/Admin/Setup/PlanWording.php:58
+msgid "Unlimited products"
+msgstr "Productos ilimitados"
+
+#. translators: %d: the number of days the free trial lasts.
+#: src/Admin/Setup/LandingView.php:132
+#, php-format
+msgid "New stores get a %d-day free trial on the yearly plan"
+msgid_plural "New stores get a %d-day free trial on the yearly plan"
+msgstr[0] "Las tiendas nuevas tienen una prueba gratuita de %d día en el plan anual"
+msgstr[1] "Las tiendas nuevas tienen una prueba gratuita de %d días en el plan anual"
+
+#. translators: %d: the number of days the free trial lasts.
+#: src/Admin/Setup/PlanWording.php:237
+#, php-format
+msgid "%d-day free trial on the yearly plan"
+msgid_plural "%d-day free trial on the yearly plan"
+msgstr[0] "Prueba gratuita de %d día en el plan anual"
+msgstr[1] "Prueba gratuita de %d días en el plan anual"
+
+#. translators: %s: how much the plan saves in a year.
+#: src/Admin/Setup/PlanWording.php:211
+#, php-format
+msgid "Save %s a year"
+msgstr "Ahorra %s al año"
+
+#: src/Admin/Setup/PlanWording.php:149
+msgid "Yearly"
+msgstr "Anual"
+
+#: src/Admin/Setup/PlanWording.php:149
+msgid "Monthly"
+msgstr "Mensual"
+
+#. translators: %d: the number of days the money-back guarantee lasts.
+#: src/Admin/Setup/LandingView.php:137
+#: src/Admin/Setup/PlanGuaranteeView.php:63
+#, php-format
+msgid "%d-day money-back guarantee"
+msgid_plural "%d-day money-back guarantee"
+msgstr[0] "Garantía de devolución del dinero de %d día"
+msgstr[1] "Garantía de devolución del dinero de %d días"
+
+#: src/Admin/Setup/PlanViews.php:93
+msgid "Checkout was cancelled, and nothing was charged. Pick a plan when you are ready."
+msgstr "Se canceló el pago y no se cobró nada. Elige un plan cuando quieras."
+
+#: src/Admin/Setup/PlanViews.php:132
+msgid "Waiting for payment"
+msgstr "Esperando el pago"
+
+#: src/Admin/Setup/PlanViews.php:136
+msgid "Open the payment page again"
+msgstr "Abrir de nuevo la página de pago"
+
+#: src/Admin/Setup/PlanViews.php:138
+msgid "Closed the tab or changed your mind?"
+msgstr "¿Cerraste la pestaña o cambiaste de opinión?"
+
+#: src/Admin/Setup/PlanViews.php:138
+msgid "Choose a plan again"
+msgstr "Elige un plan de nuevo"
+
+#: src/Admin/Setup/PlanViews.php:158
+#: src/Admin/Subscribe/SubscribeViews.php:173
+msgid "I have paid, continue"
+msgstr "Ya he pagado: continuar"
+
+#: src/Admin/Setup/CheckoutTabViews.php:88
+msgid "Already subscribed"
+msgstr "Ya tienes una suscripción"
+
+#: src/Admin/Setup/CheckoutTabViews.php:142
+#: src/Admin/Setup/CheckoutTabViews.php:156
+msgid "You can close this tab."
+msgstr "Puedes cerrar esta pestaña."
+
+#: src/Admin/Setup/CheckoutTabViews.php:168
+#: src/Admin/Setup/CheckoutTabViews.php:181
+msgid "Nothing was charged."
+msgstr "No se cobró nada."
+
+#: src/Admin/Setup/CheckoutTabViews.php:92
+msgid "That plan is not available"
+msgstr "Ese plan no está disponible"
+
+#: src/Admin/Setup/CheckoutTabViews.php:96
+msgid "We could not start checkout"
+msgstr "No pudimos iniciar el pago"
+
+#: src/Admin/Setup/PlanWording.php:272
+msgid "Subscribe yearly"
+msgstr "Suscribirme al anual"
+
+#: src/Admin/Setup/PlanWording.php:272
+msgid "Subscribe monthly"
+msgstr "Suscribirme al mensual"
+
+#: src/Admin/Views/SharedMenuViews.php:43
+msgid "No FFLMonkey.com product pages are available on this store."
+msgstr "No hay páginas de productos de FFLMonkey.com disponibles en esta tienda."
+
+#. translators: %d: number of tickets waiting on the merchant's reply.
+#: src/Admin/Views/SupportPageViews.php:78
+#, php-format
+msgid "Support, %d ticket needs your reply"
+msgid_plural "Support, %d tickets need your reply"
+msgstr[0] "Soporte, %d ticket necesita tu respuesta"
+msgstr[1] "Soporte, %d tickets necesitan tu respuesta"
+
+#: src/Admin/SupportPage.php:139
+#: src/Admin/Views/SupportPageViews.php:46
+#: src/Admin/Views/SupportPageViews.php:81
+#: src/Admin/Views/SupportPageViews.php:96
+#: src/Admin/Views/SupportPageViews.php:113
+msgid "Support"
+msgstr "Soporte"
+
+#: src/Admin/Views/UnconnectedSupportViews.php:52
+msgid "How would you like to reach us?"
+msgstr "¿Cómo prefieres contactarnos?"
+
+#: src/Admin/Views/UnconnectedSupportViews.php:75
+msgid "Email us now"
+msgstr "Escríbenos ahora"
+
+#. translators: %s: the support email address.
+#: src/Admin/Views/UnconnectedSupportViews.php:79
+#, php-format
+msgid "Write to %s. A person replies, usually within a working day."
+msgstr "Escribe a %s. Te responde una persona, normalmente en un día laborable."
+
+#: src/Admin/Views/UnconnectedSupportViews.php:83
+msgid "Your store's address and its WordPress and WooCommerce versions are filled in for you."
+msgstr "La dirección de tu tienda y sus versiones de WordPress y WooCommerce se rellenan por ti."
+
+#. translators: %s: the support email address.
+#: src/Admin/Views/UnconnectedSupportViews.php:88
+#, php-format
+msgid "Email %s"
+msgstr "Escribir a %s"
+
+#: src/Admin/Views/UnconnectedSupportViews.php:108
+msgid "Connect, then open a ticket"
+msgstr "Conecta y abre un ticket"
+
+#: src/Admin/Views/UnconnectedSupportViews.php:111
+msgid "Open a ticket on this page, with screenshots or a screen recording."
+msgstr "Abre un ticket en esta página, con capturas o una grabación de pantalla."
+
+#: src/Admin/Views/UnconnectedSupportViews.php:112
+msgid "Our reply comes by email, and shows here in the same thread."
+msgstr "Nuestra respuesta llega por correo electrónico y aparece aquí, en el mismo hilo."
+
+#. translators: %s: a product's name, such as Data Feed.
+#: src/Admin/Views/UnconnectedSupportViews.php:120
+#, php-format
+msgid "Connect %s"
+msgstr "Conectar %s"
+
+#. translators: 1: a product's name, such as Data Feed. 2: another product's name, such as FFL Checkout.
+#: src/Admin/Views/UnconnectedSupportViews.php:142
+#, php-format
+msgid "Connect %1$s or %2$s: create an account or sign in."
+msgstr "Conecta %1$s o %2$s: crea una cuenta o inicia sesión."
+
+#. translators: %s: a product's name, such as Data Feed.
+#: src/Admin/Views/UnconnectedSupportViews.php:150
+#, php-format
+msgid "Connect %s: create an account or sign in."
+msgstr "Conecta %s: crea una cuenta o inicia sesión."
+
+#: src/Admin/Views/SupportAnswersViews.php:49
+#: src/Admin/Views/SupportAnswersViews.php:71
+msgid "Common questions"
+msgstr "Preguntas frecuentes"
+
+#: src/Admin/Views/SupportAnswersViews.php:50
+msgid "Connecting, disconnecting and your subscription, answered."
+msgstr "Respuestas sobre conectar, desconectar y tu suscripción."
+
+#: src/Admin/Views/SupportAnswersViews.php:52
+msgid "Read the answers"
+msgstr "Leer las respuestas"
+
+#: src/Admin/Views/SupportAnswersViews.php:83
+msgid "Back to top"
+msgstr "Volver arriba"
+
+#: src/Admin/Views/SupportAnswersViews.php:98
+msgid "Does disconnecting cancel my subscription?"
+msgstr "¿Desconectar cancela mi suscripción?"
+
+#: src/Admin/Views/SupportAnswersViews.php:99
+msgid "No. Billing is separate from the connection: you keep being charged until you cancel the plan in your FFL Monkey account."
+msgstr "No. La facturación es independiente de la conexión: se te sigue cobrando hasta que canceles el plan en tu cuenta de FFL Monkey."
+
+#: src/Admin/Views/SupportAnswersViews.php:102
+msgid "Where do I cancel my subscription?"
+msgstr "¿Dónde cancelo mi suscripción?"
+
+#. translators: %s: a link whose words are "your FFL Monkey account".
+#: src/Admin/Views/SupportAnswersViews.php:104
+#, php-format
+msgid "In %s: open Billing, then the ⋯ menu on the product's line, and choose Cancel plan (End free trial while a trial runs)."
+msgstr "En %s: abre Billing, luego el menú ⋯ de la línea del producto, y elige Cancel plan (End free trial mientras dure una prueba)."
+
+#: src/Admin/Views/SupportAnswersViews.php:105
+#: src/Admin/Views/SupportAnswersViews.php:184
+msgid "your FFL Monkey account"
+msgstr "tu cuenta de FFL Monkey"
+
+#: src/Admin/Views/SupportAnswersViews.php:118
+msgid "What does disconnecting Data Feed do?"
+msgstr "¿Qué hace desconectar Data Feed?"
+
+#: src/Admin/Views/SupportAnswersViews.php:119
+msgid "Data Feed forgets the licence, API token and webhook secret it connects with. Your products, categories and history stay exactly as they are; price and stock updates stop arriving until you connect again."
+msgstr "Data Feed olvida la licencia, el token de API y el secreto de webhook con los que se conecta. Tus productos, categorías e historial se quedan exactamente como están; las actualizaciones de precio y existencias dejan de llegar hasta que vuelvas a conectar."
+
+#: src/Admin/Views/SupportAnswersViews.php:122
+msgid "What happens to my products if I cancel Data Feed?"
+msgstr "¿Qué pasa con mis productos si cancelo Data Feed?"
+
+#: src/Admin/Views/SupportAnswersViews.php:123
+msgid "While Data Feed is connected, cancelling stops the catalog updates and sets the products Data Feed created to draft, with their images released; your own products are untouched, and subscribing again brings everything back. While it is not connected, cancelling changes nothing in your store: the products stay as they are, and their prices and stock are no longer updated."
+msgstr "Mientras Data Feed está conectado, cancelar detiene las actualizaciones del catálogo y pasa a borrador los productos que creó Data Feed, y se liberan sus imágenes; tus propios productos no se tocan, y al suscribirte de nuevo todo vuelve. Mientras no está conectado, cancelar no cambia nada en tu tienda: los productos se quedan como están, y sus precios y existencias ya no se actualizan."
+
+#: src/Admin/Views/SupportAnswersViews.php:135
+msgid "What does disconnecting FFL Checkout do?"
+msgstr "¿Qué hace desconectar FFL Checkout?"
+
+#: src/Admin/Views/SupportAnswersViews.php:136
+msgid "It clears the licence and API token from this store, signs you out of FFLMonkey.com and reopens setup. Orders already placed keep their dealer, the order screen keeps working, and nothing in your catalogue is touched."
+msgstr "Borra de esta tienda la licencia y el token de API, cierra tu sesión en FFLMonkey.com y vuelve a abrir la configuración. Los pedidos ya realizados conservan su comerciante con licencia FFL, la pantalla del pedido sigue funcionando y no se toca nada de tu catálogo."
+
+#: src/Admin/Views/SupportAnswersViews.php:139
+msgid "Can buyers order firearms while FFL Checkout isn't connected?"
+msgstr "¿Pueden los compradores pedir armas de fuego mientras FFL Checkout no está conectado?"
+
+#: src/Admin/Views/SupportAnswersViews.php:140
+msgid "No. Buyers can't choose a dealer, so an order with a firearm can't be placed: the checkout tells them the store cannot take those orders right now. Carts without a firearm check out as usual."
+msgstr "No. Los compradores no pueden elegir un comerciante con licencia FFL, así que no se puede hacer un pedido con un arma de fuego: la página de pago les dice que la tienda no puede aceptar esos pedidos ahora mismo. Los carritos sin armas de fuego se pagan como siempre."
+
+#: src/Admin/Views/SupportAnswersViews.php:155
+msgid "How do I connect?"
+msgstr "¿Cómo me conecto?"
+
+#. translators: %s: the menu rows to connect from, such as "Data Feed or Checkout", in bold.
+#: src/Admin/Views/SupportAnswersViews.php:157
+#, php-format
+msgid "Press Connect above, or open %s under FFLMonkey.com in this menu. Then choose Create an account, or I already have an account."
+msgstr "Pulsa Conectar arriba, o abre %s en FFLMonkey.com dentro de este menú. Después elige Crear una cuenta, o Ya tengo una cuenta."
+
+#: src/Admin/Views/SupportAnswersViews.php:166
+msgid "I use both plugins. Do I connect each one?"
+msgstr "Uso los dos plugins. ¿Tengo que conectar cada uno?"
+
+#: src/Admin/Views/SupportAnswersViews.php:167
+msgid "Yes, each plugin connects on its own. Once Data Feed is connected, FFL Checkout recognises the store and skips the sign-in."
+msgstr "Sí, cada plugin se conecta por su cuenta. Una vez conectado Data Feed, FFL Checkout reconoce la tienda y se salta el inicio de sesión."
+
+#: src/Admin/Views/SupportAnswersViews.php:181
+msgid "Can I open a ticket without connecting?"
+msgstr "¿Puedo abrir un ticket sin conectar?"
+
+#. translators: %s: a link whose words are "your FFL Monkey account".
+#: src/Admin/Views/SupportAnswersViews.php:183
+#, php-format
+msgid "Yes. Sign in to %s and open Support there, once your email address is confirmed. Or email us."
+msgstr "Sí. Inicia sesión en %s y abre Support allí, una vez confirmada tu dirección de correo electrónico. O escríbenos."
+
+#: src/Admin/Views/SupportAnswersViews.php:188
+msgid "What does the email tell you about my store?"
+msgstr "¿Qué información de mi tienda incluye el correo?"
+
+#: src/Admin/Views/SupportAnswersViews.php:189
+msgid "Its address and its WordPress and WooCommerce versions, filled in under your message. Nothing else is attached, and nothing is sent until you press Send."
+msgstr "Su dirección y sus versiones de WordPress y WooCommerce, rellenadas bajo tu mensaje. No se adjunta nada más, y no se envía nada hasta que pulses Enviar."
+
+#: src/Admin/Views/SupportAnswersViews.php:192
+msgid "How soon do you reply?"
+msgstr "¿Cuánto tarda la respuesta?"
+
+#: src/Admin/Views/SupportAnswersViews.php:193
+msgid "A person replies, usually within a working day."
+msgstr "Te responde una persona, normalmente en un día laborable."
+
+#. translators: 1: a menu row's name, such as Data Feed. 2: another row's name, such as Checkout.
+#: src/Admin/Support/UnconnectedSupport.php:131
+#, php-format
+msgid "%1$s or %2$s"
+msgstr "%1$s o %2$s"
+
+#: src/Admin/Setup/ConnectView.php:102
+#: src/Admin/Views/ConnectPageViews.php:84
+msgid "Data Feed"
+msgstr "Data Feed"
+
+#: src/Admin/Views/DashboardWidgetViews.php:85
+msgid "Syncing normally"
+msgstr "Sincronizando con normalidad"
+
+#. translators: %d: number of things that need the owner's attention.
+#: src/Admin/Views/DashboardWidgetViews.php:106
+#, php-format
+msgid "%d thing needs your attention"
+msgid_plural "%d things need your attention"
+msgstr[0] "%d cosa necesita tu atención"
+msgstr[1] "%d cosas necesitan tu atención"
+
+#. translators: %d: how many more items are listed in the plugin.
+#: src/Admin/Views/DashboardWidgetViews.php:118
+#, php-format
+msgid "%d more in FFLMonkey →"
+msgstr "%d más en FFLMonkey →"
+
+#: src/Admin/Views/DashboardWidgetViews.php:155
+msgid "Updates applied, last 14 days"
+msgstr "Actualizaciones aplicadas, últimos 14 días"
+
+#: src/Admin/Views/DashboardWidgetViews.php:171
+msgid "Sales of feed products, 7 days"
+msgstr "Ventas de productos del feed, 7 días"
+
+#. translators: %s: number of orders.
+#: src/Admin/Views/DashboardWidgetViews.php:174
+#, php-format
+msgid "in %s order"
+msgid_plural "in %s orders"
+msgstr[0] "en %s pedido"
+msgstr[1] "en %s pedidos"
+
+#: src/Admin/Views/DashboardWidgetViews.php:209
+msgid "Browse products"
+msgstr "Ver productos"
+
+#. translators: %s: number of updates being retried.
+#: src/Admin/Views/FallbackViews.php:99
+#, php-format
+msgid "%s received update(s) failed at least once and are being retried."
+msgstr "%s actualización(es) recibida(s) fallaron al menos una vez y se están reintentando."
+
+#: src/Admin/Views/FallbackViews.php:115
+msgid "This store"
+msgstr "Esta tienda"
+
+#: src/Admin/Views/FallbackViews.php:119
+#: src/Admin/Views/FallbackViews.php:127
+msgid "Store"
+msgstr "Tienda"
+
+#: src/Admin/Views/FallbackViews.php:119
+msgid "connected"
+msgstr "conectada"
+
+#: src/Admin/Views/FallbackViews.php:121
+msgid "Licence status"
+msgstr "Estado de la licencia"
+
+#: src/Admin/Views/FallbackViews.php:124
+msgid "Connected as"
+msgstr "Conectada como"
+
+#: src/Admin/Views/FallbackViews.php:127
+msgid "not connected"
+msgstr "sin conectar"
+
+#: src/Admin/Views/FallbackViews.php:129
+msgid "Backend"
+msgstr "Servidor"
+
+#: src/Admin/Views/FallbackViews.php:129
+#: src/Admin/Views/FallbackViews.php:130
+#: src/Admin/Views/FallbackViews.php:131
+msgid "not set"
+msgstr "sin definir"
+
+#: src/Admin/Views/FallbackViews.php:130
+msgid "Licence key"
+msgstr "Clave de licencia"
+
+#: src/Admin/Views/FallbackViews.php:130
+#: src/Admin/Views/FallbackViews.php:132
+msgid "set"
+msgstr "definida"
+
+#: src/Admin/Views/FallbackViews.php:130
+msgid "(pinned in wp-config.php)"
+msgstr "(fijada en wp-config.php)"
+
+#: src/Admin/Views/FallbackViews.php:131
+msgid "Licence"
+msgstr "Licencia"
+
+#: src/Admin/Views/FallbackViews.php:132
+msgid "Webhook secret"
+msgstr "Secreto del webhook"
+
+#: src/Admin/Views/FallbackViews.php:132
+msgid "not set, so deliveries will be refused"
+msgstr "sin definir, así que se rechazarán las entregas"
+
+#: src/Admin/Views/FallbackViews.php:133
+msgid "Inbox URL"
+msgstr "URL de entrada"
+
+#. translators: 1: the constant's name, 2: the file it is defined in.
+#: src/Admin/Views/FallbackViews.php:142
+#, php-format
+msgid "The licence key is pinned by %1$s in %2$s, so it takes precedence over anything set here, and disconnecting cannot clear it. Remove the constant to manage this store from the admin instead."
+msgstr "La clave de licencia está fijada con %1$s en %2$s, así que tiene prioridad sobre lo que se configure aquí y desconectar no puede borrarla. Elimina la constante para gestionar esta tienda desde la administración."
+
+#: src/Admin/Views/FallbackViews.php:159
+msgid "First import"
+msgstr "Primera importación"
+
+#: src/Admin/Views/FallbackViews.php:162
+msgid "Status"
+msgstr "Estado"
+
+#: src/Admin/Views/FallbackViews.php:163
+msgid "Imported"
+msgstr "Importados"
+
+#. translators: 1: products imported so far, 2: roughly how many there are.
+#: src/Admin/Views/FallbackViews.php:166
+#, php-format
+msgid "%1$s of ~%2$s"
+msgstr "%1$s de ~%2$s"
+
+#: src/Admin/Views/FallbackViews.php:172
+msgid "Last page"
+msgstr "Última página"
+
+#. translators: %s: the date and time, in UTC.
+#: src/Admin/Views/FallbackViews.php:174
+#, php-format
+msgid "%s UTC"
+msgstr "%s UTC"
+
+#: src/Admin/Views/FallbackViews.php:178
+msgid "Last error"
+msgstr "Último error"
+
+#: src/Admin/Views/FallbackViews.php:182
+msgid "This import looks stalled."
+msgstr "Esta importación parece detenida."
+
+#: src/Admin/Views/FallbackViews.php:182
+msgid "No page has completed in over 15 minutes, so Action Scheduler may not be running. Check WooCommerce &rarr; Status &rarr; Scheduled Actions, then press Resume."
+msgstr "Ninguna página se ha completado en más de 15 minutos, así que puede que Action Scheduler no se esté ejecutando. Revisa WooCommerce &rarr; Estado &rarr; Acciones programadas y luego pulsa Reanudar."
+
+#: src/Admin/Views/FallbackViews.php:198
+#: src/Admin/Views/FallbackViews.php:223
+msgid "Connection"
+msgstr "Conexión"
+
+#: src/Admin/Views/FallbackViews.php:201
+msgid "Clears this store's credentials and reopens setup, so you can connect it to a different licence or account. Your products stay exactly as they are."
+msgstr "Borra las credenciales de esta tienda y vuelve a abrir la configuración, para que puedas conectarla a otra licencia u otra cuenta. Tus productos se quedan exactamente como están."
+
+#: src/Admin/Fallback/Controls.php:113
+#: src/Admin/Views/FallbackViews.php:239
+msgid "Forgets the licence, API token and webhook secret. Your products, categories and history stay untouched: updates simply stop arriving."
+msgstr "Olvida la licencia, el token de la API y el secreto del webhook. Tus productos, categorías e historial siguen intactos; simplemente dejan de llegar actualizaciones."
+
+#: src/Admin/Fallback/Controls.php:114
+#: src/Admin/Views/FallbackViews.php:240
+msgid "This does not cancel your subscription."
+msgstr "Esto no cancela tu suscripción."
+
+#: src/Admin/Views/FallbackViews.php:240
+msgid "Billing is separate from this connection, so cancel it from your account first or you will keep being charged."
+msgstr "La facturación es independiente de esta conexión, así que cancélala antes desde tu cuenta o se te seguirá cobrando."
+
+#: src/Admin/Views/FallbackViews.php:206
+#: src/Admin/Views/FallbackViews.php:353
+#: src/Admin/Views/FallbackViews.php:370
+msgid "Remove synced products"
+msgstr "Retirar los productos sincronizados"
+
+#: src/Admin/Views/FallbackViews.php:207
+msgid "Sets every product this plugin imported to draft and releases the images it hosted for them. Products you created yourself are never touched. Nothing is permanently deleted, and reconnecting then re-syncing publishes them again. This runs in the background and does not cancel your subscription either."
+msgstr "Pasa a borrador todos los productos que importó este plugin y libera las imágenes que alojaba para ellos. Los productos que creaste tú nunca se tocan. No se elimina nada de forma permanente, y al volver a conectar y sincronizar se publican de nuevo. Se ejecuta en segundo plano y tampoco cancela tu suscripción."
+
+#: src/Admin/Views/FallbackViews.php:256
+msgid "running"
+msgstr "en curso"
+
+#: src/Admin/Views/FallbackViews.php:260
+msgid "paused"
+msgstr "en pausa"
+
+#: src/Admin/Views/FallbackViews.php:264
+msgid "complete"
+msgstr "completada"
+
+#: src/Admin/Views/FallbackViews.php:268
+msgid "not started"
+msgstr "sin empezar"
+
+#: src/Admin/Views/FallbackViews.php:349
+msgid "Type REMOVE to confirm:"
+msgstr "Escribe REMOVE para confirmar:"
+
+#: src/Admin/Views/FallbackViews.php:356
+msgid "Remove synced products…"
+msgstr "Retirar los productos sincronizados…"
+
+#: src/Admin/Views/FallbackViews.php:371
+msgid "Every product this plugin imported is set to draft and the images it hosted for them are released. Products you created yourself are never touched. Nothing is permanently deleted, and reconnecting then re-syncing publishes them again. This runs in the background, and it does not cancel your subscription."
+msgstr "Todos los productos que importó este plugin pasan a borrador y se liberan las imágenes que alojaba para ellos. Los productos que creaste tú nunca se tocan. No se elimina nada de forma permanente, y al volver a conectar y sincronizar se publican de nuevo. Se ejecuta en segundo plano y no cancela tu suscripción."
+
+#: src/Admin/Views/ProductBoxViews.php:118
+msgid "These fields are maintained by catalog sync. Editing them by hand will be overwritten the next time this product syncs."
+msgstr "La sincronización del catálogo mantiene estos campos. Lo que cambies a mano se sobrescribirá la próxima vez que este producto se sincronice."
+
+#. translators: 1: number of lines shown, 2: log source name
+#: src/Admin/Views/ProductBoxViews.php:142
+#, php-format
+msgid "The last %1$d matching entries from the newest \"%2$s\" log files. Older history: WooCommerce → Status → Logs."
+msgstr "Las últimas %1$d entradas coincidentes de los archivos de registro \"%2$s\" más recientes. Historial anterior: WooCommerce → Estado → Registros."
+
+#: src/Admin/Views/ProductBoxViews.php:158
+msgid "No recent log entries mention this product."
+msgstr "Ninguna entrada reciente del registro menciona este producto."
+
+#. translators: %s: log source name
+#: src/Admin/Views/ProductBoxViews.php:162
+#, php-format
+msgid "Full history: WooCommerce → Status → Logs, source \"%s\". If logging is routed to the database, entries appear there rather than here."
+msgstr "Historial completo: WooCommerce → Estado → Registros, origen \"%s\". Si los registros se guardan en la base de datos, las entradas aparecen allí y no aquí."
+
+#: src/Admin/Views/ProductBoxViews.php:210
+msgid "yes"
+msgstr "sí"
+
+#: src/Admin/Views/ProductBoxViews.php:216
+msgid "no"
+msgstr "no"
+
+#: src/Boot/WooCommerceMissingNotice.php:71
+msgid "WooCommerce is not active. Catalog sync is paused."
+msgstr "WooCommerce no está activo. La sincronización del catálogo está en pausa."
+
+#. translators: 1: the server's host name, 2: why the request failed.
+#: src/Connect/BackendPost.php:141
+#, php-format
+msgid "Could not reach %1$s: %2$s"
+msgstr "No se pudo conectar con %1$s: %2$s"
+
+#: src/Connect/BackendPost.php:165
+msgid "The server asked us to slow down. Wait a minute and reload."
+msgstr "El servidor nos pidió ir más despacio. Espera un minuto y vuelve a cargar."
+
+#. translators: %d: the HTTP status code.
+#: src/Connect/BackendPost.php:170
+#, php-format
+msgid "The server returned an error (HTTP %d). This is usually temporary."
+msgstr "El servidor devolvió un error (HTTP %d). Suele ser temporal."
+
+#. translators: %s: the server's host name.
+#: src/Connect/BackendPost.php:176
+#, php-format
+msgid "The server answered with a redirect instead of JSON, which usually means %s is not the backend URL."
+msgstr "El servidor respondió con una redirección en lugar de JSON, lo que suele significar que %s no es la URL del servidor."
+
+#. translators: 1: the HTTP status code, 2: the address that was called, 3: the start of the answer.
+#: src/Connect/BackendPost.php:182
+#, php-format
+msgid "HTTP %1$d from %2$s: %3$s"
+msgstr "HTTP %1$d de %2$s: %3$s"
+
+#. translators: 1: the domain the licence is connected to, 2: this store's domain.
+#: src/Connect/BlockMessage.php:149
+#, php-format
+msgid "This licence is connected to %1$s, and this store is %2$s. A licence belongs to one store."
+msgstr "Esta licencia está conectada a %1$s, y esta tienda es %2$s. Una licencia pertenece a una sola tienda."
+
+#. translators: %s: the licence's status, such as "suspended".
+#: src/Connect/BlockMessage.php:51
+#, php-format
+msgid "This licence is %s. Your catalogue is untouched; sync is paused."
+msgstr "Esta licencia está %s. Tu catálogo sigue intacto; la sincronización está en pausa."
+
+#: src/Connect/BlockMessage.php:55
+msgid "This licence key is for FFL Checkout, not the Data Feed. Your catalogue is untouched; connect this store with its Data Feed licence."
+msgstr "Esta clave de licencia es de FFL Checkout, no de Data Feed. Tu catálogo sigue intacto; conecta esta tienda con su licencia de Data Feed."
+
+#: src/Connect/BlockMessage.php:57
+msgid "The licence key this store was using is no longer recognised. It has been cleared."
+msgstr "Ya no se reconoce la clave de licencia que usaba esta tienda. Se ha borrado."
+
+#: src/Connect/BlockMessage.php:165
+msgid "not active"
+msgstr "inactiva"
+
+#: src/Connect/Connection.php:124
+msgid "The server did not return a setup session."
+msgstr "El servidor no devolvió una sesión de configuración."
+
+#: src/Connect/Connection.php:146
+msgid "No activation code was provided."
+msgstr "No se proporcionó ningún código de activación."
+
+#: src/Connect/Connection.php:162
+msgid "The server response was incomplete. Nothing was saved."
+msgstr "La respuesta del servidor estaba incompleta. No se guardó nada."
+
+#: src/Connect/TokenExchange.php:143
+msgid "The server did not return a sign-in token for the screens."
+msgstr "El servidor no devolvió un token de inicio de sesión para las pantallas."
+
+#: src/Reports/ProductLookup.php:65
+msgid "Uncategorized"
+msgstr "Sin categoría"
+
+#: src/Admin/Setup/HeardFromAnswers.php:64
+#: src/Reports/SalesTally.php:277
+msgid "Other"
+msgstr "Otros"
+
+#. translators: %s: the reference the store's log knows this error by, such as WP-7K3QX9PM.
+#: src/Admin/ConnectSetup.php:171
+#: src/Support/ErrorReference.php:161
+#, php-format
+msgid "Reference: %s"
+msgstr "Referencia: %s"
+
+#: src/Admin/ConnectSetup.php:152
+msgid "The first name field is required."
+msgstr "El campo nombre es obligatorio."
+
+#: src/Admin/ConnectSetup.php:153
+msgid "The first name field must not be greater than 120 characters."
+msgstr "El campo nombre no debe tener más de 120 caracteres."
+
+#: src/Admin/ConnectSetup.php:154
+msgid "The last name field is required."
+msgstr "El campo apellido es obligatorio."
+
+#: src/Admin/ConnectSetup.php:155
+msgid "The last name field must not be greater than 120 characters."
+msgstr "El campo apellido no debe tener más de 120 caracteres."
+
+#: src/Admin/ConnectSetup.php:156
+msgid "The business name field is required."
+msgstr "El campo nombre de la empresa es obligatorio."
+
+#: src/Admin/ConnectSetup.php:157
+msgid "The business name field must not be greater than 255 characters."
+msgstr "El campo nombre de la empresa no debe tener más de 255 caracteres."
+
+#: src/Admin/ConnectSetup.php:158
+#: src/Admin/Setup/SignIn.php:71
+msgid "Tick the box to agree to the Terms of Sale and Services and the Privacy Policy."
+msgstr "Marca la casilla para aceptar los Términos de Venta y Servicios y la Política de Privacidad."
+
+#: src/Admin/OrderFulfillmentBox.php:104
+#: src/Admin/Views/SourcingPlanViews.php:48
+msgid "Asking FFL Monkey which distributors carry these items…"
+msgstr "Preguntando a FFL Monkey qué distribuidores tienen estos artículos…"
+
+#: src/Admin/OrderFulfillmentBox.php:105
+#: src/Admin/Views/SourcingPlanViews.php:88
+msgid "The distributors could not be loaded. FFL Monkey did not answer."
+msgstr "No se pudieron cargar los distribuidores. FFL Monkey no respondió."
+
+#: src/Admin/Orders/Sourcing/PlanAjax.php:82
+msgid "You are not allowed to see what this order costs."
+msgstr "No tienes permiso para ver lo que cuesta este pedido."
+
+#: src/Admin/Orders/Sourcing/PlanAjax.php:91
+msgid "This order could not be found."
+msgstr "No se encontró este pedido."
+
+#. translators: %s: a two-letter US state.
+#: src/Admin/Orders/Sourcing/PlanWords.php:182
+#, php-format
+msgid "the dealer in %s"
+msgstr "el comerciante en %s"
+
+#: src/Admin/Orders/Sourcing/PlanWords.php:47
+msgid "your store, where the buyer collects"
+msgstr "tu tienda, donde lo recoge el comprador"
+
+#: src/Admin/Orders/Sourcing/PlanWords.php:51
+msgid "a dealer the buyer has not chosen yet"
+msgstr "un comerciante que el comprador aún no eligió"
+
+#. translators: %d: units in stock.
+#: src/Admin/Orders/Sourcing/OptionWords.php:137
+msgid "Out of stock"
+msgstr "Sin existencias"
+
+#: src/Admin/Orders/Sourcing/OptionWords.php:139
+msgid "No cost in the feed"
+msgstr "Sin costo informado en el feed"
+
+#: src/Admin/Orders/Sourcing/OptionWords.php:141
+msgid "Will not ship to this state"
+msgstr "No envía a este estado"
+
+#. translators: %s: the fields FFL Monkey changed, such as "title, description, and MPN".
+#: src/Admin/ProductBoxes/History/CatalogWords.php:46
+#, php-format
+msgid "FFL Monkey changed its %s."
+msgstr "FFL Monkey cambió su %s."
+
+#. translators: %s: the fields FFL Monkey rewrote, such as "title and description".
+#: src/Admin/ProductBoxes/History/CatalogWords.php:53
+#, php-format
+msgid "rewrote its %s"
+msgstr "reescribió su %s"
+
+#. translators: %s: what FFL Monkey did, such as "rewrote its title and set the MPN to 47253".
+#: src/Admin/ProductBoxes/History/CatalogWords.php:61
+#, php-format
+msgid "FFL Monkey %s."
+msgstr "FFL Monkey %s."
+
+#. translators: %s: a category's name.
+#: src/Admin/ProductBoxes/History/CatalogWords.php:77
+#, php-format
+msgid "moved it to %s"
+msgstr "lo movió a %s"
+
+#. translators: %s: a manufacturer's name.
+#: src/Admin/ProductBoxes/History/CatalogWords.php:80
+#, php-format
+msgid "set its manufacturer to %s"
+msgstr "cambió su fabricante a %s"
+
+#. translators: %s: a product class's name.
+#: src/Admin/ProductBoxes/History/CatalogWords.php:83
+#, php-format
+msgid "set its product class to %s"
+msgstr "cambió su clase de producto a %s"
+
+#. translators: %s: the manufacturer's part number.
+#: src/Admin/ProductBoxes/History/CatalogWords.php:86
+#, php-format
+msgid "set the MPN to %s"
+msgstr "cambió el MPN a %s"
+
+#. translators: %s: the product's condition, such as "new".
+#: src/Admin/ProductBoxes/History/CatalogWords.php:89
+#, php-format
+msgid "set its condition to %s"
+msgstr "cambió su estado a %s"
+
+#: src/Admin/ProductBoxes/History/CatalogWords.php:121
+msgid "title"
+msgstr "título"
+
+#: src/Admin/ProductBoxes/History/CatalogWords.php:122
+msgid "description"
+msgstr "descripción"
+
+#: src/Admin/ProductBoxes/History/CatalogWords.php:123
+msgid "category"
+msgstr "categoría"
+
+#: src/Admin/ProductBoxes/History/CatalogWords.php:124
+msgid "manufacturer"
+msgstr "fabricante"
+
+#: src/Admin/ProductBoxes/History/CatalogWords.php:125
+msgid "product class"
+msgstr "clase de producto"
+
+#: src/Admin/ProductBoxes/History/CatalogWords.php:126
+msgid "MPN"
+msgstr "MPN"
+
+#: src/Admin/ProductBoxes/History/CatalogWords.php:127
+msgid "condition"
+msgstr "estado"
+
+#. translators: %s: a distributor's name.
+#: src/Admin/ProductBoxes/History/DistributorWords.php:48
+#, php-format
+msgid "%s sent its offer again."
+msgstr "%s volvió a enviar su oferta."
+
+#. translators: 1: a distributor's name, 2: what it offered, such as "cost $552.65, MSRP $759.00, no stock".
+#: src/Admin/ProductBoxes/History/DistributorWords.php:53
+#, php-format
+msgid "%1$s started carrying it: %2$s."
+msgstr "%1$s empezó a venderlo: %2$s."
+
+#. translators: 1: a figure, such as "cost" or "stock", 2: its value before, 3: its value now.
+#: src/Admin/ProductBoxes/History/DistributorWords.php:59
+#, php-format
+msgid "%1$s went from %2$s to %3$s"
+msgstr "%1$s pasó de %2$s a %3$s"
+
+#. translators: 1: a distributor's name, 2: what changed, such as "stock went from 0 to 1".
+#: src/Admin/ProductBoxes/History/DistributorWords.php:63
+#, php-format
+msgid "%1$s %2$s."
+msgstr "%1$s: %2$s."
+
+#. translators: %s: an amount in dollars.
+#: src/Admin/ProductBoxes/History/DistributorWords.php:79
+#, php-format
+msgid "cost %s"
+msgstr "costo %s"
+
+#. translators: %s: an amount in dollars.
+#: src/Admin/ProductBoxes/History/DistributorWords.php:84
+#, php-format
+msgid "MAP %s"
+msgstr "MAP %s"
+
+#. translators: %s: an amount in dollars.
+#: src/Admin/ProductBoxes/History/DistributorWords.php:89
+#, php-format
+msgid "MSRP %s"
+msgstr "MSRP %s"
+
+#. translators: %s: how many the distributor holds.
+#: src/Admin/ProductBoxes/History/DistributorWords.php:93
+#, php-format
+msgid "%s in stock"
+msgstr "%s en existencia"
+
+#. translators: %s: how many the distributor holds.
+#: src/Admin/ProductBoxes/History/DistributorWords.php:93
+msgid "no stock"
+msgstr "sin existencias"
+
+#: src/Admin/ProductBoxes/History/DistributorWords.php:108
+msgid "cost"
+msgstr "costo"
+
+#: src/Admin/ProductBoxes/History/DistributorWords.php:111
+msgid "stock"
+msgstr "existencias"
+
+#: src/Admin/ProductBoxes/History/DistributorWords.php:128
+#: src/Admin/ProductBoxes/History/LogFormat.php:44
+msgid "none"
+msgstr "ninguno"
+
+#: src/Admin/ProductBoxes/History/HistoryAjax.php:80
+msgid "You are not allowed to see this product's log."
+msgstr "No tienes permiso para ver el historial de este producto."
+
+#: src/Admin/ProductBoxes/History/HistoryAjax.php:88
+#: src/Admin/ProductBoxes/SourcesAjax.php:87
+msgid "This product is not from FFL Monkey."
+msgstr "Este producto no es de FFL Monkey."
+
+#: src/Admin/ProductBoxes/History/HistoryWords.php:58
+msgid "Added to the FFL Monkey catalog."
+msgstr "Se añadió al catálogo de FFL Monkey."
+
+#: src/Admin/ProductBoxes/History/SettingWords.php:47
+msgid "You chose to keep products nobody has in stock."
+msgstr "Elegiste mantener los productos que nadie tiene en existencia."
+
+#: src/Admin/ProductBoxes/History/SettingWords.php:47
+msgid "You chose to take products nobody has in stock out of your store."
+msgstr "Elegiste retirar de tu tienda los productos que nadie tiene en existencia."
+
+#: src/Admin/ProductBoxes/History/SettingWords.php:49
+msgid "You turned your MAP floor off."
+msgstr "Desactivaste tu piso de MAP."
+
+#: src/Admin/ProductBoxes/History/SettingWords.php:49
+msgid "You turned your MAP floor on."
+msgstr "Activaste tu piso de MAP."
+
+#. translators: %s: a percentage, without the % sign.
+#: src/Admin/ProductBoxes/History/SettingWords.php:52
+#, php-format
+msgid "You changed your default margin to %s%%."
+msgstr "Cambiaste tu margen predeterminado a %s%%."
+
+#. translators: %s: a percentage, without the % sign.
+#: src/Admin/ProductBoxes/History/SettingWords.php:52
+msgid "You removed your default margin."
+msgstr "Quitaste tu margen predeterminado."
+
+#. translators: %s: the rounding, such as "prices end in .99".
+#: src/Admin/ProductBoxes/History/SettingWords.php:55
+#, php-format
+msgid "You changed your price rounding: %s."
+msgstr "Cambiaste tu redondeo de precios: %s."
+
+#: src/Admin/ProductBoxes/History/SettingWords.php:71
+msgid "You changed your default margin."
+msgstr "Cambiaste tu margen predeterminado."
+
+#: src/Admin/ProductBoxes/History/SettingWords.php:72
+msgid "You changed your price rounding."
+msgstr "Cambiaste tu redondeo de precios."
+
+#: src/Admin/ProductBoxes/History/SettingWords.php:73
+msgid "You changed your MAP floor setting."
+msgstr "Cambiaste tu ajuste del piso de MAP."
+
+#: src/Admin/ProductBoxes/History/SettingWords.php:74
+msgid "You changed whether products nobody has in stock stay in your store."
+msgstr "Cambiaste si los productos que nadie tiene en existencia se quedan en tu tienda."
+
+#: src/Admin/ProductBoxes/History/SettingWords.php:75
+msgid "You changed your settings."
+msgstr "Cambiaste tus ajustes."
+
+#: src/Admin/ProductBoxes/History/SettingWords.php:76
+msgid "You changed your pricing rules."
+msgstr "Cambiaste tus reglas de precios."
+
+#: src/Admin/ProductBoxes/History/SettingWords.php:77
+msgid "You changed your exclusions."
+msgstr "Cambiaste tus exclusiones."
+
+#: src/Admin/ProductBoxes/History/SettingWords.php:78
+msgid "You changed your distributors."
+msgstr "Cambiaste tus distribuidores."
+
+#: src/Admin/ProductBoxes/History/SettingWords.php:79
+msgid "Your licence was activated."
+msgstr "Se activó tu licencia."
+
+#: src/Admin/ProductBoxes/History/SettingWords.php:80
+msgid "Your in-house inventory changed."
+msgstr "Cambió tu inventario propio."
+
+#: src/Admin/ProductBoxes/History/SettingWords.php:81
+msgid "A distributor's cost or stock changed."
+msgstr "Cambió el costo o las existencias de un distribuidor."
+
+#: src/Admin/ProductBoxes/History/SettingWords.php:82
+msgid "A distributor started carrying it."
+msgstr "Un distribuidor empezó a venderlo."
+
+#: src/Admin/ProductBoxes/History/SettingWords.php:83
+msgid "A distributor stopped carrying it."
+msgstr "Un distribuidor dejó de venderlo."
+
+#: src/Admin/ProductBoxes/History/SettingWords.php:84
+msgid "Your updates were resumed."
+msgstr "Se reanudaron tus actualizaciones."
+
+#. translators: %s: two digits of cents, such as "99".
+#: src/Admin/ProductBoxes/History/SettingWords.php:102
+#, php-format
+msgid "prices end in .%s"
+msgstr "los precios terminan en .%s"
+
+#: src/Admin/ProductBoxes/History/SettingWords.php:104
+msgid "rounded to the dollar"
+msgstr "redondeado al dólar"
+
+#. translators: %s: an amount in dollars, such as "$5".
+#: src/Admin/ProductBoxes/History/SettingWords.php:107
+#, php-format
+msgid "rounded to the nearest %s"
+msgstr "redondeado al múltiplo de %s más cercano"
+
+#: src/Admin/ProductBoxes/History/SettingWords.php:109
+msgid "no rounding"
+msgstr "sin redondeo"
+
+#. translators: 1: the store's price before, 2: its price now.
+#: src/Admin/ProductBoxes/History/StoreWords.php:51
+#, php-format
+msgid "Your price went from %1$s to %2$s."
+msgstr "Tu precio pasó de %1$s a %2$s."
+
+#. translators: 1: a distributor's name, or "your own stock", 2: the store's price.
+#: src/Admin/ProductBoxes/History/StoreWords.php:54
+#, php-format
+msgid "Now from %1$s, at %2$s."
+msgstr "Ahora de %1$s, a %2$s."
+
+#. translators: 1: the stock before, 2: the stock now.
+#: src/Admin/ProductBoxes/History/StoreWords.php:57
+#, php-format
+msgid "Stock in your store went from %1$s to %2$s."
+msgstr "Las existencias en tu tienda pasaron de %1$s a %2$s."
+
+#. translators: %s: the store's price.
+#: src/Admin/ProductBoxes/History/StoreWords.php:60
+#, php-format
+msgid "Your price was worked out again: %s."
+msgstr "Tu precio se volvió a calcular: %s."
+
+#: src/Admin/ProductBoxes/History/StoreWords.php:90
+msgid "Taken out of your store."
+msgstr "Se retiró de tu tienda."
+
+#: src/Admin/ProductBoxes/History/StoreWords.php:90
+msgid "Not in your store."
+msgstr "No está en tu tienda."
+
+#. translators: %s: why the product is not in the store, such as "none of your distributors had it in stock".
+#: src/Admin/ProductBoxes/History/StoreWords.php:94
+#, php-format
+msgid "Taken out of your store: %s."
+msgstr "Se retiró de tu tienda: %s."
+
+#. translators: %s: why the product is not in the store, such as "none of your distributors had it in stock".
+#: src/Admin/ProductBoxes/History/StoreWords.php:94
+#, php-format
+msgid "Not in your store: %s."
+msgstr "No está en tu tienda: %s."
+
+#. translators: %s: the store's price.
+#: src/Admin/ProductBoxes/History/StoreWords.php:110
+#, php-format
+msgid "Back in your store at %s."
+msgstr "De vuelta en tu tienda a %s."
+
+#. translators: %s: the store's price.
+#: src/Admin/ProductBoxes/History/StoreWords.php:110
+#, php-format
+msgid "In your store at %s."
+msgstr "En tu tienda a %s."
+
+#. translators: 1: the store's price, 2: a distributor's name, or "your own stock".
+#: src/Admin/ProductBoxes/History/StoreWords.php:116
+#, php-format
+msgid "Back in your store at %1$s, from %2$s."
+msgstr "De vuelta en tu tienda a %1$s, de %2$s."
+
+#. translators: 1: the store's price, 2: a distributor's name, or "your own stock".
+#: src/Admin/ProductBoxes/History/StoreWords.php:118
+#, php-format
+msgid "In your store at %1$s, from %2$s."
+msgstr "En tu tienda a %1$s, de %2$s."
+
+#: src/Admin/ProductBoxes/History/StoreWords.php:134
+msgid "none of your distributors had it in stock"
+msgstr "ninguno de tus distribuidores lo tenía en existencia"
+
+#: src/Admin/ProductBoxes/History/StoreWords.php:135
+msgid "your exclusions held it back"
+msgstr "tus exclusiones lo retuvieron"
+
+#: src/Admin/ProductBoxes/History/StoreWords.php:136
+msgid "a distributor sent it with no price"
+msgstr "un distribuidor lo envió sin precio"
+
+#: src/Admin/ProductBoxes/History/StoreWords.php:137
+msgid "it was retired from the catalog"
+msgstr "se retiró del catálogo"
+
+#: src/Admin/ProductBoxes/History/StoreWords.php:152
+msgid "your own stock"
+msgstr "tus propias existencias"
+
+#. translators: 1: a distributor's name, 2: the name of the merchant's pricing rule.
+#: src/Admin/ProductBoxes/PriceSentence.php:49
+#, php-format
+msgid "from %1$s, through your pricing rule \"%2$s\"."
+msgstr "de %1$s, con tu regla de precios «%2$s»."
+
+#. translators: 1: a distributor's name, 2: a percentage, without the % sign.
+#: src/Admin/ProductBoxes/PriceSentence.php:52
+#, php-format
+msgid "%1$s's cost plus your default margin of %2$s%%."
+msgstr "el costo de %1$s más tu margen predeterminado del %2$s%%."
+
+#. translators: %s: a distributor's name.
+#: src/Admin/ProductBoxes/PriceSentence.php:55
+#, php-format
+msgid "%s's cost, with no margin."
+msgstr "el costo de %s, sin margen."
+
+#: src/Admin/ProductBoxes/PriceSentence.php:57
+msgid "the price you entered for your own stock."
+msgstr "el precio que introdujiste para tus propias existencias."
+
+#: src/Admin/ProductBoxes/PriceSentence.php:73
+msgid "FFL Monkey has not priced this product for your store yet."
+msgstr "FFL Monkey aún no le ha puesto precio a este producto para tu tienda."
+
+#: src/Admin/ProductBoxes/PriceSentence.php:78
+msgid "Not in your store: one of your restrictions blocks every source."
+msgstr "No está en tu tienda: una de tus restricciones bloquea todos los orígenes."
+
+#: src/Admin/ProductBoxes/PriceSentence.php:80
+msgid "Not in your store: a distributor holding stock sent no wholesale price."
+msgstr "No está en tu tienda: un distribuidor con existencias no envió precio mayorista."
+
+#: src/Admin/ProductBoxes/PriceSentence.php:82
+msgid "Not in your store: FFL Monkey retired it from the catalog."
+msgstr "No está en tu tienda: FFL Monkey lo retiró del catálogo."
+
+#: src/Admin/ProductBoxes/PriceSentence.php:84
+msgid "Not in your store: none of your distributors has it in stock."
+msgstr "No está en tu tienda: ninguno de tus distribuidores lo tiene en existencia."
+
+#: src/Admin/ProductBoxes/SourcesAjax.php:79
+msgid "You are not allowed to see what this product costs."
+msgstr "No tienes permiso para ver lo que cuesta este producto."
+
+#: src/Admin/ProductMetaBoxes.php:149
+#: src/Admin/Views/ProductSourcesViews.php:239
+msgid "FFL Monkey did not answer, so this is what the store saved."
+msgstr "FFL Monkey no respondió, así que esto es lo que guardó la tienda."
+
+#: src/Admin/ProductMetaBoxes.php:154
+#: src/Admin/Views/ProductHistoryViews.php:119
+msgid "Could not load the log. FFL Monkey did not answer."
+msgstr "No se pudo cargar el historial. FFL Monkey no respondió."
+
+#: src/Admin/ProductMetaBoxes.php:155
+msgid "Loading…"
+msgstr "Cargando…"
+
+#: src/Admin/Setup/AccountCardViews.php:71
+msgid "or"
+msgstr "o"
+
+#. translators: %s: a sign-in provider, such as Google.
+#: src/Admin/Setup/AccountCardViews.php:77
+#, php-format
+msgid "Continue with %s"
+msgstr "Continuar con %s"
+
+#: src/Admin/Setup/AccountCardViews.php:81
+msgid "Finish signing in in the window that just opened. This page carries on by itself once you have."
+msgstr "Termina de iniciar sesión en la ventana que se acaba de abrir. Esta página continúa sola cuando lo hagas."
+
+#: src/Admin/Setup/AccountViews.php:49
+msgid "New to FFL Monkey?"
+msgstr "¿Eres nuevo en FFL Monkey?"
+
+#: src/Admin/Setup/AccountViews.php:52
+msgid "Email and password"
+msgstr "Correo electrónico y contraseña"
+
+#: src/Admin/Setup/AccountViews.php:53
+msgid "The address you signed up with."
+msgstr "La dirección con la que te registraste."
+
+#: src/Admin/Setup/AccountViews.php:69
+msgid "Forgot password?"
+msgstr "¿Olvidaste tu contraseña?"
+
+#: src/Admin/Setup/AccountViews.php:78
+msgid "If you signed up with one of them."
+msgstr "Si te registraste con uno de ellos."
+
+#: src/Admin/Setup/AccountViews.php:81
+msgid "Trouble signing in?"
+msgstr "¿Problemas para iniciar sesión?"
+
+#: src/Admin/Setup/HeardFromAnswers.php:56
+msgid "Google search"
+msgstr "Búsqueda en Google"
+
+#: src/Admin/Setup/HeardFromAnswers.php:57
+msgid "WordPress plugin directory"
+msgstr "Directorio de plugins de WordPress"
+
+#: src/Admin/Setup/HeardFromAnswers.php:58
+msgid "Facebook"
+msgstr "Facebook"
+
+#: src/Admin/Setup/HeardFromAnswers.php:59
+msgid "Instagram"
+msgstr "Instagram"
+
+#: src/Admin/Setup/HeardFromAnswers.php:60
+msgid "YouTube"
+msgstr "YouTube"
+
+#: src/Admin/Setup/HeardFromAnswers.php:61
+msgid "Another shop or a friend"
+msgstr "Otra tienda o un amigo"
+
+#: src/Admin/Setup/HeardFromAnswers.php:62
+msgid "A distributor"
+msgstr "Un distribuidor"
+
+#: src/Admin/Setup/HeardFromAnswers.php:63
+msgid "An AI assistant, like ChatGPT"
+msgstr "Un asistente de IA, como ChatGPT"
+
+#. translators: The door's headline, before the part in the accent colour.
+#: src/Admin/Setup/LandingView.php:59
+msgid "Live distributor inventory"
+msgstr "Inventario de distribuidores en vivo"
+
+#. translators: The door's headline, the part in the accent colour.
+#: src/Admin/Setup/LandingView.php:63
+msgid "for your store"
+msgstr "para tu tienda"
+
+#: src/Admin/Setup/LandingView.php:66
+msgid "Connect your distributor accounts. Data Feed imports their products at your prices and keeps price and stock current."
+msgstr "Conecta tus cuentas de distribuidor. Data Feed importa sus productos a tus precios y mantiene al día el precio y las existencias."
+
+#: src/Admin/Setup/LandingView.php:106
+msgid "Imports from"
+msgstr "Importa de"
+
+#: src/Admin/Setup/LandingView.php:113
+msgid "Questions?"
+msgstr "¿Preguntas?"
+
+#: src/Admin/Setup/LandingView.php:140
+msgid "Cancel any time"
+msgstr "Cancela cuando quieras"
+
+#: src/Admin/Setup/PlanChoiceView.php:110
+msgid "Choose your plan"
+msgstr "Elige tu plan"
+
+#: src/Admin/Setup/PlanChoiceView.php:110
+msgid "Your plan"
+msgstr "Tu plan"
+
+#: src/Admin/Setup/PlanGuaranteeView.php:58
+msgctxt "under the number on the guarantee seal"
+msgid "DAYS"
+msgstr "DÍAS"
+
+#: src/Admin/Setup/PlanGuaranteeView.php:82
+msgid "On the yearly plan, after the trial."
+msgstr "En el plan anual, después de la prueba."
+
+#: src/Admin/Setup/PlanGuaranteeView.php:82
+msgid "On the yearly plan."
+msgstr "En el plan anual."
+
+#: src/Admin/Setup/PlanGuaranteeView.php:85
+msgid "On the monthly plan, after the trial."
+msgstr "En el plan mensual, después de la prueba."
+
+#: src/Admin/Setup/PlanGuaranteeView.php:85
+msgid "On the monthly plan."
+msgstr "En el plan mensual."
+
+#: src/Admin/Setup/PlanProductView.php:51
+msgid "You're getting"
+msgstr "Lo que obtienes"
+
+#: src/Admin/Setup/PlanProductView.php:53
+msgid "Keep your distributor catalog, inventory and pricing synchronised automatically."
+msgstr "Mantén sincronizados automáticamente el catálogo, el inventario y los precios de tus distribuidores."
+
+#: src/Admin/Setup/PlanProductView.php:90
+msgid "And more"
+msgstr "Y más"
+
+#: src/Admin/Setup/PlanSummaryView.php:50
+msgid "Order summary"
+msgstr "Resumen del pedido"
+
+#: src/Admin/Setup/PlanSummaryView.php:104
+msgid "Due today"
+msgstr "A pagar hoy"
+
+#: src/Admin/Setup/PlanSummaryView.php:106
+msgid "No charge today"
+msgstr "Sin cargo hoy"
+
+#: src/Admin/Setup/PlanSummaryView.php:125
+msgid "Stripe handles payment in a new tab; we never see your card."
+msgstr "Stripe gestiona el pago en una pestaña nueva; nunca vemos tu tarjeta."
+
+#: src/Admin/Setup/PlanSummaryView.php:130
+msgid "Stripe takes your card now and charges nothing today."
+msgstr "Stripe registra tu tarjeta ahora y no cobra nada hoy."
+
+#: src/Admin/Setup/PlanSummaryView.php:131
+msgid "You won't be charged today."
+msgstr "Hoy no se te cobrará nada."
+
+#: src/Admin/Setup/PlanSummaryView.php:134
+msgid "Cancel before the trial ends and you pay nothing."
+msgstr "Cancela antes de que termine la prueba y no pagas nada."
+
+#. translators: %s: the date the trial ends.
+#: src/Admin/Setup/PlanSummaryView.php:138
+#, php-format
+msgid "Cancel before %s and you pay nothing."
+msgstr "Cancela antes del %s y no pagas nada."
+
+#: src/Admin/Setup/CheckoutTabViews.php:50
+#: src/Admin/Setup/PlanViews.php:48
+#: src/Admin/Subscribe/SubscribeViews.php:57
+#: src/Admin/Subscribe/SubscribeViews.php:99
+msgid "Secure checkout by Stripe"
+msgstr "Pago seguro con Stripe"
+
+#: src/Admin/Setup/PlanViews.php:106
+msgid "No plan is on sale right now. Contact support and we will sort it out."
+msgstr "Ahora mismo no hay ningún plan a la venta. Contacta con soporte y lo resolveremos."
+
+#: src/Admin/Setup/PlanWording.php:46
+msgid "Every supported distributor you connect"
+msgstr "Todos los distribuidores compatibles que conectes"
+
+#: src/Admin/Setup/PlanWording.php:47
+msgid "Automatically import products, prices and stock."
+msgstr "Importa automáticamente productos, precios y existencias."
+
+#: src/Admin/Setup/PlanWording.php:51
+msgid "Your store always up to date, no manual work."
+msgstr "Tu tienda siempre al día, sin trabajo manual."
+
+#: src/Admin/Setup/PlanWording.php:54
+msgid "Your own pricing rules and restrictions"
+msgstr "Tus propias reglas de precios y restricciones"
+
+#: src/Admin/Setup/PlanWording.php:55
+msgid "Set margins and MAP rules, hide what you don't sell."
+msgstr "Fija márgenes y reglas de MAP, oculta lo que no vendes."
+
+#: src/Admin/Setup/PlanWording.php:59
+msgid "No limits as your business grows."
+msgstr "Sin límites a medida que crece tu negocio."
+
+#. translators: %s: the product's name, such as Data Feed.
+#: src/Admin/Setup/PlanWording.php:74
+#, php-format
+msgid "FFL Monkey %s"
+msgstr "FFL Monkey %s"
+
+#: src/Admin/Setup/PlanWording.php:100
+msgid "/ month equivalent"
+msgstr "/ mes equivalente"
+
+#: src/Admin/Setup/PlanWording.php:100
+msgid "/ month"
+msgstr "/ mes"
+
+#. translators: %s: the monthly price.
+#: src/Admin/Setup/PlanWording.php:166
+#, php-format
+msgid "%s billed monthly after the trial"
+msgstr "%s facturados cada mes después de la prueba"
+
+#. translators: %s: the monthly price.
+#: src/Admin/Setup/PlanWording.php:166
+#, php-format
+msgid "%s billed monthly"
+msgstr "%s facturados cada mes"
+
+#. translators: %s: the yearly price.
+#: src/Admin/Setup/PlanWording.php:170
+#, php-format
+msgid "%s billed once a year after the trial"
+msgstr "%s facturados una vez al año después de la prueba"
+
+#. translators: %s: the yearly price.
+#: src/Admin/Setup/PlanWording.php:170
+#, php-format
+msgid "%s billed once a year"
+msgstr "%s facturados una vez al año"
+
+#. translators: %d: how many months of the year are free.
+#: src/Admin/Setup/PlanWording.php:190
+#, php-format
+msgid "(%d month free)"
+msgid_plural "(%d months free)"
+msgstr[0] "(%d mes gratis)"
+msgstr[1] "(%d meses gratis)"
+
+#. translators: %d: the percentage the plan saves.
+#: src/Admin/Setup/PlanWording.php:207
+#, php-format
+msgid "Save %d%%"
+msgstr "Ahorra un %d%%"
+
+#. translators: %d: the number of days the free trial lasts.
+#: src/Admin/Setup/PlanWording.php:224
+#, php-format
+msgid "%d-day free trial included"
+msgid_plural "%d-day free trial included"
+msgstr[0] "Prueba gratuita de %d día incluida"
+msgstr[1] "Prueba gratuita de %d días incluida"
+
+#: src/Admin/Setup/PlanWording.php:250
+msgid "First charge, after the trial"
+msgstr "Primer cobro, después de la prueba"
+
+#. translators: %s: the date the first charge is taken.
+#: src/Admin/Setup/PlanWording.php:254
+#, php-format
+msgid "First charge on %s"
+msgstr "Primer cobro el %s"
+
+#. translators: %d: the number of days the free trial lasts.
+#: src/Admin/Setup/PlanWording.php:269
+#, php-format
+msgid "Start my %d-day free trial"
+msgid_plural "Start my %d-day free trial"
+msgstr[0] "Empezar mi prueba gratuita de %d día"
+msgstr[1] "Empezar mi prueba gratuita de %d días"
+
+#: src/Admin/Setup/RegisterView.php:49
+msgid "Have an account?"
+msgstr "¿Ya tienes una cuenta?"
+
+#: src/Admin/Setup/RegisterView.php:52
+msgid "Your details"
+msgstr "Tus datos"
+
+#: src/Admin/Setup/RegisterView.php:53
+msgid "Sign in later with this email and password."
+msgstr "Usarás este correo electrónico y esta contraseña para iniciar sesión."
+
+#: src/Admin/Setup/RegisterView.php:62
+msgid "Create account"
+msgstr "Crear cuenta"
+
+#: src/Admin/Setup/RegisterView.php:66
+msgid "No password to remember."
+msgstr "Sin contraseñas que recordar."
+
+#: src/Admin/Setup/RegisterView.php:69
+msgid "Questions before you start?"
+msgstr "¿Preguntas antes de empezar?"
+
+#: src/Admin/Setup/RegisterView.php:134
+msgid "First name"
+msgstr "Nombre"
+
+#: src/Admin/Setup/RegisterView.php:135
+msgid "Last name"
+msgstr "Apellido"
+
+#: src/Admin/Setup/RegisterView.php:137
+msgid "Business name"
+msgstr "Nombre de la empresa"
+
+#: src/Admin/Setup/RegisterView.php:139
+msgid "Work email"
+msgstr "Correo electrónico del trabajo"
+
+#: src/Admin/Setup/RegisterView.php:170
+msgid "How did you find FFL Monkey?"
+msgstr "¿Cómo conociste FFL Monkey?"
+
+#: src/Admin/Setup/RegisterView.php:170
+msgid "Optional"
+msgstr "Opcional"
+
+#: src/Admin/Setup/RegisterView.php:172
+msgid "Choose one"
+msgstr "Elige una opción"
+
+#: src/Admin/Setup/RegisterView.php:178
+msgid "Where did you find us?"
+msgstr "¿Dónde nos encontraste?"
+
+#: src/Admin/Setup/RegisterView.php:180
+msgid "Where? A Facebook group, a show, a magazine"
+msgstr "¿Dónde? Un grupo de Facebook, una feria, una revista"
+
+#. translators: 1: the Terms of Sale and Services, linked; 2: the Privacy Policy, linked.
+#: src/Admin/Setup/RegisterView.php:250
+#, php-format
+msgid "I agree to the %1$s and the %2$s."
+msgstr "Acepto los %1$s y la %2$s."
+
+#: src/Admin/Setup/RegisterView.php:251
+msgid "Terms of Sale and Services"
+msgstr "Términos de Venta y Servicios"
+
+#: src/Admin/Setup/RegisterView.php:252
+msgid "Privacy Policy"
+msgstr "Política de Privacidad"
+
+#: src/Admin/Setup/RetryView.php:50
+msgid "This store could not be connected"
+msgstr "No se pudo conectar esta tienda"
+
+#: src/Admin/Setup/RetryView.php:50
+msgid "Connect this store"
+msgstr "Conectar esta tienda"
+
+#: src/Admin/Setup/RetryView.php:67
+msgid "Continue"
+msgstr "Continuar"
+
+#: src/Admin/Setup/SetupActions.php:185
+msgid "That sign-in could not start. Try again, or use your email."
+msgstr "Ese inicio de sesión no pudo empezar. Inténtalo de nuevo o usa tu correo electrónico."
+
+#: src/Admin/Views/ProductBoxViews.php:78
+msgid "Distributors"
+msgstr "Distribuidores"
+
+#: src/Admin/Views/ProductBoxViews.php:79
+msgid "Details"
+msgstr "Detalles"
+
+#: src/Admin/Views/ProductBoxViews.php:80
+msgid "Log"
+msgstr "Historial"
+
+#: src/Admin/Views/ProductBoxViews.php:98
+msgid "This store's log"
+msgstr "Historial de esta tienda"
+
+#: src/Admin/Views/ProductHistoryViews.php:112
+msgid "Loading the log…"
+msgstr "Cargando el historial…"
+
+#: src/Admin/Views/ProductHistoryViews.php:114
+msgid "Connect Data Feed to see this product's log."
+msgstr "Conecta Data Feed para ver el historial de este producto."
+
+#: src/Admin/Views/ProductHistoryViews.php:116
+msgid "None of your distributors carries this product today, so it has no log here."
+msgstr "Ninguno de tus distribuidores vende este producto hoy, así que aquí no tiene historial."
+
+#: src/Admin/Views/ProductHistoryViews.php:120
+msgid "The log cannot be read while your Data Feed licence is not active."
+msgstr "El historial no se puede leer mientras tu licencia de Data Feed no esté activa."
+
+#: src/Admin/Views/ProductHistoryViews.php:122
+msgid "Nothing is recorded for this product yet."
+msgstr "Aún no hay nada registrado para este producto."
+
+#: src/Admin/Views/ProductHistoryViews.php:143
+msgid "Show older"
+msgstr "Mostrar anteriores"
+
+#: src/Admin/Views/ProductHistoryViews.php:145
+msgid "See the whole log in Data Feed"
+msgstr "Ver todo el historial en Data Feed"
+
+#: src/Admin/Views/ProductSourcesViews.php:70
+msgid "None of your distributors carries this product today."
+msgstr "Ninguno de tus distribuidores vende este producto hoy."
+
+#: src/Admin/Views/ProductSourcesViews.php:79
+msgid "Distributor"
+msgstr "Distribuidor"
+
+#: src/Admin/Views/ProductSourcesViews.php:80
+msgid "Their SKU"
+msgstr "Su SKU"
+
+#: src/Admin/Views/ProductSourcesViews.php:84
+msgid "Stock"
+msgstr "Existencias"
+
+#: src/Admin/Views/ProductSourcesViews.php:85
+msgid "Updated"
+msgstr "Actualizado"
+
+#: src/Admin/Views/ProductSourcesViews.php:127
+msgid "Your own stock"
+msgstr "Tus propias existencias"
+
+#. translators: %s: an amount in dollars.
+#: src/Admin/Views/ProductSourcesViews.php:131
+#, php-format
+msgid "Sells at %s"
+msgstr "Se vende a %s"
+
+#: src/Admin/Views/ProductSourcesViews.php:136
+msgid "Your price comes from here"
+msgstr "Tu precio sale de aquí"
+
+#: src/Admin/Views/ProductSourcesViews.php:191
+msgid "Your price:"
+msgstr "Tu precio:"
+
+#: src/Admin/Views/ProductSourcesViews.php:193
+msgid "See it in Data Feed"
+msgstr "Verlo en Data Feed"
+
+#: src/Admin/Views/ProductSourcesViews.php:231
+msgid "This is what the store saved. Asking FFL Monkey which distributors carry it…"
+msgstr "Esto es lo que guardó la tienda. Preguntando a FFL Monkey qué distribuidores lo venden…"
+
+#: src/Admin/Views/ProductSourcesViews.php:235
+msgid "This is what the store saved. Connect Data Feed to see every distributor that carries it."
+msgstr "Esto es lo que guardó la tienda. Conecta Data Feed para ver todos los distribuidores que lo venden."
+
+#: src/Admin/Views/ProductSourcesViews.php:240
+msgid "The distributors cannot be listed while your Data Feed licence is not active, so this is what the store saved."
+msgstr "Los distribuidores no se pueden mostrar mientras tu licencia de Data Feed no esté activa, así que esto es lo que guardó la tienda."
+
+#: src/Admin/Orders/Sourcing/PlanWords.php:141
+msgid "This product is no longer in the catalogue."
+msgstr "Este producto ya no está en el catálogo."
+
+#: src/Admin/Orders/Sourcing/PlanWords.php:143
+msgid "None of your selected distributors carries this item."
+msgstr "Ninguno de tus distribuidores seleccionados vende este artículo."
+
+#: src/Admin/Orders/Sourcing/PlanWords.php:145
+msgid "No selected distributor can fill this line today."
+msgstr "Ningún distribuidor seleccionado puede surtir esta línea hoy."
+
+#: src/Admin/Views/SourcingAnswerViews.php:78
+msgid "No selected distributor can fill any line of this order today."
+msgstr "Ningún distribuidor seleccionado puede surtir ninguna línea de este pedido hoy."
+
+#: src/Admin/Views/SourcingPlanViews.php:89
+msgid "The distributors cannot be listed while your Data Feed licence is not active."
+msgstr "Los distribuidores no se pueden mostrar mientras tu licencia de Data Feed no esté activa."
+
+#. translators: %s: a time of day.
+#: src/Admin/Views/SourcingAnswerViews.php:121
+#, php-format
+msgid "Quoted at %s"
+msgstr "Cotizado a las %s"
+
+#: src/Admin/Views/SourcingAnswerViews.php:122
+msgid "Refresh"
+msgstr "Actualizar"
+
+#: src/Admin/Fallback/Controls.php:112
+msgid "Disconnect this store?"
+msgstr "¿Desconectar esta tienda?"
+
+#: src/Admin/Fallback/Controls.php:115
+msgid "Keep connected"
+msgstr "Mantener conectada"
+
+#: src/Admin/Fallback/Controls.php:116
+msgid "Disconnect"
+msgstr "Desconectar"
+
+#: src/Connect/BlockMessage.php:105
+#: src/Connect/BlockMessage.php:139
+msgid "This licence is connected to another store's address. A licence belongs to one store."
+msgstr "Esta licencia está conectada a la dirección de otra tienda. Una licencia pertenece a una sola tienda."
+
+#. translators: %s: the domain the licence is connected to.
+#: src/Connect/BlockMessage.php:144
+#, php-format
+msgid "This licence is connected to %s, not to this store. A licence belongs to one store."
+msgstr "Esta licencia está conectada a %s, no a esta tienda. Una licencia pertenece a una sola tienda."
+
+#: src/Admin/BoundaryScreen.php:108
+msgid "This store is not connected"
+msgstr "Esta tienda no está conectada"
+
+#. translators: %s: the two-letter state the order ships to, such as "CA".
+#: src/Admin/Views/OrderComplianceViews.php:69
+#, php-format
+msgid "Restricted in %s: see the notice above"
+msgstr "Restringido en %s: consulta el aviso de arriba"
+
+#: src/Admin/Views/OrderComplianceViews.php:86
+msgid "Show the law"
+msgstr "Ver la ley"
+
+#. translators: 1: the product's name, 2: what FFL Monkey's rules say about it, such as "prohibited, not on California's handgun roster."
+#: src/Admin/Views/OrderComplianceViews.php:110
+#, php-format
+msgid "%1$s: %2$s"
+msgstr "%1$s: %2$s"
+
+#: src/Admin/Setup/PlanChoiceView.php:85
+msgid "Invoices and other licences"
+msgstr "Facturas y otras licencias"
+
+#: src/Admin/Subscribe/SubscribeReason.php:106
+msgid "Data Feed is paused until a plan is paid."
+msgstr "Data Feed está en pausa hasta que se pague un plan."
+
+#: src/Admin/Subscribe/SubscribeViews.php:140
+msgid "Subscribe to continue."
+msgstr "Suscríbete para continuar."
+
+#. translators: %s: the day the checkout was started.
+#: src/Admin/Subscribe/SubscribeReason.php:52
+#, php-format
+msgid "You started subscribing again on %s, but the payment wasn't finished, and nothing was charged. Data Feed stays paused until a plan is paid."
+msgstr "Empezaste a suscribirte de nuevo el %s, pero el pago no se completó y no se cobró nada. Data Feed sigue en pausa hasta que se pague un plan."
+
+#. translators: %s: the day the subscription ended.
+#: src/Admin/Subscribe/SubscribeReason.php:66
+#, php-format
+msgid "Your subscription ended on %s, and your distributor products were moved to drafts. Subscribe and they are published again."
+msgstr "Tu suscripción terminó el %s y los productos de tus distribuidores pasaron a borrador. Suscríbete y se vuelven a publicar."
+
+#. translators: %s: the day the free trial ended.
+#: src/Admin/Subscribe/SubscribeReason.php:69
+#, php-format
+msgid "Your free trial ended on %s, so Data Feed paused: prices and stock stopped updating, and your products are still in your store."
+msgstr "Tu prueba gratuita terminó el %s, así que Data Feed está en pausa: los precios y las existencias dejaron de actualizarse, y tus productos siguen en tu tienda."
+
+#. translators: %s: the day the free period ended.
+#: src/Admin/Subscribe/SubscribeReason.php:72
+#, php-format
+msgid "Your free period ended on %s, so Data Feed paused: prices and stock stopped updating, and your products are still in your store."
+msgstr "Tu periodo gratuito terminó el %s, así que Data Feed está en pausa: los precios y las existencias dejaron de actualizarse, y tus productos siguen en tu tienda."
+
+#. translators: %s: the day Data Feed paused.
+#: src/Admin/Subscribe/SubscribeReason.php:89
+#, php-format
+msgid "Your card payment didn't go through, so Data Feed paused on %s: prices and stock stopped updating, and your products are still in your store."
+msgstr "El pago con tu tarjeta no se completó, así que Data Feed está en pausa desde el %s: los precios y las existencias dejaron de actualizarse, y tus productos siguen en tu tienda."
+
+#. translators: %s: the day the subscription is cancelled if it is still unpaid.
+#: src/Admin/Subscribe/SubscribeReason.php:96
+#, php-format
+msgid "If it is still unpaid on %s, the subscription is cancelled."
+msgstr "Si sigue sin pagarse el %s, la suscripción se cancela."
+
+#: src/Admin/Setup/CheckoutTabViews.php:94
+msgid "This licence cannot be renewed here"
+msgstr "Esta licencia no se puede renovar aquí"
+
+#: src/Admin/Setup/CheckoutTabViews.php:182
+msgid "Close this tab and contact support from the Support button on the Data Feed page."
+msgstr "Cierra esta pestaña y contacta con soporte desde el botón Soporte de la página de Data Feed."
+
+#: src/Admin/Fallback/Tiles.php:137
+#: src/Admin/Orders/OrderLines.php:76
+#: src/Admin/Views/ProductBoxViews.php:221
+#: src/Admin/Views/ProductSourcesViews.php:156
+msgid "Not known"
+msgstr "Desconocido"
+
+#: src/Admin/Views/ProductBoxViews.php:186
+#: src/Admin/Views/ProductSourcesViews.php:156
+msgid "None"
+msgstr "Ninguno"
+
+#: src/Admin/Setup/CheckoutTabViews.php:90
+msgid "This link has expired"
+msgstr "Este enlace ha caducado"
+
+#: src/Admin/Setup/CheckoutTabViews.php:140
+msgid "This licence already has an active subscription. Nothing was charged, and no second subscription was made."
+msgstr "Esta licencia ya tiene una suscripción activa. No se cobró nada y no se creó una segunda suscripción."
+
+#: src/Admin/Setup/CheckoutTabViews.php:141
+msgid "The Data Feed page in your store carries on by itself."
+msgstr "La página de Data Feed de tu tienda continúa por sí sola."
+
+#: src/Admin/Setup/CheckoutTabViews.php:154
+msgid "Nothing was charged and nothing changed. The button you pressed works for a limited time."
+msgstr "No se cobró nada y nada cambió. El botón que pulsaste funciona durante un tiempo limitado."
+
+#: src/Admin/Setup/CheckoutTabViews.php:155
+msgid "Go back to the Data Feed page in your store's admin, reload it, and press the button again."
+msgstr "Vuelve a la página de Data Feed en la administración de tu tienda, recárgala y pulsa el botón de nuevo."
+
+#: src/Admin/Setup/CheckoutTabViews.php:169
+msgid "Close this tab and choose a plan again on the Data Feed page. If it keeps happening, contact support."
+msgstr "Cierra esta pestaña y elige un plan de nuevo en la página de Data Feed. Si sigue ocurriendo, contacta con soporte."
+
+#: src/Admin/Setup/CheckoutTabViews.php:196
+msgid "Nothing was charged. Something went wrong on our side."
+msgstr "No se cobró nada. Algo falló por nuestra parte."
+
+#: src/Admin/Setup/CheckoutTabViews.php:197
+msgid "Close this tab and try again from the Data Feed page. If it happens again, contact support and we will sort it out."
+msgstr "Cierra esta pestaña e inténtalo de nuevo desde la página de Data Feed. Si vuelve a ocurrir, contacta con soporte y lo resolveremos."
+
+#: src/Admin/Setup/PlanViews.php:134
+msgid "Finish checkout in the tab that just opened. This page carries on by itself once the payment lands."
+msgstr "Termina el pago en la pestaña que se acaba de abrir. Esta página continúa por sí sola en cuanto llegue el pago."
+
+#. translators: %s: the support code, such as 4F2A-9XKM.
+#: src/Admin/Views/BoundaryViews.php:101
+#, php-format
+msgid "Code: %s"
+msgstr "Código: %s"
+
+#: src/Admin/Views/BoundaryViews.php:123
+msgid "A staging copy can stay disconnected. If your store has moved to a new domain, contact support and we will move the licence with it."
+msgstr "Una copia de pruebas puede quedarse desconectada. Si tu tienda se ha mudado a un dominio nuevo, contacta con soporte y moveremos la licencia con ella."
+
+#: src/Admin/Views/BoundaryViews.php:130
+msgid "Contact support from the Support button to sort it out. Nothing needs reinstalling."
+msgstr "Contacta con soporte desde el botón Soporte para resolverlo. No hace falta reinstalar nada."
+
+#: src/Admin/Views/BoundaryViews.php:153
+msgid "Reconnect"
+msgstr "Volver a conectar"
+
+#. translators: %s: the licence's status, such as "suspended".
+#: src/Connect/BlockMessage.php:77
+#, php-format
+msgid "The licence is %s. Your catalogue is untouched; sync is paused."
+msgstr "La licencia está %s. Tu catálogo sigue intacto; la sincronización está en pausa."
+
+#: src/Connect/BlockMessage.php:81
+msgid "Nothing is wrong with the key, and the plugin keeps it. Reconnect and choose a Data Feed licence."
+msgstr "La clave no tiene ningún problema y el plugin la conserva. Vuelve a conectar y elige una licencia de Data Feed."
+
+#: src/Connect/BlockMessage.php:83
+msgid "The licence key this store was using is no longer recognised, so it has been cleared."
+msgstr "La clave de licencia que usaba esta tienda ya no se reconoce, así que se ha borrado."
+
+#. translators: %s: the domain the licence is connected to.
+#: src/Connect/BlockMessage.php:110
+#, php-format
+msgid "It is connected to %s, not to this store. A licence belongs to one store."
+msgstr "Está conectada a %s, no a esta tienda. Una licencia pertenece a una sola tienda."
+
+#. translators: 1: the domain the licence is connected to, 2: this store's domain.
+#: src/Connect/BlockMessage.php:115
+#, php-format
+msgid "It is connected to %1$s, and this store is %2$s. A licence belongs to one store."
+msgstr "Está conectada a %1$s, y esta tienda es %2$s. Una licencia pertenece a una sola tienda."
+
+#: src/Admin/OrderFulfillmentBox.php:107
+msgid "Quoting..."
+msgstr "Cotizando..."
+
+#: src/Admin/Orders/Sourcing/AnswerWords.php:45
+msgid "Not the cheapest way: a rate that is not published is left out of this total."
+msgstr "No es la forma más barata: una tarifa que no está publicada queda fuera de este total."
+
+#. translators: %s: how much more, in dollars.
+#: src/Admin/Orders/Sourcing/AnswerWords.php:51
+#, php-format
+msgid "Costs %s more than the cheapest way, plus a rate that is not published."
+msgstr "Cuesta %s más que la forma más barata, más una tarifa que no está publicada."
+
+#. translators: %s: how much more, in dollars.
+#: src/Admin/Orders/Sourcing/AnswerWords.php:53
+#, php-format
+msgid "Costs %s more than the cheapest way."
+msgstr "Cuesta %s más que la forma más barata."
+
+#. translators: 1: how many shipments, 2: their shipping together, in dollars.
+#: src/Admin/Orders/Sourcing/AnswerWords.php:91
+#, php-format
+msgid "How it ships: %1$d shipment, %2$s"
+msgid_plural "How it ships: %1$d shipments, %2$s"
+msgstr[0] "Cómo se envía: %1$d envío, %2$s"
+msgstr[1] "Cómo se envía: %1$d envíos, %2$s"
+
+#. translators: 1: how it ships, 2: how many rates are not published.
+#: src/Admin/Orders/Sourcing/AnswerWords.php:98
+#, php-format
+msgid "%1$s, %2$d rate not published"
+msgid_plural "%1$s, %2$d rates not published"
+msgstr[0] "%1$s, %2$d tarifa no publicada"
+msgstr[1] "%1$s, %2$d tarifas no publicadas"
+
+#: src/Admin/Orders/Sourcing/AnswerWords.php:110
+#: src/Admin/Orders/Sourcing/PlanWords.php:71
+msgid "your store"
+msgstr "tu tienda"
+
+#. translators: %s: where the parcel goes.
+#: src/Admin/Orders/Sourcing/AnswerWords.php:114
+#, php-format
+msgid "Your store ships to %s"
+msgstr "Tu tienda lo envía a %s"
+
+#. translators: 1: a distributor's name, 2: where the parcel goes.
+#: src/Admin/Orders/Sourcing/AnswerWords.php:118
+#, php-format
+msgid "%1$s ships to %2$s"
+msgstr "%1$s lo envía a %2$s"
+
+#. translators: 1: how many, 2: the item's name.
+#: src/Admin/Orders/Sourcing/AnswerWords.php:133
+#, php-format
+msgid "%1$d × %2$s"
+msgstr "%1$d × %2$s"
+
+#. translators: 1: a list of items, 2: the last item.
+#: src/Admin/Orders/Sourcing/AnswerWords.php:143
+#, php-format
+msgid "%1$s and %2$s"
+msgstr "%1$s y %2$s"
+
+#: src/Admin/Orders/Sourcing/AnswerWords.php:156
+msgid "Not published"
+msgstr "No publicado"
+
+#: src/Admin/Orders/Sourcing/AnswerWords.php:159
+msgid "Free"
+msgstr "Gratis"
+
+#: src/Admin/Orders/Sourcing/AnswerWords.php:172
+msgid "The cheapest way to buy this order."
+msgstr "La forma más barata de comprar este pedido."
+
+#. translators: %s: what it saves, in dollars.
+#: src/Admin/Orders/Sourcing/AnswerWords.php:174
+#, php-format
+msgid "The cheapest way to buy this order, %s less than buying each item at its lowest price."
+msgstr "La forma más barata de comprar este pedido, %s menos que comprar cada artículo a su precio más bajo."
+
+#. translators: 1: the line before, 2: how many rates are not published.
+#: src/Admin/Orders/Sourcing/AnswerWords.php:181
+#, php-format
+msgid "%1$s %2$d rate is not published and is not in the total."
+msgid_plural "%1$s %2$d rates are not published and are not in the total."
+msgstr[0] "%1$s %2$d tarifa no está publicada y no está en el total."
+msgstr[1] "%1$s %2$d tarifas no están publicadas y no están en el total."
+
+#. translators: 1: units in stock, 2: how it ships, such as "drop-ships to the dealer".
+#: src/Admin/Orders/Sourcing/OptionWords.php:50
+#, php-format
+msgid "%1$d in stock · %2$s"
+msgstr "%1$d en existencia · %2$s"
+
+#. translators: %s: what one unit costs.
+#: src/Admin/Orders/Sourcing/OptionWords.php:67
+#, php-format
+msgid "%s each"
+msgstr "%s cada uno"
+
+#: src/Admin/Orders/Sourcing/OptionWords.php:81
+msgid "Chosen"
+msgstr "Elegido"
+
+#: src/Admin/Orders/Sourcing/OptionWords.php:83
+msgid "Same total + shipping not published"
+msgstr "Mismo total + envío no publicado"
+
+#: src/Admin/Orders/Sourcing/OptionWords.php:83
+msgid "Same total"
+msgstr "Mismo total"
+
+#. translators: %s: the change to the order's total, such as +$6.80.
+#: src/Admin/Orders/Sourcing/OptionWords.php:86
+#, php-format
+msgid "%s + shipping not published"
+msgstr "%s + envío no publicado"
+
+#. translators: %s: where it goes, such as "the dealer".
+#: src/Admin/Orders/Sourcing/OptionWords.php:105
+#, php-format
+msgid "drop-ships to %s (not confirmed for this item)"
+msgstr "envío directo a %s (sin confirmar para este artículo)"
+
+#. translators: %s: where it goes, such as "the dealer".
+#: src/Admin/Orders/Sourcing/OptionWords.php:107
+#, php-format
+msgid "drop-ships to %s"
+msgstr "envío directo a %s"
+
+#: src/Admin/Orders/Sourcing/OptionWords.php:111
+#: src/Admin/Orders/Sourcing/PlanWords.php:127
+msgid "to your store"
+msgstr "a tu tienda"
+
+#: src/Admin/Orders/Sourcing/OptionWords.php:116
+msgid "via your store (no drop-ship program)"
+msgstr "a través de tu tienda (sin programa de envío directo)"
+
+#: src/Admin/Orders/Sourcing/OptionWords.php:118
+msgid "via your store (drop-ship blocked on this item)"
+msgstr "a través de tu tienda (envío directo bloqueado para este artículo)"
+
+#: src/Admin/Orders/Sourcing/OptionWords.php:120
+#: src/Admin/Orders/Sourcing/PlanWords.php:127
+msgid "via your store"
+msgstr "a través de tu tienda"
+
+#. translators: %d: units in stock.
+#: src/Admin/Orders/Sourcing/OptionWords.php:137
+#, php-format
+msgid "Only %d in stock"
+msgstr "Solo %d en existencia"
+
+#: src/Admin/Orders/Sourcing/OptionWords.php:143
+msgid "Cannot fill this line"
+msgstr "No puede surtir esta línea"
+
+#. translators: %s: a two-letter US state.
+#: src/Admin/Orders/Sourcing/PlanWords.php:69
+#: src/Admin/Orders/Sourcing/PlanWords.php:182
+msgid "the dealer"
+msgstr "el comerciante"
+
+#. translators: %s: a two-letter US state.
+#: src/Admin/Orders/Sourcing/PlanWords.php:73
+#: src/Admin/Orders/Sourcing/PlanWords.php:203
+msgid "the buyer"
+msgstr "el comprador"
+
+#. translators: 1: how many, 2: where they go, such as "the dealer in Tampa, FL".
+#: src/Admin/Orders/Sourcing/PlanWords.php:87
+#, php-format
+msgid "%1$d × · goes to %2$s"
+msgstr "%1$d × · va a %2$s"
+
+#. translators: 1: how many and where they go, 2: units the store holds itself.
+#: src/Admin/Orders/Sourcing/PlanWords.php:94
+#, php-format
+msgid "%1$s · %2$d in your own stock"
+msgstr "%1$s · %2$d en tu propio inventario"
+
+#: src/Admin/Orders/Sourcing/PlanWords.php:107
+msgid "The only distributor with it"
+msgstr "El único distribuidor que lo tiene"
+
+#. translators: %d: how many other distributors could fill the line.
+#: src/Admin/Orders/Sourcing/PlanWords.php:111
+#, php-format
+msgid "%d other distributor"
+msgid_plural "%d other distributors"
+msgstr[0] "%d distribuidor más"
+msgstr[1] "%d distribuidores más"
+
+#: src/Admin/Orders/Sourcing/PlanWords.php:124
+msgid "drop-ships"
+msgstr "envío directo"
+
+#. translators: %s: the item's name.
+#: src/Admin/Orders/Sourcing/PlanWords.php:161
+#, php-format
+msgid "Buy the %s from"
+msgstr "Comprar %s a"
+
+#. translators: 1: a town, 2: a two-letter US state.
+#: src/Admin/Orders/Sourcing/PlanWords.php:178
+#, php-format
+msgid "the dealer in %1$s, %2$s"
+msgstr "el comerciante en %1$s, %2$s"
+
+#. translators: 1: a town, 2: a two-letter US state.
+#: src/Admin/Orders/Sourcing/PlanWords.php:199
+#, php-format
+msgid "the buyer in %1$s, %2$s"
+msgstr "el comprador en %1$s, %2$s"
+
+#. translators: %s: a two-letter US state.
+#: src/Admin/Orders/Sourcing/PlanWords.php:203
+#, php-format
+msgid "the buyer in %s"
+msgstr "el comprador en %s"
+
+#: src/Admin/Views/SourcingAnswerViews.php:52
+msgid "with shipping"
+msgstr "con envío"
+
+#. translators: %s: what the store keeps, in dollars.
+#: src/Admin/Views/SourcingAnswerViews.php:54
+#, php-format
+msgid "you keep %s"
+msgstr "te quedas con %s"
+
+#: src/Admin/Views/SourcingAnswerViews.php:103
+msgid "Back to the cheapest"
+msgstr "Volver a la más barata"
+
+#: src/Admin/Views/SourcingMarkViews.php:56
+msgid "Your store"
+msgstr "Tu tienda"
+
+#: src/Admin/Views/SourcingShipsViews.php:54
+msgid "Each distributor's published shipping terms. What your store sends on is our estimate. Prices and stock as the distributors report them now."
+msgstr "Las condiciones de envío publicadas por cada distribuidor. Lo que tu tienda reenvía es nuestra estimación. Precios y existencias según los informan ahora los distribuidores."
+
+#: src/Admin/Orders/Sourcing/AnswerWords.php:66
+msgid "A distributor you chose can no longer fill its item, so the plan buys that item elsewhere."
+msgstr "Un distribuidor que elegiste ya no puede surtir su artículo, así que el plan compra ese artículo en otro lugar."
+
+#: src/Admin/Setup/AccountViews.php:97
+msgid "This setup link has expired"
+msgstr "Este enlace de configuración ha caducado"
+
+#: src/Admin/Setup/AccountViews.php:99
+msgid "Start again from the FFL Monkey page in your store's admin."
+msgstr "Empieza de nuevo desde la página de FFL Monkey en la administración de tu tienda."

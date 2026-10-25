@@ -1,0 +1,113 @@
+/**
+ * FFL Monkey merchant screens (@fflmonkey/portal-sdk).
+ *
+ * The merchant's admin screens for Data Feed and FFL Checkout, compiled into
+ * the plugins and the backend.
+ *
+ * This program is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by the Free
+ * Software Foundation; either version 2 of the License, or (at your option)
+ * any later version.
+ *
+ * This program is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for
+ * more details.
+ *
+ * @author    FFL Monkey <support@fflmonkey.com>
+ * @copyright 2026 FFL Monkey
+ * @license   https://www.gnu.org/licenses/gpl-2.0.html GPL-2.0-or-later
+ * @link      https://fflmonkey.com
+ */
+
+/*
+ * More actions: a button, and the list it opens under its right edge.
+ */
+
+.actions-menu {
+    position: relative;
+    display: inline-flex;
+}
+
+.actions-menu__chevron {
+    flex: none;
+}
+
+.actions-menu__list {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    z-index: 20;
+    display: grid;
+    min-width: 250px;
+    padding: 6px;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 0 0 1px rgba(26, 24, 21, 0.07), 0 14px 36px rgba(26, 24, 21, 0.16), 0 3px 8px rgba(26, 24, 21, 0.06);
+    transform-origin: top right;
+    animation: actions-menu-in 0.16s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.actions-menu__item {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    margin: 0;
+    padding: 9px 10px;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: var(--ffl-text);
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 1.4;
+    text-align: left;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.actions-menu__item:hover,
+.actions-menu__item:focus-visible {
+    outline: none;
+    background: var(--ffl-surface-raised);
+    color: var(--ffl-text);
+}
+
+.actions-menu__item:disabled {
+    color: var(--ffl-dim);
+    cursor: progress;
+}
+
+.actions-menu__item--danger,
+.actions-menu__item--danger:hover {
+    color: var(--ffl-error-ink);
+}
+
+.actions-menu__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+@keyframes actions-menu-in {
+    from {
+        opacity: 0;
+        transform: scale(0.96) translateY(-2px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .actions-menu__list {
+        animation: none;
+    }
+}

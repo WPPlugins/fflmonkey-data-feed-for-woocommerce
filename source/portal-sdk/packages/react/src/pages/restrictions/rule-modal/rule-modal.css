@@ -1,0 +1,254 @@
+/**
+ * FFL Monkey merchant screens (@fflmonkey/portal-sdk).
+ *
+ * The merchant's admin screens for Data Feed and FFL Checkout, compiled into
+ * the plugins and the backend.
+ *
+ * This program is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by the Free
+ * Software Foundation; either version 2 of the License, or (at your option)
+ * any later version.
+ *
+ * This program is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for
+ * more details.
+ *
+ * @author    FFL Monkey <support@fflmonkey.com>
+ * @copyright 2026 FFL Monkey
+ * @license   https://www.gnu.org/licenses/gpl-2.0.html GPL-2.0-or-later
+ * @link      https://fflmonkey.com
+ */
+
+/* The advanced exclusion modal. */
+
+.rm-body {
+    display: grid;
+    gap: 16px;
+}
+
+.rm-tabs {
+    display: inline-flex;
+    justify-self: start;
+    border: 1px solid var(--ffl-border-strong);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.rm-tabs button {
+    padding: 7px 14px;
+    border: 0;
+    border-left: 1px solid var(--ffl-border-strong);
+    background: #fff;
+    color: var(--ffl-text);
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.rm-tabs button:first-child {
+    border-left: 0;
+}
+
+.rm-tabs button:hover {
+    background: var(--ffl-surface-raised);
+}
+
+.rm-tabs button[aria-checked='true'] {
+    background: var(--ffl-tan-ink);
+    color: #fff;
+    font-weight: 600;
+}
+
+.rm-sentence {
+    display: grid;
+    gap: 10px;
+    justify-items: start;
+}
+
+.rm-sentence__lead {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.rm-conds {
+    display: grid;
+    gap: 8px;
+    width: 100%;
+}
+
+.rm-cond {
+    display: grid;
+    grid-template-columns: 150px 130px minmax(0, 1fr) 28px;
+    align-items: start;
+    gap: 8px;
+    font-size: 13px;
+}
+
+.rm-cond__op {
+    line-height: 34px;
+}
+
+.rm-cond__and {
+    margin: -2px 0;
+    color: var(--ffl-tan-ink);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.rm-cond__value {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    min-height: 34px;
+}
+
+.rm-cond__pick {
+    flex: 1;
+    min-width: 0;
+}
+
+.rm-cond__note {
+    color: var(--ffl-dim);
+}
+
+.rm-cond__remove {
+    width: 28px;
+    height: 28px;
+    margin-top: 3px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--ffl-dim);
+    font-size: 17px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.rm-cond__remove:hover {
+    background: var(--ffl-surface-raised);
+    color: var(--ffl-error);
+}
+
+.rm-number {
+    width: 96px;
+    height: 34px;
+    padding: 0 8px;
+    border: 1px solid var(--ffl-border-strong);
+    border-radius: 3px;
+    font: inherit;
+    font-size: 13px;
+}
+
+.rm-money {
+    position: relative;
+}
+
+.rm-money::before {
+    content: '$';
+    position: absolute;
+    left: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--ffl-dim);
+}
+
+.rm-money .rm-number {
+    padding-left: 18px;
+}
+
+.rm-link {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ffl-tan-ink);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.rm-link:hover {
+    text-decoration: underline;
+}
+
+.rm-list {
+    display: grid;
+    gap: 8px;
+}
+
+.rm-codes {
+    width: 100%;
+    min-height: 120px;
+    padding: 8px;
+    border: 1px solid var(--ffl-border-strong);
+    border-radius: 3px;
+    font: 12.5px/1.5 ui-monospace, Menlo, monospace;
+    resize: vertical;
+}
+
+.rm-codes-foot {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--ffl-dim);
+    font-size: 12.5px;
+}
+
+.rm-upload input[type='file'] {
+    display: none;
+}
+
+.rm-field {
+    display: grid;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.rm-field small {
+    color: var(--ffl-faint);
+    font-weight: 400;
+}
+
+.rm-field input {
+    height: 34px;
+    padding: 0 10px;
+    border: 1px solid var(--ffl-border-strong);
+    border-radius: 3px;
+    font: inherit;
+    font-weight: 400;
+}
+
+.rm-kept {
+    margin: 0;
+    color: var(--ffl-dim);
+    font-size: 12.5px;
+}
+
+.rm-count {
+    color: var(--ffl-dim);
+    font-size: 13px;
+}
+
+.rm-space {
+    flex: 1;
+}
+
+@media (max-width: 640px) {
+    .rm-cond {
+        grid-template-columns: 1fr 28px;
+    }
+
+    .rm-cond > * {
+        grid-column: 1;
+    }
+
+    .rm-cond__remove {
+        grid-column: 2;
+        grid-row: 1;
+    }
+}

@@ -1,0 +1,64 @@
+{
+    "name": "fflmonkey/wordpress-data-feed",
+    "description": "FFL Monkey Data Feed for WooCommerce. Projects the canonical FFL catalog into WooCommerce.",
+    "type": "wordpress-plugin",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "php": ">=7.2"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^8.5 || ^9.6",
+        "yoast/phpunit-polyfills": "^2.0",
+        "wp-phpunit/wp-phpunit": "^6.8",
+        "php-stubs/wordpress-stubs": "^6.8",
+        "php-stubs/woocommerce-stubs": "^9.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Fflmonkey\\Feed\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Fflmonkey\\Feed\\Tests\\Unit\\": "tests/Unit/",
+            "Fflmonkey\\Feed\\Tests\\Integration\\": "tests/Integration/",
+            "Fflmonkey\\Feed\\Tests\\Support\\": "tests/Support/",
+            "Fflmonkey\\Feed\\Tests\\Live\\": "tests/Live/"
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": false
+        }
+    },
+    "scripts": {
+        "setup": [
+            "bin/test-env.sh doctor",
+            "bin/test-env.sh up",
+            "@test:unit"
+        ],
+        "test": "@test:unit",
+        "test:unit": "phpunit --configuration phpunit.xml.dist",
+        "test:integration": "phpunit --configuration phpunit-integration.xml.dist",
+        "env:up": "bin/test-env.sh up",
+        "env:down": "bin/test-env.sh down",
+        "env:doctor": "bin/test-env.sh doctor",
+        "test:live": "phpunit --configuration phpunit-live.xml.dist",
+        "test:coverage": "@php -d pcov.enabled=1 -d pcov.directory=src vendor/bin/phpunit -c phpunit.xml.dist --coverage-text",
+        "tools:install": "@composer install --working-dir=tools/php-cs-fixer --no-interaction",
+        "lint": "@php tools/php-cs-fixer/vendor/bin/php-cs-fixer fix --dry-run --diff",
+        "lint:fix": "@php tools/php-cs-fixer/vendor/bin/php-cs-fixer fix",
+        "prettify": "@lint:fix"
+    },
+    "scripts-descriptions": {
+        "setup": "Fresh clone: check prerequisites, build the throwaway WordPress site, run the fast tests.",
+        "test": "Alias for test:unit, the tests that need nothing installed.",
+        "test:unit": "Pure PHP. No WordPress, no database. Milliseconds.",
+        "test:integration": "Against real WordPress and WooCommerce. Needs `composer setup` first.",
+        "test:live": "Against a real backend. Skips itself if one is not configured.",
+        "env:up": "Build or rebuild the throwaway WordPress site.",
+        "env:down": "Delete it and drop its databases.",
+        "env:doctor": "Check the prerequisites and say how to fix each failure."
+    }
+}
