@@ -32,32 +32,13 @@ type ChangeConnectionDoorProps = {
 };
 
 /**
- * The open dialog; mounted only while open, so each opening starts at the first outcome, with the door's leaving progress.
+ * The open dialog; mounted only while open, so each opening starts at the choice, with the door's leaving progress.
  *
  * @param props The outcomes offered, the leaving progress, and what to do when the merchant is done.
  * @returns The dialog's content.
  */
 export function ChangeConnectionDoor({ offered, leaveProgress, onLeaveProgress, onDone }: ChangeConnectionDoorProps) {
-    const door = useChangeConnectionDoor(offered);
+    const door = useChangeConnectionDoor(offered, leaveProgress, onLeaveProgress);
 
-    return (
-        <ChangeConnectionDoorView
-            offered={offered}
-            outcome={door.outcome}
-            isBilled={door.isBilled}
-            isTrial={door.isTrial}
-            endsAt={door.endsAt}
-            endsOn={door.endsOn}
-            planKnowledge={door.planKnowledge}
-            planDescription={door.planDescription}
-            busyAction={door.busyAction}
-            isWorking={door.isWorking}
-            onPickOutcome={door.pickOutcome}
-            onReconnect={door.reconnect}
-            onDisconnect={door.disconnect}
-            leaveProgress={leaveProgress}
-            onLeaveProgress={onLeaveProgress}
-            onDone={onDone}
-        />
-    );
+    return <ChangeConnectionDoorView door={door} offered={offered} onDone={onDone} />;
 }

@@ -34,7 +34,7 @@ import { storeVerdict, type VerdictAction } from './verdict';
 const CLOCK_TICK_MS = 30_000;
 
 /**
- * The top of Settings: the verdict, the one thing to do about it, and the pause.
+ * The top of Settings: the verdict, the one thing to do about it, and pausing or resuming updates.
  *
  * @returns The verdict, what the backend knows, and the handlers for its buttons.
  */
@@ -56,20 +56,7 @@ export function useStoreHealthPanel() {
     const primary = verdict.action;
 
     const run = (action: VerdictAction) => {
-        switch (action) {
-            case 'resume-updates':
-                return void pause.setPaused(false);
-            case 'resume-import':
-                return void store.perform('resume', t('Resume'));
-            case 'restart-import':
-                return void store.perform('resume', t('Restart'));
-            case 'start-import':
-                return void store.perform('start', t('Start'));
-            case 'check-connection':
-                return void store.perform('test', t('Connection test'));
-            case 'update-card':
-                return;
-        }
+        if (action === 'check-connection') void store.perform('test', t('Connection test'));
     };
 
     return {
@@ -80,10 +67,9 @@ export function useStoreHealthPanel() {
         busyAction: store.busyAction,
         primary,
         isPrimaryShown: isPrimaryShown(primary, store.can),
-        isTestable: store.can('test') && store.facts?.can_call_backend === true,
         manageUrl: billing.currentData?.actions.manage_url,
         run,
-        pauseUpdates: () => void pause.setPaused(true),
-        resumeUpdates: () => void pause.setPaused(false),
+        pauseUpdates: () => pause.setPaused(true),
+        resumeUpdates: () => pause.setPaused(false),
     };
 }

@@ -23,7 +23,7 @@
 import { t } from '../i18n/index';
 
 import type { MenuItem } from './actions-menu-options';
-import { ActionsMenuView } from './actions-menu-view';
+import { ActionButtonView, ActionsMenuView } from './actions-menu-view';
 import { useActionsMenu } from './use-actions-menu';
 
 export type { MenuItem } from './actions-menu-options';
@@ -32,12 +32,13 @@ export type { MenuItem } from './actions-menu-options';
  * More actions: the entries a screen keeps out of its row of buttons, behind one button.
  *
  * @param props The entries.
- * @returns The menu, or nothing when there is no entry.
+ * @returns The menu; its only entry as a plain button when there is one; nothing when there is none.
  */
 export function ActionsMenu({ items }: { items: MenuItem[] }) {
     const menu = useActionsMenu();
 
     if (items.length === 0) return null;
+    if (items.length === 1) return <ActionButtonView item={items[0]} />;
 
     return <ActionsMenuView label={t('More actions')} items={items} menu={menu} />;
 }

@@ -51,7 +51,7 @@ type StepFooterProps = {
 };
 
 /**
- * A step's footer: Back, an optional skip and hint, and the step's own button.
+ * A step's footer: the hint, an optional skip, Back and the step's own button, together at the right.
  *
  * @param props What Back does, the hint, the skip, and the button.
  * @returns The footer.
@@ -59,16 +59,16 @@ type StepFooterProps = {
 export function StepFooter({ onBack, hint, skip, children }: StepFooterProps) {
     return (
         <footer className="ob-foot">
-            <button type="button" className="button ob-back" onClick={onBack}>
-                <span aria-hidden="true">←</span> {t('Back')}
-            </button>
             <span className="ob-foot__space" />
+            {hint && <span className="ob-foot__hint">{hint}</span>}
             {skip && (
                 <button type="button" className="ob-skip" onClick={skip.onClick}>
                     {skip.label}
                 </button>
             )}
-            {hint && <span className="ob-foot__hint">{hint}</span>}
+            <button type="button" className="button ob-back" onClick={onBack}>
+                <span aria-hidden="true">←</span> {t('Back')}
+            </button>
             {children}
         </footer>
     );

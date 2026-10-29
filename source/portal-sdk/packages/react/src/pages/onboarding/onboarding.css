@@ -27,6 +27,7 @@
    2026-10-09 to see the WordPress menu during setup. The step footer still pins to the bottom of the window, which
    is now the page's own scroll. */
 .ob-page {
+    position: relative;
     padding: 24px 0 48px;
     box-sizing: border-box;
 }
@@ -153,6 +154,23 @@
     color: var(--ffl-tan-ink);
     font-size: clamp(26px, 2vw, 34px);
     font-weight: 700;
+}
+
+/* The last screen's picture when no distributor is on: a delivery truck on the tan tile. */
+.ob-art {
+    display: grid;
+    place-items: center;
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 18px;
+    border-radius: 18px;
+    background: var(--ffl-tan-tint);
+    color: var(--ffl-tan-ink);
+}
+
+.ob-art svg {
+    width: 34px;
+    height: 34px;
 }
 
 .ob-welcome h2 {
@@ -405,18 +423,8 @@
     color: var(--ffl-tan-ink);
 }
 
-/* Back, skip and Continue: the card's footer, which stays at the bottom of the window only when the step is taller
-   than it. The distributors step is a long list, and Continue sat below all of it: the merchant turned one on at the
-   top and had to scroll to the end to go on.
-
-   `sticky` does exactly that and nothing more: a step that fits leaves the footer where it is. So the footer keeps its
-   plain look (a rule above it, inside the card's padding), plus the white it needs for the list to pass under it. A
-   version that also spanned the card edge to edge with a shadow looked like a separate bar even on a short step that
-   never scrolls.
-
-   The same space above and below the buttons, and none from the card under it: the card's own bottom padding, which
-   grows with the window, sat below the footer's and left a band of empty card beneath the buttons. The footer's bottom
-   padding is also what keeps the buttons off the window's edge when it is pinned. */
+/* The step's footer: its buttons together at the right, on a white bar with a rule and a soft shadow above it, kept
+   at the bottom of the window while the step is taller than it. */
 .ob-foot {
     position: sticky;
     bottom: 0;
@@ -429,6 +437,7 @@
     padding: 16px 0;
     background: #fff;
     border-top: 1px solid var(--ffl-border);
+    box-shadow: 0 -6px 12px -10px rgba(49, 52, 64, 0.35);
 }
 
 .ob-card:has(> .ob-foot) {
@@ -461,5 +470,142 @@
     .ob-top {
         flex-direction: column;
         align-items: flex-start;
+    }
+}
+
+/* ── saving the categories ──
+   Over the whole setup page while the categories step saves: the mascot bobs beside a shelf, the store's departments
+   drop onto it one by one, and a slow bar fills. Still and complete for anyone who asks for less motion. Drawn after the
+   step's sticky footer and above it, so nothing shows through; its content sticks in the window, so a long page never
+   shows a blank sheet. */
+
+.ob-cover {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: clamp(24px, 12vh, 120px);
+    background: #fff;
+}
+
+.ob-mk {
+    position: sticky;
+    top: clamp(24px, 28vh, 260px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 0 16px;
+    text-align: center;
+}
+
+.ob-mk__yard {
+    position: relative;
+    width: min(420px, 100%);
+    height: 150px;
+}
+
+.ob-mk__mascot {
+    position: absolute;
+    left: 0;
+    bottom: 6px;
+    display: block;
+    width: 72px;
+    height: auto;
+    animation: ob-mk-bob 0.5s ease-in-out infinite alternate;
+}
+
+.ob-mk__shelf {
+    position: absolute;
+    left: 96px;
+    right: 0;
+    bottom: 0;
+    height: 8px;
+    border-radius: 4px;
+    background: var(--ffl-tan);
+}
+
+.ob-mk__boxes {
+    position: absolute;
+    left: 100px;
+    right: 4px;
+    bottom: 8px;
+    display: flex;
+    flex-wrap: wrap-reverse;
+    gap: 6px;
+}
+
+.ob-mk__boxes span {
+    padding: 6px 10px;
+    border: 1px solid var(--ffl-border-strong);
+    border-radius: 6px;
+    background: var(--ffl-tan-tint);
+    color: var(--ffl-tan-ink);
+    font-size: 12.5px;
+    font-weight: 600;
+    animation: ob-mk-drop 0.45s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+    animation-delay: calc(var(--ob-mk-i, 0) * 0.5s);
+}
+
+.ob-mk__title {
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.ob-mk__sub {
+    color: var(--ffl-dim);
+}
+
+.ob-mk__progress {
+    width: min(360px, 100%);
+    height: 6px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--ffl-surface-raised);
+}
+
+.ob-mk__progress i {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: var(--ffl-tan-ink);
+    animation: ob-mk-fill 5s ease-out forwards;
+}
+
+@keyframes ob-mk-bob {
+    to {
+        transform: translateY(-8px) rotate(-4deg);
+    }
+}
+
+@keyframes ob-mk-drop {
+    from {
+        transform: translateY(-70px);
+        opacity: 0;
+    }
+
+    to {
+        transform: none;
+        opacity: 1;
+    }
+}
+
+@keyframes ob-mk-fill {
+    to {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ob-mk__mascot,
+    .ob-mk__boxes span {
+        animation: none;
+    }
+
+    .ob-mk__progress i {
+        width: 100%;
+        animation: none;
     }
 }

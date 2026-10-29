@@ -79,7 +79,7 @@ final class ConnectPageViews {
 
         ?>
         <div class="ffl-head">
-            <img class="ffl-lockup" src="<?php echo esc_url(plugins_url('assets/brand/fflmonkey-horizontal.svg', PLUGIN_FILE)); ?>" alt="" width="284" height="60">
+            <img class="ffl-lockup" src="<?php echo esc_url(plugins_url('assets/brand/fflmonkey-lockup-on-light.svg', PLUGIN_FILE)); ?>" alt="" width="177" height="36">
             <span class="ffl-sep" aria-hidden="true"></span>
             <span class="ffl-head-title"><?php echo esc_html__('Data Feed', 'fflmonkey-data-feed-for-woocommerce'); ?></span>
             <?php echo SupportPage::button(); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside.?>

@@ -28,6 +28,9 @@ export type Platform = 'woocommerce' | 'bigcommerce' | 'magento' | 'custom';
 /** A portal token and when it lapses, in unix seconds. */
 export type PortalToken = { token: string; expiresAt: number };
 
+/** Where on an order's page to open it: the FFL transfer box, or that box with the dealer's email field focused. */
+export type OrderPlace = 'transfer' | 'dealer_email';
+
 /** What the platform gives the screens: the one object a host implements. A member is optional where a host may have nothing to offer. */
 export interface PortalHost {
     /** Picks the theme layer and the platform's wording. */
@@ -93,8 +96,8 @@ export interface PortalHost {
 
     /** Links into the platform's own orders. Absent where the host has no orders screen to open. */
     orders?: {
-        /** The order's page in the platform's admin, by the order's id, or null when it has none. */
-        edit(orderId: number): string | null;
+        /** The order's page in the platform's admin, by the order's id, opened at the place named, or null when it has none. A host that ignores the place opens the page at its top. */
+        edit(orderId: number, place?: OrderPlace): string | null;
         /** The platform's list of orders whose FFL transfer has shipped, or null when it has none. */
         shipped(): string | null;
     };

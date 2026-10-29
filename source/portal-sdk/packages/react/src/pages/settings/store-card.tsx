@@ -34,6 +34,7 @@ export function StoreCard() {
     return (
         <StoreCardView
             health={card.health}
+            pause={card.pause}
             verdictDisplay={card.verdictDisplay}
             facts={card.facts}
             isImportLineShown={card.isImportLineShown}

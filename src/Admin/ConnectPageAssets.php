@@ -140,7 +140,7 @@ final class ConnectPageAssets {
             return;
         }
 
-        wp_enqueue_script('fflmonkey-feed-confirm', plugins_url(self::CONFIRM_SCRIPT, PLUGIN_FILE), [], (string) filemtime($path), true);
+        wp_enqueue_script('fflmonkey-feed-confirm', plugins_url(self::CONFIRM_SCRIPT, PLUGIN_FILE), DialogMotion::dependency(), (string) filemtime($path), true);
     }
 
     /**
@@ -159,7 +159,7 @@ final class ConnectPageAssets {
         wp_enqueue_script(
             self::TEARDOWN_HANDLE,
             plugins_url(self::TEARDOWN_SCRIPT, PLUGIN_FILE),
-            [self::ACTIONS_HANDLE],
+            array_merge([self::ACTIONS_HANDLE], DialogMotion::dependency()),
             (string) filemtime($path),
             true
         );

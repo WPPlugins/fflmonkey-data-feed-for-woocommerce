@@ -53,6 +53,12 @@
     border: 0;
 }
 
+/* As tall as its rows, the new row included, with no empty band under them. */
+.ag-theme-quartz.inv-grid .ag-layout-auto-height .ag-center-cols-viewport,
+.ag-theme-quartz.inv-grid .ag-layout-auto-height .ag-center-cols-container {
+    min-height: 0;
+}
+
 .ag-theme-quartz.inv-grid .ag-header {
     border-bottom: 1px solid var(--ffl-border-strong);
 }

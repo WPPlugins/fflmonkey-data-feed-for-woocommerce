@@ -55,7 +55,7 @@ final class ConnectView {
         <div class="ffl-content">
             <div class="<?php echo esc_attr(self::wrapClass($options)); ?>">
                 <div class="brand">
-                    <img class="brand-lockup" src="<?php echo esc_url(plugins_url('assets/brand/fflmonkey-horizontal.svg', PLUGIN_FILE)); ?>" alt="" width="284" height="60">
+                    <img class="brand-lockup" src="<?php echo esc_url(plugins_url('assets/brand/fflmonkey-lockup-on-light.svg', PLUGIN_FILE)); ?>" alt="" width="177" height="36">
                     <?php self::brandRight($options); ?>
                 </div>
         <?php
@@ -99,7 +99,7 @@ final class ConnectView {
             return;
         }
 
-        ?><span class="brand-product"><img src="<?php echo esc_url(plugins_url('assets/brand/product-data-feed.svg', PLUGIN_FILE)); ?>" alt=""><?php esc_html_e('Data Feed', 'fflmonkey-data-feed-for-woocommerce'); ?></span><?php
+        ?><span class="brand-product"><img src="<?php echo esc_url(plugins_url('assets/brand/fflmonkey-badge-tile-48.png', PLUGIN_FILE)); ?>" alt=""><?php esc_html_e('Data Feed', 'fflmonkey-data-feed-for-woocommerce'); ?></span><?php
     }
 
     /**

@@ -23,12 +23,23 @@
 import { useGetCategoryMappingsQuery, type CategoryMappingsResponse } from './api';
 import { LoadingView } from './loading-view';
 import { SetupTabView } from './setup-tab-view';
+import { savedPlacementLines } from './nothing-offered-model';
 import { useSetupTab } from './use-setup-tab';
+import { DistributorGateView } from '../../shared/distributor-gate-view';
+import { gateWords } from '../../shared/distributor-gate-words';
+import { useDistributorGate } from '../../shared/use-distributor-gate';
 import { t } from '../../i18n/index';
 
-/** How the store's categories are set up: its saved placements to change, or the short form and a new proposal. */
+/** How the store's categories are set up: its saved placements to change, or the short form and a new proposal; with no distributor chosen, the distributor gate. */
 export function CategoryMappings() {
     const { data, isLoading, isError } = useGetCategoryMappingsQuery();
+    const gate = useDistributorGate();
+
+    if (gate.isGated) {
+        const savedCount = data ? savedPlacementLines(data).length : 0;
+
+        return <DistributorGateView {...gateWords('categories', savedCount)} shape="rows" distributorsLink={gate.distributorsLink} />;
+    }
 
     if (isLoading) return <LoadingView />;
 

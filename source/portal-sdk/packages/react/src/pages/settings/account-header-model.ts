@@ -21,6 +21,7 @@
  */
 
 import { t } from '../../i18n/index';
+import { capitalise } from '../../lib/capitalise';
 
 import type { BillingPlanOption, PortalSubscription } from './billing-api';
 import { abandonedCheckoutLine, formatDate, isAbandonedCheckout, money, pricePerInterval, shortPricePerInterval } from './billing-format';
@@ -83,7 +84,7 @@ export function headerStatus(subscription: PortalSubscription): { label: string;
 export function headerFacts(subscription: PortalSubscription, isConnectionSaid: boolean): AccountFact[] {
     const facts = [...planFacts(subscription), ...freeAccessFacts(subscription)];
 
-    if (isConnectionSaid) facts.push({ label: t('This store'), value: t('connected') });
+    if (isConnectionSaid) facts.push({ label: t('This store'), value: capitalise(t('connected')) });
 
     return facts;
 }

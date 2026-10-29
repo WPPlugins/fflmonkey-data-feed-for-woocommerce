@@ -22,11 +22,14 @@
 
 import { t } from '../i18n/index';
 import { useTick } from '../pages/inventory/use-tick';
-import type { PortalLicense } from '../pages/license/api';
+import { useGetLicenseQuery, type PortalLicense } from '../pages/license/api';
 import { HEALTH_POLL_MS, useGetStoreHealthQuery } from '../pages/settings/health-api';
+import { resumeStore } from '../pages/settings/resume-store';
+import { useFeedCard } from '../pages/settings/use-feed-card';
 import { useStoreAction } from '../pages/settings/use-store-action';
 import { useUpdatesPause } from '../pages/settings/use-updates-pause';
-import { syncWarning, type SyncWarning } from './sync-warning-model';
+import { useIsSyncWarningShown } from './shell-context';
+import { syncWarning, type SyncWarning, type SyncWarningKind } from './sync-warning-model';
 
 /** How often the warning's "2 days ago" is worked out again. */
 const CLOCK_TICK_MS = 30_000;
@@ -45,18 +48,36 @@ export function useSyncWarning(licenseStatus: PortalLicense['status']): SyncWarn
 }
 
 /**
- * The warning's two buttons: resume updates, and test the connection when the store can.
+ * Which warning the shell is showing above the open screen, so the screen need not repeat it.
+ *
+ * @returns The kind of warning on show, or null when the shell draws none.
+ */
+export function useShownSyncWarningKind(): SyncWarningKind | null {
+    const isShown = useIsSyncWarningShown();
+    const license = useGetLicenseQuery(undefined, { skip: !isShown });
+    const health = useGetStoreHealthQuery(undefined, { skip: !isShown });
+    const licenseStatus = license.currentData?.license.status;
+
+    if (!isShown || licenseStatus === undefined) return null;
+
+    return syncWarning({ licenseStatus, health: health.currentData, now: Date.now() })?.kind ?? null;
+}
+
+/**
+ * The warning's two buttons: resume, as Settings' Resume does (updates, then an import that waits), and test the
+ * connection when the store can.
  *
  * @returns Whether the store can test its connection, whether an action is running, and the handlers.
  */
 export function useSyncWarningActions() {
     const store = useStoreAction();
     const pause = useUpdatesPause();
+    const feed = useFeedCard();
 
     return {
         isTestable: store.can('test') && store.facts?.can_call_backend === true,
         isWorking: store.busyAction !== null || pause.isSaving,
-        resumeUpdates: () => void pause.setPaused(false),
+        resumeUpdates: () => void resumeStore(true, () => pause.setPaused(false), feed),
         checkConnection: () => void store.perform('test', t('Connection test')),
     };
 }

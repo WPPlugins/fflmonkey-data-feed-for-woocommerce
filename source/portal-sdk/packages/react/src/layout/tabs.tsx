@@ -31,7 +31,7 @@ type TabsProps = {
     isOwnWebsite: boolean;
 };
 
-/** The nav tab bar for the licence's product. */
+/** The nav tab bar for the licence's product, with the host's `tab-end` slot at its right end (Magento's Support). */
 export function Tabs({ product, isOwnWebsite }: TabsProps) {
     return (
         <div className="nav-tab-wrapper">
@@ -40,6 +40,9 @@ export function Tabs({ product, isOwnWebsite }: TabsProps) {
                     {t(tab.label)}
                 </TabLink>
             ))}
+            <span className="nav-tab-end">
+                <slot name="tab-end" />
+            </span>
         </div>
     );
 }

@@ -1512,6 +1512,26 @@
     min-height: 0;
 }
 
+/* The new-ticket form, and the pane its Cancel goes back to, rise into place as they open. */
+.ffl-support .ffl-conv__in--new,
+.ffl-support .ffl-conv__empty {
+    animation: ffl-conv-pane-in 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes ffl-conv-pane-in {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ffl-support .ffl-conv__in--new,
+    .ffl-support .ffl-conv__empty {
+        animation: none;
+    }
+}
+
 /* The ticket's pane while it loads: the header, bubbles and reply box as grey shapes. */
 .ffl-support .ffl-conv__skeleton {
     display: flex;

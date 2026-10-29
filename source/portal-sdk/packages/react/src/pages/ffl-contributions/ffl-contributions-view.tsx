@@ -23,8 +23,11 @@
 
 import { Pagination } from '../../components/pagination/pagination';
 import { t } from '../../i18n/index';
+import { LoadingStatus, SkeletonRows } from '../../shared/skeleton';
 
+import { DealerLicencesSkeletonView, DOCUMENT_SKELETON_COLUMNS } from './dealer-licences-skeleton-view';
 import { DocumentRowView } from './document-row-view';
+import { DocumentTableHeadView } from './document-table-head-view';
 import { DropAreaView } from './drop-area-view';
 import type { FflContributionsState } from './use-ffl-contributions';
 
@@ -37,7 +40,7 @@ import type { FflContributionsState } from './use-ffl-contributions';
  */
 export function FflContributionsView({ state }: { state: FflContributionsState }) {
     if (state.isLoading) {
-        return <p className="transfers-loading">{t('Loading contributions…')}</p>;
+        return <DealerLicencesSkeletonView />;
     }
 
     if (state.hasFailed) {
@@ -86,26 +89,11 @@ export function FflContributionsView({ state }: { state: FflContributionsState }
                         </button>
                     ))}
                 </div>
+                {state.isLoadingRows && <LoadingStatus label={t('Loading contributions…')} />}
                 <table className="dl-rows">
-                    <thead>
-                        <tr>
-                            <th>{t('Dealer')}</th>
-                            <th>{t('Licence number')}</th>
-                            <th>{t('Document')}</th>
-                            <th>{t('Location')}</th>
-                            <th>{t('Expires')}</th>
-                            <th>{t('Status')}</th>
-                            <th>{t('Uploaded')}</th>
-                        </tr>
-                    </thead>
+                    <DocumentTableHeadView />
+                    {state.isLoadingRows && <SkeletonRows columns={DOCUMENT_SKELETON_COLUMNS} rows={5} />}
                     <tbody>
-                        {state.isLoadingRows && (
-                            <tr>
-                                <td colSpan={7} className="dl-empty">
-                                    {t('Loading contributions…')}
-                                </td>
-                            </tr>
-                        )}
                         {state.isEmpty ? (
                             <tr>
                                 <td colSpan={7} className="dl-empty">

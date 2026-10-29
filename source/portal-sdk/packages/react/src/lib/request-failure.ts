@@ -53,16 +53,29 @@ const OUR_SIDE = msg('Something went wrong on our side. Try again in a moment.')
 type Failure = { status?: unknown; data?: unknown; body?: unknown; error?: unknown; reason?: unknown; reference?: unknown };
 
 /**
- * What to tell the merchant about a failed request, in words they can act on, and the reference FFL Monkey's log knows it
- * by when the answer carried one.
+ * What to tell the merchant about a failed request, in words they can act on, and the reference FFL Monkey's log knows
+ * it by. A value the merchant can correct (a 422: out of range, a missing field) needs no reference; any other refusal
+ * keeps it, for support to find the request.
  *
  * @param failure What the request rejected with.
  * @param fallback What failed ("Save failed"), said alone when nothing better is known, or before why when the status says.
  * @param known Sentences for this screen's own codes, which win over everything else.
- * @returns The sentence, followed by "Reference: BE-…" when there is one.
+ * @returns The sentence, followed by "Reference: BE-…" when the answer carried one and it was not a value to correct.
  */
 export function explainFailure(failure: unknown, fallback: string, known: Readonly<Record<string, string>> = {}): string {
-    return withReference(sentenceFor(failure, fallback, known), failure);
+    const sentence = sentenceFor(failure, fallback, known);
+
+    return isValueToCorrect(failure) ? sentence : withReference(sentence, failure);
+}
+
+/**
+ * Whether a failure is a value the merchant can correct: a 422.
+ *
+ * @param failure What the request rejected with.
+ * @returns True for a 422, which says what to change and needs no lookup.
+ */
+function isValueToCorrect(failure: unknown): boolean {
+    return readFailure(failure).status === 422;
 }
 
 /**
@@ -88,6 +101,16 @@ export function failureReference(failure: unknown): string | null {
     const reference = asFailure(failure).reference;
 
     return typeof reference === 'string' && reference !== '' ? reference : null;
+}
+
+/**
+ * The code the server refused with, such as `no_account_user`.
+ *
+ * @param failure What the request rejected with.
+ * @returns The code, or null when the answer carried none.
+ */
+export function failureCode(failure: unknown): string | null {
+    return readFailure(failure).code;
 }
 
 /**

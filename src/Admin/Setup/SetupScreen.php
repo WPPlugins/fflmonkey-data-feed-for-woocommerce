@@ -235,14 +235,14 @@ final class SetupScreen {
     }
 
     /**
-     * The plan picker, when the licence has something to buy.
+     * The plan picker, when the licence has something to buy, or the screen that finishes connecting once it has nothing left to buy.
      *
      * @param SetupApi $setupApi The setup API on the session's token.
      * @param SetupSession $session This administrator's setup session.
      * @param array<string,mixed> $values The signed-in values; `error` is set when the plan could not be asked for.
      * @param string $licenseId The licence the plan step holds, or ''.
      *
-     * @return bool Whether the picker was drawn; false leaves the step and goes on to the list.
+     * @return bool Whether a screen was drawn; false leaves the step and goes on to the list.
      */
     private function plan(SetupApi $setupApi, SetupSession $session, array &$values, string $licenseId): bool {
 
@@ -253,6 +253,12 @@ final class SetupScreen {
         }
 
         $offer = $setupApi->plan($licenseId);
+
+        if ($offer['ok'] && ($offer['body']['outcome'] ?? '') === 'entitled') {
+            FinishView::finish($values);
+
+            return true;
+        }
 
         if (!$offer['ok'] || ($offer['body']['outcome'] ?? '') !== 'checkout') {
             $session->goTo('');

@@ -24,58 +24,47 @@ import { Link } from 'react-router-dom';
 
 import { DepartmentsBulkView } from './departments/departments-bulk-view';
 import { DepartmentsView } from './departments/departments-view';
-import { OutOfStockTile } from './departments/out-of-stock-tile-view';
+import { DepartmentsWaitView } from './departments/departments-wait-view';
+import { NoExclusionsView } from './no-exclusions-view';
+import { OutOfStockKeptView } from './out-of-stock/out-of-stock-kept-view';
+import { OutOfStockRuleRow } from './out-of-stock/out-of-stock-rule-view';
 import { NEW_RESTRICTION_PATH } from './paths';
 import { RestrictionsListSkeletonView } from './restrictions-list-skeleton-view';
 import { RestrictionsList } from './restrictions-list-view';
 import { RuleModal } from './rule-modal/rule-modal';
 import { useRestrictionsPage } from './use-restrictions-page';
-import { t, tn, tNodes } from '../../i18n/index';
+import { DistributorGateView } from '../../shared/distributor-gate-view';
+import { gateWords } from '../../shared/distributor-gate-words';
+import { useDistributorGate } from '../../shared/use-distributor-gate';
+import { t, tNodes } from '../../i18n/index';
 
 type RestrictionsProps = {
     /** True on the address of a new exclusion, which opens the modal. */
     isCreating?: boolean;
 };
 
-/** What the store does not sell: the department switches, then the advanced exclusions in words, each made or changed in a modal. */
+/** What the store does not sell: the department switches, then the advanced exclusions in words, each made or changed in a modal; with no distributor chosen, the distributor gate. */
 export function Restrictions({ isCreating = false }: RestrictionsProps) {
     const page = useRestrictionsPage(isCreating);
+    const gate = useDistributorGate();
+
+    if (gate.isGated) {
+        return <DistributorGateView {...gateWords('exclusions', page.rows.length)} shape="tiles" distributorsLink={gate.distributorsLink} />;
+    }
 
     return (
         <div className="content-wrapper ex-page">
             <div className="content-header ex-head">
                 <h3>{t('Exclusions')}</h3>
-                {page.counts && (
+                {page.hasCatalog && page.counts && (
                     <span className="ex-head__fact">
-                        {page.counts.catalog_total > 0
-                            ? tNodes('{count} of {total} products go to your store', {
-                                count: <strong>{page.counts.store_total.toLocaleString('en-US')}</strong>,
-                                total: page.counts.catalog_total.toLocaleString('en-US'),
-                            })
-                            : tNodes('{count} products go to your store', { count: <strong>{page.counts.store_total.toLocaleString('en-US')}</strong> })}
+                        {tNodes('{count} of {total} products go to your store', {
+                            count: <strong>{page.counts.store_total.toLocaleString('en-US')}</strong>,
+                            total: page.counts.catalog_total.toLocaleString('en-US'),
+                        })}
                     </span>
                 )}
             </div>
-
-            {!page.isError && (
-                <p className="ex-jump">
-                    <span className="ex-jump__facts">
-                        {page.isLoading ? (
-                            <span className="cs-shimmer ex-skeleton-facts" aria-hidden="true" />
-                        ) : page.advanced.total === 0 ? (
-                            t('No advanced exclusions yet')
-                        ) : (
-                            <>
-                                <b>{tn('{count} advanced exclusion', '{count} advanced exclusions', page.advanced.total)}</b>
-                                {page.advanced.on < page.advanced.total && tn(', {count} on', ', {count} on', page.advanced.on)}
-                            </>
-                        )}
-                    </span>
-                    <Link className="button" to={NEW_RESTRICTION_PATH}>
-                        {t('+ Add exclusion')}
-                    </Link>
-                </p>
-            )}
 
             <div className="ex-intro">
                 <p className="ex-intro__words">{t('Everything your distributors have in stock goes to your store, except what you turn off.')}</p>
@@ -95,11 +84,11 @@ export function Restrictions({ isCreating = false }: RestrictionsProps) {
             </div>
 
             <section className="ex-section ex-section--departments">
-                <DepartmentsView
-                    switches={page.departments}
-                    hasBulkLinks={false}
-                    leadingTile={<OutOfStockTile keep={page.keepOutOfStock} count={page.counts?.out_of_stock_total} />}
-                />
+                {page.isWaitingForProducts ? (
+                    <DepartmentsWaitView distributorsLink={gate.distributorsLink} />
+                ) : (
+                    <DepartmentsView switches={page.departments} hasBulkLinks={false} />
+                )}
             </section>
 
             <section className="ex-section">
@@ -108,9 +97,11 @@ export function Restrictions({ isCreating = false }: RestrictionsProps) {
                         <h4>{t('Advanced exclusions')}</h4>
                         <p>{t('Rules for what the departments cannot say: a brand, low stock in one category, a cost, a list of codes. A product that matches any rule stays out.')}</p>
                     </div>
-                    <Link className="button" to={NEW_RESTRICTION_PATH}>
-                        {t('+ Add exclusion')}
-                    </Link>
+                    {!page.hasNoOwnRules && (
+                        <Link className="button" to={NEW_RESTRICTION_PATH}>
+                            {t('+ Add exclusion')}
+                        </Link>
+                    )}
                 </div>
 
                 {page.isLoading && <RestrictionsListSkeletonView />}
@@ -121,9 +112,18 @@ export function Restrictions({ isCreating = false }: RestrictionsProps) {
                     </div>
                 )}
 
-                {page.isEmpty && <p className="ex-dim">{t('No advanced exclusions. Everything the departments above leave on comes in.')}</p>}
+                {page.hasTable && (
+                    <RestrictionsList
+                        rows={page.rows}
+                        leadingRow={page.hasOutOfStockRule && <OutOfStockRuleRow rule={page.keepOutOfStock} count={page.counts?.out_of_stock_total} />}
+                        onToggle={page.toggle}
+                        onDelete={page.remove}
+                    />
+                )}
 
-                {page.rows.length > 0 && <RestrictionsList rows={page.rows} onToggle={page.toggle} onDelete={page.remove} />}
+                {page.keepOutOfStock.isKept && <OutOfStockKeptView rule={page.keepOutOfStock} />}
+
+                {page.hasNoOwnRules && <NoExclusionsView />}
             </section>
 
             {page.rule.isOpen && (

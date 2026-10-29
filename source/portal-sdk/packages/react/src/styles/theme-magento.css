@@ -28,7 +28,7 @@
  * keeps working without rewriting 800+ lines.
  *
  * Palette: Adobe Commerce admin orange #eb5202, near-black text
- * #303030, panel borders #cacaca, background #efefef, font 'Open
+ * #303030, panel borders #cacaca, Magento's own page behind, font 'Open
  * Sans'.
  */
 
@@ -54,7 +54,7 @@
 
 html,
 body, :host {
-    background: #efefef;
+    background: transparent;
     font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     color: #303030;
 }
@@ -107,11 +107,19 @@ body, :host {
     margin-bottom: 0;
 }
 
+.nav-tab-end {
+    padding: 12px 0 14px;
+}
+
 .tab-content {
     background: #fff;
-    border: 1px solid #cacaca;
-    border-top: none;
-    border-radius: 0 0 3px 3px;
+    border: none;
+    border-radius: 0;
+}
+
+/* The screens sit straight on Magento's page, with no grey frame around them. */
+.iframe-wrapper {
+    padding: 0;
 }
 
 /* Headings + descriptions */
@@ -248,6 +256,18 @@ textarea:focus {
     outline: none;
 }
 
+/* A searchable select's own text box sits inside the select's border, with
+   none of its own. */
+input.pf-rs__input,
+input.ts-rs__input,
+input.pf-rs__input:focus,
+input.ts-rs__input:focus {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
 .search-box input[type='search']:focus {
     border-color: #eb5202;
     box-shadow: 0 0 0 3px rgba(235, 82, 2, 0.15);
@@ -306,68 +326,12 @@ textarea:focus {
     border-color: #f4c8a7;
 }
 
-/* ─────────────────── Toast overrides ─────────────────── */
+/* ─────────────────── Toasts ───────────────────
+ * The WordPress theme's notice, the same on every platform, in this
+ * platform's font. */
 
 [data-sonner-toast] {
-    background: #fff;
-    color: #303030;
-    border: 1px solid #cacaca;
-    border-left-width: 4px;
-    border-radius: 3px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
     font-family: 'Open Sans', sans-serif;
-}
-
-[data-sonner-toast][data-type='success'] {
-    border-left-color: #79a22e;
-    background: #f3fbe7;
-    color: #2e4711;
-}
-
-[data-sonner-toast][data-type='error'] {
-    border-left-color: #e22626;
-    background: #fae5e5;
-    color: #5c0d0d;
-}
-
-[data-sonner-toast][data-type='info'] {
-    border-left-color: #eb5202;
-    background: #fff7f0;
-    color: #6a2400;
-}
-
-[data-sonner-toast][data-type='warning'] {
-    border-left-color: #fa9b1c;
-    background: #fff5e6;
-    color: #634000;
-}
-
-/* Sonner draws its close button on the toast's top-left corner, half outside
- * it, over the state stripe and the icon. Inside the top-right corner instead,
- * a plain cross like WordPress's own notices, with room kept so a long message
- * never runs under it. Sonner's own rules are `:where()`, so these win. */
-[data-sonner-toast] [data-close-button] {
-    left: auto;
-    right: 8px;
-    top: 8px;
-    width: 24px;
-    height: 24px;
-    transform: none;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-    color: inherit;
-    opacity: 0.6;
-}
-
-[data-sonner-toast] [data-close-button]:hover,
-[data-sonner-toast] [data-close-button]:focus-visible {
-    background: transparent;
-    opacity: 1;
-}
-
-[data-sonner-toast]:has([data-close-button]) {
-    padding-right: 40px;
 }
 
 /* The sync warning above the Data Feed tabs: Adobe Commerce's red, and its squarer card. */

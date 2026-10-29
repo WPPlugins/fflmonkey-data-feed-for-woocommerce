@@ -430,6 +430,7 @@
 
     var waiting = document.getElementById('ffl-waiting');
     var cancelledNotice = document.getElementById('ffl-cancelled');
+    var failedNotice = document.getElementById('ffl-checkout-failed');
     var continueForm = document.getElementById('ffl-continue');
     var poll = null;
 
@@ -446,7 +447,8 @@
     function startPolling() {
         picker.hidden = true;
         waiting.hidden = false;
-        setCancelledNoticeShown(false);
+        setNoticeShown(cancelledNotice, false);
+        setNoticeShown(failedNotice, false);
 
         if (poll === null) {
             poll = { deadline: Date.now() + POLL_LIMIT_MILLISECONDS, timer: null, isParked: false };
@@ -538,17 +540,18 @@
     }
 
     // The merchant pressed Back on Stripe's page: polling stops until a plan is picked again, whose checkout clears the cancel on the backend.
-    function showPlansAgain() {
+    // Back to the plans, with the notice that says why: the merchant left Stripe, or the checkout never started.
+    function showPlansAgain(notice) {
         stopPolling();
         waiting.hidden = true;
         picker.hidden = false;
-        setCancelledNoticeShown(true);
+        setNoticeShown(notice, true);
         window.scrollTo(0, 0);
     }
 
-    function setCancelledNoticeShown(isShown) {
-        if (cancelledNotice) {
-            cancelledNotice.hidden = !isShown;
+    function setNoticeShown(notice, isShown) {
+        if (notice) {
+            notice.hidden = !isShown;
         }
     }
 
@@ -588,9 +591,15 @@
             return;
         }
 
-        // A backend older than `cancelled` leaves it out, and the page keeps waiting.
+        // A backend older than `failed` or `cancelled` leaves it out, and the page keeps waiting.
+        if (status.failed) {
+            showPlansAgain(failedNotice);
+
+            return;
+        }
+
         if (status.cancelled) {
-            showPlansAgain();
+            showPlansAgain(cancelledNotice);
 
             return;
         }
@@ -706,8 +715,13 @@
     }
 }());
 
+/**
+ * "How did you find FFL Monkey?": drawn by WooCommerce's select2 (selectWoo) when it is loaded, with the box for the words shown only for Other.
+ */
 (function () {
     'use strict';
+
+    var FOCUS_AFTER_CLOSE_MILLISECONDS = 1;
 
     var answer = document.querySelector('[data-ffl-heard-from]');
     var other = document.querySelector('[data-ffl-heard-from-other]');
@@ -716,11 +730,75 @@
         return;
     }
 
-    answer.addEventListener('change', function () {
+    var detail = other.querySelector('input');
+    var jQuery = window.jQuery;
+
+    if (!jQuery || !jQuery.fn || !jQuery.fn.selectWoo) {
+        answer.addEventListener('change', function () {
+            if (showDetailForOther()) {
+                detail.focus();
+            }
+        });
+
+        return;
+    }
+
+    drawWithSelectWoo(jQuery(answer));
+
+    /**
+     * Shows the words box when the answer is Other and hides it otherwise.
+     *
+     * @returns {boolean} Whether the box is showing.
+     */
+    function showDetailForOther() {
         other.hidden = answer.value !== 'other';
 
-        if (!other.hidden) {
-            other.querySelector('input').focus();
-        }
-    });
+        return !other.hidden;
+    }
+
+    /**
+     * Draws the answer with selectWoo: the short list without a search box, at the form's full width, the list on <body>.
+     *
+     * @param {Object} $answer The select, in jQuery.
+     * @returns {void}
+     */
+    function drawWithSelectWoo($answer) {
+        var isNewlyOther = false;
+
+        $answer.selectWoo({
+            theme: 'fflmonkey',
+            width: '100%',
+            minimumResultsForSearch: Infinity
+        });
+
+        // selectWoo announces a choice as a jQuery event, which addEventListener does not hear.
+        $answer.on('change', function () {
+            isNewlyOther = showDetailForOther();
+        });
+
+        // After selectWoo has put focus back on its own box.
+        $answer.on('select2:close', function () {
+            if (!isNewlyOther) {
+                return;
+            }
+
+            isNewlyOther = false;
+            window.setTimeout(function () {
+                detail.focus();
+            }, FOCUS_AFTER_CLOSE_MILLISECONDS);
+        });
+    }
+}());
+
+/**
+ * The screen a licence with nothing left to pay for lands on: it submits its finish form at once.
+ */
+(function () {
+    var finishForm = document.getElementById('ffl-finish-now');
+
+    if (!finishForm) {
+        return;
+    }
+
+    finishForm.submit();
 }());

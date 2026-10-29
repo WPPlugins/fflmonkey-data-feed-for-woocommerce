@@ -1,0 +1,230 @@
+/**
+ * FFL Monkey merchant screens (@fflmonkey/portal-sdk).
+ *
+ * The merchant's admin screens for Data Feed and FFL Checkout, compiled into
+ * the plugins and the backend.
+ *
+ * This program is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by the Free
+ * Software Foundation; either version 2 of the License, or (at your option)
+ * any later version.
+ *
+ * This program is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for
+ * more details.
+ *
+ * @author    FFL Monkey <support@fflmonkey.com>
+ * @copyright 2026 FFL Monkey
+ * @license   https://www.gnu.org/licenses/gpl-2.0.html GPL-2.0-or-later
+ * @link      https://fflmonkey.com
+ */
+
+/* A page that needs a distributor first: the page faded behind, a card over it. */
+
+.ffl-gate {
+    position: relative;
+    min-height: 640px;
+    margin-top: 6px;
+}
+
+.ffl-gate__ghost {
+    filter: blur(1.6px);
+    opacity: 0.45;
+    pointer-events: none;
+    user-select: none;
+}
+
+.ffl-gate__head {
+    height: 34px;
+    background: var(--ffl-surface-raised);
+}
+
+.ffl-gate__row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 10px;
+    border-bottom: 1px solid var(--ffl-border);
+}
+
+.ffl-gate__bar {
+    height: 10px;
+    border-radius: 5px;
+    background: #ddd6ca;
+}
+
+.ffl-gate__bar--end {
+    margin-left: auto;
+}
+
+.ffl-gate__bar--title {
+    width: 46%;
+    height: 12px;
+    margin: 8px 0 14px;
+}
+
+.ffl-gate__tiles {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.ffl-gate__tile {
+    display: flex;
+    align-items: center;
+    height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--ffl-border);
+    border-radius: 6px;
+}
+
+.ffl-gate__card {
+    position: absolute;
+    top: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(600px, calc(100% - 32px));
+    box-sizing: border-box;
+    padding: 26px 32px;
+    text-align: center;
+    background: #fff;
+    border: 1px solid var(--ffl-border);
+    border-radius: 14px;
+    box-shadow: 0 20px 50px rgba(26, 24, 21, 0.16);
+}
+
+.ffl-gate__drawing {
+    width: 210px;
+    margin: 0 auto 12px;
+    color: var(--ffl-tan-ink);
+}
+
+.ffl-gate__drawing svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.ffl-gate__drawing .ffl-gate__fill {
+    fill: var(--ffl-tan-tint);
+}
+
+.ffl-gate__drawing .ffl-gate__paper {
+    fill: #fff;
+}
+
+.ffl-gate__drawing .ffl-gate__ground {
+    stroke: var(--ffl-border-strong);
+    stroke-dasharray: 2 6;
+}
+
+.ffl-gate__card h4 {
+    margin: 0 0 8px;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.ffl-gate__card p {
+    max-width: 480px;
+    margin: 0 auto;
+    color: var(--ffl-dim);
+    font-size: 14.5px;
+    line-height: 1.6;
+}
+
+.ffl-gate__steps {
+    display: grid;
+    gap: 12px;
+    max-width: 450px;
+    margin: 18px auto 0;
+    padding: 16px 0 0;
+    border-top: 1px solid var(--ffl-border);
+    list-style: none;
+    text-align: left;
+}
+
+.ffl-gate__steps li {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+    margin: 0;
+}
+
+.ffl-gate__number {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--ffl-tan-tint);
+    color: var(--ffl-tan-ink);
+    font-size: 13.5px;
+    font-weight: 700;
+}
+
+.ffl-gate__steps li:first-child .ffl-gate__number {
+    background: var(--ffl-tan-ink);
+    color: #fff;
+}
+
+.ffl-gate__steps b {
+    display: block;
+    font-size: 14px;
+}
+
+.ffl-gate__steps span:not(.ffl-gate__number) {
+    display: block;
+    color: var(--ffl-dim);
+    font-size: 13.5px;
+}
+
+.ffl-gate__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 40px;
+    margin-top: 22px;
+    padding: 0 18px;
+    border-radius: 8px;
+    background: var(--ffl-tan-ink);
+    color: #fff;
+    font-size: 14.5px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.ffl-gate__cta:hover,
+.ffl-gate__cta:focus {
+    background: var(--ffl-tan-ink-hover);
+    color: #fff;
+}
+
+.ffl-gate__card .ffl-gate__kept {
+    margin-top: 18px;
+    font-size: 13px;
+}
+
+.ffl-gate__kept svg {
+    width: 14px;
+    height: 14px;
+    vertical-align: -2px;
+    color: var(--ffl-ok);
+}
+
+@media (max-width: 640px) {
+    .ffl-gate {
+        min-height: 820px;
+    }
+
+    .ffl-gate__card {
+        padding: 22px 18px;
+    }
+}

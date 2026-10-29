@@ -35,7 +35,7 @@ export class FflPortalElement extends HTMLElement {
     static observedAttributes = ['chrome'];
 
     /** The `<slot>` names the screens render, so a host moves into the element only markup one of them shows. */
-    static readonly slots: readonly string[] = ['store', 'leave'];
+    static readonly slots: readonly string[] = ['store', 'leave', 'tab-end'];
 
     #portalHost: PortalHost | null = null;
     #root: Root | null = null;

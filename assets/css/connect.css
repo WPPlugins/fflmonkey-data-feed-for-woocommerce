@@ -25,9 +25,11 @@
  *
  * Everything below the reset is the CSS of the backend's views, copied rule
  * for rule: `resources/views/portal/connect/layout.blade.php`, then
- * `partials/product-wall.blade.php`, `portal/connect/takeover.blade.php` and
- * `portal/connect/plan.blade.php`. The only changes are what moving out of the
- * frame needs, and they are mechanical:
+ * `partials/product-wall.blade.php`, `portal/connect/takeover.blade.php`,
+ * `portal/connect/plan.blade.php` and `resources/js/connect/heard-from.css`
+ * (the heard-from select in select2, whose open list hangs off <body>,
+ * outside the frame, and keeps its rules unscoped). The only changes are what
+ * moving out of the frame needs, and they are mechanical:
  *
  *   - every selector is scoped under `#wpbody-content .ffl-connect`, which
  *     stands for the frame's document (`:root`, `html` and `body` become the
@@ -264,6 +266,120 @@
 #wpbody-content .ffl-connect .field select:focus { border-color: var(--tan-ink); box-shadow: 0 0 0 3px rgba(150, 107, 61, .14); outline: 2px solid transparent; }
 #wpbody-content .ffl-connect .field .optional { font-weight: 400; color: var(--dim); font-size: 12px; margin-left: 4px; }
 #wpbody-content .ffl-connect .heard-from-other { margin-top: 8px; }
+
+/* "How did you find FFL Monkey?" in WooCommerce's select2 (selectWoo), theme `fflmonkey`:
+   `resources/js/connect/heard-from.css`, rule for rule. The closed box is in the frame and
+   scoped like the rest; the open list hangs off <body>, so its rules are scoped by the theme. */
+/* The select itself, kept for the form and screen readers, out of sight. */
+#wpbody-content .ffl-connect .select2-hidden-accessible {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    overflow: hidden !important;
+    clip: rect(0 0 0 0) !important;
+    clip-path: inset(50%) !important;
+    white-space: nowrap !important;
+}
+
+/* Both of select2's containers: the box in the form, and the list's on <body>. */
+.select2-container--fflmonkey {
+    --surface: #ffffff;
+    --border-strong: #d8d1c4;
+    --tan-ink: #966b3d;
+    --text: #1a1815;
+
+    position: relative;
+    display: inline-block;
+    box-sizing: border-box;
+    margin: 0;
+    vertical-align: middle;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+    font-feature-settings: 'cv11', 'ss01';
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Closed: the native select's box. */
+#wpbody-content .ffl-connect .select2-container--fflmonkey .select2-selection--single {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    height: 40px;
+    padding: 0 34px 0 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236a6661' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center;
+    font-size: 14px;
+    color: var(--text);
+    cursor: pointer;
+    -webkit-user-select: none;
+    user-select: none;
+}
+#wpbody-content .ffl-connect .select2-container--fflmonkey .select2-selection--single:focus { outline: 2px solid transparent; }
+#wpbody-content .ffl-connect .select2-container--fflmonkey.select2-container--focus .select2-selection--single,
+#wpbody-content .ffl-connect .select2-container--fflmonkey.select2-container--open .select2-selection--single {
+    border-color: var(--tan-ink);
+    box-shadow: 0 0 0 3px rgba(150, 107, 61, .14);
+}
+#wpbody-content .ffl-connect .select2-container--fflmonkey .select2-selection__rendered {
+    display: block;
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 0;
+    overflow: hidden;
+    line-height: normal;
+    color: var(--text);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+#wpbody-content .ffl-connect .select2-container--fflmonkey .select2-selection__arrow { display: none; }
+
+/* Open: a white list under the box, or over it where there is no room below. */
+.select2-container--fflmonkey .select2-dropdown {
+    position: absolute;
+    left: -100000px;
+    z-index: 1051;
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    background: var(--surface);
+    box-shadow: 0 1px 2px rgba(26, 24, 21, .05),
+                0 12px 28px -20px rgba(26, 24, 21, .30);
+}
+.select2-container--fflmonkey.select2-container--open .select2-dropdown { left: 0; }
+.select2-container--fflmonkey .select2-dropdown--below { margin-top: 4px; }
+.select2-container--fflmonkey .select2-dropdown--above { margin-top: -4px; }
+.select2-container--fflmonkey .select2-search--hide { display: none; }
+.select2-container--fflmonkey .select2-results { display: block; }
+.select2-container--fflmonkey .select2-results__options {
+    max-height: 400px;
+    margin: 0;
+    padding: 4px 0;
+    overflow-y: auto;
+    list-style: none;
+}
+.select2-container--fflmonkey .select2-results__option {
+    margin: 0;
+    padding: 8px 12px;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--text);
+    cursor: pointer;
+    -webkit-user-select: none;
+    user-select: none;
+}
+.select2-container--fflmonkey .select2-results__option--highlighted,
+.select2-container--fflmonkey .select2-results__option--selected,
+.select2-container--fflmonkey .select2-results__option[aria-selected="true"],
+.select2-container--fflmonkey .select2-results__option[data-selected="true"] {
+    background: #f6efe6;
+    color: var(--text);
+}
 
 #wpbody-content .ffl-connect .field-error {
     margin: 6px 0 0;
@@ -979,10 +1095,10 @@
 }
 #wpbody-content .ffl-connect .setup__monkey {
     position: absolute;
-    left: 20px;
-    top: 18px;
-    width: 64px;
-    height: 67px;
+    left: 14px;
+    top: 14px;
+    width: 76px;
+    height: 76px;
     animation: setup-bob 1.6s ease-in-out infinite alternate;
 }
 #wpbody-content .ffl-connect .setup__badge {

@@ -41,7 +41,7 @@ import {
     type RuleForm,
     type RuleMode,
 } from './rule-model';
-import { keptWords, listCountWords, matchCountWords, missingWords } from './rule-words';
+import { keptWords, listCountWords, matchCountWords, missingWords, stockHintWords } from './rule-words';
 import { useCodeLookup } from './use-code-lookup';
 import { useRuleCount } from './use-rule-count';
 import { useRuleSave } from './use-rule-save';
@@ -112,6 +112,7 @@ export function useRuleModal(editing: ProductRestriction | null, onSaved: () => 
         suggestedName: suggestName(isList && lookup.resolved ? listDraft(form, lookup.resolved) : draft, options),
         countWords: isList ? listCountWords(codes, lookup.resolved, lookup.hasFailed) : matchCountWords(isMatchReady, count),
         missingWords: isList ? missingWords(lookup.resolved) : '',
+        stockHint: isList ? '' : stockHintWords(form.conditions),
         keptWords: keptWords(form, options),
         setMode: (mode: RuleMode) => change({ mode }),
         setName: (name: string) => change({ name }),

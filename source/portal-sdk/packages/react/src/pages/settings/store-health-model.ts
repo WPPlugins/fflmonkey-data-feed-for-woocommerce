@@ -29,47 +29,28 @@ import type { VerdictAction } from './verdict';
 export const PAUSE_KEY = 'is_target_woocommerce_enabled';
 
 /** What the verdict's one button says, per action. */
-export const VERDICT_LABEL: Record<Exclude<VerdictAction, 'update-card'>, string> = {
-    'resume-updates': msg('Resume updates…'),
-    'resume-import': msg('Resume import'),
-    'restart-import': msg('Restart stuck import'),
-    'start-import': msg('Start first import'),
+export const VERDICT_LABEL: Record<'check-connection', string> = {
     'check-connection': msg('Check connection'),
 };
 
 /** The store action behind each verdict action the store itself runs. */
 export const HOST_ACTION: Partial<Record<VerdictAction, string>> = {
-    'resume-import': 'resume',
-    'restart-import': 'resume',
-    'start-import': 'start',
     'check-connection': 'test',
 };
 
 /**
- * Whether the verdict's button is shown: always for ours, only when the store runs it for the store's.
+ * Whether the verdict's button is shown: always for ours, only when the store runs it for the store's, and never for
+ * resuming updates, which the row's one Resume button does.
  *
  * @param primary The verdict's action, if any.
  * @param canRun Whether the store said it runs a given action.
  * @returns True when the button is rendered.
  */
 export function isPrimaryShown(primary: VerdictAction | null, canRun: (action: string) => boolean): boolean {
-    if (primary === null) return false;
-    if (primary === 'resume-updates' || primary === 'update-card') return true;
+    if (primary === null || primary === 'resume-updates') return false;
+    if (primary === 'update-card') return true;
 
     return canRun(HOST_ACTION[primary] ?? '');
-}
-
-/** The verdict actions that run the store's import, which the import's own buttons beside them already offer. */
-const IMPORT_ACTIONS: ReadonlySet<VerdictAction> = new Set(['resume-import', 'restart-import', 'start-import']);
-
-/**
- * Whether the verdict's action runs the store's import.
- *
- * @param action The verdict's action, if any.
- * @returns True for resuming, restarting or starting the import.
- */
-export function isImportAction(action: VerdictAction | null): boolean {
-    return action !== null && IMPORT_ACTIONS.has(action);
 }
 
 /**
@@ -84,6 +65,7 @@ export function pauseQuestion(isPausing: boolean): ConfirmOptions {
             title: t('Pause updates to your store?'),
             body: t('Prices and stock stop updating until you resume. Your products stay exactly as they are.'),
             confirmLabel: t('Pause updates'),
+            icon: 'pause',
         };
     }
 

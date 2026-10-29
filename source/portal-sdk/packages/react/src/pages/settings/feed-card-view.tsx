@@ -24,6 +24,7 @@ import type { ReactNode } from 'react';
 
 import { t } from '../../i18n/index';
 
+import { isStoppedByPause } from './feed-card-model';
 import type { FeedCardReady, FeedCardState } from './use-feed-card';
 
 type FeedCardViewProps = {
@@ -58,8 +59,8 @@ export function FeedLineView({ state }: FeedCardViewProps) {
 
     return (
         <Card>
-            <p className="sp-line">{importParts(state).line}</p>
-            {state.sync.status === 'failed' && state.sync.last_error !== null && (
+            <p className="sp-line">{importLine(state)}</p>
+            {state.sync.status === 'failed' && state.sync.last_error !== null && !isStoppedByPause(state.sync) && (
                 <pre className="conn-error">{state.sync.last_error}</pre>
             )}
         </Card>
@@ -67,74 +68,28 @@ export function FeedLineView({ state }: FeedCardViewProps) {
 }
 
 /**
- * The import's buttons that fit its state, while it has not finished; re-checking and forgetting are under More actions.
- *
- * @param props The import's state.
- * @returns The buttons, for the row they share, or nothing until the store is read.
- */
-export function FeedControlsView({ state }: FeedCardViewProps) {
-    if (state.status !== 'ready') return null;
-
-    return <>{importParts(state).controls}</>;
-}
-
-/**
- * The import's state in one line, and the controls that fit it.
+ * The import's state in one line, while it has not finished.
  *
  * @param props The loaded state.
- * @returns The line and the controls.
+ * @returns The line, or nothing once the import is complete.
  */
-function importParts({
-    sync,
-    importState,
-    progress,
-    isWorking,
-    busyAction,
-    canRun,
-    run,
-}: FeedCardReady): { line: ReactNode; controls: ReactNode } {
-    const button = (action: string, label: string, isPrimary = false) =>
-        canRun(action) && (
-            <button
-                type="button"
-                className={isPrimary ? 'button button-primary' : 'button button-secondary'}
-                disabled={isWorking}
-                onClick={() => void run(action, label)}
-            >
-                {busyAction === action ? t('Working…') : label}
-            </button>
-        );
-
-    let line: ReactNode;
-    let controls: ReactNode;
-
+function importLine({ sync, importState, progress }: FeedCardReady): ReactNode {
     switch (importState) {
         case 'failed':
-            line = t('Your first import stopped at {progress}.', { progress });
-            controls = sync.can_resume && button('resume', t('Resume import'), true);
-            break;
+            return isStoppedByPause(sync)
+                ? t('Your first import stopped at {progress} while updates were paused.', { progress })
+                : t('Your first import stopped at {progress}.', { progress });
         case 'stalled':
-            line = t('Stuck at {progress}: no progress for over 15 minutes.', { progress });
-            controls = <>{button('resume', t('Restart stuck import'), true)}{button('pause', t('Pause import'))}</>;
-            break;
+            return t('Stuck at {progress}: no progress for over 15 minutes.', { progress });
         case 'running':
-            line = t('Importing: {progress} so far.', { progress });
-            controls = button('pause', t('Pause import'));
-            break;
+            return t('Importing: {progress} so far.', { progress });
         case 'paused':
-            line = t('Paused at {progress}.', { progress });
-            controls = button('resume', t('Resume import'), true);
-            break;
+            return t('Paused at {progress}.', { progress });
         case 'complete':
-            line = null;
-            controls = null;
-            break;
+            return null;
         default:
-            line = t('Your first import has not started. It starts on its own within the hour.');
-            controls = button('start', t('Start first import'), true);
+            return t('Your first import has not started. It starts on its own within the hour.');
     }
-
-    return { line, controls };
 }
 
 /**

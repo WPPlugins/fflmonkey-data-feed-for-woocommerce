@@ -20,7 +20,7 @@
  * @link      https://fflmonkey.com
  */
 
-import { Clock, Lock, Pause } from 'lucide-react';
+import { Clock, Lock, Pause, Play, PlugZap, Settings } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 import { t } from '../i18n/index';
@@ -64,15 +64,16 @@ export function SyncWarningView({ warning, isTestable, isWorking, onResume, onCh
     );
 }
 
-/** The fix: the warning's own button with Open Settings beside it, or Open Settings alone as the button. */
+/** The fix: the warning's own button with the Settings icon beside it, or Open Settings alone as the button. */
 function SyncWarningButton({ warning, isTestable, isWorking, onResume, onCheckConnection }: SyncWarningViewProps) {
     if (warning.action === 'resume-updates') {
         return (
             <>
                 <button type="button" className="button button-primary" disabled={isWorking} onClick={onResume}>
-                    {t('Resume updates…')}
+                    <Play className="button-icon" aria-hidden="true" />
+                    {t('Resume…')}
                 </button>
-                <Link to={SETTINGS_PATH}>{t('Open Settings')}</Link>
+                <SettingsIconLink />
             </>
         );
     }
@@ -81,9 +82,10 @@ function SyncWarningButton({ warning, isTestable, isWorking, onResume, onCheckCo
         return (
             <>
                 <button type="button" className="button button-primary" disabled={isWorking} onClick={onCheckConnection}>
+                    <PlugZap className="button-icon" aria-hidden="true" />
                     {t('Check connection')}
                 </button>
-                <Link to={SETTINGS_PATH}>{t('Open Settings')}</Link>
+                <SettingsIconLink />
             </>
         );
     }
@@ -91,6 +93,22 @@ function SyncWarningButton({ warning, isTestable, isWorking, onResume, onCheckCo
     return (
         <Link to={SETTINGS_PATH} className="button button-primary">
             {t('Open Settings')}
+        </Link>
+    );
+}
+
+/**
+ * Open Settings as a gear beside the warning's button, named for a screen reader and on hover.
+ *
+ * @returns The link.
+ */
+function SettingsIconLink() {
+    const label = t('Open Settings');
+
+    return (
+        <Link to={SETTINGS_PATH} className="button button-secondary sync-warning__settings" aria-label={label}>
+            <Settings aria-hidden="true" />
+            <span className="sync-warning__tip" aria-hidden="true">{label}</span>
         </Link>
     );
 }

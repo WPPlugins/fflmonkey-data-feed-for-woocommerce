@@ -273,6 +273,14 @@ body, :host {
     margin-bottom: -1px;
 }
 
+/* The host's link at the tab row's right end, on the tabs' own line and padding. */
+.nav-tab-end {
+    float: right;
+    padding: 7px 0 6px;
+    font-size: 13.5px;
+    line-height: 1.71428571;
+}
+
 .nav-tab-wrapper::after {
     content: "";
     display: table;
@@ -446,6 +454,14 @@ body, :host {
     line-height: 2.30769231;
     padding: 0 14px;
     font-size: 14px;
+}
+
+/* An icon before a button's label. */
+.button-icon {
+    width: 14px;
+    height: 14px;
+    margin-right: 6px;
+    vertical-align: -2px;
 }
 
 /* Tables */
@@ -1044,13 +1060,13 @@ input[type="radio"] {
 }
 
 /* ─────────────────── Sonner toast theming ───────────────────
- * A white notice with a stripe and an icon in the state's colour, and the
- * message in the page's own text colour. The faces used to be tinted and the
- * text coloured too, which made a success a green block of green words in a
- * cream and tan product; success takes the tan now, like the setup's ticks.
- * Wider than Sonner's 356px so a sentence wraps once, not three times, and
- * the icon sits on the first line rather than in the middle of the block.
- * Each platform theme overrides these selectors.
+ * The same notice on every platform: white, with a stripe and an icon in the
+ * state's colour, tan for success and info, and the message in dark text.
+ * The colours are written out rather than taken from the theme's variables,
+ * which the BigCommerce and Magento themes give their own colours; only the
+ * font is the platform's. Wider than Sonner's 356px so a sentence wraps once,
+ * not three times, and the icon sits on the first line rather than in the
+ * middle of the block.
  */
 
 [data-sonner-toaster] {
@@ -1063,10 +1079,10 @@ input[type="radio"] {
     gap: 10px;
     padding: 12px 16px;
     background: #fff;
-    color: var(--ffl-text);
-    border: 1px solid var(--ffl-border-strong);
+    color: #1a1815;
+    border: 1px solid #d8d1c4;
     border-left-width: 4px;
-    border-radius: 0;
+    border-radius: 4px;
     box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.25);
     font-family: inherit;
     font-size: 13px;
@@ -1079,35 +1095,35 @@ input[type="radio"] {
 }
 
 [data-sonner-toast][data-type='success'] {
-    border-left-color: var(--ffl-tan);
+    border-left-color: #b58858;
 }
 
 [data-sonner-toast][data-type='success'] [data-icon] {
-    color: var(--ffl-tan-ink);
+    color: #966b3d;
 }
 
 [data-sonner-toast][data-type='error'] {
-    border-left-color: var(--ffl-error);
+    border-left-color: #b14545;
 }
 
 [data-sonner-toast][data-type='error'] [data-icon] {
-    color: var(--ffl-error);
+    color: #b14545;
 }
 
 [data-sonner-toast][data-type='info'] {
-    border-left-color: var(--ffl-tan);
+    border-left-color: #b58858;
 }
 
 [data-sonner-toast][data-type='info'] [data-icon] {
-    color: var(--ffl-tan-ink);
+    color: #966b3d;
 }
 
 [data-sonner-toast][data-type='warning'] {
-    border-left-color: var(--ffl-warn);
+    border-left-color: #a87a1f;
 }
 
 [data-sonner-toast][data-type='warning'] [data-icon] {
-    color: var(--ffl-warn);
+    color: #a87a1f;
 }
 
 /* Sonner draws its close button on the toast's top-left corner, half outside
@@ -1138,11 +1154,3 @@ input[type="radio"] {
     padding-right: 40px;
 }
 
-/* The shared confirm dialog (`resources/js/shared/confirm-dialog.css`) also
-   serves the admin SPA, which keeps its own radius. Inside the portal it is
-   square like everything else; one element more specific than its own rule,
-   which loads after this file. */
-html .confirm-dialog,
-:host .confirm-dialog {
-    border-radius: 0;
-}

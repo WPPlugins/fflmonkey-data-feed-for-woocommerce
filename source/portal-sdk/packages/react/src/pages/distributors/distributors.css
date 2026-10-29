@@ -204,55 +204,61 @@
     -webkit-box-orient: vertical;
 }
 
-/* status: a pill with a dot. Connected rows are not tinted as well: the pill
-   already says it, and two signals for one fact was one too many. */
+/* status: a coloured dot and words, no box. Connected rows are not tinted as
+   well: the status already says it. */
 .dist-status {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 3px 9px 3px 8px;
-    border: 1px solid transparent;
-    font-size: 12px;
-    font-weight: 600;
-    line-height: 16px;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 18px;
     white-space: nowrap;
 }
 
 .dist-dot {
-    width: 7px;
-    height: 7px;
+    flex: none;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
     background: currentColor;
 }
 
 .dist-status-ok {
-    background: var(--ffl-ok-tint);
-    border-color: var(--ffl-ok-border);
     color: var(--ffl-ok-ink);
 }
 
+.dist-status-ok .dist-dot {
+    background: var(--ffl-ok);
+    box-shadow: 0 0 0 3px rgba(47, 122, 79, 0.14);
+}
+
 .dist-status-warn {
-    background: var(--ffl-warn-tint);
-    border-color: var(--ffl-warn-border);
     color: var(--ffl-warn-ink);
 }
 
+.dist-status-warn .dist-dot {
+    background: var(--ffl-warn);
+    box-shadow: 0 0 0 3px rgba(168, 122, 31, 0.16);
+}
+
 .dist-status-error {
-    background: var(--ffl-error-tint);
-    border-color: var(--ffl-error-border);
     color: var(--ffl-error-ink);
 }
 
-/* Off is not a problem, so it gets no colour: a hollow dot on plain text. */
+.dist-status-error .dist-dot {
+    background: var(--ffl-error);
+    box-shadow: 0 0 0 3px rgba(177, 69, 69, 0.14);
+}
+
+/* Off is not a problem, so it gets no colour: a grey dot and grey words. */
 .dist-status-off {
-    padding-left: 0;
     color: var(--ffl-dim);
-    font-weight: 500;
+    font-weight: 400;
 }
 
 .dist-status-off .dist-dot {
-    background: transparent;
-    border: 1.5px solid var(--ffl-faint);
+    background: #d3cdc3;
 }
 
 /* actions: one set of same-sized buttons, right-aligned so they line up */

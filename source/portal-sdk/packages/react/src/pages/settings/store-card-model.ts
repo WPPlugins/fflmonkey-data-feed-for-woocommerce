@@ -22,6 +22,7 @@
 
 import type { StoreFacts } from '../../../../core/src/index';
 import { t } from '../../i18n/index';
+import { capitalise } from '../../lib/capitalise';
 import { dayOf, timeAgo } from '../../lib/time-ago';
 
 import { importState, utc } from './feed-card-model';
@@ -112,7 +113,7 @@ function firstImportValue(sync: StoreFacts['sync']): string {
 }
 
 /**
- * One fact.
+ * One fact, its value starting with a capital.
  *
  * @param label Its label.
  * @param value Its value.
@@ -121,5 +122,5 @@ function firstImportValue(sync: StoreFacts['sync']): string {
  * @returns The fact.
  */
 function fact(label: string, value: string, tone: StoreFact['tone'] = null, after: string | null = null): StoreFact {
-    return { label, value, tone, after };
+    return { label, value: capitalise(value), tone, after };
 }

@@ -70,6 +70,10 @@ export function filtersFromUrl(params: URLSearchParams): ProductFeedFilters {
         filters.in_stock_only = true;
     }
 
+    if (params.get('above_msrp') === '1') {
+        filters.above_msrp = true;
+    }
+
     filters.visibility = parseVisibility(params.get('visibility')) ?? 'in_store';
 
     return filters;
@@ -100,6 +104,9 @@ export function filtersToUrlParams(filters: ProductFeedFilters): Record<string, 
     if (filters.in_stock_only) {
         params.in_stock_only = '1';
     }
+    if (filters.above_msrp) {
+        params.above_msrp = '1';
+    }
     if (filters.visibility && filters.visibility !== 'in_store') {
         params.visibility = filters.visibility;
     }
@@ -129,6 +136,7 @@ export function countActiveFilters(filters: ProductFeedFilters): number {
     if (filters.category_ids?.length) count++;
     if (filters.pricing_rules?.length) count++;
     if (filters.in_stock_only) count++;
+    if (filters.above_msrp) count++;
     if (filters.visibility && filters.visibility !== 'in_store') count++;
 
     return count;

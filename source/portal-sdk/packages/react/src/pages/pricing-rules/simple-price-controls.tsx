@@ -20,6 +20,8 @@
  * @link      https://fflmonkey.com
  */
 
+import Select from 'react-select';
+
 import { PRICE_UNITS, unitTakesAmount, type PriceUnit } from './price-shape';
 import type { SimpleDraft } from './rule-drafts';
 import { t } from '../../i18n/index';
@@ -61,18 +63,7 @@ export function SimplePriceControls({ draft, onPatch, idBase }: SimplePriceContr
                 <label className="pr-sr-only" htmlFor={`${idBase}-unit`}>
                     {t('Measured from')}
                 </label>
-                <select
-                    id={`${idBase}-unit`}
-                    className="select pr-sell-unit"
-                    value={draft.unit}
-                    onChange={event => onPatch({ unit: event.currentTarget.value as PriceUnit })}
-                >
-                    {PRICE_UNITS.map(unit => (
-                        <option key={unit.value} value={unit.value}>
-                            {t(unit.label)}
-                        </option>
-                    ))}
-                </select>
+                <UnitSelect inputId={`${idBase}-unit`} value={draft.unit} onChange={unit => onPatch({ unit })} />
             </div>
 
             {draft.unit === 'pct_cost' &&
@@ -109,5 +100,34 @@ export function SimplePriceControls({ draft, onPatch, idBase }: SimplePriceContr
                 <p className="pr-note">{t('Products without an MSRP are skipped and left to your other rules.')}</p>
             )}
         </>
+    );
+}
+
+type UnitChoice = { value: PriceUnit; label: string };
+
+type UnitSelectProps = { inputId: string; value: PriceUnit; onChange: (unit: PriceUnit) => void };
+
+/**
+ * What the amount is measured from, as the screens' other pickers draw a choice: no search box.
+ *
+ * @param props          The picker's input id, the unit chosen and its change.
+ * @param props.inputId  The id the label names.
+ * @param props.value    The unit chosen.
+ * @param props.onChange Takes the unit picked.
+ * @returns The picker.
+ */
+function UnitSelect({ inputId, value, onChange }: UnitSelectProps) {
+    const choices: UnitChoice[] = PRICE_UNITS.map(unit => ({ value: unit.value, label: t(unit.label) }));
+
+    return (
+        <Select<UnitChoice, false>
+            inputId={inputId}
+            className="ts-rs pr-sell-unit"
+            classNamePrefix="ts-rs"
+            isSearchable={false}
+            options={choices}
+            value={choices.find(choice => choice.value === value) ?? null}
+            onChange={choice => choice && onChange(choice.value)}
+        />
     );
 }

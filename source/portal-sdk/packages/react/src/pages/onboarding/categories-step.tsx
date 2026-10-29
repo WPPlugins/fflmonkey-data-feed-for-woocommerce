@@ -41,5 +41,13 @@ type CategoriesStepProps = {
 export function CategoriesStep({ data, step, onBack, onNext }: CategoriesStepProps) {
     const categories = useCategoriesStep(data, onBack, onNext);
 
-    return <CategoriesStepView step={step} setup={categories.setup} platform={categories.platform} onBack={categories.back} />;
+    return (
+        <CategoriesStepView
+            step={step}
+            setup={categories.setup}
+            platform={categories.platform}
+            shelf={categories.shelf}
+            onBack={categories.back}
+        />
+    );
 }

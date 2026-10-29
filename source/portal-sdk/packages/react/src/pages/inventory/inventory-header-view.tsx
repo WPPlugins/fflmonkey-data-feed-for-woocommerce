@@ -24,7 +24,7 @@ import type { ChangeEvent, Ref } from 'react';
 
 import { FastBoundButton } from './fastbound-button-view';
 import type { FastBoundState } from './use-fast-bound';
-import { t } from '../../i18n/index';
+import { t, tn } from '../../i18n/index';
 
 type InventoryHeaderViewProps = {
     fileInputRef: Ref<HTMLInputElement>;
@@ -36,12 +36,16 @@ type InventoryHeaderViewProps = {
     onPickCsv: () => void;
     onExportCsv: () => void;
     onOpenFastBound: () => void;
+    /** How many rows are ticked in the grid. */
+    selectedCount: number;
+    isDeletingSelected: boolean;
+    onDeleteSelected: () => void;
 };
 
 /**
- * The page header: the title, the hidden CSV picker, and Import, Export and FastBound.
+ * The page header: the title, the hidden CSV picker, Delete for the ticked rows, and Import, Export and FastBound.
  *
- * @param props The picker's ref, what is in flight, the connection, and what each button does.
+ * @param props The picker's ref, what is in flight, the connection, how many rows are ticked, and what each button does.
  * @returns The header.
  */
 export function InventoryHeaderView({
@@ -54,11 +58,19 @@ export function InventoryHeaderView({
     onPickCsv,
     onExportCsv,
     onOpenFastBound,
+    selectedCount,
+    isDeletingSelected,
+    onDeleteSelected,
 }: InventoryHeaderViewProps) {
     return (
         <div className="content-header">
             <h3>{t('In-house inventory')}</h3>
             <div className="content-header__actions">
+                {selectedCount > 0 && (
+                    <button type="button" className="button inv-delete-selected" onClick={onDeleteSelected} disabled={isDeletingSelected}>
+                        {isDeletingSelected ? t('Deleting…') : tn('Delete {count} row', 'Delete {count} rows', selectedCount)}
+                    </button>
+                )}
                 <input
                     ref={fileInputRef}
                     type="file"

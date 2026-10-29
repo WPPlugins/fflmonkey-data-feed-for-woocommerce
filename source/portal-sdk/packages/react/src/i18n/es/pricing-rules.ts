@@ -166,4 +166,5 @@ export const PRICING_RULES: Catalog = {
     "{name} is paused.": "{name} está en pausa.",
     "← All pricing rules": "← Todas las reglas de precios",
     "A rule below applies to every product, so this margin isn't used: {rule}.": "Una regla de abajo se aplica a todos los productos, así que este margen no se usa: {rule}.",
+    "Your changes to store-wide pricing will be lost.": "Tus cambios en los precios de toda la tienda se perderán.",
 };

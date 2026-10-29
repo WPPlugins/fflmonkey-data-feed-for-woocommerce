@@ -184,7 +184,7 @@ final class SignIn {
     }
 
     /**
-     * The sentence a refused sign-in shows: the backend's own when it gave one, with the reference it was logged under.
+     * The sentence a refused sign-in shows: the backend's own for a wrong email or password or too many attempts, else the failure with the reference it was logged under.
      *
      * @param array<string,mixed> $response The setup API's answer.
      *
@@ -192,11 +192,11 @@ final class SignIn {
      */
     private static function loginRefusal(array $response): string {
 
-        $message = $response['status'] === 422 && is_string($response['body']['message'] ?? null)
-            ? $response['body']['message']
-            : (string) $response['error'];
+        if (in_array($response['status'], [422, 429], true) && is_string($response['body']['message'] ?? null)) {
+            return $response['body']['message'];
+        }
 
-        return ErrorReference::appendTo($message, (string) $response['reference']);
+        return ErrorReference::appendTo((string) $response['error'], (string) $response['reference']);
     }
 
     /**

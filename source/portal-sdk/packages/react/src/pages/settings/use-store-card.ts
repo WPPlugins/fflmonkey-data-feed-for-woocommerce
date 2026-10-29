@@ -21,24 +21,32 @@
  */
 
 import { feedMenuItems } from './feed-menu-model';
+import { resumeStore } from './resume-store';
 import { isImportLineShown, storeCardFacts, verdictDisplay } from './store-card-model';
-import { isImportAction } from './store-health-model';
 import { useFeedCard } from './use-feed-card';
 import { useStoreHealthPanel } from './use-store-health-panel';
 
 /**
- * The This store card's state: the verdict with its buttons, the facts list, and the import with its own buttons.
+ * The This store card's state: the verdict with its button, one Pause or Resume for updates and the import together,
+ * the facts list, the import's line, and More actions.
  *
- * @returns The verdict's state, with its action left to the import's buttons when it runs the import; how much of the
- *          verdict shows; the facts; whether the import's line shows; the import's state; and the More actions entries.
+ * @returns The verdict's state; whether the store or its import is paused, and the handlers; how much of the verdict
+ *          shows; the facts; whether the import's line shows; the import's state; and the More actions entries.
  */
 export function useStoreCard() {
     const health = useStoreHealthPanel();
     const feed = useFeedCard();
     const sync = feed.status === 'ready' ? feed.sync : null;
+    const isImportPaused = feed.status === 'ready' && feed.importState === 'paused';
 
     return {
-        health: { ...health, isPrimaryShown: health.isPrimaryShown && !isImportAction(health.primary) },
+        health,
+        pause: {
+            isShown: health.health !== undefined,
+            isPaused: health.isPaused || isImportPaused,
+            onPause: () => void health.pauseUpdates(),
+            onResume: () => void resumeStore(health.isPaused, health.resumeUpdates, feed),
+        },
         verdictDisplay: verdictDisplay({ verdict: health.verdict, health: health.health }),
         facts: storeCardFacts({ verdict: health.verdict, health: health.health, sync, now: Date.now() }),
         isImportLineShown: isImportLineShown(sync),

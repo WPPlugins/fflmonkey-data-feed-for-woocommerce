@@ -23,22 +23,26 @@
 import { CategorySetupBody } from '../category-setup/category-setup-body';
 import type { CategorySetup } from '../category-setup/use-category-setup';
 import type { StepNumber } from './onboarding-model';
+import { SavingCoverView } from './saving-cover-view';
+import type { SavingShelf } from './saving-shelf-model';
 import { StepFooter, StepHead } from './step-frame-view';
 
 type CategoriesStepViewProps = {
     step: StepNumber;
     setup: CategorySetup;
     platform: string;
+    shelf: SavingShelf;
     onBack: () => void;
 };
 
 /**
- * The categories step's markup: the stage's heading, the setup, and the footer with its one primary button.
+ * The categories step's markup: the stage's heading, the setup, the footer with its one primary button, and the cover over the
+ * setup while the categories save.
  *
- * @param props The step number, the setup, the platform's name, and what Back does.
+ * @param props The step number, the setup, the platform's name, the departments the cover shows, and what Back does.
  * @returns The step card.
  */
-export function CategoriesStepView({ step, setup, platform, onBack }: CategoriesStepViewProps) {
+export function CategoriesStepView({ step, setup, platform, shelf, onBack }: CategoriesStepViewProps) {
     return (
         <section className="ob-card">
             <StepHead step={step} title={setup.head.title} text={setup.head.text} />
@@ -50,6 +54,8 @@ export function CategoriesStepView({ step, setup, platform, onBack }: Categories
                     {setup.primaryLabel} <span aria-hidden="true">→</span>
                 </button>
             </StepFooter>
+
+            {setup.isSaving && <SavingCoverView shelf={shelf} />}
         </section>
     );
 }

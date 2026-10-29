@@ -25,19 +25,14 @@ import { t, tn } from '../../i18n/index';
 import { dayOf, elapsed, hoursSince, timeAgo } from '../../lib/time-ago';
 
 import type { PortalSubscription } from './billing-api';
+import { isStoppedByPause } from './feed-card-model';
 import type { StoreHealth } from './health-api';
 import { importProgress } from './import-progress';
 
 export type Tone = 'ok' | 'warn' | 'bad' | 'info' | 'neutral';
 
 /** The one button the verdict offers, when there is something to do about it. */
-export type VerdictAction =
-    | 'update-card'
-    | 'resume-import'
-    | 'restart-import'
-    | 'start-import'
-    | 'resume-updates'
-    | 'check-connection';
+export type VerdictAction = 'update-card' | 'resume-updates' | 'check-connection';
 
 export type Verdict = { tone: Tone; title: string; detail: string; action: VerdictAction | null };
 
@@ -163,12 +158,17 @@ function importStopped({ facts }: VerdictInput): Verdict | null {
 
     if (sync?.status !== 'failed') return null;
 
+    const progress = importProgress(sync.imported, sync.total);
+
     return {
         tone: 'bad',
         title: t('Your first import stopped'),
-        detail: t('It stopped at {progress}.', { progress: importProgress(sync.imported, sync.total) })
-            + (sync.last_error ? ' ' + t('The last error: {error}', { error: clip(sync.last_error) }) : ''),
-        action: sync.can_resume ? 'resume-import' : null,
+        detail: isStoppedByPause(sync)
+            ? t('It stopped at {progress} while updates were paused.', { progress })
+            : t('It stopped at {progress}.', { progress })
+                + (sync.last_error ? ' ' + t('The last error: {error}', { error: clip(sync.last_error) }) : '')
+                + (sync.can_resume ? ' ' + t('You can restart it under More actions.') : ''),
+        action: null,
     };
 }
 
@@ -180,8 +180,8 @@ function importStuck({ facts }: VerdictInput): Verdict | null {
     return {
         tone: 'warn',
         title: t('Your first import is stuck'),
-        detail: t("No progress for over 15 minutes, at {progress}. Your store's background tasks have probably stopped.", { progress: importProgress(sync.imported, sync.total) }),
-        action: 'restart-import',
+        detail: t('No progress for over 15 minutes, at {progress}. It restarts by itself, or restart it now under More actions.', { progress: importProgress(sync.imported, sync.total) }),
+        action: null,
     };
 }
 
@@ -228,7 +228,7 @@ function importPaused({ facts }: VerdictInput): Verdict | null {
         tone: 'info',
         title: t('Your first import is paused'),
         detail: t('Paused at {progress}.', { progress: importProgress(sync.imported, sync.total) }),
-        action: 'resume-import',
+        action: null,
     };
 }
 
@@ -253,8 +253,8 @@ function importNotStarted({ facts }: VerdictInput): Verdict | null {
     return {
         tone: 'info',
         title: t('Your first import has not started'),
-        detail: t('It starts on its own within the hour, or you can start it now.'),
-        action: 'start-import',
+        detail: t('It starts on its own within the hour.'),
+        action: null,
     };
 }
 

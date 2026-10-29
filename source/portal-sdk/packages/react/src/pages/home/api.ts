@@ -37,8 +37,8 @@ export type PendingAction = {
     severity: 'critical' | 'warning' | 'info';
     title: string;
     detail: string;
-    /** `to` is a portal route; `href` is an outside page, opened in a new tab. */
-    cta: { label: string; to?: string; href?: string };
+    /** `to` is a portal route; `href` is an outside page, opened in a new tab; `query` is filters the route's screen reads, which an older backend leaves out. */
+    cta: { label: string; to?: string; href?: string; query?: Record<string, string> };
 };
 
 export type HomePayload = {
@@ -47,6 +47,8 @@ export type HomePayload = {
         domain: string | null;
         status: string | null;
         product: string | null;
+        /** The store's own icon, or null until it has one. Absent from an older backend. */
+        icon_url?: string | null;
     };
     setup: SetupStep[];
     feed: {
@@ -71,6 +73,8 @@ export type HomePayload = {
         sync_status: string | null;
         sync_imported: number | null;
         sync_total: number | null;
+        /** The products the store says it published, the number its own Dashboard shows; absent or null from an older plugin or backend. */
+        products_published?: number | null;
         plugin_version: string | null;
     };
     delivery_failures_24h: number;

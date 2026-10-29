@@ -24,6 +24,7 @@
 export type {
     NewStoreCategory,
     NoticeKind,
+    OrderPlace,
     Platform,
     PortalHost,
     PortalToken,

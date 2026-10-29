@@ -22,35 +22,49 @@
 
 import { toast } from 'sonner';
 
+import { useConfirm } from '../../../shared/confirm-dialog';
 import { useGetSettingsQuery, useUpsertSettingMutation } from '../../settings/api';
 import { KEEP_OUT_OF_STOCK, keepsOutOfStock } from './out-of-stock-model';
 import { t } from '../../../i18n/index';
 
-/** The "Out of stock everywhere" tile's state, as the Exclusions page draws it. */
+/** The built-in "Out of stock everywhere" exclusion's state, as the Exclusions page draws it. */
 export type KeepOutOfStock = ReturnType<typeof useKeepOutOfStock>;
 
 /**
- * The "Out of stock everywhere" tile: whether the store keeps the products nobody has in stock, and the switch.
+ * The built-in "Out of stock everywhere" exclusion: there while the store leaves out the products nobody has in stock,
+ * deleted when it keeps them, and put back from the line that says so.
  *
- * @returns Whether the backend knows the setting, whether it is on, whether it is saving, and the switch.
+ * @returns Whether the backend knows the setting, whether the store keeps those products, whether it is saving, Delete and the way back.
  */
 export function useKeepOutOfStock() {
+    const confirm = useConfirm();
     const { currentData } = useGetSettingsQuery();
     const [upsertSetting, { isLoading: isSaving }] = useUpsertSettingMutation();
-    const isOn = keepsOutOfStock(currentData?.settings);
+    const keeps = keepsOutOfStock(currentData?.settings);
 
-    const toggle = async () => {
-        const next = isOn !== true;
-
+    const save = async (keep: boolean, success: string) => {
         try {
-            await upsertSetting({ key: KEEP_OUT_OF_STOCK, value: next }).unwrap();
-            toast.success(next
-                ? t('Products nobody has in stock now stay in your store, marked Out of stock.')
-                : t('Products nobody has in stock now leave your store until a distributor has some.'));
+            await upsertSetting({ key: KEEP_OUT_OF_STOCK, value: keep }).unwrap();
+            toast.success(success);
         } catch {
             toast.error(t('Could not save that. Try again in a moment.'));
         }
     };
 
-    return { isAvailable: isOn !== null, isOn: isOn === true, isSaving, toggle };
+    const remove = async () => {
+        const isConfirmed = await confirm({
+            title: t('Delete “{name}”?', { name: t('Out of stock everywhere') }),
+            body: t('Products nobody has in stock will stay in your store, marked Out of stock.'),
+            confirmLabel: t('Delete'),
+            destructive: true,
+        });
+
+        if (!isConfirmed) return;
+
+        await save(true, t('Products nobody has in stock now stay in your store, marked Out of stock.'));
+    };
+
+    const restore = () => save(false, t('Products nobody has in stock now leave your store until a distributor has some.'));
+
+    return { isAvailable: keeps !== null, isKept: keeps === true, isSaving, remove, restore };
 }

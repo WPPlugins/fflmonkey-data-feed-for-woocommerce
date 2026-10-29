@@ -98,7 +98,7 @@ final class LandedCardView {
                 <circle class="setup__ring-track" cx="52" cy="52" r="48"/>
                 <circle class="setup__ring-arc" cx="52" cy="52" r="48"/>
             </svg>
-            <img class="setup__monkey" src="<?php echo esc_url(plugins_url('assets/brand/fflmonkey-mark.svg', PLUGIN_FILE)); ?>" width="64" height="67" alt="">
+            <img class="setup__monkey" src="<?php echo esc_url(plugins_url('assets/brand/fflmonkey-badge.svg', PLUGIN_FILE)); ?>" width="76" height="76" alt="">
             <span class="setup__badge"></span>
         </div>
         <?php

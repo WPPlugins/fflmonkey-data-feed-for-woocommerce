@@ -32,6 +32,7 @@ import {
     isLate,
     matchesSearch,
     nextStep,
+    orderPlace,
     partyHint,
     partyTitle,
     shippedLine,
@@ -56,7 +57,7 @@ export type TransferRow = {
     waited: string;
     isLate: boolean;
     next: NextStep;
-    /** The order's page in the store's admin, or null when there is none to open. */
+    /** The order's page in the store's admin, at its FFL transfer box, or null when there is none to open. */
     href: string | null;
 };
 
@@ -92,7 +93,7 @@ export function useFflTransfers() {
             waited: waitedText(days),
             isLate: isLate(days),
             next: nextStep(transfer.status),
-            href: transfer.order_id === null ? null : (host.orders?.edit(transfer.order_id) ?? null),
+            href: transfer.order_id === null ? null : (host.orders?.edit(transfer.order_id, orderPlace(transfer.status)) ?? null),
         };
     };
 

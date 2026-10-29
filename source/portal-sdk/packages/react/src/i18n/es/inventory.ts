@@ -165,4 +165,9 @@ export const INVENTORY: Catalog = {
     "{upc} is already in your inventory: change it in its own row.": "{upc} ya está en tu inventario: cámbialo en su propia fila.",
     "Saved {upc} without your last change: change it in its own row.": "Se guardó {upc} sin tu último cambio: cámbialo en su propia fila.",
     "{upc} is already typed in another new row.": "{upc} ya está escrito en otra fila nueva.",
+    "Delete {count} inventory row?": ["¿Eliminar {count} fila del inventario?", "¿Eliminar {count} filas del inventario?"],
+    "{count} row deleted": ["{count} fila eliminada", "{count} filas eliminadas"],
+    "{deleted} of {count} rows deleted. Try the rest again.": "{deleted} de {count} filas eliminadas. Vuelve a intentarlo con el resto.",
+    "The row could not be deleted. Try again.": ["No se pudo eliminar la fila. Vuelve a intentarlo.", "No se pudo eliminar ninguna de las {count} filas. Vuelve a intentarlo."],
+    "Delete {count} row": ["Eliminar {count} fila", "Eliminar {count} filas"],
 };

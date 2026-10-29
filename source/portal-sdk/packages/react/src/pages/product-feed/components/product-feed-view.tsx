@@ -98,7 +98,6 @@ export function ProductFeedView({ page }: { page: ProductFeedPage }) {
                     rows={page.rows}
                     isFetching={page.isFetching}
                     emptyState={page.emptyState}
-                    distributorsLink={page.distributorsLink}
                     sortColumn={page.sortColumn}
                     sortDirection={page.sortDirection}
                     onSort={page.changeSort}

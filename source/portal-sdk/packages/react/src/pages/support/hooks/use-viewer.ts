@@ -22,7 +22,7 @@
 
 import { useRef, useState, type KeyboardEvent, type TouchEvent } from 'react';
 
-import { useNativeDialog } from './use-native-dialog';
+import { useNativeDialog } from '../../../shared/use-native-dialog';
 
 /** Horizontal travel, in pixels, that counts as a swipe. */
 const SWIPE = 48;

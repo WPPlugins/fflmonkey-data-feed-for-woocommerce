@@ -85,6 +85,45 @@
     font-size: 13px;
 }
 
+/* Open Settings as a square gear button, its name in a bubble under it on hover. */
+.sync-warning__settings {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: 30px;
+    padding: 0;
+}
+
+.sync-warning__settings svg {
+    width: 16px;
+    height: 16px;
+}
+
+.sync-warning__tip {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    z-index: 10;
+    width: max-content;
+    padding: 6px 10px;
+    border: 1px solid var(--ffl-border-strong);
+    background: #fff;
+    box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.35);
+    font-size: 12.5px;
+    line-height: 1.4;
+    color: var(--ffl-text);
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 120ms ease-out, visibility 120ms ease-out;
+}
+
+.sync-warning__settings:hover .sync-warning__tip,
+.sync-warning__settings:focus-visible .sync-warning__tip {
+    opacity: 1;
+    visibility: visible;
+}
+
 @media (max-width: 600px) {
     .sync-warning {
         flex-wrap: wrap;

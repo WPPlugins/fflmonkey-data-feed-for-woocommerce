@@ -4,7 +4,7 @@ Tags: woocommerce, firearms, inventory, dropshipping, distributors
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 7.2
-Stable tag: 0.11.0
+Stable tag: 0.12.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -120,7 +120,7 @@ Your distributors already have the products. **FFL Monkey helps put them in your
 
 = Do I need an FFL Monkey account? =
 
-Yes. Data Feed is the WordPress side of FFL Monkey, a subscription service that gathers your distributors' catalogs and prices them for your store. You create the account on the plugin's own page, and the first 14 days are free. The plugin itself is free GPL software with nothing locked in it: the subscription pays for the catalog data.
+Yes. Data Feed is the WordPress side of FFL Monkey, a subscription service that gathers your distributors' catalogs and prices them for your store. You create the account on the plugin's own page, and the first 15 days are free on the yearly plan. The plugin itself is free GPL software with nothing locked in it: the subscription pays for the catalog data.
 
 = Do I need my own dealer accounts with the distributors? =
 
@@ -170,6 +170,17 @@ Your store stops receiving catalog updates, the products Data Feed created are s
 
 Yes. The plugin is GPLv2 or later and its full source is in the download. The admin screens are compiled JavaScript; their TypeScript source ships under `source/portal-sdk/`, with a `package.json` that rebuilds them.
 
+== Screenshots ==
+
+1. Home: your sales of FFL Monkey products this month, the margin you keep, and anything that needs you.
+2. Product feed: every product your distributors carry, with its cost, MAP and your price.
+3. Distributors: connect each distributor with your own dealer account.
+4. Pricing rules: a margin for each department, brand or price range, from your cost, the MSRP or the MAP.
+5. Exclusions: switch whole departments on or off, or leave out a brand, a cost or a list of UPCs.
+6. Categories mapping: file each department under your store's own categories.
+7. An order's sourcing box: the cheapest way to buy the order with shipping, and every distributor that carries each item.
+8. A product's FFL Monkey box: the distributors that carry it, and where your price comes from.
+
 == External services ==
 
 Data Feed is the client for FFL Monkey's service, so it talks to FFL Monkey's servers. This is what goes where.
@@ -179,7 +190,7 @@ Data Feed is the client for FFL Monkey's service, so it talks to FFL Monkey's se
 Supplies the catalog: products, prices, stock, categories and image addresses.
 
 * *When:* when you open the plugin's page; when you sign in, create an account and go through setup; on the hourly check; when the plugin fetches products it has been told have changed; a minute after you change your product categories; when a shop manager opens an order that holds catalog products; when a shop manager opens one of FFL Monkey's products for editing, to list the distributors that carry it and its log; and when you deactivate the plugin or disconnect the store, if the store is connected.
-* *What is sent:* at sign-in, your email and password; at sign-up, your name, email and password; your site's address and name, and an identifier for this installation. During setup, the licence and plan you choose. Once connected, the licence key and API token, the plugin and WordPress versions, the IDs of the products being fetched or reported on, and your product categories (ID, name, slug, parent, product count, and which is the default) so you can map ours into them.
+* *What is sent:* at sign-in, your email and password; at sign-up, your name, email and password; your site's address and name, and an identifier for this installation. During setup, the licence and plan you choose. Once connected, the licence key and API token, the plugin and WordPress versions, on the hourly check how far the first import got and how many of the plugin's products are published, the IDs of the products being fetched or reported on, and your product categories (ID, name, slug, parent, product count, and which is the default) so you can map ours into them.
 * *Order sourcing,* for a connected store, when a shop manager opens an order that holds catalog products: the catalog IDs and quantities of those lines, whether each goes to a dealer, to the buyer or to your store, and the US state of the dealer, of the shipping address and of your store; when the shop manager picks another distributor for a line, which distributor. No names, street addresses or contact details.
 * *Order compliance,* for a connected store, when a shop manager opens an order that holds catalog products: the catalog IDs of those products and the US state the order ships to, to ask which of them that state's law restricts. The answer is kept for 15 minutes. No names, street addresses or contact details.
 * *Problem reports,* for a connected store: when the plugin can't reach FFL Monkey or an import fails, your site address, licence key, plugin and WordPress versions, and the error. At most once an hour for each kind of problem.
@@ -217,6 +228,15 @@ Icons (https://game-icons.net), by Lorc, Delapouite and contributors, licensed
 under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).
 
 == Changelog ==
+
+= 0.12.0 =
+* The new FFL Monkey logo on the Data Feed page, the setup screens and Support, and a new banner and icon on WordPress.org.
+* Home says what still needs you and counts the products published in your store. Its line about products priced above MSRP opens them in the Product feed, which has a Priced above MSRP filter.
+* Settings: Keep my subscription renews a plan that is set to end, in one click.
+* Setup finishes by itself once the plan is paid, says so when checkout could not start or after too many sign-in attempts, and Back sits beside Continue.
+* Exclusions explain their empty parts, "Stock is 0 at every distributor" is an advanced exclusion every store starts with, and each "Choose a distributor first" page says how it works.
+* A store suspended for an unpaid plan, then canceled, takes its products down; paying again brings them back.
+* Windows, lists and notifications fade in and look the same everywhere, and the page shows the plugin's version with a tick when it is the newest.
 
 = 0.11.0 =
 * Order sourcing: the box on an order opens on the cheapest way to buy it with shipping. Open an item to see every distributor that carries it and what the order would cost with each.

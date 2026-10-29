@@ -53,14 +53,15 @@ final class HeartbeatPayload {
     }
 
     /**
-     * The request body: versions, the cursor, the fast lane, and the walk's progress once one exists.
+     * The request body: versions, the cursor, the fast lane, the published products, and the walk's progress once one exists.
      *
      * @param SyncState $state The walk's state.
      * @param string $cursor The highest cursor this store applied.
+     * @param int|null $publishedProducts The plugin's published products, or null when not counted.
      *
      * @return array<string,mixed> The payload.
      */
-    public function build(SyncState $state, string $cursor): array {
+    public function build(SyncState $state, string $cursor, ?int $publishedProducts = null): array {
 
         $payload = [
             'plugin_version' => defined('Fflmonkey\Feed\VERSION') ? \Fflmonkey\Feed\VERSION : null,
@@ -70,6 +71,10 @@ final class HeartbeatPayload {
             'last_cursor'    => (int) $cursor,
             'fast_lane'      => $this->settings->fastLaneEnabled(),
         ];
+
+        if ($publishedProducts !== null) {
+            $payload['products_published'] = $publishedProducts;
+        }
 
         // The backend accepts a started walk's status only, never `idle`.
         if ($state->hasStarted() && $state->status !== 'idle') {

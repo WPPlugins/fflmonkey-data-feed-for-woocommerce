@@ -20,42 +20,46 @@
  * @link      https://fflmonkey.com
  */
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
-import type { DistributorRow } from './api';
-import { activeElementFrom } from '../../lib/dom';
 import { useBackdropDismiss } from '../../lib/backdrop';
+import { activeElementFrom } from '../../lib/dom';
+import { cancelSoftly } from '../../shared/dialog-motion';
+import { useNativeDialog } from '../../shared/use-native-dialog';
+import type { BoardDialog } from './use-distributors-board';
 
 /**
- * Opens the native dialog modally while a distributor is being edited, and returns focus when it closes.
+ * Opens the native dialog modally while a distributor is being edited, fades it in and out, and returns focus when it closes.
  *
- * @param editing The distributor being edited, or null.
- * @param onClose Tells the board the dialog closed.
- * @returns The dialog's ref, its backdrop handlers, the close handler and a way to close it.
+ * @param dialog What the dialog shows and its handlers, from the board.
+ * @returns The dialog's ref, its backdrop handlers, its close and Escape handlers, and what it shows: the board's dialog
+ *     while open, the last open one while it fades out, null once it is closed.
  */
-export function useCredentialsDialog(editing: DistributorRow | null, onClose: () => void) {
+export function useCredentialsDialog(dialog: BoardDialog) {
     const dialogRef = useRef<HTMLDialogElement>(null);
     const opener = useRef<HTMLElement | null>(null);
+    const isOpen = dialog.editing !== null;
+    const [lastOpen, setLastOpen] = useState(dialog);
+
+    if (isOpen && lastOpen !== dialog) setLastOpen(dialog);
 
     useEffect(() => {
-        const dialog = dialogRef.current;
-        if (!dialog) return;
+        const element = dialogRef.current;
+        if (element && isOpen && !element.open) opener.current = activeElementFrom(element);
+    }, [isOpen]);
 
-        if (editing && !dialog.open) {
-            opener.current = activeElementFrom(dialog);
-            dialog.showModal();
-        } else if (!editing && dialog.open) {
-            dialog.close();
-        }
-    }, [editing]);
+    const isShown = useNativeDialog(dialogRef, isOpen);
 
     const handleClose = () => {
         opener.current?.focus();
-        onClose();
+        dialog.onClose();
     };
 
-    const closeDialog = () => dialogRef.current?.close();
-    const backdrop = useBackdropDismiss(closeDialog);
-
-    return { dialogRef, backdrop, handleClose, closeDialog };
+    return {
+        dialogRef,
+        backdrop: useBackdropDismiss(dialog.onClose),
+        handleClose,
+        escape: cancelSoftly(dialog.onClose),
+        shown: isOpen ? dialog : isShown ? lastOpen : null,
+    };
 }

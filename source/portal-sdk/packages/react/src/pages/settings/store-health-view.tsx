@@ -20,9 +20,10 @@
  * @link      https://fflmonkey.com
  */
 
+import { Pause, Play, PlugZap } from 'lucide-react';
+
 import { t } from '../../i18n/index';
 
-import type { StoreHealth } from './health-api';
 import type { VerdictDisplay } from './store-card-model';
 import { VERDICT_LABEL } from './store-health-model';
 import type { Verdict, VerdictAction } from './verdict';
@@ -54,35 +55,36 @@ export function StoreVerdictView({ verdict, display }: StoreVerdictViewProps) {
 }
 
 type StoreHealthActionsViewProps = {
-    health: StoreHealth | undefined;
-    isPaused: boolean;
     isWorking: boolean;
     busyAction: string | null;
     primary: VerdictAction | null;
     isPrimaryShown: boolean;
-    isTestable: boolean;
     manageUrl: string | undefined;
     onRun: (action: VerdictAction) => void;
+    /** Whether the backend's store health answered, so the pause can be read. */
+    isPauseShown: boolean;
+    /** Whether updates or the import are paused. */
+    isPaused: boolean;
     onPause: () => void;
     onResume: () => void;
 };
 
 /**
- * The verdict's buttons: its one action, the connection check, and the pause or the resume.
+ * The row's buttons: the verdict's own one when it has one, then the store's state and the one button that pauses or
+ * resumes updates and the import together.
  *
- * @param props What the backend knows, the verdict's action, and the handlers.
+ * @param props The verdict's action, the pause, and the handlers.
  * @returns The buttons, for the row they share.
  */
 export function StoreHealthActionsView({
-    health,
-    isPaused,
     isWorking,
     busyAction,
     primary,
     isPrimaryShown,
-    isTestable,
     manageUrl,
     onRun,
+    isPauseShown,
+    isPaused,
     onPause,
     onResume,
 }: StoreHealthActionsViewProps) {
@@ -93,25 +95,29 @@ export function StoreHealthActionsView({
                     <button type="submit" className="button button-primary">{t('Update card ↗')}</button>
                 </form>
             )}
-            {isPrimaryShown && primary !== null && primary !== 'update-card' && (
+            {isPrimaryShown && primary === 'check-connection' && (
                 <button type="button" className="button button-primary" disabled={isWorking} onClick={() => onRun(primary)}>
-                    {t(VERDICT_LABEL[primary])}
+                    <PlugZap className="button-icon" aria-hidden="true" />
+                    {busyAction === 'test' ? t('Checking…') : t(VERDICT_LABEL[primary])}
                 </button>
             )}
-            {isTestable && primary !== 'check-connection' && (
-                <button type="button" className="button button-secondary" disabled={isWorking} onClick={() => onRun('check-connection')}>
-                    {busyAction === 'test' ? t('Checking…') : t('Check connection')}
-                </button>
-            )}
-            {health && !isPaused && (
-                <button type="button" className="button button-secondary" disabled={isWorking} onClick={onPause}>
-                    {t('Pause updates…')}
-                </button>
-            )}
-            {isPaused && primary !== 'resume-updates' && (
-                <button type="button" className="button button-secondary" disabled={isWorking} onClick={onResume}>
-                    {t('Resume updates…')}
-                </button>
+            {isPauseShown && (
+                <>
+                    <span className={isPaused ? 'sp-chip sp-chip--paused' : 'sp-chip sp-chip--running'}>
+                        {isPaused ? t('Paused') : t('Running')}
+                    </span>
+                    {isPaused ? (
+                        <button type="button" className="button button-primary" disabled={isWorking} onClick={onResume}>
+                            <Play className="button-icon" aria-hidden="true" />
+                            {t('Resume…')}
+                        </button>
+                    ) : (
+                        <button type="button" className="button button-secondary" disabled={isWorking} onClick={onPause}>
+                            <Pause className="button-icon" aria-hidden="true" />
+                            {t('Pause…')}
+                        </button>
+                    )}
+                </>
             )}
         </>
     );

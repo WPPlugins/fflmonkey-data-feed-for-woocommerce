@@ -20,8 +20,6 @@
  * @link      https://fflmonkey.com
  */
 
-import type { ReactNode } from 'react';
-
 import type { Department } from '../api';
 import { DepartmentIcon } from '../../../shared/department-icon';
 import { Icon } from '../../category-mappings/icons';
@@ -35,17 +33,15 @@ type DepartmentsViewProps = {
     switches: DepartmentSwitches;
     /** False where the screen draws "Turn all on" and "Turn all off" itself, as buttons. */
     hasBulkLinks?: boolean;
-    /** A tile drawn before the departments: the Exclusions page's "Out of stock everywhere". */
-    leadingTile?: ReactNode;
 };
 
 /**
  * The department tiles: a switch each, "Turn all on" and "Turn all off", and the side sheet a tile's arrow opens.
  *
- * @param props The switches, whether to draw the two links above the tiles, and a tile to draw before the departments.
+ * @param props The switches, and whether to draw the two links above the tiles.
  * @returns The tiles, or what stands in for them while loading, on an error, or with nothing to choose.
  */
-export function DepartmentsView({ switches, hasBulkLinks = true, leadingTile }: DepartmentsViewProps) {
+export function DepartmentsView({ switches, hasBulkLinks = true }: DepartmentsViewProps) {
     if (switches.isLoading) return <DepartmentsSkeletonView />;
 
     if (switches.isError) {
@@ -71,7 +67,6 @@ export function DepartmentsView({ switches, hasBulkLinks = true, leadingTile }: 
                 </div>
             )}
             <div className="dp-tiles">
-                {leadingTile}
                 {switches.departments.map(department => (
                     <DepartmentTile key={department.id} department={department} switches={switches} />
                 ))}

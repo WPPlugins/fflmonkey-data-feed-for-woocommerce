@@ -119,7 +119,7 @@ msgid "That action can only be run from the WordPress admin."
 msgstr "Esa acción solo se puede ejecutar desde la administración de WordPress."
 
 #: src/Admin/Connection/PostedAction.php:80
-#: src/Admin/ConnectPage.php:123
+#: src/Admin/ConnectPage.php:126
 #: src/Admin/Setup/SetupActions.php:157
 #: src/Admin/SharedMenu.php:118
 #: src/Admin/Subscribe/RenewalCheckout.php:55
@@ -1419,7 +1419,7 @@ msgstr "No se proporcionó ningún código de activación."
 msgid "The server response was incomplete. Nothing was saved."
 msgstr "La respuesta del servidor estaba incompleta. No se guardó nada."
 
-#: src/Connect/TokenExchange.php:143
+#: src/Connect/TokenExchange.php:146
 msgid "The server did not return a sign-in token for the screens."
 msgstr "El servidor no devolvió un token de inicio de sesión para las pantallas."
 
@@ -2876,3 +2876,33 @@ msgstr "Este enlace de configuración ha caducado"
 #: src/Admin/Setup/AccountViews.php:99
 msgid "Start again from the FFL Monkey page in your store's admin."
 msgstr "Empieza de nuevo desde la página de FFL Monkey en la administración de tu tienda."
+
+#. translators: %s: the plugin's version, such as 1.3.1.
+#: src/Admin/Views/VersionViews.php:46
+#, php-format
+msgid "Version: %s"
+msgstr "Versión: %s"
+
+#: src/Admin/Views/VersionViews.php:86
+msgid "This is the newest version."
+msgstr "Es la versión más reciente."
+
+#. translators: %s: the newest released version, such as 1.3.1.
+#: src/Admin/Views/VersionViews.php:100
+#, php-format
+msgid "(%s is available)"
+msgstr "(%s está disponible)"
+
+#: src/Admin/Views/VersionViews.php:68
+msgid "Up to date: you have the newest version."
+msgstr "Actualizado: tienes la versión más reciente."
+
+#. translators: %s: the newest released version, such as 1.3.1.
+#: src/Admin/Views/VersionViews.php:73
+#, php-format
+msgid "A new version is available: %s."
+msgstr "Hay una nueva versión disponible: %s."
+
+#: src/Admin/Views/VersionViews.php:76
+msgid "Could not check for a newer version."
+msgstr "No se pudo comprobar si hay una versión más reciente."

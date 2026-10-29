@@ -58,6 +58,7 @@ final class PlanViews {
 
     <div id="ffl-picker">
         <?php self::cancelledNotice(); ?>
+        <?php self::failedNotice(); ?>
         <?php if ($menu['ordered'] === []) : ?>
             <?php self::nothingOnSale(); ?>
         <?php else : ?>
@@ -91,6 +92,20 @@ final class PlanViews {
         ?>
         <div class="notice notice-info inline" id="ffl-cancelled" hidden>
             <p><?php esc_html_e('Checkout was cancelled, and nothing was charged. Pick a plan when you are ready.', 'fflmonkey-data-feed-for-woocommerce'); ?></p>
+        </div>
+        <?php
+    }
+
+    /**
+     * The notice the plans show again when the checkout did not start; hidden until then.
+     *
+     * @return void
+     */
+    public static function failedNotice(): void {
+
+        ?>
+        <div class="notice notice-error inline" id="ffl-checkout-failed" hidden>
+            <p><?php esc_html_e('Checkout could not be started, and nothing was charged. Pick a plan to try again.', 'fflmonkey-data-feed-for-woocommerce'); ?></p>
         </div>
         <?php
     }

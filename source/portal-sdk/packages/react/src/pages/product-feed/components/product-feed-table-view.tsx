@@ -20,8 +20,6 @@
  * @link      https://fflmonkey.com
  */
 
-import type { MouseEvent } from 'react';
-
 import { t } from '../../../i18n/index';
 import { LoadingStatus, SkeletonRows, type SkeletonColumn } from '../../../shared/skeleton';
 import type { ProductFeedFilters, ProductFeedRow, SortColumn, SortDirection } from '../api';
@@ -46,14 +44,10 @@ const SKELETON_COLUMNS: readonly SkeletonColumn[] = [
 /** How many rows the table shows while the first rows load. */
 const SKELETON_ROW_COUNT = 10;
 
-/** A link to another screen: its href for a new tab, and the click that routes there. */
-type ScreenLink = { href: string; onClick: (event: MouseEvent<HTMLAnchorElement>) => void };
-
 type ProductFeedTableViewProps = {
     rows: ProductFeedRow[];
     isFetching: boolean;
     emptyState: EmptyState;
-    distributorsLink: ScreenLink;
     sortColumn: SortColumn;
     sortDirection: SortDirection;
     onSort: (column: SortColumn) => void;
@@ -74,7 +68,6 @@ export function ProductFeedTableView({
     rows,
     isFetching,
     emptyState,
-    distributorsLink,
     sortColumn,
     sortDirection,
     onSort,
@@ -119,7 +112,6 @@ export function ProductFeedTableView({
                         <td colSpan={9} className="pf-empty">
                             <EmptyMessage
                                 state={emptyState}
-                                distributorsLink={distributorsLink}
                                 onApply={onApply}
                                 onClearFilters={onClearFilters}
                             />
@@ -148,7 +140,6 @@ export function ProductFeedTableView({
 
 type EmptyMessageProps = {
     state: EmptyState;
-    distributorsLink: ScreenLink;
     onApply: (patch: Partial<ProductFeedFilters>) => void;
     onClearFilters: () => void;
 };
@@ -159,20 +150,8 @@ type EmptyMessageProps = {
  * @param props The empty state, the Distributors link, and the handlers.
  * @returns The message.
  */
-function EmptyMessage({ state, distributorsLink, onApply, onClearFilters }: EmptyMessageProps) {
+function EmptyMessage({ state, onApply, onClearFilters }: EmptyMessageProps) {
     switch (state) {
-        case 'no_distributors':
-            return (
-                <>
-                    <p className="lead">{t('No distributors are connected yet.')}</p>
-                    <p>{t('Your products come from the distributors you buy from. Choose at least one to start.')}</p>
-                    <p>
-                        <a href={distributorsLink.href} className="button" onClick={distributorsLink.onClick}>
-                            {t('Choose your distributors')}
-                        </a>
-                    </p>
-                </>
-            );
         case 'nothing_in_store':
             return (
                 <>

@@ -24,10 +24,12 @@ import type { ReactNode } from 'react';
 
 import { t } from '../../../i18n/index';
 import { RecordLink } from '../../../shared/record-link';
+import { useImageFallback } from '../../../shared/use-image-fallback';
 import type { ProductFeedRow } from '../api';
 import { rowCompliance } from '../lib/compliance-model';
 import { detailPathFor } from '../lib/row-model';
 import { RowComplianceLineView } from './compliance-view';
+import { NoPhotoView } from './no-photo-view';
 
 type RowProps = {
     row: ProductFeedRow;
@@ -51,22 +53,7 @@ export function Row({ row, onFilterManufacturer, onFilterCategory, onPreviewImag
 
     return (
         <tr className="pf-row" data-record-id={row.id}>
-            {row.image_thumb_url ? (
-                <td>
-                    <button
-                        type="button"
-                        className="pf-cell-button pf-thumb-button"
-                        onClick={() => onPreviewImages(row.id)}
-                        aria-label={t('View images for {title}', { title: row.title })}
-                    >
-                        <img src={row.image_thumb_url} alt="" className="pf-thumb" />
-                    </button>
-                </td>
-            ) : (
-                <CellLink to={to} recordId={row.id}>
-                    <div className="pf-thumb-empty" aria-label={t('no image')} />
-                </CellLink>
-            )}
+            <ThumbCell row={row} to={to} onPreviewImages={onPreviewImages} />
             <CellLink to={to} recordId={row.id}>
                 <div className="pf-title">{row.title}</div>
                 {compliance && <RowComplianceLineView compliance={compliance} />}
@@ -103,6 +90,44 @@ export function Row({ row, onFilterManufacturer, onFilterCategory, onPreviewImag
                 {row.stock}
             </CellLink>
         </tr>
+    );
+}
+
+type ThumbCellProps = {
+    row: ProductFeedRow;
+    to: string;
+    onPreviewImages: (id: number) => void;
+};
+
+/**
+ * The photo's cell: the thumbnail, which opens the photographs; or, with no photo or one that did not load, the
+ * "no photo" square, a link to the detail page as the row's other cells are.
+ *
+ * @param props The row, its detail path and the preview action.
+ * @returns The cell.
+ */
+function ThumbCell({ row, to, onPreviewImages }: ThumbCellProps) {
+    const photo = useImageFallback(row.image_thumb_url);
+
+    if (!photo.isShown) {
+        return (
+            <CellLink to={to} recordId={row.id}>
+                <NoPhotoView className="pf-thumb-empty" />
+            </CellLink>
+        );
+    }
+
+    return (
+        <td>
+            <button
+                type="button"
+                className="pf-cell-button pf-thumb-button"
+                onClick={() => onPreviewImages(row.id)}
+                aria-label={t('View images for {title}', { title: row.title })}
+            >
+                <img src={row.image_thumb_url ?? undefined} alt="" className="pf-thumb" onError={photo.onError} />
+            </button>
+        </td>
     );
 }
 

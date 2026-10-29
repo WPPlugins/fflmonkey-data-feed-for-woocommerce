@@ -22,6 +22,7 @@
 
 import { useState } from 'react';
 
+import { useShownSyncWarningKind } from '../../layout/use-sync-warning';
 import { useStartFirstImport } from '../../lib/start-first-import';
 import { useOwnWebsite } from '../license/use-own-website';
 import { useGetHomeQuery } from './api';
@@ -37,6 +38,7 @@ import { monthKey, useHostSales } from './sales';
 export function useHome() {
     const { data, isLoading, isError } = useGetHomeQuery();
     const isOwnWebsite = useOwnWebsite();
+    const shownWarning = useShownSyncWarningKind();
     useStartFirstImport(data?.feed.visible ?? 0);
 
     const currentMonth = monthKey(new Date());
@@ -51,7 +53,7 @@ export function useHome() {
         currentMonth,
         setMonth,
         sales,
-        figures: data ? homeFigures(data, month, currentMonth, sales) : null,
+        figures: data ? homeFigures(data, month, currentMonth, sales, shownWarning) : null,
         isOwnWebsite,
     };
 }

@@ -76,6 +76,8 @@ export function useFiltersPanel({
             onApply({ pricing_rules: selectedValues(options) }),
         handleInStockChange: (event: ChangeEvent<HTMLInputElement>) =>
             onApply({ in_stock_only: event.currentTarget.checked || undefined }),
+        handleAboveMsrpChange: (event: ChangeEvent<HTMLInputElement>) =>
+            onApply({ above_msrp: event.currentTarget.checked || undefined }),
         handleVisibilityChange: (option: StringOption | null) =>
             onApply({ visibility: visibilityFromOption(option) }),
     };

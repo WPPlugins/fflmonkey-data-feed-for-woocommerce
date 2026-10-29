@@ -94,6 +94,8 @@ export type ProductFeedFilters = {
     category_ids?: number[];
     pricing_rules?: PricingRuleFilterValue[];
     in_stock_only?: boolean;
+    /** Only the products priced above their winning offer's MSRP, the ones Home counts. */
+    above_msrp?: boolean;
     visibility?: VisibilityFilter | null;
     sort?: SortColumn;
     dir?: SortDirection;

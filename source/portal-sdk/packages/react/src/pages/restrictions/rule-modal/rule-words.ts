@@ -22,7 +22,7 @@
 
 import type { Resolved } from '../paste-model';
 import { EMPTY_DRAFT, countValue, describe, type ExclusionOptions } from '../exclusion';
-import type { RuleForm } from './rule-model';
+import { stockOf, type Condition, type RuleForm } from './rule-model';
 import { t, tn } from '../../../i18n/index';
 
 /** How many codes that found nothing are named before the rest are counted. */
@@ -40,6 +40,20 @@ export function matchCountWords(isReady: boolean, count: number | undefined): st
     if (count === undefined) return t('Counting…');
 
     return tn('Leaves out {count} product', 'Leaves out {count} products', count, countValue(count));
+}
+
+/**
+ * Why the stock condition cannot be saved, once a number is typed.
+ *
+ * @param conditions The form's conditions.
+ * @returns "No product has less than 0 in stock…", the whole-number line, or '' when the stock is fine, empty or not asked.
+ */
+export function stockHintWords(conditions: Condition[]): string {
+    const typed = conditions.find(condition => condition.field === 'stock')?.amount.trim() ?? '';
+    if (typed === '' || stockOf(typed) !== null) return '';
+    if (Number(typed) <= 0) return t('No product has less than {amount} in stock, so this would leave nothing out. Enter 1 or more.', { amount: typed });
+
+    return t('Stock is counted in whole items. Enter a whole number, 1 or more.');
 }
 
 /**

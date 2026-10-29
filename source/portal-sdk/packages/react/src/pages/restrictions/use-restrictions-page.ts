@@ -26,7 +26,7 @@ import { useUnsavedChanges } from '../../shared/use-unsaved-changes';
 import { useGetRestrictionCountsQuery, useGetRestrictionsQuery, type ProductRestriction } from './api';
 import { countValue, describe, displayName, type ExclusionOptions, productCount } from './exclusion';
 import { useDepartments } from './departments/use-departments';
-import { useKeepOutOfStock } from './departments/use-keep-out-of-stock';
+import { useKeepOutOfStock } from './out-of-stock/use-keep-out-of-stock';
 import { useDeleteExclusion } from './use-delete-exclusion';
 import { useToggleExclusion } from './use-toggle-exclusion';
 import { isExclusionsPath } from './paths';
@@ -47,8 +47,9 @@ export type RestrictionRowData = {
 };
 
 /**
- * The Exclusions tab: the department switches, the advanced exclusions in words with how many products each matches, the modal the
- * address opens, and the question before leaving either with changes not saved.
+ * The Exclusions tab: the department switches, the advanced exclusions in words with how many products each matches (the built-in
+ * "Out of stock everywhere" first, until it is deleted), the modal the address opens, and the question before leaving either with
+ * changes not saved.
  *
  * @param isCreating True on the address of a new exclusion.
  * @returns The totals, the switches, the list's state, the rows and their tally, the way to them, the delete and the on/off toggle, the modal's route, and `onRuleDirtyChange` for the
@@ -75,6 +76,7 @@ export function useRestrictionsPage(isCreating: boolean) {
     useUnsavedChanges(departments.isDirty || isRuleDirty, pathname => !isRuleDirty && isExclusionsPath(pathname));
 
     const rows = (rules ?? []).map(rule => rowData(rule, options, counts?.counts[String(rule.id)], busyId, switching.busyId));
+    const hasOutOfStockRule = keepOutOfStock.isAvailable && !keepOutOfStock.isKept;
 
     return {
         counts,
@@ -83,10 +85,14 @@ export function useRestrictionsPage(isCreating: boolean) {
         isLoading: !isError && rules === undefined,
         isError,
         errorMessage: explainFailure(error, t('unknown error')),
-        isEmpty: rules !== undefined && rules.length === 0,
+        /** Loaded, and no advanced exclusion of the store's own: the add button moves into the box that says so. */
+        hasNoOwnRules: rules !== undefined && rules.length === 0,
+        /** Distributors are on but none of their products is here yet. */
+        isWaitingForProducts: !departments.isLoading && !departments.isError && departments.departments.length === 0,
+        hasCatalog: (counts?.catalog_total ?? 0) > 0,
+        hasTable: rules !== undefined && (rules.length > 0 || hasOutOfStockRule),
+        hasOutOfStockRule,
         rows,
-        /** How many advanced exclusions there are and how many are on, for the line under the title. */
-        advanced: { total: rows.length, on: rows.filter(row => !row.rule.disabled).length },
         remove,
         toggle: switching.toggle,
         rule,

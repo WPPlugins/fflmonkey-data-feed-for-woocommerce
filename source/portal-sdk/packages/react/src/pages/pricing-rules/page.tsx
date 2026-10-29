@@ -22,14 +22,23 @@
 
 import { PricingRulesView } from './pricing-rules-view';
 import { usePricingRulesPage } from './use-pricing-rules-page';
+import { DistributorGateView } from '../../shared/distributor-gate-view';
+import { gateWords } from '../../shared/distributor-gate-words';
+import { useDistributorGate } from '../../shared/use-distributor-gate';
 
 /**
  * Pricing rules: the list, under the store-wide pricing every product gets. Adding or editing a rule is its own page.
+ * With no distributor chosen, the page waits behind the distributor gate.
  *
  * @returns The page.
  */
 export function PricingRules() {
     const page = usePricingRulesPage();
+    const gate = useDistributorGate();
+
+    if (gate.isGated) {
+        return <DistributorGateView {...gateWords('pricing', page.ordered.length)} shape="rows" distributorsLink={gate.distributorsLink} />;
+    }
 
     return (
         <PricingRulesView

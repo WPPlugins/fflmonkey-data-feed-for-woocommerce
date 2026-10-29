@@ -100,6 +100,17 @@ export type PortalCancelResult = {
     reason: string;
 };
 
+/**
+ * What `/billing/keep` answers. `reason` says what happened: `kept` (it renews again), `still_ending` (Stripe answered
+ * but still ends it), or `not_ending` (it was not set to end, so nothing was asked).
+ */
+export type PortalKeepResult = {
+    kept: boolean;
+    status: string;
+    ends_at: string | null;
+    reason: 'kept' | 'still_ending' | 'not_ending';
+};
+
 /** What `/account/sign-in-link` answers: a single-use address that signs the merchant in to the account, and when it lapses. */
 export type AccountSignInLinkResponse = { url: string; expires_at: string };
 
@@ -133,6 +144,11 @@ const billingApi = api.injectEndpoints({
             invalidatesTags: [{ type: 'Billing' as const, id: 'SELF' }, { type: 'License' as const, id: 'CURRENT' }],
         }),
 
+        keepPortalBilling: build.mutation<PortalKeepResult, void>({
+            query: () => ({ url: '/billing/keep', method: 'POST' }),
+            invalidatesTags: [{ type: 'Billing' as const, id: 'SELF' }, { type: 'License' as const, id: 'CURRENT' }],
+        }),
+
         requestAccountSignInLink: build.mutation<AccountSignInLinkResponse, void>({
             query: () => ({ url: '/account/sign-in-link', method: 'POST' }),
         }),
@@ -145,5 +161,6 @@ export const {
     useOpenPortalBillingPortalMutation,
     useRefreshPortalBillingMutation,
     useCancelPortalBillingMutation,
+    useKeepPortalBillingMutation,
     useRequestAccountSignInLinkMutation,
 } = billingApi;

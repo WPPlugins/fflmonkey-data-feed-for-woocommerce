@@ -58,6 +58,12 @@ export function RuleModalView({ modal, onClose }: RuleModalViewProps) {
                     <CodeListBox codes={modal.form.codes} missingWords={modal.missingWords} onCodes={modal.setCodes} onCsv={modal.chooseCsv} />
                 )}
 
+                {modal.stockHint && (
+                    <div className="notice notice-info" role="status">
+                        <p>{modal.stockHint}</p>
+                    </div>
+                )}
+
                 <label className="rm-field">
                     <span>
                         {t('Name')} <small>{t('optional')}</small>

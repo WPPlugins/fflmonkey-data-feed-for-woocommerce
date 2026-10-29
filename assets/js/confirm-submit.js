@@ -28,6 +28,22 @@
   var TITLE = 'data-ffl-confirm-title';
 
   /**
+   * How a dialog opens and closes: with the fade (dialog-motion.js), or at once where that is not on the page.
+   *
+   * @returns {{show: function(HTMLDialogElement): void, close: function(HTMLDialogElement): void}} The two.
+   */
+  function dialogs() {
+    return window.fflmonkeyFeedDialogs || {
+      show: function (dialog) {
+        dialog.showModal();
+      },
+      close: function (dialog) {
+        dialog.close();
+      },
+    };
+  }
+
+  /**
    * Makes an element with a class and, when given, its text.
    *
    * @param {string} tag The element's tag.
@@ -66,6 +82,73 @@
     form.submit();
   }
 
+  var SVG = 'http://www.w3.org/2000/svg';
+
+  /* Line icons by name, as their paths. */
+  var ICON_PATHS = {
+    alert: ['m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3', 'M12 9v4', 'M12 17h.01'],
+    close: ['M18 6 6 18', 'm6 6 12 12']
+  };
+
+  /**
+   * A line icon, hidden from screen readers.
+   *
+   * @param {string} name The icon's name in ICON_PATHS.
+   * @returns {SVGSVGElement} The icon.
+   */
+  function icon(name) {
+    var svg = document.createElementNS(SVG, 'svg');
+
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '2');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    svg.setAttribute('aria-hidden', 'true');
+    ICON_PATHS[name].forEach(function (pathData) {
+      var path = document.createElementNS(SVG, 'path');
+
+      path.setAttribute('d', pathData);
+      svg.appendChild(path);
+    });
+
+    return svg;
+  }
+
+  /**
+   * The window's frame: the close cross, the tone icon beside the title and text, and the answers in a band at the foot.
+   *
+   * @param {HTMLDialogElement} dialog The window.
+   * @param {string} toneIcon The tone icon's name.
+   * @param {HTMLElement} title The title.
+   * @param {HTMLElement} text The text.
+   * @param {HTMLElement} actions The answers.
+   * @param {string} closeLabel What the close cross does, in words, shown on hover. The cross is left out of the keyboard order and screen readers: Keep does the same.
+   * @returns {void}
+   */
+  function frame(dialog, toneIcon, title, text, actions, closeLabel) {
+    var close = element('button', 'ffl-confirm__close', null);
+    var top = element('div', 'ffl-confirm__top', null);
+    var tone = element('span', 'ffl-confirm__tone', null);
+    var words = element('div', 'ffl-confirm__words', null);
+
+    close.type = 'button';
+    close.tabIndex = -1;
+    close.title = closeLabel;
+    close.setAttribute('aria-hidden', 'true');
+    close.appendChild(icon('close'));
+    close.addEventListener('click', function () {
+      dialogs().close(dialog);
+    });
+    tone.setAttribute('aria-hidden', 'true');
+    tone.appendChild(icon(toneIcon));
+    words.append(title, text);
+    top.append(tone, words);
+    // The cross goes last, so the window opens with focus on the first answer, never on the cross.
+    dialog.append(top, actions, close);
+  }
+
   /**
    * The window for one form: its title, what the action stops, Keep (in focus) and the action.
    *
@@ -85,17 +168,17 @@
     keep.type = 'button';
     go.type = 'button';
     keep.addEventListener('click', function () {
-      dialog.close();
+      dialogs().close(dialog);
     });
     go.addEventListener('click', function () {
-      dialog.close();
+      dialogs().close(dialog);
       post(form);
     });
     dialog.addEventListener('close', function () {
       dialog.remove();
     });
     actions.append(keep, go);
-    dialog.append(title, text, actions);
+    frame(dialog, 'alert', title, text, actions, keep.textContent);
 
     return dialog;
   }
@@ -119,6 +202,6 @@
     var dialog = windowFor(form);
 
     document.body.appendChild(dialog);
-    dialog.showModal();
+    dialogs().show(dialog);
   }, true);
 }());

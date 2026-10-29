@@ -52,16 +52,30 @@ export type DocumentRow = {
     uploaded: string;
 };
 
-/** The filters over the list, with the state each one asks for. */
-export const FILTERS: ReadonlyArray<{ key: 'all' | DocumentState; state: DocumentState | null }> = [
-    { key: 'all', state: null },
-    { key: 'on_file', state: 'on_file' },
-    { key: 'checking', state: 'checking' },
-    { key: 'unreadable', state: 'unreadable' },
-];
-
 /** The states a row moves on from by itself, while it is read. */
 const UNSETTLED: ReadonlySet<DocumentState> = new Set(['waiting', 'reading']);
+
+/** The filters over the list, with the states each one asks for and counts; none for All. A file waiting to be read or being read is being checked. */
+export const FILTERS: ReadonlyArray<{ key: 'all' | DocumentState; states: readonly DocumentState[] }> = [
+    { key: 'all', states: [] },
+    { key: 'on_file', states: ['on_file'] },
+    { key: 'checking', states: [...UNSETTLED, 'checking'] },
+    { key: 'unreadable', states: ['unreadable'] },
+];
+
+/**
+ * How many uploads a filter holds.
+ *
+ * @param states The states the filter asks for; none for All.
+ * @param total Every upload.
+ * @param byState The uploads in each state.
+ * @returns The count.
+ */
+export function filterCount(states: readonly DocumentState[], total: number, byState: Partial<Record<DocumentState, number>>): number {
+    if (states.length === 0) return total;
+
+    return states.reduce((sum, state) => sum + (byState[state] ?? 0), 0);
+}
 
 /**
  * Whether an upload is still being read, so the screen keeps asking.

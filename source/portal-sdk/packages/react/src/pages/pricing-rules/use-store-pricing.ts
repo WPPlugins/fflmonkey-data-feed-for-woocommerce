@@ -23,6 +23,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { toast } from 'sonner';
 
+import { useConfirm } from '../../shared/confirm-dialog';
 import { useUnsavedChanges } from '../../shared/use-unsaved-changes';
 import { useDeleteSettingMutation, useGetSettingsQuery, useUpsertSettingMutation } from '../settings/api';
 import { useGetPricingRulesQuery } from './api';
@@ -59,6 +60,7 @@ export function useStorePricing() {
     const [isSaving, setIsSaving] = useState(false);
     // The modal with the fields, opened by Change.
     const [isOpen, setIsOpen] = useState(false);
+    const confirm = useConfirm();
     const changeButton = useRef<HTMLButtonElement>(null);
     const dialogBody = useRef<HTMLDivElement>(null);
     const shouldRefocus = useRef(false);
@@ -139,11 +141,35 @@ export function useStorePricing() {
     };
 
     /**
-     * Closes the modal and keeps the draft.
+     * Closes the modal.
      */
-    const close = () => {
+    const closeModal = () => {
         shouldRefocus.current = true;
         setIsOpen(false);
+    };
+
+    /**
+     * Closes the modal from Cancel, its cross or Escape: with changes not saved, asks first, and leaving drops them.
+     *
+     * @returns Once closed, or once the merchant chose to stay.
+     */
+    const close = async () => {
+        if (hasUnsavedChanges) {
+            const isLeaving = await confirm({
+                title: t('Leave without saving?'),
+                body: t('Your changes to store-wide pricing will be lost.'),
+                confirmLabel: t('Leave'),
+                cancelLabel: t('Stay'),
+                destructive: true,
+                tone: 'warn',
+            });
+
+            if (!isLeaving) return;
+
+            setDraft(current => followServer(current, null, stored));
+        }
+
+        closeModal();
     };
 
     /**
@@ -164,7 +190,7 @@ export function useStorePricing() {
         try {
             setJustSaved(await persistChanges());
             toast.success(t('Store-wide pricing saved.'));
-            close();
+            closeModal();
         } catch (caught) {
             toast.error(failureMessage(caught, 'Save failed'));
         } finally {

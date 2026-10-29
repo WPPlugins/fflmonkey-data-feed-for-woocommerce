@@ -26,25 +26,19 @@ import type { ProductFeedFilters, SortColumn } from '../api';
 import { countActiveFilters } from '../url-state';
 import type { PricingRuleOption } from './filters-panel-model';
 
-/** What an empty table says: no distributor connected, nothing in the store, nothing matching, or nothing in the slice. */
-export type EmptyState = 'no_distributors' | 'nothing_in_store' | 'no_match' | 'nothing_carried';
+/** What an empty table says: nothing in the store, nothing matching, or nothing in the slice. A store with no distributor never reaches the table: the distributor gate stands in front of it. */
+export type EmptyState = 'nothing_in_store' | 'no_match' | 'nothing_carried';
 
 /**
- * Which empty state a list with no rows shows, the first that applies. No distributor comes first whatever the filters,
- * because nothing else on the page can fill the list. The visibility slice is not a filter here: an empty slice has no
- * filter to clear, and calling it one sent "Browse the full catalogue" to "Clear filters" and back.
+ * Which empty state a list with no rows shows, the first that applies. The visibility slice is not a filter here: an
+ * empty slice has no filter to clear, and calling it one sent "Browse the full catalogue" to "Clear filters" and back.
  *
- * @param state.distributorCount How many distributors the licence has, or undefined while the licence loads.
- * @param state.filters The filters in effect.
+ * @param filters The filters in effect.
  * @returns The empty state.
  */
-export function emptyStateFor({ distributorCount, filters }: {
-    distributorCount: number | undefined;
-    filters: ProductFeedFilters;
-}): EmptyState {
+export function emptyStateFor(filters: ProductFeedFilters): EmptyState {
     const isNarrowed = Boolean(filters.search) || countActiveFilters({ ...filters, visibility: undefined }) > 0;
 
-    if (distributorCount === 0) return 'no_distributors';
     if (!isNarrowed && (filters.visibility ?? 'in_store') === 'in_store') return 'nothing_in_store';
     if (isNarrowed) return 'no_match';
 

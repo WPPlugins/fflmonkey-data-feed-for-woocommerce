@@ -20,10 +20,12 @@
  * @link      https://fflmonkey.com
  */
 
+import { X } from 'lucide-react';
 import type { HTMLAttributes, Ref } from 'react';
 
 import { t } from '../i18n/index';
 import type { ConfirmOptions } from './confirm-options';
+import { confirmButtonClassOf, iconOf, toneOf } from './confirm-tone';
 
 type ConfirmDialogViewProps = {
     dialogRef: Ref<HTMLDialogElement>;
@@ -39,7 +41,7 @@ type ConfirmDialogViewProps = {
     onClose: () => void;
 };
 
-/** The confirmation dialog's markup. Renders what it is given and nothing more. */
+/** The confirmation dialog's markup: an icon in the question's tone beside the title, a close cross, and the answers in a band at the foot. Renders what it is given and nothing more. */
 export function ConfirmDialogView({
     dialogRef,
     backdropHandlers,
@@ -64,37 +66,45 @@ export function ConfirmDialogView({
         >
             {openRequest && (
                 <div className="confirm-dialog-inner">
-                    <h2 id="confirm-dialog-title" className="confirm-dialog-title">
-                        {openRequest.title}
-                    </h2>
+                    <button type="button" className="confirm-dialog-close" aria-label={t('Close')} onClick={onCancel}>
+                        <X aria-hidden="true" />
+                    </button>
+                    <div className="confirm-dialog-top">
+                        <ToneIcon request={openRequest} />
+                        <div className="confirm-dialog-text">
+                            <h2 id="confirm-dialog-title" className="confirm-dialog-title">
+                                {openRequest.title}
+                            </h2>
 
-                    {openRequest.body && !openRequest.lines && (
-                        <p id="confirm-dialog-body" className="confirm-dialog-body">
-                            {openRequest.body}
-                        </p>
-                    )}
+                            {openRequest.body && !openRequest.lines && (
+                                <p id="confirm-dialog-body" className="confirm-dialog-body">
+                                    {openRequest.body}
+                                </p>
+                            )}
 
-                    {openRequest.lines && (
-                        <div id="confirm-dialog-body" className="confirm-dialog-body confirm-dialog-lines">
-                            {openRequest.lines.map(line => <p key={line}>{line}</p>)}
+                            {openRequest.lines && (
+                                <div id="confirm-dialog-body" className="confirm-dialog-body confirm-dialog-lines">
+                                    {openRequest.lines.map(line => <p key={line}>{line}</p>)}
+                                </div>
+                            )}
+
+                            {openRequest.requireTyped && (
+                                <p className="confirm-dialog-field">
+                                    <label htmlFor="confirm-dialog-typed">{t('Type {word} to confirm:', { word: openRequest.requireTyped })}</label>
+                                    <input
+                                        id="confirm-dialog-typed"
+                                        type="text"
+                                        value={typedWord}
+                                        placeholder={openRequest.requireTyped}
+                                        autoComplete="off"
+                                        spellCheck={false}
+                                        autoFocus
+                                        onChange={event => onTypedWordChange(event.currentTarget.value)}
+                                    />
+                                </p>
+                            )}
                         </div>
-                    )}
-
-                    {openRequest.requireTyped && (
-                        <p className="confirm-dialog-field">
-                            <label htmlFor="confirm-dialog-typed">{t('Type {word} to confirm:', { word: openRequest.requireTyped })}</label>
-                            <input
-                                id="confirm-dialog-typed"
-                                type="text"
-                                value={typedWord}
-                                placeholder={openRequest.requireTyped}
-                                autoComplete="off"
-                                spellCheck={false}
-                                autoFocus
-                                onChange={event => onTypedWordChange(event.currentTarget.value)}
-                            />
-                        </p>
-                    )}
+                    </div>
 
                     <div className="confirm-dialog-actions">
                         <button
@@ -107,7 +117,7 @@ export function ConfirmDialogView({
                         </button>
                         <button
                             type="button"
-                            className={openRequest.destructive ? 'button button-danger' : 'button button-primary'}
+                            className={confirmButtonClassOf(openRequest)}
                             autoFocus={!openRequest.destructive && !openRequest.requireTyped}
                             disabled={isTypedWordMissing}
                             title={
@@ -123,5 +133,22 @@ export function ConfirmDialogView({
                 </div>
             )}
         </dialog>
+    );
+}
+
+/**
+ * The round icon in the question's tone.
+ *
+ * @param props         The question.
+ * @param props.request What is asked.
+ * @returns The icon.
+ */
+function ToneIcon({ request }: { request: ConfirmOptions }) {
+    const Icon = iconOf(request);
+
+    return (
+        <span className={`confirm-dialog-tone confirm-dialog-tone--${toneOf(request)}`} aria-hidden="true">
+            <Icon />
+        </span>
     );
 }

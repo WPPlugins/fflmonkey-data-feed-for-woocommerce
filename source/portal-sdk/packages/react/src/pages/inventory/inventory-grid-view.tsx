@@ -28,6 +28,8 @@ import {
     type CellKeyDownEvent,
     type ColDef,
     type PinnedRowDataChangedEvent,
+    type RowSelectionOptions,
+    type SelectionChangedEvent,
 } from 'ag-grid-community';
 import { AgGridReact } from 'ag-grid-react';
 import type { Ref } from 'react';
@@ -42,6 +44,14 @@ ModuleRegistry.registerModules([AllCommunityModule]);
 /** Row and header heights, as the Product feed's compact table draws them. */
 const ROW_HEIGHT = 45;
 const HEADER_HEIGHT = 30;
+
+/** A tick box first on every stored row and in the header; Shift and a click ticks the rows between. The new rows have none. */
+const ROW_SELECTION: RowSelectionOptions<MerchantInventoryItem> = {
+    mode: 'multiRow',
+    checkboxes: true,
+    headerCheckbox: true,
+    enableClickSelection: false,
+};
 
 type InventoryGridViewProps = {
     gridBox: Ref<HTMLDivElement>;
@@ -60,6 +70,8 @@ type InventoryGridViewProps = {
     onCellKeyDown: (event: CellKeyDownEvent<MerchantInventoryItem>) => void;
     /** The new rows were drawn again. */
     onPinnedRowsChanged: (event: PinnedRowDataChangedEvent<MerchantInventoryItem>) => void;
+    /** The ticked rows changed. */
+    onSelectionChanged: (event: SelectionChangedEvent<MerchantInventoryItem>) => void;
 };
 
 /**
@@ -67,7 +79,7 @@ type InventoryGridViewProps = {
  * Product feed's table, and the new rows pinned above the stored ones. Edits come back as requests; the loaded rows are
  * read-only.
  *
- * @param props The box's ref (where the sheet attaches), the rows, the new rows and whether to start in them, the columns, the UPCs being typed, the cell save, the end of an edit, a key press and a redraw of the new rows.
+ * @param props The box's ref, the rows, the new rows and whether to start in them, the columns, the UPCs being typed, the cell save, the end of an edit, a key press, a redraw of the new rows and a change of the ticked rows.
  * @returns The grid.
  */
 export function InventoryGridView({
@@ -81,6 +93,7 @@ export function InventoryGridView({
     onEditingStopped,
     onCellKeyDown,
     onPinnedRowsChanged,
+    onSelectionChanged,
 }: InventoryGridViewProps) {
     return (
         <TypedUpcsContext.Provider value={typedUpcs}>
@@ -102,8 +115,11 @@ export function InventoryGridView({
                     onCellEditingStopped={onEditingStopped}
                     onCellKeyDown={onCellKeyDown}
                     onPinnedRowDataChanged={onPinnedRowsChanged}
+                    rowSelection={ROW_SELECTION}
+                    onSelectionChanged={onSelectionChanged}
                     singleClickEdit
                     stopEditingWhenCellsLoseFocus
+                    suppressNoRowsOverlay
                     animateRows={false}
                 />
             </div>

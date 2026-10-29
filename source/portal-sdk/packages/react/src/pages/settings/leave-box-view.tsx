@@ -60,7 +60,7 @@ type PlanRowViewProps = {
 };
 
 /**
- * The plan's row: Cancel subscription and what it does, or when a cancelled plan stops.
+ * The plan's row: Cancel subscription and what it does, or when a cancelled plan stops and the button that keeps it.
  *
  * @param props The plan's state, and which row it needs.
  * @returns The row, or nothing.
@@ -75,6 +75,9 @@ export function PlanRowView({ state, kind }: PlanRowViewProps) {
                     <p className="account-row__title">{t('Subscription cancelled')}</p>
                     <p className="account-row__text">{endedRowText(state.subscription)}</p>
                 </div>
+                <button type="button" className="button button-primary" disabled={state.isKeeping} onClick={() => void state.keepSubscription()}>
+                    {state.isKeeping ? t('Keeping…') : t('Keep my subscription')}
+                </button>
             </div>
         );
     }

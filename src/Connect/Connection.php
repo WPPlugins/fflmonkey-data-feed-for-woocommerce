@@ -172,7 +172,7 @@ final class Connection {
     /**
      * The screens' credential for a connected store, or why not; doubles as the licence check on every admin page load.
      *
-     * @return array{outcome: string, url?: string, error?: string, line?: string, reference?: string, license?: array<string, mixed>, reason?: string, portal_token?: array{token: string, expires_at: int}, support_code?: string} `not_connected`, `connected`, `blocked` or `unreachable`, with what goes with it.
+     * @return array{outcome: string, url?: string, error?: string, line?: string, reference?: string, license?: array<string, mixed>, reason?: string, portal_token?: array{token: string, expires_at: int}, support_code?: string, latest_version?: string} `not_connected`, `connected`, `blocked` or `unreachable`, with what goes with it.
      */
     public function portal(): array {
 

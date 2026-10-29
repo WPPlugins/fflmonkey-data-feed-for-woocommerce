@@ -20,21 +20,25 @@
  * @link      https://fflmonkey.com
  */
 
-import type { LicenseSettingRow } from '../../settings/api';
-
-/** The licence setting that keeps the products nobody has in stock, at stock 0. */
-export const KEEP_OUT_OF_STOCK = 'keep_out_of_stock';
+import { t } from '../../i18n/index';
 
 /**
- * Whether the store keeps the products nobody has in stock, as its settings say.
+ * The documents table's header, the same while the rows load and once they have.
  *
- * @param settings The licence's settings, or undefined while they load.
- * @returns True or false, or null when the backend does not know the setting, so the tile is not drawn.
+ * @returns The header row.
  */
-export function keepsOutOfStock(settings: LicenseSettingRow[] | undefined): boolean | null {
-    const row = settings?.find(setting => setting.key === KEEP_OUT_OF_STOCK);
-
-    if (row === undefined) return null;
-
-    return row.value === true;
+export function DocumentTableHeadView() {
+    return (
+        <thead>
+            <tr>
+                <th>{t('Dealer')}</th>
+                <th>{t('Licence number')}</th>
+                <th>{t('Document')}</th>
+                <th>{t('Location')}</th>
+                <th>{t('Expires')}</th>
+                <th>{t('Status')}</th>
+                <th>{t('Uploaded')}</th>
+            </tr>
+        </thead>
+    );
 }

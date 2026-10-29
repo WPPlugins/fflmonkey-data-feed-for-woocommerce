@@ -321,39 +321,35 @@
     --sp-radius: 8px;
     --sp-radius-md: 6px;
     --sp-radius-sm: 4px;
-    --sp-radius-dialog: 12px;
-    width: min(640px, calc(100vw - 32px));
+    --sp-radius-dialog: 14px;
+    width: min(860px, calc(100vw - 32px));
     padding: 0;
     border: 0;
     border-radius: var(--sp-radius-dialog);
-    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 18px 48px rgba(26, 24, 21, 0.22);
 }
 
 .sp-door-dialog .confirm-dialog-inner {
     display: grid;
     gap: 16px;
-    padding: 26px 28px;
+    padding: 24px 24px 0;
 }
 
-.sp-door-dialog .confirm-dialog-title {
-    margin: 0;
-    font-size: 19px;
+.sp-door-top {
+    display: flex;
+    gap: 16px;
+    padding-right: 32px;
 }
 
-.sp-door-dialog .confirm-dialog-body {
-    margin: 0;
-    font-size: 14px;
-    color: var(--ffl-dim);
-}
-
+/* The answers sit in the band at the foot, edge to edge, as in every window. */
 .sp-door-dialog .confirm-dialog-actions {
-    margin: 0;
+    margin: 0 -24px;
 }
 
 .sp-door-dialog .button {
-    border-radius: var(--sp-radius-sm);
+    border-radius: 8px;
     min-height: 36px;
-    padding: 0 14px;
+    padding: 0 16px;
     line-height: 34px;
 }
 
@@ -408,67 +404,94 @@
     color: var(--ffl-text);
 }
 
-.sp-steps {
+/* The steps down the side, the one on screen beside them: under the title, past the tone icon. */
+.sp-wizard {
     display: grid;
-    gap: 10px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    counter-reset: sp-step;
+    grid-template-columns: 220px 1fr;
+    min-height: 340px;
+    padding: 0 0 18px 58px;
 }
 
-.sp-steps > li {
-    counter-increment: sp-step;
-    position: relative;
-    display: grid;
-    gap: 6px;
-    justify-items: start;
-    padding: 12px 14px 12px 46px;
-    border-radius: var(--sp-radius);
-    background: #fff;
-    box-shadow: inset 0 0 0 1px var(--ffl-border);
+.sp-rail {
+    margin: 0;
+    padding: 4px 18px 0 0;
+    border-right: 1px solid var(--ffl-border);
+    list-style: none;
+}
+
+.sp-rail li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 0;
     font-size: 13px;
+    color: var(--ffl-faint);
+}
+
+.sp-rail li.is-now {
+    font-weight: 600;
+    color: var(--ffl-text);
+}
+
+.sp-rail li.is-done {
     color: var(--ffl-dim);
 }
 
-.sp-steps > li::before {
-    content: counter(sp-step);
-    position: absolute;
-    left: 14px;
-    top: 12px;
-    width: 22px;
-    height: 22px;
+.sp-rail__num {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
     border-radius: 50%;
     background: var(--ffl-surface-raised);
     color: var(--ffl-text);
     font-size: 12px;
     font-weight: 700;
-    line-height: 22px;
-    text-align: center;
 }
 
-.sp-steps > li.is-done::before {
-    content: '\2713';
+.sp-rail li.is-done .sp-rail__num {
     background: var(--ffl-ok);
     color: #fff;
 }
 
-/* A step that waits for the one before it: dimmed text and number. Not
-   `opacity` on the whole step, which would fade the tooltip saying why its
-   button is locked; the button and the REMOVE box draw their own disabled
-   look. */
-.sp-steps > li[aria-disabled='true'],
-.sp-steps > li[aria-disabled='true'] strong {
+.sp-pane {
+    display: grid;
+    gap: 12px;
+    align-content: start;
+    min-width: 0;
+    padding-left: 22px;
+}
+
+.sp-pane-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ffl-text);
+}
+
+.sp-pane-text {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
     color: var(--ffl-dim);
 }
 
-.sp-steps > li[aria-disabled='true']::before {
-    opacity: 0.6;
+/* The foot: the hint or Back on the left, the step's button on the right. */
+.sp-door-hint {
+    margin-right: auto;
+    align-self: center;
+    font-size: 13px;
+    color: var(--ffl-dim);
 }
 
-.sp-steps strong {
-    font-size: 14px;
-    color: var(--ffl-text);
+.sp-door-back {
+    margin-right: auto;
+}
+
+.confirm-dialog-actions .sp-tip__bubble {
+    left: auto;
+    right: 0;
 }
 
 .sp-typed {
@@ -553,6 +576,29 @@
 }
 
 /* ── This store: its facts, its verdict and the import's line, under the section's head (account.css) ── */
+
+/* The store's state beside its one Pause or Resume: running in green, paused in amber. */
+.sp-chip {
+    display: inline-flex;
+    align-items: center;
+    align-self: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.sp-chip--running {
+    background: var(--ffl-ok-tint);
+    color: var(--ffl-ok-ink);
+}
+
+.sp-chip--paused {
+    background: var(--ffl-warn-tint);
+    color: var(--ffl-warn-ink);
+}
 
 .sp-store .sp-health,
 .sp-store .sp-card {

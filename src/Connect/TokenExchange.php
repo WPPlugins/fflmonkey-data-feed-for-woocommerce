@@ -30,6 +30,8 @@ namespace Fflmonkey\Feed\Connect;
 use Fflmonkey\Feed\Support\Settings;
 use Fflmonkey\Feed\Support\PluginLog;
 
+use const Fflmonkey\Feed\VERSION;
+
 /**
  * The `/plugin/token` call: the screens' credential for a connected store, or why not.
  */
@@ -89,7 +91,7 @@ final class TokenExchange {
     /**
      * Asks the backend, and answers one of `not_connected`, `connected`, `blocked` or `unreachable`.
      *
-     * @return array{outcome: string, url?: string, error?: string, line?: string, reference?: string, license?: array<string, mixed>, reason?: string, portal_token?: array{token: string, expires_at: int}, support_code?: string} The outcome and what goes with it; `reference` is what a failure was logged under.
+     * @return array{outcome: string, url?: string, error?: string, line?: string, reference?: string, license?: array<string, mixed>, reason?: string, portal_token?: array{token: string, expires_at: int}, support_code?: string, latest_version?: string} The outcome and what goes with it; `reference` is what a failure was logged under.
      */
     public function answer(): array {
 
@@ -100,9 +102,10 @@ final class TokenExchange {
         }
 
         $response = $this->backendPost->post('/plugin/token', [
-            'license_key' => $licenseKey,
-            'domain'      => admin_url(),
-            'platform'    => 'woocommerce',
+            'license_key'    => $licenseKey,
+            'domain'         => admin_url(),
+            'platform'       => 'woocommerce',
+            'plugin_version' => VERSION,
         ]);
 
         if ($response['ok']) {
@@ -129,7 +132,7 @@ final class TokenExchange {
      *
      * @param array<string, mixed> $body The decoded answer.
      *
-     * @return array<string, mixed> `connected` with `url`, `license` and `portal_token` as present, or `unreachable` when neither credential came.
+     * @return array<string, mixed> `connected` with `url`, `license`, `portal_token` and `latest_version` as present, or `unreachable` when neither credential came.
      */
     private function connected(array $body): array {
 
@@ -152,10 +155,13 @@ final class TokenExchange {
         }
 
         return self::withoutNulls([
-            'outcome'      => 'connected',
-            'url'          => $url,
-            'license'      => $license ?? [],
-            'portal_token' => $token,
+            'outcome'        => 'connected',
+            'url'            => $url,
+            'license'        => $license ?? [],
+            'portal_token'   => $token,
+            'latest_version' => isset($body['latest_plugin_version']) && is_string($body['latest_plugin_version'])
+                ? $body['latest_plugin_version']
+                : null,
         ]);
     }
 

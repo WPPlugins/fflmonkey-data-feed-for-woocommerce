@@ -25,6 +25,7 @@ import type { ProductDetailPayload, ProductImage } from '../api';
 import type { StoreProductLink } from '../hooks/use-store-product-link';
 import type { IdentityChip } from '../lib/product-detail-model';
 import { IdChips } from './id-chips';
+import { NoPhotoView } from './no-photo-view';
 
 type DetailPhotosViewProps = {
     product: ProductDetailPayload['product'];
@@ -92,7 +93,7 @@ export function DetailPhotosView({ product, images, selectedIndex, onSelectImage
             ) : product.image_url ? (
                 <img src={product.image_url} alt={product.title} />
             ) : (
-                <div className="pf-detail-hero-empty" aria-label={t('no image')} />
+                <NoPhotoView className="pf-detail-hero-empty" />
             )}
         </div>
     );

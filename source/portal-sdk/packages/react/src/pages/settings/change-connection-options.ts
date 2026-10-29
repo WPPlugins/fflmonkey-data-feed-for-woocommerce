@@ -120,16 +120,6 @@ export function removeLockedReason(planKnowledge: PlanKnowledge, isPlanDone: boo
 }
 
 /**
- * Why Disconnect is locked, for the tooltip on it; null once it can be pressed.
- *
- * @param hasRemoved Whether the products were removed.
- * @returns One sentence, or null.
- */
-export function disconnectLockedReason(hasRemoved: boolean): string | null {
-    return hasRemoved ? null : t('Remove the products first.');
-}
-
-/**
  * The plan step's note for a plan set to end on a date, read back from billing.
  *
  * @param endsAt When the plan ends.

@@ -34,12 +34,13 @@ export function ChangeConnection({ door }: { door: ReturnType<typeof useChangeCo
         <ChangeConnectionView
             dialogRef={door.dialogRef}
             backdropHandlers={door.backdropHandlers}
-            isOpen={door.isOpen}
+            isShown={door.isShown}
             offered={door.offered}
             leaveProgress={door.leaveProgress}
             onLeaveProgress={door.updateLeaveProgress}
             onOpen={door.open}
             onClose={door.close}
+            onEscape={door.escape}
         />
     );
 }

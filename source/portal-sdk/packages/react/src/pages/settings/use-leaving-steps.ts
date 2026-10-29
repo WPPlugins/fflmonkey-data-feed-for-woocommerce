@@ -29,7 +29,6 @@ import { useCancelPortalBillingMutation } from './billing-api';
 import { noPlanEndedNote } from './cancel-model';
 import {
     cancelledPlanNote,
-    disconnectLockedReason,
     isPlanStepDone,
     planEndsNote,
     removeLockedReason,
@@ -96,7 +95,6 @@ export function useLeavingSteps(
         isPlanDone,
         isWordTyped,
         removeLockedReason: removeLockedReason(planKnowledge, isPlanDone, isWordTyped),
-        disconnectLockedReason: disconnectLockedReason(hasRemoved),
         isBusy: store.busyAction !== null || cancelState.isLoading,
         isCancelling: cancelState.isLoading,
         busyAction: store.busyAction,

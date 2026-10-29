@@ -20,17 +20,20 @@
  * @link      https://fflmonkey.com
  */
 
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 
 import { useBackdropDismiss } from '../../lib/backdrop';
+import { cancelSoftly } from '../../shared/dialog-motion';
+import { useNativeDialog } from '../../shared/use-native-dialog';
 
 import { LEAVING_NOT_STARTED, type LeaveProgress, type OfferedOutcomes } from './change-connection-options';
 import { useStoreAction } from './use-store-action';
 
 /**
- * The door's state: whether its dialog is open, which outcomes the store offers, and what has been done on the way out.
+ * The door's state: whether its dialog shows, which outcomes the store offers, and what has been done on the way out.
  *
- * @returns The dialog ref and its backdrop handlers, its open state, the offered outcomes, the leaving progress and the handlers.
+ * @returns The dialog ref and its backdrop handlers, whether the door shows (while open, and while it fades out), the
+ *     offered outcomes, the leaving progress and the handlers.
  */
 export function useChangeConnection() {
     const store = useStoreAction();
@@ -39,14 +42,9 @@ export function useChangeConnection() {
     const [leaveProgress, setLeaveProgress] = useState<LeaveProgress>(LEAVING_NOT_STARTED);
     // A click outside closes it, as Cancel and Escape do, and only when the press started outside too, so a drag from
     // inside does not. Nothing is lost by closing: the steps already taken are in `leaveProgress`, here on the door.
-    const backdropHandlers = useBackdropDismiss(() => setIsOpen(false));
-
-    useEffect(() => {
-        const dialog = dialogRef.current;
-        if (!dialog) return;
-        if (isOpen && !dialog.open) dialog.showModal();
-        if (!isOpen && dialog.open) dialog.close();
-    }, [isOpen]);
+    const close = () => setIsOpen(false);
+    const backdropHandlers = useBackdropDismiss(close);
+    const isShown = useNativeDialog(dialogRef, isOpen);
 
     const offered: OfferedOutcomes = {
         moved: store.can('reconnect'),
@@ -57,12 +55,13 @@ export function useChangeConnection() {
     return {
         dialogRef,
         backdropHandlers,
-        isOpen,
+        isShown,
         offered,
         isOffered: offered.moved || offered.stop || offered.leave,
         leaveProgress,
         updateLeaveProgress: setLeaveProgress,
         open: () => setIsOpen(true),
-        close: () => setIsOpen(false),
+        close,
+        escape: cancelSoftly(close),
     };
 }

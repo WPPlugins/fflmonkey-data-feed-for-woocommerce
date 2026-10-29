@@ -32,15 +32,19 @@ type MonthPickerProps = {
     onChange: (month: string) => void;
 };
 
-/** A calendar month, stepped with two arrows between the earliest and the latest. */
+/** A calendar month, stepped with two arrows between the earliest and the latest; an arrow at either end says why it is off. */
 export function MonthPicker({ month, latest, earliest, onChange }: MonthPickerProps) {
+    const isEarliest = month <= earliest;
+    const isLatest = month >= latest;
+
     return (
         <div className="hd-month" role="group" aria-label={t('Month')}>
             <button
                 type="button"
                 className="hd-month__arrow"
                 aria-label={t('Previous month')}
-                disabled={month <= earliest}
+                title={isEarliest ? t('No earlier months to show.') : undefined}
+                disabled={isEarliest}
                 onClick={() => onChange(shiftMonth(month, -1))}
             >
                 ‹
@@ -52,7 +56,8 @@ export function MonthPicker({ month, latest, earliest, onChange }: MonthPickerPr
                 type="button"
                 className="hd-month__arrow"
                 aria-label={t('Next month')}
-                disabled={month >= latest}
+                title={isLatest ? t('This is the current month.') : undefined}
+                disabled={isLatest}
                 onClick={() => onChange(shiftMonth(month, 1))}
             >
                 ›

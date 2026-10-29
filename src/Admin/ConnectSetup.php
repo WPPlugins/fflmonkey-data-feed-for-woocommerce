@@ -30,6 +30,7 @@ namespace Fflmonkey\Feed\Admin;
 use Fflmonkey\Feed\Plugin;
 use Fflmonkey\Feed\Admin\Setup\SetupScreen;
 use Fflmonkey\Feed\Admin\Setup\SetupActions;
+use Fflmonkey\Feed\Admin\Setup\HeardFromSelect;
 
 use const Fflmonkey\Feed\PLUGIN_FILE;
 
@@ -100,13 +101,9 @@ final class ConnectSetup {
     }
 
     /**
-     * The connect screens' stylesheet and script (the backend's, copied: see
-     * `Setup\ConnectView`), on the Data Feed page of a store that is not
-     * connected, which is the only place they draw.
+     * The connect screens' stylesheet and script, on the Data Feed page of a store that is not connected.
      *
-     * Absent rather than broken when a file is missing: every screen is a
-     * plain form or link, and the script only adds what it adds on the hosted
-     * screens (the register form's inline checks, the plan screen's wait).
+     * @return void
      */
     public static function enqueue(): void {
 
@@ -131,7 +128,7 @@ final class ConnectSetup {
             return;
         }
 
-        wp_enqueue_script(self::SCRIPT_HANDLE, plugins_url($js, PLUGIN_FILE), [], (string) filemtime($dir . $js), true);
+        wp_enqueue_script(self::SCRIPT_HANDLE, plugins_url($js, PLUGIN_FILE), HeardFromSelect::dependency(), (string) filemtime($dir . $js), true);
         wp_localize_script(self::SCRIPT_HANDLE, 'fflmonkeyFeedConnect', [
             'ajaxUrl'          => admin_url('admin-ajax.php'),
             'pollAction'       => self::POLL,

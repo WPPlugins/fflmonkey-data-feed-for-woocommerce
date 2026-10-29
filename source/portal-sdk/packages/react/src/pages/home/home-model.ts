@@ -21,6 +21,7 @@
  */
 
 import { msg, t } from '../../i18n/index';
+import type { SyncWarningKind } from '../../layout/sync-warning-model';
 
 import type { HomePayload, PendingAction, SetupStep } from './api';
 import { monthLabel, shiftMonth, type HostSales, type SalesReport } from './sales';
@@ -34,6 +35,13 @@ export const STEP_ACTION: Record<string, string> = {
 
 /** The attention items that stop the setup itself, shown above the checklist as well. */
 const SETUP_BLOCKING_KEYS: readonly string[] = ['updates-paused'];
+
+/** The attention item that repeats each warning the shell shows above the tabs. */
+const WARNING_ITEM_KEYS: Record<SyncWarningKind, string | null> = {
+    paused: 'updates-paused',
+    stopped: null,
+    quiet: null,
+};
 
 /** How far setup has come: the steps, how many are done, the first still open, and a percentage for the bar. */
 export type SetupProgress = {
@@ -81,6 +89,29 @@ export function setupProgress(steps: SetupStep[]): SetupProgress {
 }
 
 /**
+ * Where an item's in-portal link goes: its route, with the filters it carries as the query string.
+ *
+ * @param cta The item's call to action.
+ * @returns The path to link to, `/` when the item names no route.
+ */
+export function ctaTarget(cta: PendingAction['cta']): string {
+    const route = cta.to ?? '/';
+    const query = new URLSearchParams(cta.query ?? {}).toString();
+
+    return query === '' ? route : `${route}?${query}`;
+}
+
+/**
+ * The products in the store: what the store says it published, else the first import's count.
+ *
+ * @param store The payload's store block.
+ * @returns The count, or null when neither was reported.
+ */
+export function productsInStore(store: HomePayload['store']): number | null {
+    return store.products_published ?? store.sync_imported;
+}
+
+/**
  * "Three things", counted from the steps the backend sent.
  *
  * @param count How many steps there are.
@@ -111,12 +142,14 @@ export function marginPercent(report: SalesReport | null): number | null {
  * @param month The month on screen, 'YYYY-MM'.
  * @param currentMonth The calendar month today, 'YYYY-MM'.
  * @param sales The host's answer for the month on screen.
+ * @param shownWarning The warning the shell shows above the tabs, whose attention item is left out; null for none.
  * @returns The derived figures.
  */
-export function homeFigures(data: HomePayload, month: string, currentMonth: string, sales: HostSales): HomeFigures {
+export function homeFigures(data: HomePayload, month: string, currentMonth: string, sales: HostSales, shownWarning: SyncWarningKind | null = null): HomeFigures {
     const remaining = data.setup.filter(step => !step.done);
     const nextStep = remaining[0] ?? null;
-    const listed: PendingAction[] = data.actions ?? [];
+    const repeatedKey = shownWarning ? WARNING_ITEM_KEYS[shownWarning] : null;
+    const listed: PendingAction[] = (data.actions ?? []).filter(action => action.key !== repeatedKey);
     const actions = listed.filter(action => action.severity !== 'info');
     const report = sales.report && sales.report.month === month ? sales.report : null;
     const isRunning = report ? report.through < report.days_in_month : false;

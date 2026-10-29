@@ -63,6 +63,17 @@ function hasUpc(params: { data?: MerchantInventoryItem }): boolean {
 }
 
 /**
+ * A new row's stock still at the 0 it starts with, before a UPC: drawn blank, so the row reads as empty. A stock typed
+ * before the UPC stays in view.
+ *
+ * @param params The cell.
+ * @returns True to draw the cell blank.
+ */
+function isUntypedStock(params: { node?: IRowNode | null; data?: MerchantInventoryItem; value?: unknown }): boolean {
+    return isNewRow(params) && !hasUpc(params) && Number(params.value ?? 0) === 0;
+}
+
+/**
  * The grid's columns, as the Product feed's table has them: the product's image and name, the UPC with its sync tag (typed
  * only in the new rows), the editable fields, where Enter in a new row moves on to the next field, and Delete per row, or
  * Discard in a new row.
@@ -100,7 +111,7 @@ export function useInventoryColumns(
                 editable: true,
                 type: 'numericColumn',
                 width: 80,
-                valueFormatter: params => (isNewRow(params) && !hasUpc(params) ? '' : String(params.value ?? '')),
+                valueFormatter: params => (isUntypedStock(params) ? '' : String(params.value ?? '')),
                 cellClass: NUMBER_CELL,
                 cellClassRules: FIELD_BOX,
                 suppressKeyboardEvent: moveOnEnter,

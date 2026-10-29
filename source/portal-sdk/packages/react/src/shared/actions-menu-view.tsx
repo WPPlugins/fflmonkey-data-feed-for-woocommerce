@@ -63,6 +63,31 @@ export function ActionsMenuView({ label, items, menu }: ActionsMenuViewProps) {
 }
 
 /**
+ * A menu's only entry, drawn as a button in the row instead of a menu.
+ *
+ * @param props The entry.
+ * @returns A link into a new tab, or a button.
+ */
+export function ActionButtonView({ item }: { item: MenuItem }) {
+    const className = item.isDanger ? 'button button-danger' : 'button button-secondary';
+
+    if (item.href !== undefined) {
+        return (
+            <a className={className} href={item.href} target="_blank" rel="noopener noreferrer" onClick={item.onFollow}>
+                {item.label}
+                <span className="actions-menu__sr"> {t('(opens in a new tab)')}</span>
+            </a>
+        );
+    }
+
+    return (
+        <button type="button" className={className} disabled={item.isDisabled} onClick={item.onSelect}>
+            {item.label}
+        </button>
+    );
+}
+
+/**
  * One entry: a link into a new tab, or a button.
  *
  * @param props The entry, and what closes the menu once it is chosen.

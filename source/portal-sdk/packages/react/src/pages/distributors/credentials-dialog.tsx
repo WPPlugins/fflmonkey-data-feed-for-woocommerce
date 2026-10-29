@@ -25,36 +25,38 @@ import { useCredentialsDialog } from './use-credentials-dialog';
 import type { BoardDialog } from './use-distributors-board';
 
 /**
- * The credentials form's modal dialog.
+ * The credentials form's modal dialog, fading in and out.
  *
  * @param props        The dialog's props.
  * @param props.dialog What the dialog shows and its handlers.
  * @returns The dialog.
  */
 export function CredentialsDialog({ dialog }: { dialog: BoardDialog }) {
-    const controls = useCredentialsDialog(dialog.editing, dialog.onClose);
-    const editing = dialog.editing;
+    const controls = useCredentialsDialog(dialog);
+    const shown = controls.shown;
+    const editing = shown?.editing ?? null;
 
     return (
         <dialog
             ref={controls.dialogRef}
             {...controls.backdrop}
             onClose={controls.handleClose}
+            onCancel={controls.escape}
             aria-labelledby="credentials-dialog-title"
             className="credentials-dialog"
         >
-            {editing && (
+            {shown && editing && (
                 <AccountForm
                     key={editing.slug}
                     slug={editing.slug}
                     name={editing.name}
                     logoUrl={editing.logo_url}
-                    isUpdating={dialog.isUpdating}
-                    phase={dialog.phase}
-                    isVerified={dialog.isVerified}
-                    serverError={dialog.error}
-                    onCancel={controls.closeDialog}
-                    onSubmit={dialog.onSubmit}
+                    isUpdating={shown.isUpdating}
+                    phase={shown.phase}
+                    isVerified={shown.isVerified}
+                    serverError={shown.error}
+                    onCancel={dialog.onClose}
+                    onSubmit={shown.onSubmit}
                     fields={editing.credential_fields ?? []}
                 />
             )}

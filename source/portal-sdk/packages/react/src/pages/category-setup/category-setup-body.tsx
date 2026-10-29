@@ -34,15 +34,17 @@ type CategorySetupBodyProps = {
     setup: CategorySetup;
     /** The store's platform, as a merchant writes it. */
     platform: string;
+    /** The page draws "Change my answers" beside its description, so the proposal leaves it out. */
+    hasBackInHead?: boolean;
 };
 
 /** The setup between its heading and its buttons: the form, the proposal being drafted, or the proposal; and the category modal. */
-export function CategorySetupBody({ setup, platform }: CategorySetupBodyProps) {
+export function CategorySetupBody({ setup, platform, hasBackInHead = false }: CategorySetupBodyProps) {
     return (
         <div className="cs-body">
             {setup.stage === 'form' && <SetupFormView rows={setup.rows} answers={setup.answers} onAnswer={setup.setAnswer} />}
             {setup.stage === 'generating' && <GeneratingView steps={setup.steps} />}
-            {setup.stage === 'proposal' && <ProposalView setup={setup} />}
+            {setup.stage === 'proposal' && <ProposalView setup={setup} hasBackInHead={hasBackInHead} />}
             {setup.error && (
                 <div className="notice notice-error" role="alert">
                     <p>{setup.error}</p>
@@ -55,15 +57,15 @@ export function CategorySetupBody({ setup, platform }: CategorySetupBodyProps) {
     );
 }
 
-/** The proposal: the way back to the answers, what saving removes, the departments with no place, and the table to change, or why there is nothing to place. */
-function ProposalView({ setup }: { setup: CategorySetup }) {
+/** The proposal: the way back to the answers unless the page draws it, what saving removes, the departments with no place, and the table to change, or why there is nothing to place. */
+function ProposalView({ setup, hasBackInHead }: { setup: CategorySetup; hasBackInHead: boolean }) {
     return (
         <section className="cs-result">
-            <div className="cs-result__bar">
-                <button type="button" className="cs-link" onClick={setup.changeAnswers}>
-                    <span aria-hidden="true">←</span> {t('Change my answers')}
-                </button>
-            </div>
+            {!hasBackInHead && (
+                <div className="cs-result__bar">
+                    <ChangeAnswersButton onClick={setup.changeAnswers} />
+                </div>
+            )}
             {setup.note && <p className="cs-note">{setup.note}</p>}
             {setup.removals.length > 0 && <RemovalWarningView lines={setup.removals} confirmed={setup.confirmed} onConfirm={setup.setConfirmed} />}
             {setup.unplaced && (
@@ -94,5 +96,20 @@ function ProposalView({ setup }: { setup: CategorySetup }) {
                 </>
             )}
         </section>
+    );
+}
+
+/**
+ * The way back from the proposal to the answers.
+ *
+ * @param props         The button's click.
+ * @param props.onClick Goes back to the answers.
+ * @returns The button.
+ */
+export function ChangeAnswersButton({ onClick }: { onClick: () => void }) {
+    return (
+        <button type="button" className="cs-link" onClick={onClick}>
+            <span aria-hidden="true">←</span> {t('Change my answers')}
+        </button>
     );
 }

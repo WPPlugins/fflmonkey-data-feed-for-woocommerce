@@ -32,6 +32,7 @@ import { useOwnWebsite } from '../license/use-own-website';
 import {
     useCancelPortalBillingMutation,
     useGetPortalBillingQuery,
+    useKeepPortalBillingMutation,
     type BillingPlanOption,
     type PortalBillingResponse,
     type PortalSubscription,
@@ -66,11 +67,15 @@ export type SubscriptionReady = {
     /** Whether Cancel is offered: only while a trial or a paid subscription runs at Stripe and is not set to end. */
     canCancel: boolean;
     isCancelling: boolean;
+    /** Whether "Keep my subscription" is on its way to Stripe. */
+    isKeeping: boolean;
     /** "Invoices and other licences": the account, opened signed in. */
     accountLink: AccountSignInLink;
     choosePlan: (slug: string) => void;
     /** Asks in a window what cancelling does, then cancels when the merchant agrees. */
     cancelSubscription: () => Promise<void>;
+    /** Takes back a cancellation that has not happened yet, in one click: the plan renews again. */
+    keepSubscription: () => Promise<void>;
 };
 
 export type SubscriptionState = { status: 'loading' } | { status: 'error' } | SubscriptionReady;
@@ -116,21 +121,24 @@ export function useSubscription(): SubscriptionState {
         consequence: whenItEnds(subscription.product, isOwnWebsite, platform),
         canCancel: canCancelPlan(subscription),
         isCancelling: billingActions.isCancelling,
+        isKeeping: billingActions.isKeeping,
         accountLink,
         choosePlan: setChosenPlan,
         cancelSubscription: () => billingActions.cancelSubscription(subscription),
+        keepSubscription: billingActions.keepSubscription,
     };
 }
 
 /**
- * Cancelling once the window is agreed to, saying what came back in a note.
+ * Cancelling once the window is agreed to, saying what came back in a note, and keeping a cancelled plan in one click.
  *
  * @param isOwnWebsite Whether the store is its own website, which words what it loses.
  * @param platform The platform whose admin shows the screen, which words what it loses.
- * @returns The note, the cancel and whether it is running.
+ * @returns The note, the cancel, the keep and whether each is running.
  */
 function useBillingActions(isOwnWebsite: boolean, platform: PortalHost['platform']) {
     const [cancel, cancelState] = useCancelPortalBillingMutation();
+    const [keep, keepState] = useKeepPortalBillingMutation();
     const confirm = useConfirm();
     const [note, setNote] = useState<string | null>(null);
 
@@ -148,9 +156,31 @@ function useBillingActions(isOwnWebsite: boolean, platform: PortalHost['platform
         }
     };
 
+    const keepSubscription = async () => {
+        setNote(null);
+        try {
+            const result = await keep().unwrap();
+
+            if (result.kept) {
+                toast.success(t('Kept. Your subscription renews as usual.'));
+
+                return;
+            }
+
+            // Not set to end any more (a screen older than the plan's state): the refetch redraws the row.
+            if (result.reason === 'not_ending') return;
+
+            toast.error(t('Could not keep your subscription. Try again in a moment.'));
+        } catch {
+            toast.error(t('Could not keep your subscription. Try again in a moment.'));
+        }
+    };
+
     return {
         note,
         isCancelling: cancelState.isLoading,
         cancelSubscription,
+        isKeeping: keepState.isLoading,
+        keepSubscription,
     };
 }

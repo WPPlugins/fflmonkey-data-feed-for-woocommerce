@@ -29,6 +29,22 @@
 
     whenDocumentIsReady(enhance);
 
+    /**
+     * How a dialog opens and closes: with the fade (dialog-motion.js), or at once where that is not on the page.
+     *
+     * @returns {{show: function(HTMLDialogElement): void, close: function(HTMLDialogElement): void}} The two.
+     */
+    function dialogs() {
+        return window.fflmonkeyFeedDialogs || {
+            show: function (dialog) {
+                dialog.showModal();
+            },
+            close: function (dialog) {
+                dialog.close();
+            },
+        };
+    }
+
     function whenDocumentIsReady(callback) {
         if (document.readyState === 'loading') {
             document.addEventListener('DOMContentLoaded', callback);
@@ -93,7 +109,7 @@
         });
 
         parts.cancelButton.addEventListener('click', function () {
-            parts.dialog.close();
+            dialogs().close(parts.dialog);
         });
 
         closeOnBackdropClick(parts.dialog);
@@ -105,7 +121,7 @@
     }
 
     function openDialog(dialog) {
-        dialog.showModal();
+        dialogs().show(dialog);
 
         var noticeSlot = dialog.querySelector('[data-ffl-notice]');
 
@@ -137,7 +153,7 @@
             pressedOnBackdrop = false;
 
             if (isOutside) {
-                dialog.close();
+                dialogs().close(dialog);
             }
         });
     }

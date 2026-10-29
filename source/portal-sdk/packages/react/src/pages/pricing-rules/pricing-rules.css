@@ -52,23 +52,32 @@ tr:hover .pr-drag-handle {
     color: var(--ffl-text);
 }
 
+/* Two equal buttons, one above the other, drawn as icons so every platform's
+ * font spaces them the same. */
 .pr-order-arrows {
     display: inline-flex;
     flex-direction: column;
-    gap: 1px;
+    gap: 2px;
     margin-left: 6px;
     vertical-align: middle;
 }
 
 .pr-arrow {
-    line-height: 1;
-    padding: 0 4px;
-    font-size: 10px;
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 14px;
+    padding: 0;
     border: 1px solid var(--ffl-border-strong);
     background: var(--ffl-surface-raised);
-    border-radius: 0;
+    border-radius: 3px;
     cursor: pointer;
     color: var(--ffl-dim);
+}
+
+.pr-arrow svg {
+    width: 12px;
+    height: 12px;
 }
 
 .pr-arrow:hover:not(:disabled) {

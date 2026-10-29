@@ -70,7 +70,7 @@ final class LicenseState {
      *
      * @param string $state One of the STATE_* constants.
      * @param string $reason The backend's machine-readable reason, verbatim.
-     * @param string $source `pull_403` or `event`: where the state was learned.
+     * @param string $source `pull_403`, `event` or `heartbeat`: where the state was learned.
      *
      * @return void
      */

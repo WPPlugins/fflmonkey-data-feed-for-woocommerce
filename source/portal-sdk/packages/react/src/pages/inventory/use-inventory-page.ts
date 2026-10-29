@@ -39,6 +39,7 @@ import { useAddedRows } from './use-added-rows';
 import { useDraftRows } from './use-draft-rows';
 import { useInventoryColumns } from './use-inventory-columns';
 import { useRowEdits } from './use-row-edits';
+import { useRowSelection } from './use-row-selection';
 import { useTypedUpcs } from './use-typed-upcs';
 
 /**
@@ -48,8 +49,9 @@ import { useTypedUpcs } from './use-typed-upcs';
  * @returns Everything the page's views render and call.
  */
 export function useInventoryPage() {
+    const pageBox = useRef<HTMLDivElement>(null);
     const gridBox = useRef<HTMLDivElement>(null);
-    useScopedStyles(gridBox, 'ag-grid', `${agGridCss}\n${agThemeCss}`);
+    useScopedStyles(pageBox, 'ag-grid', `${agGridCss}\n${agThemeCss}`);
 
     const { currentData, isFetching, isError, error } = useGetInventoryQuery({ perPage: 100 });
     const fastBound = useFastBound({ skip: !OFFER_FASTBOUND || !currentData });
@@ -59,6 +61,7 @@ export function useInventoryPage() {
     const csvExport = useCsvExport();
     const addedRows = useAddedRows();
     const rowEdits = useRowEdits({ upsert, onSaved: addedRows.update, onDeleted: addedRows.remove });
+    const selection = useRowSelection(addedRows.remove);
     const loadedUpcs = useMemo(
         () => new Set([...(currentData?.items ?? []), ...addedRows.added].map(item => item.upc)),
         [currentData, addedRows.added],
@@ -76,6 +79,8 @@ export function useInventoryPage() {
     const apiKeysUrl = useAccountApiKeysUrl();
 
     return {
+        /** The page's box, from the skeleton on, where the grid's sheet attaches before the grid starts. */
+        pageBox,
         gridBox,
         data: currentData,
         /** The stored rows, the ones added on this page first. */
@@ -97,5 +102,7 @@ export function useInventoryPage() {
         /** A cell stopped editing: a new row's typed UPC gives way to what was entered. */
         editingStopped,
         apiKeysUrl,
+        /** The rows ticked in the first column, deleted together. */
+        selection,
     };
 }

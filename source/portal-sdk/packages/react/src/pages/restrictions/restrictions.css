@@ -38,6 +38,24 @@
     color: var(--ffl-dim);
 }
 
+.ex-kept {
+    margin: 12px 0 0;
+}
+
+.ex-link {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ffl-tan-ink);
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.ex-link:hover {
+    text-decoration: underline;
+}
+
 .ex-num-col {
     text-align: right;
     white-space: nowrap;
@@ -58,12 +76,7 @@
     margin-left: 6px;
 }
 
-/* The page while it loads: the count under the title and the table's cells as bars. */
-.cs-shimmer.ex-skeleton-facts {
-    width: 160px;
-    height: 14px;
-}
-
+/* The page while it loads: the table's cells as bars. */
 .cs-shimmer.ex-skeleton-count {
     width: 70px;
     margin-left: auto;
@@ -116,28 +129,6 @@
 
 .ex-section--departments {
     margin-top: 0;
-}
-
-/* The line under the title: how many advanced exclusions there are, the way to them, and a new one. */
-.ex-jump {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    flex-wrap: wrap;
-    margin: 0 0 16px;
-    padding: 10px 0;
-    border-top: 1px solid var(--ffl-border);
-    border-bottom: 1px solid var(--ffl-border);
-}
-
-.ex-jump__facts {
-    flex: 1;
-    color: var(--ffl-dim);
-}
-
-.ex-jump__facts b {
-    font-weight: 600;
-    color: var(--ffl-text);
 }
 
 /* Small department tiles, five a row. */
@@ -241,4 +232,71 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;
+}
+
+.ex-icon-box {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--ffl-tan-tint);
+    color: var(--ffl-tan-ink);
+}
+
+.ex-icon-box svg {
+    width: 22px;
+    height: 22px;
+}
+
+.ex-wait {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 16px;
+    padding: 14px 16px;
+    border: 1px solid var(--ffl-border);
+    background: var(--ffl-surface-raised);
+}
+
+.ex-wait__words {
+    flex: 1 1 280px;
+}
+
+.ex-wait__words b {
+    display: block;
+    font-size: 14px;
+}
+
+.ex-wait__words p,
+.ex-empty__words p {
+    margin: 0;
+    color: var(--ffl-dim);
+}
+
+.ex-empty {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 18px;
+    margin-top: 12px;
+    padding: 18px 20px;
+    border: 1px dashed var(--ffl-border-strong);
+    background: #fff;
+}
+
+.ex-empty__words {
+    flex: 1 1 300px;
+}
+
+.ex-empty__words b {
+    display: block;
+    font-size: 14.5px;
+}
+
+.ex-empty__add {
+    min-height: 36px;
+    padding: 6px 16px;
+    font-size: 14px;
 }

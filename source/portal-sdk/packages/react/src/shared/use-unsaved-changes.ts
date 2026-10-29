@@ -97,6 +97,7 @@ function useAskBeforeLeaving(blocker: Blocker, blockedMove: Flag<BlockedMove | n
             confirmLabel: t('Leave'),
             cancelLabel: t('Stay'),
             destructive: true,
+            tone: 'warn',
         }).then(isLeaving => {
             const held = latestBlocker.current;
 

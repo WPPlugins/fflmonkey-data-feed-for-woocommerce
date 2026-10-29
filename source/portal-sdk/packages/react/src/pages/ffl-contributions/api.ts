@@ -71,8 +71,8 @@ export type ContributionsPayload = {
     };
 };
 
-/** What the list asks for: one page of the store's collected documents, narrowed. */
-export type ContributionsQuery = { page: number; perPage: number; state: DocumentState | null; search: string };
+/** What the list asks for: one page of the store's collected documents, narrowed to some states (none for all). */
+export type ContributionsQuery = { page: number; perPage: number; states: readonly DocumentState[]; search: string };
 
 /** The answer to one file sent: the upload, and whether the same file was sent before. */
 export type CollectedAnswer = { contribution: FflContribution; duplicate: boolean };
@@ -82,13 +82,13 @@ const contributionsApi = api.injectEndpoints({
     endpoints: build => ({
         /** The store's collected documents, newest first, one page at a time. */
         getFflContributions: build.query<ContributionsPayload, ContributionsQuery>({
-            query: ({ page, perPage, state, search }) => ({
+            query: ({ page, perPage, states, search }) => ({
                 url: '/ffl-checkout/contributions',
                 params: {
                     collected: 1,
                     page,
                     per_page: perPage,
-                    ...(state ? { state } : {}),
+                    ...(states.length ? { state: states.join(',') } : {}),
                     ...(search ? { q: search } : {}),
                 },
             }),

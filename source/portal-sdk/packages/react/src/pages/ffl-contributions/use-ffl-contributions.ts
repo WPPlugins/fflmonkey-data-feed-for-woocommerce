@@ -27,7 +27,7 @@ import { t } from '../../i18n/index';
 import { explainFailure } from '../../lib/request-failure';
 
 import { useGetFflContributionsQuery, type DocumentState } from './api';
-import { entryRow, FILTERS, filterLabel, isUnsettled, uploadRow, type DocumentRow } from './dealer-documents-model';
+import { entryRow, FILTERS, filterCount, filterLabel, isUnsettled, uploadRow, type DocumentRow } from './dealer-documents-model';
 import { useCollectionUpload } from './use-collection-upload';
 import { useDropArea } from './use-drop-area';
 
@@ -53,11 +53,11 @@ export function useFflContributions() {
     const [page, setPage] = useState(1);
     const isVisible = usePageVisible();
     const today = useMemo(() => new Date(), []);
-    const state = FILTERS.find(entry => entry.key === filter)?.state ?? null;
+    const states = FILTERS.find(entry => entry.key === filter)?.states ?? [];
 
     const [isRefreshing, setIsRefreshing] = useState(false);
     const query = useGetFflContributionsQuery(
-        { page, perPage: PER_PAGE, state, search },
+        { page, perPage: PER_PAGE, states, search },
         { pollingInterval: isRefreshing && isVisible ? REFRESH_EVERY_MS : 0 },
     );
     const upload = useCollectionUpload(() => void query.refetch());
@@ -92,7 +92,7 @@ export function useFflContributions() {
         filters: FILTERS.map(entry => ({
             key: entry.key,
             label: filterLabel(entry.key),
-            count: entry.state === null ? last?.stats.total ?? 0 : byState[entry.state] ?? 0,
+            count: filterCount(entry.states, last?.stats.total ?? 0, byState),
             isPressed: entry.key === filter,
         })),
         chooseFilter: (key: 'all' | DocumentState) => {

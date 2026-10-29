@@ -20,6 +20,7 @@
  * @link      https://fflmonkey.com
  */
 
+import type { OrderPlace } from '../../../../core/src/index';
 import { t, tn } from '../../i18n/index';
 
 import type { OpenTransfer, TransferParty } from './api';
@@ -169,6 +170,16 @@ export function nextStep(status: string): NextStep {
     };
 
     return steps[status]?.() ?? { label: t('Open the order'), isPrimary: false };
+}
+
+/**
+ * Where the row's button opens the order: at the dealer's email field when the step is adding it, else at the FFL transfer box.
+ *
+ * @param status The plugin's status word.
+ * @returns The place on the order's page.
+ */
+export function orderPlace(status: string): OrderPlace {
+    return status === 'needs_email' ? 'dealer_email' : 'transfer';
 }
 
 /**

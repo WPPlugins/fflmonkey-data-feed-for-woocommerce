@@ -20,6 +20,12 @@
  * @link      https://fflmonkey.com
  */
 
+/** The window's tone, shown by the colour of the icon beside the title. */
+export type ConfirmTone = 'danger' | 'warn' | 'neutral';
+
+/** The icon beside the title. */
+export type ConfirmIcon = 'alert' | 'info' | 'pause' | 'route' | 'unsaved';
+
 /** What a confirmation asks, and how its buttons read. */
 export type ConfirmOptions = {
     /** The question, phrased so the confirm button answers it. */
@@ -37,6 +43,10 @@ export type ConfirmOptions = {
     requireTyped?: string;
     /** An extra class on the dialog, for a screen whose design sizes it differently. */
     className?: string;
+    /** The tone; danger when destructive, neutral otherwise. */
+    tone?: ConfirmTone;
+    /** The icon; the tone's own when absent. */
+    icon?: ConfirmIcon;
 };
 
 export type AskForConfirmation = (options: ConfirmOptions) => Promise<boolean>;

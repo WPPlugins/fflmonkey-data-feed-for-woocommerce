@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: FFL Monkey Data Feed for WooCommerce 0.10.0\n"
+"Project-Id-Version: FFL Monkey Data Feed for WooCommerce 0.11.0\n"
 "Report-Msgid-Bugs-To: support@fflmonkey.com\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-22T14:00:55+00:00\n"
+"POT-Creation-Date: 2026-10-26T13:39:00+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: fflmonkey-data-feed-for-woocommerce\n"
@@ -151,7 +151,7 @@ msgid "FFL Monkey could not be reached just now. Nothing was changed. Try again 
 msgstr ""
 
 #: src/Admin/Connection/PostedAction.php:80
-#: src/Admin/ConnectPage.php:123
+#: src/Admin/ConnectPage.php:126
 #: src/Admin/Setup/SetupActions.php:157
 #: src/Admin/SharedMenu.php:118
 #: src/Admin/Subscribe/RenewalCheckout.php:55
@@ -2749,6 +2749,36 @@ msgstr ""
 msgid "Connect %s: create an account or sign in."
 msgstr ""
 
+#. translators: %s: the plugin's version, such as 1.3.1.
+#: src/Admin/Views/VersionViews.php:46
+#, php-format
+msgid "Version: %s"
+msgstr ""
+
+#: src/Admin/Views/VersionViews.php:68
+msgid "Up to date: you have the newest version."
+msgstr ""
+
+#. translators: %s: the newest released version, such as 1.3.1.
+#: src/Admin/Views/VersionViews.php:73
+#, php-format
+msgid "A new version is available: %s."
+msgstr ""
+
+#: src/Admin/Views/VersionViews.php:76
+msgid "Could not check for a newer version."
+msgstr ""
+
+#: src/Admin/Views/VersionViews.php:86
+msgid "This is the newest version."
+msgstr ""
+
+#. translators: %s: the newest released version, such as 1.3.1.
+#: src/Admin/Views/VersionViews.php:100
+#, php-format
+msgid "(%s is available)"
+msgstr ""
+
 #: src/Boot/WooCommerceMissingNotice.php:71
 msgid "WooCommerce is not active. Catalog sync is paused."
 msgstr ""
@@ -2870,7 +2900,7 @@ msgstr ""
 msgid "The server response was incomplete. Nothing was saved."
 msgstr ""
 
-#: src/Connect/TokenExchange.php:143
+#: src/Connect/TokenExchange.php:146
 msgid "The server did not return a sign-in token for the screens."
 msgstr ""
 

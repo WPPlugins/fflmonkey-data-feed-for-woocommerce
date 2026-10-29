@@ -27,12 +27,12 @@ import { connectionStatusOf } from './distributors-model';
 type ConnectionStatusPillProps = { isSelected: boolean; account: DistributorAccountRow | null };
 
 /**
- * A row's connection status as a coloured pill.
+ * A row's connection status: a coloured dot and words.
  *
  * @param props            The pill's props.
  * @param props.isSelected Whether the licence has the distributor selected.
  * @param props.account    The stored account, or null.
- * @returns The pill.
+ * @returns The status.
  */
 export function ConnectionStatusPill({ isSelected, account }: ConnectionStatusPillProps) {
     const status = connectionStatusOf(isSelected, account);

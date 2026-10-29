@@ -26,8 +26,8 @@ import type { MenuItem } from '../../shared/actions-menu-options';
 import type { FeedCardState } from './use-feed-card';
 
 /**
- * This store's More actions: re-checking a finished catalogue and forgetting the import's progress, the two the
- * merchant rarely needs. Each asks before it runs.
+ * This store's More actions: restarting a stuck import, re-checking a finished catalogue and forgetting the import's
+ * progress, which the merchant rarely needs. Re-checking and forgetting ask before they run.
  *
  * @param feed The import's state.
  * @returns The entries the store runs, none until it has been read.
@@ -35,8 +35,17 @@ import type { FeedCardState } from './use-feed-card';
 export function feedMenuItems(feed: FeedCardState): MenuItem[] {
     if (feed.status !== 'ready') return [];
 
-    const { sync, importState, isWorking, busyAction, canRun, recheckEveryProduct, forgetProgress } = feed;
+    const { sync, importState, isWorking, busyAction, canRun, run, recheckEveryProduct, forgetProgress } = feed;
     const items: MenuItem[] = [];
+
+    if ((importState === 'stalled' || (importState === 'failed' && sync.can_resume)) && canRun('resume')) {
+        items.push({
+            key: 'restart',
+            label: busyAction === 'resume' ? t('Working…') : t('Restart stuck import'),
+            isDisabled: isWorking,
+            onSelect: () => void run('resume', t('Restart')),
+        });
+    }
 
     if (importState === 'complete' && canRun('start')) {
         items.push({

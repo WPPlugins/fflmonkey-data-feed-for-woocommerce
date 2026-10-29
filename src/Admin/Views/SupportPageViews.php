@@ -110,7 +110,7 @@ final class SupportPageViews {
     private static function header(): void {
 
         ?>
-        <div class="ffl-head"><img class="ffl-lockup" src="<?php echo esc_url(plugins_url('assets/brand/fflmonkey-horizontal.svg', PLUGIN_FILE)); ?>" alt="" width="284" height="60"><span class="ffl-sep" aria-hidden="true"></span><span class="ffl-head-title"><?php echo esc_html__('Support', 'fflmonkey-data-feed-for-woocommerce'); ?></span></div>
+        <div class="ffl-head"><img class="ffl-lockup" src="<?php echo esc_url(plugins_url('assets/brand/fflmonkey-lockup-on-light.svg', PLUGIN_FILE)); ?>" alt="" width="177" height="36"><span class="ffl-sep" aria-hidden="true"></span><span class="ffl-head-title"><?php echo esc_html__('Support', 'fflmonkey-data-feed-for-woocommerce'); ?></span></div>
         <?php
     }
 }

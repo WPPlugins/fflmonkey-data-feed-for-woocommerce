@@ -27,6 +27,8 @@ import { t } from '../i18n/index';
 import { ActingAsBanner } from './ActingAsBanner';
 import { HostSlots } from './host-slots';
 import { ScreenSwitchedOff } from './ScreenSwitchedOff';
+import { ShellLoadingView } from './shell-loading-view';
+import type { ShellContext } from './shell-context';
 import { SyncWarning } from './sync-warning';
 import { Tabs } from './tabs';
 import { useWordpressShell } from './use-wordpress-shell';
@@ -38,7 +40,7 @@ type WordpressShellProps = {
     hasTabs?: boolean;
 };
 
-/** The shell around every screen: the acting-as banner, the sync warning, the nav tabs and the open screen; or the expired, loading or failed state in their place, the expired, failed and switched-off ones with the host's slots under them. */
+/** The shell around every screen: the acting-as banner, the sync warning, the nav tabs and the open screen; or the expired, loading (the open screen's skeleton where it has one) or failed state in their place, the expired, failed and switched-off ones with the host's slots under them. */
 export function WordpressShell({ hasTabs = true }: WordpressShellProps) {
     const { view, platform } = useWordpressShell();
     const className = hasTabs ? 'iframe-wrapper' : 'iframe-wrapper iframe-wrapper--bare';
@@ -55,9 +57,7 @@ export function WordpressShell({ hasTabs = true }: WordpressShellProps) {
     if (view.kind === 'loading') {
         return (
             <div className={className}>
-                <div style={{ padding: 40, textAlign: 'center', color: 'var(--ffl-dim)' }}>
-                    {t('Loading…')}
-                </div>
+                <ShellLoadingView screen={view.screen} />
             </div>
         );
     }
@@ -78,6 +78,8 @@ export function WordpressShell({ hasTabs = true }: WordpressShellProps) {
     }
 
     const { license, viewer, switchedOff, isSettingUp, isOwnWebsite, hasSyncWarning } = view;
+    const isSyncWarningShown = hasTabs && !isSettingUp && hasSyncWarning;
+    const context: ShellContext = { license, viewer, isSyncWarningShown };
 
     return (
         <div className={className}>
@@ -85,13 +87,13 @@ export function WordpressShell({ hasTabs = true }: WordpressShellProps) {
                 <ActingAsBanner actingAs={viewer.acting_as} store={license.name || license.domain || 'this store'} />
             )}
 
-            {hasTabs && !isSettingUp && hasSyncWarning && <SyncWarning licenseStatus={license.status} />}
+            {isSyncWarningShown && <SyncWarning licenseStatus={license.status} />}
 
             {hasTabs && !isSettingUp && <Tabs product={license.product} isOwnWebsite={isOwnWebsite} />}
 
             <div className={hasTabs && isSettingUp ? 'tab-content tab-content--untabbed' : 'tab-content'}>
                 {switchedOff === null ? (
-                    <Outlet context={{ license, viewer }} />
+                    <Outlet context={context} />
                 ) : (
                     <>
                         <ScreenSwitchedOff reason={switchedOff} platform={platform} isOwnWebsite={isOwnWebsite} />

@@ -240,6 +240,18 @@ textarea:focus {
     outline: none;
 }
 
+/* A searchable select's own text box sits inside the select's border, with
+   none of its own. */
+input.pf-rs__input,
+input.ts-rs__input,
+input.pf-rs__input:focus,
+input.ts-rs__input:focus {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
 .search-box input[type='search']:focus {
     border-color: #3c64f4;
     box-shadow: 0 0 0 3px rgba(60, 100, 244, 0.15);
@@ -297,66 +309,10 @@ textarea:focus {
     border-color: #c7d2fe;
 }
 
-/* ─────────────────── Toast overrides ─────────────────── */
+/* ─────────────────── Toasts ───────────────────
+ * The WordPress theme's notice, the same on every platform, in this
+ * platform's font. */
 
 [data-sonner-toast] {
-    background: #fff;
-    color: #313440;
-    border: 1px solid #d9dce9;
-    border-left-width: 4px;
-    border-radius: 6px;
-    box-shadow: 0 4px 12px rgba(60, 100, 244, 0.12);
     font-family: 'Source Sans 3', 'Source Sans Pro', sans-serif;
-}
-
-[data-sonner-toast][data-type='success'] {
-    border-left-color: #00b67a;
-    background: #f0fbf5;
-    color: #074c34;
-}
-
-[data-sonner-toast][data-type='error'] {
-    border-left-color: #ef4444;
-    background: #fff1f1;
-    color: #5e1212;
-}
-
-[data-sonner-toast][data-type='info'] {
-    border-left-color: #3c64f4;
-    background: #eef2ff;
-    color: #1e2f7b;
-}
-
-[data-sonner-toast][data-type='warning'] {
-    border-left-color: #f59e0b;
-    background: #fff8eb;
-    color: #5a3d00;
-}
-
-/* Sonner draws its close button on the toast's top-left corner, half outside
- * it, over the state stripe and the icon. Inside the top-right corner instead,
- * a plain cross like WordPress's own notices, with room kept so a long message
- * never runs under it. Sonner's own rules are `:where()`, so these win. */
-[data-sonner-toast] [data-close-button] {
-    left: auto;
-    right: 8px;
-    top: 8px;
-    width: 24px;
-    height: 24px;
-    transform: none;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-    color: inherit;
-    opacity: 0.6;
-}
-
-[data-sonner-toast] [data-close-button]:hover,
-[data-sonner-toast] [data-close-button]:focus-visible {
-    background: transparent;
-    opacity: 1;
-}
-
-[data-sonner-toast]:has([data-close-button]) {
-    padding-right: 40px;
 }

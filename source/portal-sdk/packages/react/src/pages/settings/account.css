@@ -83,6 +83,7 @@
 .account-row > .button-danger:hover {
     background: var(--ffl-error-tint);
     border-color: var(--ffl-error);
+    color: var(--ffl-error-ink);
 }
 
 .account-head__actions form,

@@ -37,11 +37,14 @@ import type { CsvImport } from './use-csv-import';
 import type { FastBoundState } from './use-fast-bound';
 import type { FastBoundOpener } from './use-fast-bound-opener';
 import type { DraftRows } from './use-draft-rows';
+import type { RowSelection } from './use-row-selection';
 
 type InventoryViewProps = {
     data: InventoryPayload;
     /** The stored rows as the grid draws them, the ones added on this page first. */
     rows: MerchantInventoryItem[];
+    /** The page's box, where the grid's sheet attaches before the grid starts. */
+    pageBox: Ref<HTMLDivElement>;
     gridBox: Ref<HTMLDivElement>;
     columns: ColDef<MerchantInventoryItem>[];
     fastBound: FastBoundState;
@@ -57,6 +60,8 @@ type InventoryViewProps = {
     typedUpcs: TypedUpcs;
     onCellChange: (event: CellEditRequestEvent<MerchantInventoryItem>) => void | Promise<void>;
     onEditingStopped: (event: CellEditingStoppedEvent<MerchantInventoryItem>) => void;
+    /** The rows ticked in the first column. */
+    selection: RowSelection;
 };
 
 /**
@@ -78,12 +83,13 @@ export function InventoryFailedView({ message }: { message: string }) {
 /**
  * The loaded page: the header, the empty state or the grid with its new row, and the dialogs.
  *
- * @param props The inventory, the grid's box and columns, FastBound, the CSV transfers, the new row, the account's API keys address, the UPCs being typed, and the cell save and end of an edit.
+ * @param props The inventory, the grid's box and columns, FastBound, the CSV transfers, the new row, the account's API keys address, the UPCs being typed, the cell save and end of an edit, and the ticked rows.
  * @returns The page.
  */
 export function InventoryView({
     data,
     rows,
+    pageBox,
     gridBox,
     columns,
     fastBound,
@@ -97,9 +103,10 @@ export function InventoryView({
     typedUpcs,
     onCellChange,
     onEditingStopped,
+    selection,
 }: InventoryViewProps) {
     return (
-        <div className="content-wrapper">
+        <div className="content-wrapper" ref={pageBox}>
             <InventoryHeaderView
                 fileInputRef={csvImport.fileInputRef}
                 isImporting={csvImport.isImporting}
@@ -110,6 +117,9 @@ export function InventoryView({
                 onPickCsv={csvImport.pick}
                 onExportCsv={csvExport.exportCsv}
                 onOpenFastBound={fastBoundDialog.openConnection}
+                selectedCount={selection.count}
+                isDeletingSelected={selection.isDeleting}
+                onDeleteSelected={() => void selection.deleteSelected()}
             />
 
             {data.meta.total === 0 && !newRows.isStarted ? (
@@ -148,6 +158,7 @@ export function InventoryView({
                         onEditingStopped={onEditingStopped}
                         onCellKeyDown={newRows.keyDown}
                         onPinnedRowsChanged={newRows.pinnedRowsChanged}
+                        onSelectionChanged={selection.selectionChanged}
                     />
                     <p className="inv-count">{inventoryCount(data.meta.total, data.items.length)}</p>
                 </>

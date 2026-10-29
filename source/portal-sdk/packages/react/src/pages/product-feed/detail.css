@@ -69,11 +69,19 @@
 }
 
 .pf-detail-hero-empty {
+    display: grid;
+    place-items: center;
     width: 100%;
     aspect-ratio: 1;
-    background: linear-gradient(135deg, var(--ffl-surface-raised) 50%, var(--ffl-surface-raised) 50%);
+    background: #fff;
     border-radius: 0;
     border: 1px solid var(--ffl-border);
+}
+
+.pf-detail-hero-empty svg {
+    width: 48px;
+    height: 48px;
+    color: var(--ffl-faint);
 }
 
 .pf-detail-meta {

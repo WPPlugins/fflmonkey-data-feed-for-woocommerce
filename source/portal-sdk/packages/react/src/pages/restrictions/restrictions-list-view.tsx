@@ -20,6 +20,7 @@
  * @link      https://fflmonkey.com
  */
 
+import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 
 import type { ProductRestriction } from './api';
@@ -29,6 +30,8 @@ import { t } from '../../i18n/index';
 
 type RestrictionsListProps = {
     rows: RestrictionRowData[];
+    /** A row drawn before the rules: the built-in "Out of stock everywhere". */
+    leadingRow?: ReactNode;
     onToggle: (rule: ProductRestriction) => void;
     onDelete: (rule: ProductRestriction) => void;
 };
@@ -40,11 +43,12 @@ type RestrictionRowProps = {
 };
 
 /** The exclusions as a table: name, what each leaves out, how many products, its switch, and the actions. */
-export function RestrictionsList({ rows, onToggle, onDelete }: RestrictionsListProps) {
+export function RestrictionsList({ rows, leadingRow, onToggle, onDelete }: RestrictionsListProps) {
     return (
         <table className="table ex-list">
             <RestrictionsListHead />
             <tbody>
+                {leadingRow}
                 {rows.map(row => (
                     <RestrictionRow key={row.rule.id} row={row} onToggle={onToggle} onDelete={onDelete} />
                 ))}

@@ -24,11 +24,12 @@ import type { CSSProperties, ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 
 import type { HomePayload } from './api';
-import type { HomeFigures } from './home-model';
+import { productsInStore, type HomeFigures } from './home-model';
 import { AttentionList, Departments, MonthPicker, NoteLines, TopSellers } from './panels';
 import { money, type HostSales } from './sales';
 import { SalesCard } from './sales-card';
 import { SetupChecklist } from './setup-checklist';
+import { StoreIcon } from './store-icon';
 import { t, tn } from '../../i18n/index';
 
 type HomeViewProps = {
@@ -52,7 +53,10 @@ export function HomeView({ data, figures, month, currentMonth, sales, onMonthCha
         <div className="content-wrapper">
             <div className="hd-head">
                 <div>
-                    <h3>{data.license.name || t('Your store')}</h3>
+                    <h3 className="hd-name">
+                        <StoreIcon source={data.license.icon_url} />
+                        {data.license.name || t('Your store')}
+                    </h3>
                     {!isOwnWebsite && (
                         <p className="hd-health">
                             <StoreHealth store={data.store} criticalCount={figures.criticalCount} />
@@ -145,10 +149,12 @@ export function HomeView({ data, figures, month, currentMonth, sales, onMonthCha
 
 /** The products tile: how many are in the store, and how many it could import. */
 function ProductsTile({ data }: { data: HomePayload }) {
+    const count = productsInStore(data.store);
+
     return (
         <Tile
             label={t('Products in your store')}
-            value={data.store.sync_imported === null ? t('Not known') : data.store.sync_imported.toLocaleString()}
+            value={count === null ? t('Not known') : count.toLocaleString()}
             sub={
                 <Link to="/data-feed/product-feed">
                     {data.feed.visible.toLocaleString()} available to import

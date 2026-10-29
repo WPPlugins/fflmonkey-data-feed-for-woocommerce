@@ -23,19 +23,16 @@
 import type { MouseEvent } from 'react';
 import { toast } from 'sonner';
 
-import { msg, t } from '../../i18n/index';
-import { explainFailure } from '../../lib/request-failure';
+import { t } from '../../i18n/index';
+import { explainFailure, failureCode } from '../../lib/request-failure';
 
 import { useRequestAccountSignInLinkMutation } from './billing-api';
 
 /** The account page the link opens. */
 export const ACCOUNT_BILLING_PATH = '/dashboard/billing';
 
-/** The sentences for the refusals of a sign-in link, by the code the server gave. */
-const SIGN_IN_REFUSALS: Readonly<Record<string, string>> = {
-    no_account_user: msg('Nobody on this licence\'s FFL Monkey account can be signed in from here, so your account opened without signing you in.'),
-    operator_cannot_sign_in: msg('You opened this store as FFL Monkey staff, so your account opened without signing you in as the merchant.'),
-};
+/** The refusals that leave the tab on the account's sign-in page, which asks for the sign-in itself. */
+const SIGN_IN_PAGE_REFUSALS: ReadonlySet<string> = new Set(['no_account_user', 'operator_cannot_sign_in']);
 
 export type AccountSignInLink = {
     /** The account's billing page: where the link goes when it is not signed in for. */
@@ -67,7 +64,9 @@ export function useAccountSignInLink(apiBase: string, isOwnWebsite: boolean): Ac
             .then(answer => sendTab(tab, onBackend(answer.url, apiBase)))
             .catch((failure: unknown) => {
                 sendTab(tab, href);
-                toast.error(explainFailure(failure, t('Could not sign you in to your account automatically'), SIGN_IN_REFUSALS));
+                if (SIGN_IN_PAGE_REFUSALS.has(failureCode(failure) ?? '')) return;
+
+                toast.error(explainFailure(failure, t('Could not sign you in to your account automatically')));
             });
     };
 

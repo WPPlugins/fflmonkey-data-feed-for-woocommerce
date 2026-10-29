@@ -30,12 +30,13 @@ import { routeIdForPath } from '../lib/tab-sync';
 import { useGetLicenseQuery, type PortalBootstrap, type PortalLicense, type PortalViewer } from '../pages/license/api';
 import { isOwnWebsite } from '../pages/license/own-website';
 import { licenseLoadFailure } from './license-load-failure';
+import { loadingScreenFor, type LoadingScreen } from './loading-screen';
 import { switchedOffReason } from './switched-off-reason';
 
 /** What the shell draws, decided in this order. */
 export type ShellView =
     | { kind: 'expired' }
-    | { kind: 'loading' }
+    | { kind: 'loading'; screen: LoadingScreen | null }
     | { kind: 'failed'; message: string }
     | { kind: 'ready'; license: PortalLicense; viewer: PortalViewer; switchedOff: string | null; isSettingUp: boolean; isOwnWebsite: boolean; hasSyncWarning: boolean };
 
@@ -51,10 +52,11 @@ export function useWordpressShell(): { view: ShellView; platform: PortalHost['pl
     const { status: sessionStatus } = useSessionState();
     const { currentData, isLoading, isError, error } = useGetLicenseQuery();
     const { pathname } = useLocation();
-    const { platform } = useHost();
+    const { platform, navigation } = useHost();
     const indexView = useIndexScreen();
+    const loadingScreen = loadingScreenFor(pathname, navigation.initial());
 
-    return { view: shellView(sessionStatus === 'expired', { currentData, isLoading, isError, error }, pathname, indexView, platform), platform };
+    return { view: shellView(sessionStatus === 'expired', { currentData, isLoading, isError, error }, pathname, indexView, platform, loadingScreen), platform };
 }
 
 /**
@@ -99,11 +101,19 @@ function hasSyncWarning(license: PortalLicense, pathname: string, isWebsite: boo
  * @param pathname The router's location, for the open screen's route id.
  * @param indexView What the index draws.
  * @param platform The host's platform.
+ * @param loadingScreen The screen drawn in grey while the licence loads, or null.
  * @returns The view.
  */
-function shellView(isSessionExpired: boolean, query: LicenseQuery, pathname: string, indexView: IndexView, platform: PortalHost['platform']): ShellView {
+function shellView(
+    isSessionExpired: boolean,
+    query: LicenseQuery,
+    pathname: string,
+    indexView: IndexView,
+    platform: PortalHost['platform'],
+    loadingScreen: LoadingScreen | null,
+): ShellView {
     if (isSessionExpired) return { kind: 'expired' };
-    if (query.isLoading) return { kind: 'loading' };
+    if (query.isLoading) return { kind: 'loading', screen: loadingScreen };
     if (query.isError || !query.currentData) return { kind: 'failed', message: licenseLoadFailure(query.error) };
 
     const { license, viewer } = query.currentData;

@@ -20,6 +20,8 @@
  * @link      https://fflmonkey.com
  */
 
+import type { Ref } from 'react';
+
 import { LoadingStatus, SkeletonBar, SkeletonRows, type SkeletonColumn } from '../../shared/skeleton';
 import { t } from '../../i18n/index';
 
@@ -40,11 +42,12 @@ const COLUMNS: readonly SkeletonColumn[] = [
  * The page while the inventory loads: its title, the buttons' place, and a table with the grid's headings over rows shaped
  * like the stock.
  *
+ * @param props The page's box, where the grid's sheet attaches; absent while the page's chunk itself loads.
  * @returns The page's skeleton.
  */
-export function InventorySkeletonView() {
+export function InventorySkeletonView({ pageBox }: { pageBox?: Ref<HTMLDivElement> }) {
     return (
-        <div className="content-wrapper">
+        <div className="content-wrapper" ref={pageBox}>
             <div className="content-header">
                 <h3>{t('In-house inventory')}</h3>
                 <div className="content-header__actions" aria-hidden="true">

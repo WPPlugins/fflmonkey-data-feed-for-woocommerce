@@ -22,6 +22,9 @@
 
 import { ProductFeedView } from './components/product-feed-view';
 import { useProductFeedPage } from './hooks/use-product-feed-page';
+import { DistributorGateView } from '../../shared/distributor-gate-view';
+import { gateWords } from '../../shared/distributor-gate-words';
+import { useDistributorGate } from '../../shared/use-distributor-gate';
 
 /**
  * /data-feed/product-feed: the merchant's catalog browser, one row per product, with its filters, sort and page in the URL.
@@ -30,6 +33,11 @@ import { useProductFeedPage } from './hooks/use-product-feed-page';
  */
 export function ProductFeed() {
     const page = useProductFeedPage();
+    const gate = useDistributorGate();
+
+    if (gate.isGated) {
+        return <DistributorGateView {...gateWords('feed', 0)} shape="rows" distributorsLink={gate.distributorsLink} />;
+    }
 
     return <ProductFeedView page={page} />;
 }

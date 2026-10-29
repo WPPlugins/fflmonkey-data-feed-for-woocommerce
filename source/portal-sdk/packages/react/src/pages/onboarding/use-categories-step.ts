@@ -24,6 +24,7 @@ import { useHost } from '../../host/context';
 import type { CategoryMappingsResponse } from '../category-mappings/api';
 import { platformLabel } from '../category-mappings/model';
 import { useCategorySetup } from '../category-setup/use-category-setup';
+import { savingShelf } from './saving-shelf-model';
 
 /**
  * The categories step: the setup, with Back stepping from a fresh proposal to its answers before it leaves the step.
@@ -32,7 +33,7 @@ import { useCategorySetup } from '../category-setup/use-category-setup';
  * @param data Our categories and the store's.
  * @param onBack Leaves for the step before.
  * @param onNext What a saved setup leads to.
- * @returns The setup, the platform's name, and Back.
+ * @returns The setup, the platform's name, Back, and the departments the saving cover shows.
  */
 export function useCategoriesStep(data: CategoryMappingsResponse, onBack: () => void, onNext: () => void) {
     const host = useHost();
@@ -48,5 +49,5 @@ export function useCategoriesStep(data: CategoryMappingsResponse, onBack: () => 
         onBack();
     };
 
-    return { setup, platform: platformLabel(host.platform), back };
+    return { setup, platform: platformLabel(host.platform), back, shelf: savingShelf(setup.sold) };
 }

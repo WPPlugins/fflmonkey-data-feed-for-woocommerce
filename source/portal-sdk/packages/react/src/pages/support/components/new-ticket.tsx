@@ -47,7 +47,7 @@ export function NewTicket({ base, products, drafts }: NewTicketProps) {
     const form = useNewTicket(base, products, drafts);
 
     return (
-        <DropZone className="ffl-conv__in" onFiles={form.dropFiles}>
+        <DropZone className="ffl-conv__in ffl-conv__in--new" onFiles={form.dropFiles}>
             <header className="ffl-conv__head">
                 <ScreenLink to={base} className="ffl-conv__back" label={t('All tickets')}>
                     <ArrowLeft className="ffl-icon" />

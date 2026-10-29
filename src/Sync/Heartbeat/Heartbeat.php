@@ -37,6 +37,7 @@ use Fflmonkey\Feed\Sync\Catchup\ReplayEvents;
 use Fflmonkey\Feed\Sync\InitialSync\SyncState;
 use Fflmonkey\Feed\Sync\RecoverOrphanedEvents;
 use Fflmonkey\Feed\Sync\InitialSync\InitialSync;
+use Fflmonkey\Feed\Admin\Dashboard\ProductCounts;
 use Fflmonkey\Feed\Catalog\StoreCategoryReporter;
 use Fflmonkey\Feed\Sync\InitialSync\SyncStateStore;
 
@@ -182,7 +183,7 @@ final class Heartbeat {
 
         $state    = $this->syncStateStore->load();
         $cursor   = $this->storeProgress->highestAppliedCursor();
-        $payload  = $this->payload->build($state, $cursor);
+        $payload  = $this->payload->build($state, $cursor, ProductCounts::read()['published']);
         $reported = $this->storeCategoryReport->send();
 
         try {

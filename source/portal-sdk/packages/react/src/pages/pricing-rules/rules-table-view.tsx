@@ -20,6 +20,7 @@
  * @link      https://fflmonkey.com
  */
 
+import { ChevronDown, ChevronUp } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 import { RecordLink } from '../../shared/record-link';
@@ -94,7 +95,7 @@ export function RulesTableView({ ordered, isReordering, options, drag, onMove, o
                                         disabled={index === 0 || isReordering}
                                         onClick={() => onMove(index, index - 1)}
                                     >
-                                        ↑
+                                        <ChevronUp aria-hidden="true" />
                                     </button>
                                     <button
                                         type="button"
@@ -103,7 +104,7 @@ export function RulesTableView({ ordered, isReordering, options, drag, onMove, o
                                         disabled={index === ordered.length - 1 || isReordering}
                                         onClick={() => onMove(index, index + 1)}
                                     >
-                                        ↓
+                                        <ChevronDown aria-hidden="true" />
                                     </button>
                                 </span>
                             </td>

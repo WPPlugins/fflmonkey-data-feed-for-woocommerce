@@ -31,22 +31,26 @@ import { PAUSE_KEY, pauseQuestion } from './store-health-model';
 /**
  * Pausing and resuming updates to the store: each asks first, then writes the setting.
  *
- * @returns Whether a write is running, and the action.
+ * @returns Whether a write is running, and the action, which answers whether the setting was written.
  */
 export function useUpdatesPause() {
     const [upsert, upsertState] = useUpsertSettingMutation();
     const confirm = useConfirm();
 
-    const setPaused = async (shouldPause: boolean) => {
+    const setPaused = async (shouldPause: boolean): Promise<boolean> => {
         const isConfirmed = await confirm(pauseQuestion(shouldPause));
 
-        if (!isConfirmed) return;
+        if (!isConfirmed) return false;
 
         try {
             await upsert({ key: PAUSE_KEY, value: !shouldPause }).unwrap();
             toast.success(shouldPause ? t('Updates paused.') : t('Updates resumed. What changed meanwhile is being sent.'));
+
+            return true;
         } catch {
             toast.error(shouldPause ? t('Could not pause updates. Try again in a moment.') : t('Could not resume updates. Try again in a moment.'));
+
+            return false;
         }
     };
 

@@ -20,6 +20,8 @@
  * @link      https://fflmonkey.com
  */
 
+import { Truck } from 'lucide-react';
+
 import type { HomePayload, SetupStep } from '../home/api';
 import { t, tn } from '../../i18n/index';
 
@@ -32,7 +34,7 @@ type DoneStepViewProps = {
 };
 
 /**
- * The last screen's markup: loading, no distributor turned on, or the import under way.
+ * The last screen's markup: loading, no distributor turned on (one way on: add one), or the import under way.
  *
  * @param props Home's payload, the steps left for later, whether finishing is out, and the handlers.
  * @returns The card for the store's state.
@@ -45,18 +47,16 @@ export function DoneStepView({ data, laterSteps, isBusy, onFinish, onPickDistrib
     if (data.feed.distributor_count === 0) {
         return (
             <section className="ob-card ob-welcome">
-                <h2>{t('One thing left: choose your distributors.')}</h2>
+                <span className="ob-art" aria-hidden="true">
+                    <Truck strokeWidth={1.8} />
+                </span>
+                <h2>{t('Add a distributor to continue')}</h2>
                 <p className="ob-lead">
-                    {t('Nothing is imported until at least one distributor is turned on. It takes about a minute.')}
+                    {t('Your store is set up. You need at least one distributor you buy from before any product can arrive. Add one and the import starts by itself.')}
                 </p>
                 <button type="button" className="button button-primary ob-big" onClick={onPickDistributors}>
-                    {t('Choose my distributors')} <span aria-hidden="true">→</span>
+                    {t('Add a distributor')} <span aria-hidden="true">→</span>
                 </button>
-                <p>
-                    <button type="button" className="ob-skip" onClick={onFinish} disabled={isBusy}>
-                        {t('Do it later from my dashboard')}
-                    </button>
-                </p>
             </section>
         );
     }

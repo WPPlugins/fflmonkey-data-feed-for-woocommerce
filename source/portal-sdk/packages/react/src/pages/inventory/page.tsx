@@ -33,7 +33,7 @@ export function Inventory() {
     const page = useInventoryPage();
 
     if (page.isLoading) {
-        return <InventorySkeletonView />;
+        return <InventorySkeletonView pageBox={page.pageBox} />;
     }
 
     if (page.isError || !page.data) {
@@ -44,6 +44,7 @@ export function Inventory() {
         <InventoryView
             data={page.data}
             rows={page.rows}
+            pageBox={page.pageBox}
             gridBox={page.gridBox}
             columns={page.columns}
             fastBound={page.fastBound}
@@ -57,6 +58,7 @@ export function Inventory() {
             typedUpcs={page.typedUpcs}
             onCellChange={page.saveCell}
             onEditingStopped={page.editingStopped}
+            selection={page.selection}
         />
     );
 }

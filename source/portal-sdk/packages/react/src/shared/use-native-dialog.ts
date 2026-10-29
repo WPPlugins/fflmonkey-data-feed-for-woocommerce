@@ -22,7 +22,7 @@
 
 import { useEffect, useState, type RefObject } from 'react';
 
-import { canAnimate, closeDialog as fadeOutAndClose, isFading, showDialog } from '../../../shared/dialog-motion';
+import { canAnimate, closeDialog as fadeOutAndClose, isFading, showDialog } from './dialog-motion';
 
 /**
  * Keeps a native dialog open while asked, as a modal where the browser can, fading it in and out.

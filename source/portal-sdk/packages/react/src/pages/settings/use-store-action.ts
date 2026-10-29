@@ -29,17 +29,31 @@ import { useHostConnection, type ActionOutcome } from '../../lib/host-bridge';
 /**
  * Runs one of the store's own actions (start an import, test the connection, disconnect) and says what came back.
  *
- * @returns The host connection, whether the store can be read, the action running, and `perform` and `can`.
+ * @returns The host connection, whether the store can be read, the action running, `perform`, `performQuietly` and `can`.
  */
 export function useStoreAction() {
     const host = useHostConnection();
     const [busyAction, setBusyAction] = useState<string | null>(null);
 
-    const perform = async (action: string, label: string, confirmText?: string): Promise<ActionOutcome> => {
+    const execute = async (action: string, confirmText?: string): Promise<ActionOutcome> => {
         setBusyAction(action);
         const outcome = await host.run(action, confirmText);
         setBusyAction(null);
+
+        return outcome;
+    };
+
+    const perform = async (action: string, label: string, confirmText?: string): Promise<ActionOutcome> => {
+        const outcome = await execute(action, confirmText);
         notify(outcome, label);
+
+        return outcome;
+    };
+
+    const performQuietly = async (action: string, label: string): Promise<ActionOutcome> => {
+        const outcome = await execute(action);
+
+        if (!isSuccess(outcome)) notify(outcome, label);
 
         return outcome;
     };
@@ -51,9 +65,21 @@ export function useStoreAction() {
         isReady,
         busyAction,
         perform,
+        /** Runs an action that follows one already announced: says only what went wrong. */
+        performQuietly,
         /** Offered only when the store can be read and the host said it runs this. */
         can: (action: string) => isReady && host.can.includes(action),
     };
+}
+
+/**
+ * Whether the store did what was asked, with nothing to warn about.
+ *
+ * @param outcome What the host answered.
+ * @returns True for an applied action the store did not flag.
+ */
+function isSuccess(outcome: ActionOutcome): boolean {
+    return outcome.ok && outcome.kind !== 'error' && outcome.kind !== 'warning';
 }
 
 /**

@@ -28,10 +28,13 @@ declare(strict_types=1);
 namespace Fflmonkey\Feed\Admin;
 
 use Fflmonkey\Feed\Plugin;
+use Fflmonkey\Feed\Admin\Views\VersionViews;
 use Fflmonkey\Feed\Admin\Views\ConnectPageViews;
 use Fflmonkey\Feed\Admin\Connection\ActionHandler;
 use Fflmonkey\Feed\Admin\Subscribe\SubscribeScreen;
 use Fflmonkey\Feed\Admin\Subscribe\SubscribeActions;
+
+use const Fflmonkey\Feed\VERSION;
 
 /**
  * The Data Feed page: setup, the merchant's screens, or a refusal, chosen by what FFL Monkey answers.
@@ -125,10 +128,15 @@ final class ConnectPage {
 
         ConnectPageViews::open($this->requestedNotice());
 
+        $latestVersion = null;
+
         if (!(new SubscribeScreen())->renderTab()) {
-            $this->renderFace(Plugin::instance()->connection()->portal());
+            $portal = Plugin::instance()->connection()->portal();
+            $this->renderFace($portal);
+            $latestVersion = isset($portal['latest_version']) ? (string) $portal['latest_version'] : null;
         }
 
+        VersionViews::foot(VersionStatus::describe(VERSION, $latestVersion));
         ConnectPageViews::close();
     }
 

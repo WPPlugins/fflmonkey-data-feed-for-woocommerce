@@ -23,6 +23,7 @@
 import { Link } from 'react-router-dom';
 
 import type { PendingAction } from './api';
+import { ctaTarget } from './home-model';
 
 /** Information that needs no fixing: one quiet line each, with the way to look at it. */
 export function NoteLines({ notes }: { notes: PendingAction[] }) {
@@ -36,7 +37,7 @@ export function NoteLines({ notes }: { notes: PendingAction[] }) {
                             {note.cta.label}
                         </a>
                     ) : (
-                        <Link to={note.cta.to ?? '/'}>{note.cta.label}</Link>
+                        <Link to={ctaTarget(note.cta)}>{note.cta.label}</Link>
                     )}
                 </span>
             ))}

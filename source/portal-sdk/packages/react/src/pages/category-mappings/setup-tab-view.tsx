@@ -22,7 +22,7 @@
 
 import type { MouseEvent } from 'react';
 
-import { CategorySetupBody } from '../category-setup/category-setup-body';
+import { CategorySetupBody, ChangeAnswersButton } from '../category-setup/category-setup-body';
 import type { CategorySetup } from '../category-setup/use-category-setup';
 import type { CategoryMappingsResponse } from './api';
 import type { SavedPlacementLine } from './nothing-offered-model';
@@ -43,7 +43,10 @@ export function SetupTabView({ data, setup, platform, head, savedLines, distribu
     return (
         <div className="content-wrapper cm">
             <h2 className="cm-title">{head.title}</h2>
-            {head.text && <p className="content-description">{head.text}</p>}
+            <div className="cm-intro">
+                {head.text && <p className="content-description">{head.text}</p>}
+                {setup.stage === 'proposal' && !setup.isNothingOffered && <ChangeAnswersButton onClick={setup.changeAnswers} />}
+            </div>
 
             {data.orphans.length > 0 && (
                 <div className="notice notice-warning cm-orphans">
@@ -66,7 +69,7 @@ export function SetupTabView({ data, setup, platform, head, savedLines, distribu
                 <NothingOfferedView lines={savedLines} distributorsLink={distributorsLink} />
             ) : (
                 <>
-                    <CategorySetupBody setup={setup} platform={platform} />
+                    <CategorySetupBody setup={setup} platform={platform} hasBackInHead />
 
                     <div className="cm-foot">
                         <span className="cs-space" />

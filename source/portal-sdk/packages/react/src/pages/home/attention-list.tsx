@@ -24,6 +24,7 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 
 import type { PendingAction } from './api';
+import { ctaTarget } from './home-model';
 import { t } from '../../i18n/index';
 
 /** Only things the owner can fix, most urgent first, each with its fix as the button. */
@@ -65,7 +66,7 @@ export function AttentionList({ actions, footer }: { actions: PendingAction[]; f
                         ) : (
                             <Link
                                 className={action.severity === 'critical' ? 'button button-primary button-small' : 'button button-small'}
-                                to={action.cta.to ?? '/'}
+                                to={ctaTarget(action.cta)}
                             >
                                 {action.cta.label}
                             </Link>

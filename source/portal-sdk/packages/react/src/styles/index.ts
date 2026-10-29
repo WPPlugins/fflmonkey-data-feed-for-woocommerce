@@ -43,6 +43,7 @@
 import sonner from 'sonner/dist/styles.css?inline';
 
 import confirmDialog from '../shared/confirm-dialog.css?inline';
+import distributorGate from '../shared/distributor-gate.css?inline';
 import pagination from '../components/pagination/pagination.css?inline';
 import rulePreview from '../components/rule-preview.css?inline';
 import triggerSetEditor from '../components/trigger-set-editor.css?inline';
@@ -77,6 +78,7 @@ export const PORTAL_CSS: string = [
     base,
     themeWordpress,
     confirmDialog,
+    distributorGate,
     pagination,
     rulePreview,
     triggerSetEditor,

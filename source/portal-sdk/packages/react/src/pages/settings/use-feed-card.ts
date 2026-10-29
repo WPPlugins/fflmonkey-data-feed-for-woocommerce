@@ -37,6 +37,7 @@ export type FeedCardReady = {
     busyAction: string | null;
     canRun: (action: string) => boolean;
     run: (action: string, label: string) => Promise<unknown>;
+    runQuietly: (action: string, label: string) => Promise<unknown>;
     recheckEveryProduct: () => Promise<void>;
     forgetProgress: () => Promise<void>;
 };
@@ -83,6 +84,7 @@ export function useFeedCard(): FeedCardState {
         busyAction: store.busyAction,
         canRun: store.can,
         run: store.perform,
+        runQuietly: store.performQuietly,
         recheckEveryProduct,
         forgetProgress,
     };

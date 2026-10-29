@@ -70,6 +70,27 @@ export function importState(sync: StoreFacts['sync']): ImportState {
 }
 
 /**
+ * Whether the import waits to be resumed: paused, stuck, or stopped where it can pick up again.
+ *
+ * @param state The import's state.
+ * @param sync The store's own import facts.
+ * @returns True when resuming should resume the import too.
+ */
+export function needsImportResume(state: ImportState, sync: StoreFacts['sync']): boolean {
+    return state === 'paused' || state === 'stalled' || (state === 'failed' && sync.can_resume);
+}
+
+/**
+ * Whether the import stopped only because updates were paused: the backend's `sync_paused` refusal.
+ *
+ * @param sync The store's own import facts.
+ * @returns True for a failed import whose last error is that refusal.
+ */
+export function isStoppedByPause(sync: StoreFacts['sync']): boolean {
+    return sync.status === 'failed' && (sync.last_error ?? '').includes('sync_paused');
+}
+
+/**
  * Makes the plugin's zoneless `Y-m-d H:i:s` stamp an explicit UTC timestamp.
  *
  * @param stamp The stamp as the plugin writes it, or one that already carries a zone.

@@ -35,6 +35,23 @@
     color: var(--ffl-text);
 }
 
+/* The description, with "Change my answers" on the same line at its end. */
+.cm-intro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 24px;
+}
+
+.cm-intro .content-description {
+    margin-bottom: 0;
+}
+
+.cm-intro .cs-link {
+    white-space: nowrap;
+}
+
 .cm .cm-title-skeleton {
     width: 260px;
     height: 22px;

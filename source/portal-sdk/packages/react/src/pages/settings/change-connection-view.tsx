@@ -31,29 +31,31 @@ import type { LeaveProgress, OfferedOutcomes, UpdateLeaveProgress } from './chan
 type ChangeConnectionViewProps = {
     dialogRef: Ref<HTMLDialogElement>;
     backdropHandlers: ReturnType<typeof useBackdropDismiss>;
-    isOpen: boolean;
+    isShown: boolean;
     offered: OfferedOutcomes;
     leaveProgress: LeaveProgress;
     onLeaveProgress: UpdateLeaveProgress;
     onOpen: () => void;
     onClose: () => void;
+    onEscape: (event: { preventDefault: () => void }) => void;
 };
 
 /**
  * The door's row: the invitation, the button, and the dialog it opens.
  *
- * @param props The dialog ref and its backdrop handlers, its open state, the offered outcomes, the leaving progress and the handlers.
+ * @param props The dialog ref and its backdrop handlers, whether the door shows, the offered outcomes, the leaving progress and the handlers.
  * @returns The row.
  */
 export function ChangeConnectionView({
     dialogRef,
     backdropHandlers,
-    isOpen,
+    isShown,
     offered,
     leaveProgress,
     onLeaveProgress,
     onOpen,
     onClose,
+    onEscape,
 }: ChangeConnectionViewProps) {
     return (
         <div className="account-row">
@@ -70,9 +72,10 @@ export function ChangeConnectionView({
                 className="confirm-dialog sp-door-dialog"
                 aria-labelledby="sp-door-title"
                 onClose={onClose}
+                onCancel={onEscape}
                 {...backdropHandlers}
             >
-                {isOpen && (
+                {isShown && (
                     <ChangeConnectionDoor offered={offered} leaveProgress={leaveProgress} onLeaveProgress={onLeaveProgress} onDone={onClose} />
                 )}
             </dialog>

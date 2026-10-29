@@ -91,6 +91,10 @@ export function FiltersPanel({ filters, onApply, manufacturerOptions, categoryOp
                     <input type="checkbox" checked={!!filters.in_stock_only} onChange={panel.handleInStockChange} />
                     <span>{t('In stock')}</span>
                 </label>
+                <label className="pf-filters-checkbox">
+                    <input type="checkbox" checked={!!filters.above_msrp} onChange={panel.handleAboveMsrpChange} />
+                    <span>{t('Priced above MSRP')}</span>
+                </label>
             </div>
             <div className="pf-filter-field">
                 <label htmlFor={panel.ids.pricingRule}>{t('Priced by')}</label>

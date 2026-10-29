@@ -20,27 +20,22 @@
  * @link      https://fflmonkey.com
  */
 
-import type { ReactNode } from 'react';
-
-import { t } from '../../i18n/index';
-
-type DoorActionsProps = {
-    children?: ReactNode;
-    onCancel: () => void;
-    cancelLabel?: string;
-};
+import type { KeepOutOfStock } from './use-keep-out-of-stock';
+import { t } from '../../../i18n/index';
 
 /**
- * The dialog's button row: Cancel first, then whatever the outcome offers.
+ * Under the Advanced exclusions once "Out of stock everywhere" is deleted: what the store does instead, and the way back.
  *
- * @param props The cancel handler, its label, and the outcome's own buttons.
- * @returns The button row.
+ * @param props The exclusion's state.
+ * @returns The line.
  */
-export function DoorActions({ children, onCancel, cancelLabel = t('Cancel') }: DoorActionsProps) {
+export function OutOfStockKeptView({ rule }: { rule: KeepOutOfStock }) {
     return (
-        <div className="confirm-dialog-actions">
-            <button type="button" className="button" onClick={onCancel}>{cancelLabel}</button>
-            {children}
-        </div>
+        <p className="ex-dim ex-kept">
+            {t('Products nobody has in stock stay in your store, marked Out of stock.')}{' '}
+            <button type="button" className="ex-link" disabled={rule.isSaving} onClick={() => void rule.restore()}>
+                {t('Leave them out')}
+            </button>
+        </p>
     );
 }

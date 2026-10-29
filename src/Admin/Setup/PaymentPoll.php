@@ -33,7 +33,7 @@ use Fflmonkey\Feed\Admin\ConnectSetup;
 use Fflmonkey\Feed\Connect\SetupSession;
 
 /**
- * The plan screen's poll while the Stripe tab is open: `{entitled, expired, cancelled}`.
+ * The plan screen's poll while the Stripe tab is open: `{entitled, expired, cancelled, failed}`.
  */
 final class PaymentPoll {
 
@@ -64,6 +64,7 @@ final class PaymentPoll {
             'entitled'  => $status['ok'] && !empty($status['body']['entitled']),
             'expired'   => $status['status'] === 410,
             'cancelled' => $status['ok'] && !empty($status['body']['cancelled']),
+            'failed'    => $status['ok'] && !empty($status['body']['checkout_failed']),
         ]);
     }
 }

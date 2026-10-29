@@ -21,11 +21,8 @@
  */
 
 import { useState } from 'react';
-import { useHref } from 'react-router-dom';
 
-import { useTabLink } from '../../../layout/use-tab-link';
 import { useListPlace } from '../../../shared/use-list-place';
-import { useGetLicenseQuery } from '../../license/api';
 import type { ProductFeedFilters } from '../api';
 import { matchCountText, showProductsLabel } from '../lib/filters-drawer-model';
 import { emptyStateFor } from '../lib/product-feed-model';
@@ -35,8 +32,6 @@ import { useProductFeedFilters } from './use-product-feed-filters';
 import { useSearchInput } from './use-search-input';
 
 export type ProductFeedPage = ReturnType<typeof useProductFeedPage>;
-
-const DISTRIBUTORS_PATH = '/data-feed/distributors';
 
 /**
  * Everything the product feed page shows and does: the list and its state, the filters,
@@ -52,9 +47,6 @@ export function useProductFeedPage() {
     const data = useProductFeedData({ ...list.filters, sort: list.sortColumn, dir: list.sortDirection });
     const preview = useImagePreview();
     const listRef = useListPlace(data.rows.length > 0 || !data.isFetching);
-    const distributorCount = useGetLicenseQuery().currentData?.license.selected_distributors.length;
-    const distributorsTab = useTabLink(DISTRIBUTORS_PATH, false);
-    const distributorsRouterHref = useHref(DISTRIBUTORS_PATH);
 
     const clearFilters = () => {
         search.reset();
@@ -74,8 +66,6 @@ export function useProductFeedPage() {
         matchCountText: matchCountText(data.meta?.total),
         applyPanelFilters: (patch: Partial<ProductFeedFilters>) => list.applyFilters({ ...patch, page: 1 }),
         clearFilters,
-        emptyState: emptyStateFor({ distributorCount, filters: list.filters }),
-        /** The host's URL for Distributors so a new tab lands inside wp-admin, the router's when the host has none; a plain click is routed. */
-        distributorsLink: { href: distributorsTab.href ?? distributorsRouterHref, onClick: distributorsTab.onClick },
+        emptyState: emptyStateFor(list.filters),
     };
 }
