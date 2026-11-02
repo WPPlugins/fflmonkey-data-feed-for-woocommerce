@@ -4,7 +4,7 @@ Tags: woocommerce, firearms, inventory, dropshipping, distributors
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 7.2
-Stable tag: 0.13.0
+Stable tag: 0.13.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -93,7 +93,6 @@ No manual CSV feed uploads, cron setup or copying license keys required.
 **$17.99/month or $179.99/year** (save $35.89 compared with monthly billing).
 
 * ⏱️ **15-day free trial** for new stores on the yearly plan
-* 🛡️ **30-day money-back guarantee**
 * 🚚 Access to all supported distributors
 * ♾️ Unlimited pricing and product restriction rules
 * 🔄 Automatic inventory and price updates
@@ -228,6 +227,9 @@ Icons (https://game-icons.net), by Lorc, Delapouite and contributors, licensed
 under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).
 
 == Changelog ==
+
+= 0.13.1 =
+* This page no longer offers a money-back guarantee; refunds follow the Terms of Sale. Nothing in the plugin changes.
 
 = 0.13.0 =
 * Remove the synced products keeps them drafted, with their prices kept current, until you start the import again, and Settings offers Bring my products back.
