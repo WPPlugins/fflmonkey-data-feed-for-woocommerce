@@ -49,15 +49,47 @@ final class PendingWrite {
     public $state;
 
     /**
+     * @readonly
+     *
+     * @var bool
+     */
+    private $staysDrafted;
+
+    /**
+     * @readonly
+     *
+     * @var bool
+     */
+    private $keepsStatus;
+
+    /**
      * Pairs a projection with the product's current state.
      *
      * @param PriceProjection $projection What the backend says the product is now.
      * @param ProductState $state What the store holds.
+     * @param bool $staysDrafted Whether a draft must stay one until its photos are restored.
+     * @param bool $keepsStatus Whether the post keeps the status it has, because the merchant removed the catalogue: a draft stays off sale, and one they put back stays up, out of stock while hidden.
      */
-    public function __construct(PriceProjection $projection, ProductState $state) {
+    public function __construct(PriceProjection $projection, ProductState $state, bool $staysDrafted = false, bool $keepsStatus = false) {
 
-        $this->projection = $projection;
-        $this->state      = $state;
+        $this->projection   = $projection;
+        $this->state        = $state;
+        $this->staysDrafted = $staysDrafted;
+        $this->keepsStatus  = $keepsStatus;
+    }
+
+    /**
+     * The status this write moves the post to: a post the removal holds keeps its own, and a draft held back stays one.
+     *
+     * @return string `publish` or `draft`.
+     */
+    public function targetPostStatus(): string {
+
+        if ($this->keepsStatus) {
+            return $this->state->postStatus;
+        }
+
+        return $this->staysDrafted && $this->state->postStatus === 'draft' ? 'draft' : $this->projection->postStatus();
     }
 
     /**
@@ -97,6 +129,6 @@ final class PendingWrite {
      */
     public function postStatusChanges(): bool {
 
-        return $this->state->postStatus !== $this->projection->postStatus();
+        return $this->state->postStatus !== $this->targetPostStatus();
     }
 }

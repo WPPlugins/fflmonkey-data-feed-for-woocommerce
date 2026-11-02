@@ -29,6 +29,8 @@ import type { FeedCardReady, FeedCardState } from './use-feed-card';
 
 type FeedCardViewProps = {
     state: FeedCardState;
+    /** Whether the verdict above already says the import stopped, leaving only its error to show here. */
+    isStopSaid: boolean;
 };
 
 /**
@@ -38,7 +40,7 @@ type FeedCardViewProps = {
  * @param props The import's state.
  * @returns The titled part.
  */
-export function FeedLineView({ state }: FeedCardViewProps) {
+export function FeedLineView({ state, isStopSaid }: FeedCardViewProps) {
     if (state.status === 'waiting') {
         return (
             <Card>
@@ -57,11 +59,36 @@ export function FeedLineView({ state }: FeedCardViewProps) {
         );
     }
 
+    if (state.isCatalogueRemoved) {
+        return <RemovedLine state={state} />;
+    }
+
     return (
         <Card>
-            <p className="sp-line">{importLine(state)}</p>
+            {!(isStopSaid && state.importState === 'failed') && <p className="sp-line">{importLine(state)}</p>}
             {state.sync.status === 'failed' && state.sync.last_error !== null && !isStoppedByPause(state.sync) && (
                 <pre className="conn-error">{state.sync.last_error}</pre>
+            )}
+        </Card>
+    );
+}
+
+/**
+ * The merchant's removal in one line, and the way back when the store can start an import.
+ *
+ * @param props The loaded state.
+ * @returns The titled part.
+ */
+function RemovedLine({ state }: { state: FeedCardReady }) {
+    return (
+        <Card>
+            <p className="sp-line">{t('You removed your products from the store. They stay off sale until you bring them back.')}</p>
+            {state.canRun('start') && (
+                <div className="sp-actions">
+                    <button type="button" className="button button-primary" disabled={state.isWorking} onClick={() => void state.bringProductsBack()}>
+                        {state.busyAction === 'start' ? t('Working…') : t('Bring my products back')}
+                    </button>
+                </div>
             )}
         </Card>
     );

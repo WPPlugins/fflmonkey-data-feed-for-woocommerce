@@ -31,6 +31,7 @@ use Fflmonkey\Feed\Support\Settings;
 use Fflmonkey\Feed\Support\PluginLog;
 use Fflmonkey\Feed\Catalog\BackendClient;
 use Fflmonkey\Feed\Catalog\CategoryRefile;
+use Fflmonkey\Feed\Support\ErrorReference;
 use Fflmonkey\Feed\Catalog\AttributeRefile;
 use Fflmonkey\Feed\Catalog\BackendException;
 use Fflmonkey\Feed\Sync\Catchup\ReplayEvents;
@@ -189,7 +190,7 @@ final class Heartbeat {
         try {
             $reply = new HeartbeatReply($this->client->sendHeartbeat($payload));
         } catch (BackendException $exception) {
-            $reference = PluginLog::write('warning', 'Heartbeat failed: ' . $exception->getMessage(), $exception->reference());
+            $reference = ErrorReference::shownFor($exception->status(), PluginLog::write('warning', 'Heartbeat failed: ' . $exception->getMessage(), $exception->reference()));
 
             return $this->remember(HeartbeatResult::failed($exception->getMessage(), $recovered, $reported, $reference));
         }
@@ -271,6 +272,13 @@ final class Heartbeat {
         // A walk that starts now is the catch-up; replaying on top of it would race its writes.
         if ($this->walkStarter->startFirstIfDue($state, $reply->catalogTotal())) {
             $result['walk_started'] = true;
+
+            return $result;
+        }
+
+        // So is a walk the end of a pause of updates just resumed.
+        if ($this->walkStarter->resumeIfPauseEnded($state, $reply->isSyncPaused())) {
+            $result['walk_resumed'] = true;
 
             return $result;
         }

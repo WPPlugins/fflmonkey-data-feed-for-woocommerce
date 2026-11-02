@@ -4,7 +4,7 @@ Tags: woocommerce, firearms, inventory, dropshipping, distributors
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 7.2
-Stable tag: 0.12.0
+Stable tag: 0.13.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -228,6 +228,13 @@ Icons (https://game-icons.net), by Lorc, Delapouite and contributors, licensed
 under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).
 
 == Changelog ==
+
+= 0.13.0 =
+* Remove the synced products keeps them drafted, with their prices kept current, until you start the import again, and Settings offers Bring my products back.
+* A first import stopped by paused updates carries on by itself once updates run again.
+* A product taken down when a plan ended gets its photos back when it goes on sale again.
+* Data Feed fits a phone: wide tables, the order's sourcing box, Change connection and In-house inventory, and dropdowns open by touch.
+* The plan step says who the free days are for, more screens read in Spanish, and a reference code shows only when something failed on our side.
 
 = 0.12.0 =
 * The new FFL Monkey logo on the Data Feed page, the setup screens and Support, and a new banner and icon on WordPress.org.

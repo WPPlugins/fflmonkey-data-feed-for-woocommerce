@@ -41,7 +41,7 @@ export function DoorChooseView({ offered, outcome, onPickOutcome }: DoorChooseVi
     return (
         <>
             <h3 className="sp-pane-title">{t('What do you want to do?')}</h3>
-            <p className="sp-pane-text">{t('The steps on the left follow what you pick.')}</p>
+            <p className="sp-pane-text">{t('The steps follow what you pick.')}</p>
             <fieldset className="sp-outcomes">
                 <legend className="sp-vh">{t('What do you want to do?')}</legend>
                 {offered.moved && (

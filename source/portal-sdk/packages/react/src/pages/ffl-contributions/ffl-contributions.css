@@ -71,6 +71,14 @@
 .dl .pagination-btn:hover:not(:disabled) { border-color: var(--ffl-text); }
 .dl .pagination-btn.is-active { border-color: var(--ffl-text); background: var(--ffl-text); color: #fff; }
 
-@media (max-width: 900px) {
-    .dl-rows th:nth-child(3), .dl-rows td:nth-child(3), .dl-rows th:nth-child(4), .dl-rows td:nth-child(4) { display: none; }
+/* A card too narrow for the columns: each licence stacks, and a date says what it is. */
+@container (max-width: 959px) {
+    .dl-rows, .dl-rows tbody, .dl-rows tr { display: block; }
+    .dl-rows thead { display: none; }
+    .dl-rows tr { padding: 10px 16px; border-bottom: 1px solid #f0f0f1; }
+    .dl-rows tr:last-child { border-bottom: 0; }
+    .dl-rows td, .dl-rows td:first-child, .dl-rows td:last-child { display: block; padding: 1px 0; border: 0; white-space: normal; }
+    .dl-rows td:empty { display: none; }
+    .dl-rows td[data-label]::before { content: attr(data-label) ": "; color: var(--ffl-dim); }
+    .dl-empty { padding: 12px 0 !important; }
 }

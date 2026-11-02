@@ -26,15 +26,15 @@ import { useOwnWebsite } from '../pages/license/use-own-website';
 /**
  * Which recovery the expired screen offers: a merchant's page reloads to sign in again, the hosted shell restarts from `/portal`.
  *
- * @returns Whether the host signs in with a token, whether its page is a store's own website's in the FFL Monkey account rather than in WordPress, and `restart` for the hosted shell.
+ * @returns Whether the host signs in with a token, whether its page is a store's own website's in the FFL Monkey account, whether the store runs WordPress, and `restart` for the hosted shell.
  */
 export function useSessionExpired() {
-    const { auth } = useHost();
+    const { auth, platform } = useHost();
     const isOwnWebsite = useOwnWebsite();
 
     const restart = () => {
         window.location.href = '/portal';
     };
 
-    return { isMerchant: auth !== undefined, isOwnWebsite, restart };
+    return { isMerchant: auth !== undefined, isOwnWebsite, isWordPress: platform === 'woocommerce', restart };
 }

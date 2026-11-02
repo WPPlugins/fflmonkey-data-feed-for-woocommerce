@@ -21,6 +21,8 @@
  */
 
 
+import { t } from '../../i18n/index';
+
 import type { DocumentRow } from './dealer-documents-model';
 
 /**
@@ -39,12 +41,12 @@ export function DocumentRowView({ row }: { row: DocumentRow }) {
             <td className="dl-number">{row.licenseNumber}</td>
             <td>{row.kind}</td>
             <td>{row.location}</td>
-            <td>{row.expires}</td>
+            <td data-label={t('Expires')}>{row.expires}</td>
             <td className="dl-status">
                 <span className="dl-status-word">{row.status}</span>
                 {row.why !== '' && <span className="dl-why">{row.why}</span>}
             </td>
-            <td className="dl-uploaded">{row.uploaded}</td>
+            <td className="dl-uploaded" data-label={t('Uploaded')}>{row.uploaded}</td>
         </tr>
     );
 }

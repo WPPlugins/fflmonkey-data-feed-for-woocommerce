@@ -260,6 +260,8 @@ final class MerchantPriceEventHandler {
             $this->handOff->handOff($event, $rows, $result->unknown);
         }
 
+        PhotoRestore::enqueue($result->withoutPhotos);
+
         // The ledger row before the body: a crash between the two leaves an event that retries, never one recorded without its effect.
         $this->processed->record($event, LedgerStatus::of($result));
         $this->payloads->forget($event->eventId);

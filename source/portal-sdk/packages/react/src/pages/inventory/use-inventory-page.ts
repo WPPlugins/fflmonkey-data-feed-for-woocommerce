@@ -37,6 +37,7 @@ import { useFastBound } from './use-fast-bound';
 import { useFastBoundOpener } from './use-fast-bound-opener';
 import { useAddedRows } from './use-added-rows';
 import { useDraftRows } from './use-draft-rows';
+import { useGridLocaleText } from './use-grid-locale-text';
 import { useInventoryColumns } from './use-inventory-columns';
 import { useRowEdits } from './use-row-edits';
 import { useRowSelection } from './use-row-selection';
@@ -69,6 +70,7 @@ export function useInventoryPage() {
     const newRows = useDraftRows({ upsert, loadedUpcs, onAdded: addedRows.add, gridBox });
     const typedUpcs = useTypedUpcs(gridBox);
     const columns = useInventoryColumns(rowEdits.deleteRow, newRows.discard, newRows.toCleanRow);
+    const localeText = useGridLocaleText();
     const saveCell = (event: CellEditRequestEvent<MerchantInventoryItem>) => (event.rowPinned === 'top'
         ? newRows.edit(draftKeyOf(event.data) ?? 0, event.colDef.field ?? '', event.newValue)
         : rowEdits.saveCell(event));
@@ -96,6 +98,7 @@ export function useInventoryPage() {
         csvExport,
         newRows,
         columns,
+        localeText,
         /** The UPC being typed in each new row, before it is entered. */
         typedUpcs: typedUpcs.typed,
         saveCell,

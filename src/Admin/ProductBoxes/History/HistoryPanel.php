@@ -29,6 +29,7 @@ namespace Fflmonkey\Feed\Admin\ProductBoxes\History;
 
 use Fflmonkey\Feed\Support\Settings;
 use Fflmonkey\Feed\Support\PluginLog;
+use Fflmonkey\Feed\Support\ErrorReference;
 use Fflmonkey\Feed\Catalog\BackendException;
 use Fflmonkey\Feed\Admin\ProductBoxes\DataFeedLink;
 
@@ -147,7 +148,7 @@ final class HistoryPanel {
         $state['pages']         = $pages;
         $state['has_more']      = false;
         $state['license_state'] = $exception->licenseState();
-        $state['reference']     = $reference;
+        $state['reference']     = ErrorReference::shownFor($exception->status(), $reference);
 
         return $state;
     }

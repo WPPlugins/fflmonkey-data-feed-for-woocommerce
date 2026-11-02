@@ -35,10 +35,10 @@ import type { FeedCardState } from './use-feed-card';
 export function feedMenuItems(feed: FeedCardState): MenuItem[] {
     if (feed.status !== 'ready') return [];
 
-    const { sync, importState, isWorking, busyAction, canRun, run, recheckEveryProduct, forgetProgress } = feed;
+    const { sync, importState, isCatalogueRemoved, isWorking, busyAction, canRun, run, recheckEveryProduct, forgetProgress } = feed;
     const items: MenuItem[] = [];
 
-    if ((importState === 'stalled' || (importState === 'failed' && sync.can_resume)) && canRun('resume')) {
+    if (!isCatalogueRemoved && (importState === 'stalled' || (importState === 'failed' && sync.can_resume)) && canRun('resume')) {
         items.push({
             key: 'restart',
             label: busyAction === 'resume' ? t('Working…') : t('Restart stuck import'),
@@ -47,7 +47,7 @@ export function feedMenuItems(feed: FeedCardState): MenuItem[] {
         });
     }
 
-    if (importState === 'complete' && canRun('start')) {
+    if (!isCatalogueRemoved && importState === 'complete' && canRun('start')) {
         items.push({
             key: 'recheck',
             label: busyAction === 'start' ? t('Working…') : t('Re-check every product…'),

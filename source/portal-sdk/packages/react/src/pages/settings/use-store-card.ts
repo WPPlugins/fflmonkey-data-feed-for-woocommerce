@@ -36,8 +36,9 @@ import { useStoreHealthPanel } from './use-store-health-panel';
 export function useStoreCard() {
     const health = useStoreHealthPanel();
     const feed = useFeedCard();
-    const sync = feed.status === 'ready' ? feed.sync : null;
-    const isImportPaused = feed.status === 'ready' && feed.importState === 'paused';
+    const standingFeed = feed.status === 'ready' && !feed.isCatalogueRemoved ? feed : null;
+    const sync = standingFeed?.sync ?? null;
+    const isImportPaused = standingFeed?.importState === 'paused';
 
     return {
         health,
@@ -49,7 +50,7 @@ export function useStoreCard() {
         },
         verdictDisplay: verdictDisplay({ verdict: health.verdict, health: health.health }),
         facts: storeCardFacts({ verdict: health.verdict, health: health.health, sync, now: Date.now() }),
-        isImportLineShown: isImportLineShown(sync),
+        isImportLineShown: isImportLineShown(sync, health.verdict),
         feed,
         menuItems: feedMenuItems(feed),
     };

@@ -32,6 +32,7 @@ use Fflmonkey\Feed\Boot\SyncHooks;
 use Fflmonkey\Feed\Install\Schema;
 use Fflmonkey\Feed\Boot\AdminHooks;
 use Fflmonkey\Feed\Support\Settings;
+use Fflmonkey\Feed\Sync\PhotoRestore;
 use Fflmonkey\Feed\Sync\Supersession;
 use Fflmonkey\Feed\Connect\Connection;
 use Fflmonkey\Feed\Boot\StorefrontHooks;
@@ -43,6 +44,7 @@ use Fflmonkey\Feed\Catalog\ProductMapper;
 use Fflmonkey\Feed\Catalog\ProductWriter;
 use Fflmonkey\Feed\Catalog\CategoryRefile;
 use Fflmonkey\Feed\Catalog\FastLaneWriter;
+use Fflmonkey\Feed\Catalog\ProductLocator;
 use Fflmonkey\Feed\Events\ProcessedEvents;
 use Fflmonkey\Feed\Catalog\AttributeRefile;
 use Fflmonkey\Feed\Sync\Heartbeat\Heartbeat;
@@ -59,6 +61,7 @@ use Fflmonkey\Feed\Catalog\CategorySynchronizer;
 use Fflmonkey\Feed\Sync\InitialSync\InitialSync;
 use Fflmonkey\Feed\Boot\WooCommerceMissingNotice;
 use Fflmonkey\Feed\Catalog\StoreCategoryReporter;
+use Fflmonkey\Feed\Catalog\Writing\ProductImages;
 use Fflmonkey\Feed\Sync\MerchantPriceEventHandler;
 use Fflmonkey\Feed\Sync\InitialSync\Reconciliation;
 use Fflmonkey\Feed\Sync\InitialSync\SyncStateStore;
@@ -283,6 +286,21 @@ final class Plugin {
             $this->productWriter(),
             null,
             $this->initialSync()
+        );
+    }
+
+    /**
+     * Puts back the photos a product lost, apart from its price.
+     *
+     * @return PhotoRestore
+     */
+    public function photoRestore(): PhotoRestore {
+
+        return new PhotoRestore(
+            $this->backendClient(),
+            new ProductMapper(),
+            new ProductLocator(),
+            new ProductImages()
         );
     }
 

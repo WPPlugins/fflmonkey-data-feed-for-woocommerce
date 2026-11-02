@@ -29,9 +29,10 @@ namespace Fflmonkey\Feed\Sync\Heartbeat;
 
 use Fflmonkey\Feed\Sync\InitialSync\SyncState;
 use Fflmonkey\Feed\Sync\InitialSync\InitialSync;
+use Fflmonkey\Feed\Catalog\Teardown\CatalogueRemoval;
 
 /**
- * The walks a check-in starts: a dead one again, and the first one once the catalog holds something.
+ * The walks a check-in starts: a dead one again, one a pause of updates stopped, and the first one once the catalog holds something.
  */
 final class WalkStarter {
 
@@ -69,7 +70,26 @@ final class WalkStarter {
     }
 
     /**
-     * Starts the first walk when none ever ran and the catalog holds something. Never resumes one: that is the merchant's call.
+     * Resumes a walk the pause of updates stopped, once the backend says updates run again.
+     *
+     * @param SyncState $state The walk's state.
+     * @param bool|null $isSyncPaused Whether updates are paused; null when the backend did not say.
+     *
+     * @return bool Whether a walk was resumed.
+     */
+    public function resumeIfPauseEnded(SyncState $state, ?bool $isSyncPaused): bool {
+
+        if ($this->initialSync === null || $isSyncPaused !== false || !$state->wasStoppedByPause() || (new CatalogueRemoval())->isMarked()) {
+            return false;
+        }
+
+        $this->initialSync->resume();
+
+        return true;
+    }
+
+    /**
+     * Starts the first walk when none ever ran, the catalog holds something and the merchant has not removed it. Never resumes one: that is the merchant's call.
      *
      * @param SyncState $state The walk's state.
      * @param int $catalogTotal How many products the licence's catalog holds; zero until a distributor is selected.
@@ -78,7 +98,7 @@ final class WalkStarter {
      */
     public function startFirstIfDue(SyncState $state, int $catalogTotal): bool {
 
-        if ($this->initialSync === null || $state->hasStarted() || $catalogTotal <= 0) {
+        if ($this->initialSync === null || $state->hasStarted() || $catalogTotal <= 0 || (new CatalogueRemoval())->isMarked()) {
             return false;
         }
 

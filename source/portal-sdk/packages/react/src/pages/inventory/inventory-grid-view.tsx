@@ -61,6 +61,8 @@ type InventoryGridViewProps = {
     /** Start typing in the first new row's UPC as the grid opens. */
     isNewRowFocused: boolean;
     columns: ColDef<MerchantInventoryItem>[];
+    /** The words the grid draws itself, in the screens' language. */
+    localeText: Record<string, string>;
     /** The UPC being typed in each new row, which its Image and Name columns look up. */
     typedUpcs: TypedUpcs;
     onCellChange: (event: CellEditRequestEvent<MerchantInventoryItem>) => void;
@@ -88,6 +90,7 @@ export function InventoryGridView({
     newRows,
     isNewRowFocused,
     columns,
+    localeText,
     typedUpcs,
     onCellChange,
     onEditingStopped,
@@ -100,6 +103,7 @@ export function InventoryGridView({
             <div ref={gridBox} className="ag-theme-quartz inv-grid">
                 <AgGridReact<MerchantInventoryItem>
                     theme="legacy"
+                    localeText={localeText}
                     rowData={rows}
                     pinnedTopRowData={newRows}
                     columnDefs={columns}

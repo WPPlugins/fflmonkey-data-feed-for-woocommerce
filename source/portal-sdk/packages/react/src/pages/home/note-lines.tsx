@@ -24,6 +24,7 @@ import { Link } from 'react-router-dom';
 
 import type { PendingAction } from './api';
 import { ctaTarget } from './home-model';
+import { backendWording } from '../../i18n/backend-wording';
 
 /** Information that needs no fixing: one quiet line each, with the way to look at it. */
 export function NoteLines({ notes }: { notes: PendingAction[] }) {
@@ -31,13 +32,13 @@ export function NoteLines({ notes }: { notes: PendingAction[] }) {
         <>
             {notes.map(note => (
                 <span key={note.key} className="hd-note">
-                    {note.title}.{' '}
+                    {backendWording(note.title)}.{' '}
                     {note.cta.href ? (
                         <a href={note.cta.href} target="_blank" rel="noopener noreferrer">
-                            {note.cta.label}
+                            {backendWording(note.cta.label)}
                         </a>
                     ) : (
-                        <Link to={ctaTarget(note.cta)}>{note.cta.label}</Link>
+                        <Link to={ctaTarget(note.cta)}>{backendWording(note.cta.label)}</Link>
                     )}
                 </span>
             ))}

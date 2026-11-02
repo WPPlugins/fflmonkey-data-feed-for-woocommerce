@@ -477,6 +477,44 @@
     color: var(--ffl-dim);
 }
 
+/* On a phone the steps sit above the step on screen, and the foot's hint takes its own line. */
+@media (max-width: 600px) {
+    .sp-door-dialog .confirm-dialog-inner {
+        padding: 16px 16px 0;
+    }
+
+    .sp-door-dialog .confirm-dialog-actions {
+        flex-wrap: wrap;
+        margin: 0 -16px;
+        padding: 12px 16px;
+    }
+
+    .sp-door-hint {
+        flex: 1 1 100%;
+    }
+
+    .sp-wizard {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+        min-height: 0;
+        padding: 0 0 16px;
+    }
+
+    .sp-rail {
+        padding: 0 0 8px;
+        border-right: 0;
+        border-bottom: 1px solid var(--ffl-border);
+    }
+
+    .sp-rail li {
+        padding: 4px 0;
+    }
+
+    .sp-pane {
+        padding-left: 0;
+    }
+}
+
 /* The foot: the hint or Back on the left, the step's button on the right. */
 .sp-door-hint {
     margin-right: auto;

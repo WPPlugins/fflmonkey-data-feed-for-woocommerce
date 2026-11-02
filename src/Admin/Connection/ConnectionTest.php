@@ -72,7 +72,7 @@ final class ConnectionTest {
      */
     private static function problem(BackendException $exception): array {
 
-        $reference = PluginLog::write('warning', 'Check connection: ' . $exception->getMessage(), $exception->reference());
+        $reference = ErrorReference::shownFor($exception->status(), PluginLog::write('warning', 'Check connection: ' . $exception->getMessage(), $exception->reference()));
 
         if ($exception->isSyncPaused()) {
             return ActionOutcome::applied(__('Connected. Updates are paused for this store, so no product changes arrive until you resume them.', 'fflmonkey-data-feed-for-woocommerce'));

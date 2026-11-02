@@ -47,6 +47,7 @@ export function Inventory() {
             pageBox={page.pageBox}
             gridBox={page.gridBox}
             columns={page.columns}
+            localeText={page.localeText}
             fastBound={page.fastBound}
             fastBoundDialog={page.fastBoundDialog}
             isFastBoundOfferable={page.isFastBoundOfferable}

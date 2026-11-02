@@ -29,6 +29,7 @@ namespace Fflmonkey\Feed\Admin\Connection;
 
 use Fflmonkey\Feed\Plugin;
 use Fflmonkey\Feed\Support\ErrorReference;
+use Fflmonkey\Feed\Catalog\Teardown\CatalogueRemoval;
 
 /**
  * Every connection action, and the notice each one produces.
@@ -94,13 +95,21 @@ final class ActionDispatcher {
     }
 
     /**
-     * Resumes the import from its saved cursor.
+     * Resumes the import from its saved cursor, or starts it over after a removal, whose drafts include the pages already walked.
      *
      * @return array{notice: string, kind: string, applied: bool}
      */
     private function resume(): array {
 
-        Plugin::instance()->initialSync()->resume();
+        $sync = Plugin::instance()->initialSync();
+
+        if ((new CatalogueRemoval())->isMarked()) {
+            $sync->start();
+
+            return ActionOutcome::applied(__('Import started. Products appear as pages are processed.', 'fflmonkey-data-feed-for-woocommerce'));
+        }
+
+        $sync->resume();
 
         return ActionOutcome::applied(__('Resumed from the saved cursor.', 'fflmonkey-data-feed-for-woocommerce'));
     }

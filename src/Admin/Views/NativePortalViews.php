@@ -46,7 +46,7 @@ final class NativePortalViews {
     public static function mount(bool $fillsPage, string $mountId, string $config): void {
 
         ?>
-        <div class="ffl-frame ffl-native"<?php if ($fillsPage) : ?> style="margin:0 -20px 0 -22px;min-height:calc(100vh - 120px);background:<?php echo esc_attr(ConnectPage::SCREEN_BG); ?>"<?php endif; ?>><div id="<?php echo esc_attr($mountId); ?>" data-ffl-portal="<?php echo esc_attr($config); ?>"></div></div>
+        <div class="ffl-frame ffl-native<?php echo $fillsPage ? ' ffl-native--fills' : ''; ?>"<?php if ($fillsPage) : ?> style="min-height:calc(100vh - 120px);background:<?php echo esc_attr(ConnectPage::SCREEN_BG); ?>"<?php endif; ?>><div id="<?php echo esc_attr($mountId); ?>" data-ffl-portal="<?php echo esc_attr($config); ?>"></div></div>
         <?php
     }
 }

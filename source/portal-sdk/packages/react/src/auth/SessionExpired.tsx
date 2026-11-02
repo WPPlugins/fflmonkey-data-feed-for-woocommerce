@@ -25,7 +25,7 @@ import { useSessionExpired } from './use-session-expired';
 
 /** What the shell shows when the session has expired: reload the page on a merchant's host, Restart in the hosted shell. */
 export function SessionExpired() {
-    const { isMerchant, isOwnWebsite, restart } = useSessionExpired();
+    const { isMerchant, isOwnWebsite, isWordPress, restart } = useSessionExpired();
 
     return (
         <div
@@ -55,7 +55,9 @@ export function SessionExpired() {
                     <p style={{ fontSize: 13, marginBottom: 0 }}>
                         {isOwnWebsite
                             ? t('Reload this page to open these settings again.')
-                            : t('Reload this page in your WordPress admin to sign in again.')}
+                            : isWordPress
+                              ? t('Reload this page in your WordPress admin to sign in again.')
+                              : t('Reload this page in your store admin to sign in again.')}
                     </p>
                 ) : (
                     <>

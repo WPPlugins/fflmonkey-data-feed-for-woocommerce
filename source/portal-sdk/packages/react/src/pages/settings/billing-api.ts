@@ -35,6 +35,8 @@ export type BillingPlanOption = {
     annual_saving_cents: number;
     /** Whether this plan's checkout starts with the free trial, for a licence that can still have one. */
     offers_trial?: boolean;
+    /** The days that trial lasts when no rule refuses it, 0 on a plan with none. */
+    offered_days?: number;
 };
 
 /** The licence's subscription as `/billing` answers it. */

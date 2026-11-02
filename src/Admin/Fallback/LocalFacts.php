@@ -29,6 +29,7 @@ namespace Fflmonkey\Feed\Admin\Fallback;
 
 use Fflmonkey\Feed\Support\Settings;
 use Fflmonkey\Feed\Sync\InitialSync\SyncState;
+use Fflmonkey\Feed\Catalog\Teardown\CatalogueRemoval;
 
 /**
  * What only this side of the connection knows, as values: credentials present or absent, never printed.
@@ -61,6 +62,7 @@ final class LocalFacts {
             'inbox_url'          => rest_url('fflmonkey/v1/inbox'),
             'can_call_backend'   => $settings->canCallBackend(),
             'sync'               => self::sync($state),
+            'catalogue_removed'  => (new CatalogueRemoval())->isMarked(),
         ];
     }
 

@@ -82,6 +82,18 @@ final class HeartbeatReply {
     }
 
     /**
+     * Whether the merchant has paused updates.
+     *
+     * @return bool|null Null when the reply omitted it.
+     */
+    public function isSyncPaused(): ?bool {
+
+        $isPaused = $this->response['sync_paused'] ?? null;
+
+        return is_bool($isPaused) ? $isPaused : null;
+    }
+
+    /**
      * How many products this licence's catalog holds.
      *
      * @return int Zero when the reply omitted it.

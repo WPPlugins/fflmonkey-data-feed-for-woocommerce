@@ -567,6 +567,14 @@ body, :host {
 
 /* Responsive */
 @media screen and (max-width: 782px) {
+    /* A table too wide for a phone scrolls inside its panel, never the page. */
+    .table:not(.pf-table-compact) {
+        display: block;
+        position: relative;
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
     .nav-tab {
         font-size: 12px;
         padding: 4px 8px;

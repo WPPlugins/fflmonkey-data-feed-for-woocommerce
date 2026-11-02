@@ -115,17 +115,17 @@ export function HomeView({ data, figures, month, currentMonth, sales, onMonthCha
                     <Tile
                         label={t('Orders')}
                         value={report ? report.orders.toLocaleString() : t('Not known')}
-                        sub="containing feed products"
+                        sub={t('containing feed products')}
                     />
                     <Tile
                         label={t('Average order')}
                         value={!report ? t('Not known') : report.orders > 0 ? money(report.total / report.orders, false, report.currency) : t('None')}
-                        sub="feed products only"
+                        sub={t('feed products only')}
                     />
                     <Tile
                         label={t('Estimated margin')}
                         value={report && report.cost !== null && marginPercent !== null ? money(report.total * (marginPercent / 100), false, report.currency) : t('Not known')}
-                        sub={marginPercent !== null ? `${marginPercent}% of sales, at today's cost` : 'needs a cost on your products'}
+                        sub={marginPercent !== null ? t("{percent}% of sales, at today's cost", { percent: marginPercent }) : t('needs a cost on your products')}
                     />
                     <ProductsTile data={data} />
                 </div>
@@ -157,7 +157,7 @@ function ProductsTile({ data }: { data: HomePayload }) {
             value={count === null ? t('Not known') : count.toLocaleString()}
             sub={
                 <Link to="/data-feed/product-feed">
-                    {data.feed.visible.toLocaleString()} available to import
+                    {t('{count} available to import', { count: data.feed.visible.toLocaleString() })}
                 </Link>
             }
         />

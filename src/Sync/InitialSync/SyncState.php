@@ -330,6 +330,16 @@ final class SyncState {
     }
 
     /**
+     * Whether the walk failed only because the backend refused it while updates were paused.
+     *
+     * @return bool True for a failed walk whose last error is the `sync_paused` refusal.
+     */
+    public function wasStoppedByPause(): bool {
+
+        return $this->status === self::FAILED && strpos((string) $this->lastError, 'sync_paused') !== false;
+    }
+
+    /**
      * Whether the walk is running.
      *
      * @return bool True for `running`.

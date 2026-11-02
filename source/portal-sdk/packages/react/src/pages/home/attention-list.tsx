@@ -25,6 +25,7 @@ import { Link } from 'react-router-dom';
 
 import type { PendingAction } from './api';
 import { ctaTarget } from './home-model';
+import { backendWording } from '../../i18n/backend-wording';
 import { t } from '../../i18n/index';
 
 /** Only things the owner can fix, most urgent first, each with its fix as the button. */
@@ -50,9 +51,9 @@ export function AttentionList({ actions, footer }: { actions: PendingAction[]; f
                                 <span className="hd-sr">
                                     {action.severity === 'critical' ? t('Urgent:') + ' ' : action.severity === 'warning' ? t('Warning:') + ' ' : ''}
                                 </span>
-                                {action.title}
+                                {backendWording(action.title)}
                             </b>
-                            <span>{action.detail}</span>
+                            <span>{backendWording(action.detail)}</span>
                         </div>
                         {action.cta.href ? (
                             <a
@@ -61,14 +62,14 @@ export function AttentionList({ actions, footer }: { actions: PendingAction[]; f
                                 target="_blank"
                                 rel="noopener noreferrer"
                             >
-                                {action.cta.label}
+                                {backendWording(action.cta.label)}
                             </a>
                         ) : (
                             <Link
                                 className={action.severity === 'critical' ? 'button button-primary button-small' : 'button button-small'}
                                 to={ctaTarget(action.cta)}
                             >
-                                {action.cta.label}
+                                {backendWording(action.cta.label)}
                             </Link>
                         )}
                     </li>

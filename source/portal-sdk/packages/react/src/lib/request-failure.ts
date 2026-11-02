@@ -52,43 +52,45 @@ const OUR_SIDE = msg('Something went wrong on our side. Try again in a moment.')
 /** What a failed request can carry: RTK Query's error ({ status, data, reference }) or the core transport's PortalApiError ({ status, body, error, reason, reference }). */
 type Failure = { status?: unknown; data?: unknown; body?: unknown; error?: unknown; reason?: unknown; reference?: unknown };
 
+/** Answers a person can act on alone: a value to correct, a state to change, a wait. */
+const SELF_SERVICE_STATUSES: ReadonlySet<number> = new Set([409, 422, 429]);
+
 /**
  * What to tell the merchant about a failed request, in words they can act on, and the reference FFL Monkey's log knows
- * it by. A value the merchant can correct (a 422: out of range, a missing field) needs no reference; any other refusal
- * keeps it, for support to find the request.
+ * it by when the failure is technical.
  *
  * @param failure What the request rejected with.
  * @param fallback What failed ("Save failed"), said alone when nothing better is known, or before why when the status says.
  * @param known Sentences for this screen's own codes, which win over everything else.
- * @returns The sentence, followed by "Reference: BE-…" when the answer carried one and it was not a value to correct.
+ * @returns The sentence, followed by "Reference: BE-…" when support would have to look the failure up.
  */
 export function explainFailure(failure: unknown, fallback: string, known: Readonly<Record<string, string>> = {}): string {
-    const sentence = sentenceFor(failure, fallback, known);
-
-    return isValueToCorrect(failure) ? sentence : withReference(sentence, failure);
+    return withReference(sentenceFor(failure, fallback, known), failure);
 }
 
 /**
- * Whether a failure is a value the merchant can correct: a 422.
+ * Whether the merchant can act on a failure alone, with nothing for support to look up.
  *
  * @param failure What the request rejected with.
- * @returns True for a 422, which says what to change and needs no lookup.
+ * @returns True for a 409, 422 or 429.
  */
-function isValueToCorrect(failure: unknown): boolean {
-    return readFailure(failure).status === 422;
+function isSelfService(failure: unknown): boolean {
+    const status = readFailure(failure).status;
+
+    return status !== null && SELF_SERVICE_STATUSES.has(status);
 }
 
 /**
- * A sentence with the failure's reference after it, when the answer carried one.
+ * A sentence with the failure's reference after it, when the answer carried one and the failure is technical.
  *
  * @param sentence What to tell the merchant.
  * @param failure What the request rejected with.
- * @returns The sentence, and "Reference: BE-…" after it.
+ * @returns The sentence, and "Reference: BE-…" after it when support would have to look the failure up.
  */
 export function withReference(sentence: string, failure: unknown): string {
     const reference = failureReference(failure);
 
-    return reference === null ? sentence : `${sentence} ${t('Reference: {reference}', { reference })}`;
+    return reference === null || isSelfService(failure) ? sentence : `${sentence} ${t('Reference: {reference}', { reference })}`;
 }
 
 /**

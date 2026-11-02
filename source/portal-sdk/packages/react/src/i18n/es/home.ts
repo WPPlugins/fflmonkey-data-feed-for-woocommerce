@@ -24,6 +24,11 @@ import type { Catalog } from '../../../../core/src/index';
 
 /* Spanish for the home strings, by their English. */
 export const HOME: Catalog = {
+    "containing feed products": "con productos del feed",
+    "feed products only": "solo productos del feed",
+    "{percent}% of sales, at today's cost": "{percent}% de las ventas, al costo de hoy",
+    "needs a cost on your products": "necesita un costo en tus productos",
+    "{count} available to import": "{count} disponibles para importar",
     "Add a pricing rule": "Añadir una regla de precios",
     "Adding up your sales…": "Sumando tus ventas…",
     "All of {month}": "Todo {month}",

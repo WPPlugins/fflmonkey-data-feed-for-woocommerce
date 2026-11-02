@@ -218,18 +218,16 @@ final class NativePortal {
     }
 
     /**
-     * The reference a refused token refresh was logged under: the exchange's own, else a new one.
+     * The reference to show for a refused token refresh: the exchange's own, which is empty on an answer a person can act on, else a new one.
      *
      * @param array<string, mixed> $portal What Connection::portal() answered.
      *
-     * @return string The reference.
+     * @return string The reference, or '' when none is shown.
      */
     private static function refusalReference(array $portal): string {
 
-        $reference = (string) ($portal['reference'] ?? '');
-
-        if ($reference !== '') {
-            return $reference;
+        if (array_key_exists('reference', $portal)) {
+            return (string) $portal['reference'];
         }
 
         return PluginLog::write('warning', sprintf('Portal token refresh refused: no portal token came back (%s).', (string) ($portal['outcome'] ?? '')));

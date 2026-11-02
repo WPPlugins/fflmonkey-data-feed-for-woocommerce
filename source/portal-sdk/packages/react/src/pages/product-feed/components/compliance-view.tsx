@@ -22,6 +22,7 @@
 
 import { t } from '../../../i18n/index';
 import type { ComplianceSection, ComplianceSeverity } from '../lib/compliance-model';
+import { backendWording } from '../../../i18n/backend-wording';
 
 /** The alert triangle beside a compliance line. */
 export function ComplianceIcon() {
@@ -44,7 +45,7 @@ export function RowComplianceLineView({ compliance }: { compliance: { line: stri
     return (
         <div className={`pf-compliance is-${compliance.severity}`}>
             <ComplianceIcon />
-            <span>{compliance.line}</span>
+            <span>{backendWording(compliance.line)}</span>
         </div>
     );
 }

@@ -31,6 +31,7 @@ use Fflmonkey\Feed\Plugin;
 use Fflmonkey\Feed\Support\PluginLog;
 use Fflmonkey\Feed\Admin\Setup\Checkout;
 use Fflmonkey\Feed\Admin\Setup\SetupFlash;
+use Fflmonkey\Feed\Support\ErrorReference;
 use Fflmonkey\Feed\Admin\Setup\ConnectView;
 
 /**
@@ -94,7 +95,8 @@ final class RenewalCheckout {
             SetupFlash::error(mb_substr(sanitize_text_field($answer['body']['message']), 0, self::MESSAGE_LENGTH));
         }
 
-        $query = [RenewalTab::PARAM => $outcome];
+        $query     = [RenewalTab::PARAM => $outcome];
+        $reference = ErrorReference::shownFor($answer['status'], $reference);
 
         if ($reference !== '') {
             $query[RenewalTab::REFERENCE] = $reference;

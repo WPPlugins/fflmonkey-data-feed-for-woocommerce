@@ -55,6 +55,9 @@ final class CurrentState {
         Supersession::META_LAST_EVENT_ID,
     ];
 
+    /** Meta read only to tell whether a product has lost its photos: never rewritten here. */
+    public const PHOTO_META = ['_thumbnail_id', '_fflmonkey_primary_image_url'];
+
     /**
      * @readonly
      *
@@ -111,7 +114,8 @@ final class CurrentState {
         global $wpdb;
 
         $idPlaceholders   = implode(',', array_fill(0, count($postIds), '%d'));
-        $metaPlaceholders = implode(',', array_fill(0, count(self::MANAGED_META), '%s'));
+        $metaKeys         = array_merge(self::MANAGED_META, self::PHOTO_META);
+        $metaPlaceholders = implode(',', array_fill(0, count($metaKeys), '%s'));
 
         $rows = $wpdb->get_results(
             $wpdb->prepare(
@@ -125,7 +129,7 @@ final class CurrentState {
                    LEFT JOIN {$wpdb->postmeta} m
                           ON m.post_id = p.ID AND m.meta_key IN ({$metaPlaceholders})
                   WHERE p.ID IN ({$idPlaceholders})",
-                array_merge(self::MANAGED_META, $postIds)
+                array_merge($metaKeys, $postIds)
             ),
             ARRAY_A
         );

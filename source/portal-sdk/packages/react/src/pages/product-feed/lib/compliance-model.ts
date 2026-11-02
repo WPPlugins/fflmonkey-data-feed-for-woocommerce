@@ -21,6 +21,7 @@
  */
 
 import type { ComplianceDetailState, ComplianceLine, ProductDetailPayload, ProductFeedRow } from '../api';
+import { backendWording } from '../../../i18n/backend-wording';
 
 /** How a row's compliance line is coloured: red while any state prohibits, amber while all only ask. */
 export type ComplianceSeverity = 'prohibited' | 'review';
@@ -61,6 +62,18 @@ export function splitComplianceLine(line: string): { head: string; rest: string 
 }
 
 /**
+ * A line's head in the screens' language; its reason is the state's law, in the backend's English.
+ *
+ * @param line The whole line.
+ * @returns The head and the reason.
+ */
+function localisedLine(line: string): { head: string; rest: string } {
+    const { head, rest } = splitComplianceLine(line);
+
+    return { head: head === '' ? '' : `${backendWording(head.slice(0, -1))}:`, rest };
+}
+
+/**
  * The product page's compliance part, or null when nothing restricts the product.
  *
  * @param data The product answer.
@@ -72,8 +85,8 @@ export function complianceSection(data: Pick<ProductDetailPayload, 'compliance' 
     if (lines.length === 0) return null;
 
     return {
-        lines: lines.map(line => ({ verdict: line.verdict, ...splitComplianceLine(line.line) })),
-        note: data.compliance_note ?? null,
+        lines: lines.map(line => ({ verdict: line.verdict, ...localisedLine(line.line) })),
+        note: data.compliance_note ? backendWording(data.compliance_note) : null,
         laws: (data.compliance ?? []).filter((state: ComplianceDetailState) => state.law !== '').map(state => ({ state: state.state, law: state.law })),
     };
 }

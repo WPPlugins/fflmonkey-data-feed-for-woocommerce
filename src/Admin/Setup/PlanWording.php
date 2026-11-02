@@ -171,6 +171,25 @@ final class PlanWording {
     }
 
     /**
+     * Why the free days are not there, when a rule refuses a plan that carries them.
+     *
+     * @param array<string,mixed> $plan A plan from PlanMenu.
+     *
+     * @return string The sentence, or empty.
+     */
+    public static function trialRefused(array $plan): string {
+
+        $offered = (int) ($plan['offered_days'] ?? 0);
+
+        if ($offered <= 0 || (int) ($plan['trial_days'] ?? 0) > 0) {
+            return '';
+        }
+
+        /* translators: %d: the number of days the free trial lasts. */
+        return sprintf(_n('The %d free day is once per account, for a store new to FFL Monkey.', 'The %d free days are once per account, for a store new to FFL Monkey.', $offered, 'fflmonkey-data-feed-for-woocommerce'), $offered);
+    }
+
+    /**
      * The months a yearly plan saves, said after its billing line.
      *
      * @param array<string,mixed> $plan A plan from PlanMenu.

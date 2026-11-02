@@ -65,7 +65,7 @@ function failureWords(failure: SendFailure): string {
     if (failure.status === 422) return t('Only PDF, PNG, JPG and WEBP files up to 10 MB are read.');
     if (failure.status === undefined) return t('FFL Monkey could not be reached.');
 
-    return withReference(t('FFL Monkey could not take it.'), { reference: failure.reference });
+    return withReference(t('FFL Monkey could not take it.'), { status: failure.status, reference: failure.reference });
 }
 
 /**

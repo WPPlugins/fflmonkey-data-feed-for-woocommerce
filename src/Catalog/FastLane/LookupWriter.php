@@ -59,11 +59,15 @@ final class LookupWriter {
             $values   = $write->projection->lookupValues();
             $quantity = $values['stock_quantity'];
 
-            $rows[] = '(%d, %s, %s, %d, ' . ($quantity === null ? 'NULL' : '%d') . ', %s)';
+            $rows[] = '(%d, ' . ($values['min_price'] === null ? 'NULL, NULL' : '%s, %s') . ', %d, ' . ($quantity === null ? 'NULL' : '%d') . ', %s)';
 
             $args[] = $write->postId();
-            $args[] = $values['min_price'];
-            $args[] = $values['max_price'];
+
+            if ($values['min_price'] !== null) {
+                $args[] = $values['min_price'];
+                $args[] = $values['max_price'];
+            }
+
             $args[] = $values['onsale'];
 
             if ($quantity !== null) {

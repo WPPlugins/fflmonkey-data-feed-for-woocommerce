@@ -20,7 +20,7 @@
  * @link      https://fflmonkey.com
  */
 
-import { t } from '../../i18n/index';
+import { t, tn } from '../../i18n/index';
 import { capitalise } from '../../lib/capitalise';
 
 import type { BillingPlanOption, PortalSubscription } from './billing-api';
@@ -133,6 +133,7 @@ export function planChoices(plans: BillingPlanOption[], trialDays: number): Plan
 
         if (option.annual_saving_cents > 0) extras.push(t('save {amount}/yr', { amount: money(option.annual_saving_cents) }));
         if (option.offers_trial === true && trialDays > 0) extras.push(t('{days}-day free trial included', { days: trialDays }));
+        if (trialDays === 0 && (option.offered_days ?? 0) > 0) extras.push(trialRefused(option.offered_days ?? 0));
 
         return {
             slug: option.slug,
@@ -141,6 +142,16 @@ export function planChoices(plans: BillingPlanOption[], trialDays: number): Plan
             extras,
         };
     });
+}
+
+/**
+ * Why a plan that carries the trial starts without it here.
+ *
+ * @param days The days the trial lasts when no rule refuses it.
+ * @returns The words.
+ */
+function trialRefused(days: number): string {
+    return tn('The {count} free day is once per account, for a store new to FFL Monkey', 'The {count} free days are once per account, for a store new to FFL Monkey', days);
 }
 
 /**

@@ -30,6 +30,7 @@ namespace Fflmonkey\Feed\Admin\ProductBoxes;
 use WC_Product;
 use Fflmonkey\Feed\Support\Settings;
 use Fflmonkey\Feed\Support\PluginLog;
+use Fflmonkey\Feed\Support\ErrorReference;
 use Fflmonkey\Feed\Catalog\BackendException;
 
 /**
@@ -106,7 +107,7 @@ final class SourcesPanel {
             $state     = $this->state(self::STATUS_FAILED, $postId, $canonicalId, SourcesRows::fromSaved(self::saved($postId)));
 
             $state['license_state'] = $exception->licenseState();
-            $state['reference']     = $reference;
+            $state['reference']     = ErrorReference::shownFor($exception->status(), $reference);
 
             return $state;
         }

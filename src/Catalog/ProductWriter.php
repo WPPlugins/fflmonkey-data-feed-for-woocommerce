@@ -35,6 +35,7 @@ use Fflmonkey\Feed\Catalog\Writing\ProductFields;
 use Fflmonkey\Feed\Catalog\Writing\ProductImages;
 use Fflmonkey\Feed\Catalog\Writing\CategoryFiling;
 use Fflmonkey\Feed\Catalog\Writing\KsesSuspension;
+use Fflmonkey\Feed\Catalog\Teardown\CatalogueRemoval;
 
 /**
  * The slow lane: MappedProduct to WC_Product to save(), under a per-product lock.
@@ -120,7 +121,7 @@ final class ProductWriter {
      * @param MappedProduct $mapped The product, every field decided.
      * @param string|null $cursor Outbox cursor of the event that caused this write; null advances no mark.
      *
-     * @return int WordPress post id.
+     * @return int WordPress post id; 0 when the merchant removed the catalogue and the store has no post for it.
      */
     public function write(MappedProduct $mapped, ?string $cursor = null): int {
 
@@ -196,9 +197,31 @@ final class ProductWriter {
      */
     private function writeLocked(MappedProduct $mapped, ?string $cursor): int {
 
+        $postId = $this->locator->findByCanonicalId($mapped->canonicalId);
+
+        if ($this->isHeldByRemoval($postId)) {
+            if ($postId !== null && $cursor !== null) {
+                $this->supersession->advance($postId, $cursor);
+            }
+
+            return $postId ?? 0;
+        }
+
         $product = $this->findOrCreate($mapped->canonicalId);
 
         $this->fields->apply($product, $mapped);
+
+        if ((new CatalogueRemoval())->isMarked()) {
+            // Only a product the merchant put back reaches here: it stays up, with no stock and no price while the row is hidden.
+            $product->set_status('publish');
+            $product->set_catalog_visibility('visible');
+
+            if (!$mapped->isVisible()) {
+                $product->set_stock_quantity(0);
+                $product->set_regular_price('');
+                $product->set_price('');
+            }
+        }
 
         $savedId = $this->save($product);
 
@@ -212,6 +235,22 @@ final class ProductWriter {
         }
 
         return $savedId;
+    }
+
+    /**
+     * Whether the merchant's removal keeps this product off sale: anything but a post the merchant has on sale.
+     *
+     * @param int|null $postId The product's post, or null when the store has none.
+     *
+     * @return bool True when the write must not happen.
+     */
+    private function isHeldByRemoval(?int $postId): bool {
+
+        if (!(new CatalogueRemoval())->isMarked()) {
+            return false;
+        }
+
+        return $postId === null || get_post_status($postId) !== 'publish';
     }
 
     /**

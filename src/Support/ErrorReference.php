@@ -40,6 +40,9 @@ final class ErrorReference {
     /** The response header that carries the backend's reference. */
     public const HEADER = 'x-ffl-error-reference';
 
+    /** Answers a person can act on alone. */
+    private const SELF_SERVICE_STATUSES = [409, 422, 429];
+
     /** Crockford base32. */
     private const ALPHABET = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
 
@@ -128,6 +131,19 @@ final class ErrorReference {
         $reference = self::fromResponse($response);
 
         return $reference !== '' ? $reference : self::generate();
+    }
+
+    /**
+     * The reference a person is shown for an answer: none for one they can act on alone (a value to correct, a state to change, a wait).
+     *
+     * @param int $status The answer's HTTP status.
+     * @param string $reference The reference the log holds it under.
+     *
+     * @return string The reference, or '' when there is nothing for support to look up.
+     */
+    public static function shownFor(int $status, string $reference): string {
+
+        return in_array($status, self::SELF_SERVICE_STATUSES, true) ? '' : $reference;
     }
 
     /**

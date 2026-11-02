@@ -72,7 +72,8 @@ final class SalesBridge {
         try {
             wp_send_json_success(SalesReport::forMonth($month));
         } catch (InvalidArgumentException $exception) {
-            wp_send_json_error(['message' => self::logged($exception->getMessage(), 'warning', $exception)], 422);
+            self::logged($exception->getMessage(), 'warning', $exception);
+            wp_send_json_error(['message' => $exception->getMessage()], 422);
         } catch (Throwable $exception) {
             wp_send_json_error(['message' => self::logged(__('Your store could not add up its sales.', 'fflmonkey-data-feed-for-woocommerce'), 'error', $exception)], 500);
         }

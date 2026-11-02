@@ -29,6 +29,7 @@ import { currentLanguage, type PortalHost } from '../../core/src/index';
 import { PortalApp } from '../../react/src/App';
 import { applyLanguage, loadLanguage } from '../../react/src/i18n/index';
 import { adoptStylesheet, stylesheetFor } from './stylesheet';
+import { keepSelectTapsInside } from './select-taps';
 
 /** `<ffl-portal>`: the merchant's screens in a shadow root inside a platform's own admin. Renders as soon as `portalHost` is set; `chrome="none"` shows one screen with no tab bar. */
 export class FflPortalElement extends HTMLElement {
@@ -108,6 +109,7 @@ export class FflPortalElement extends HTMLElement {
      */
     #prepare(shadowRoot: ShadowRoot, platform: PortalHost['platform']): HTMLDivElement {
         adoptStylesheet(shadowRoot, stylesheetFor(platform));
+        keepSelectTapsInside(shadowRoot);
 
         const mountPoint = document.createElement('div');
         mountPoint.className = 'ffl-portal-root';

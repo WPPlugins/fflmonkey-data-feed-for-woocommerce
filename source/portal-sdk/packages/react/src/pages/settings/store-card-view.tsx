@@ -61,7 +61,7 @@ export function StoreCardView({ health, pause, verdictDisplay, facts, isImportLi
             </div>
             <StoreVerdictView verdict={health.verdict} display={verdictDisplay} />
             {facts.length > 0 && <StoreFactsView facts={facts} />}
-            {isImportLineShown && <FeedLineView state={feed} />}
+            {isImportLineShown && <FeedLineView state={feed} isStopSaid={health.verdict.isImportStop === true} />}
         </section>
     );
 }

@@ -24,6 +24,7 @@ import { useState } from 'react';
 import { toast } from 'sonner';
 
 import { t } from '../../i18n/index';
+import { explainFailure } from '../../lib/request-failure';
 
 import { useCancelPortalBillingMutation } from './billing-api';
 import { noPlanEndedNote } from './cancel-model';
@@ -75,8 +76,8 @@ export function useLeavingSteps(
             }
 
             onProgress(was => ({ ...was, cancelledNote: note }));
-        } catch {
-            toast.error(t('Could not cancel the plan. Try again in a moment.'));
+        } catch (failure) {
+            toast.error(explainFailure(failure, t('Could not cancel the plan. Try again in a moment.')));
         }
     };
 

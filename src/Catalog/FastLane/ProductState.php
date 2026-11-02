@@ -82,6 +82,18 @@ final class ProductState {
     }
 
     /**
+     * Whether the catalog has a photo for this product and the post no longer shows it, as after a teardown.
+     *
+     * @return bool True for a product post naming a photo with no featured image.
+     */
+    public function hasLostItsPhotos(): bool {
+
+        return $this->postType === 'product'
+            && (string) $this->metaValue('_fflmonkey_primary_image_url') !== ''
+            && (int) $this->metaValue('_thumbnail_id') === 0;
+    }
+
+    /**
      * Records one meta row, keeping the lowest meta_id's value as the one WordPress reads.
      *
      * @param string $key The meta key.

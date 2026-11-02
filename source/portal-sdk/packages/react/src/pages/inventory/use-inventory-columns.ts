@@ -29,8 +29,10 @@ import { DiscardDraftCell } from './discard-draft-cell-view';
 import { draftKeyOf, isBlankRow } from './draft-row-model';
 import { moneyText } from './inventory-product-model';
 import { enterMover } from './new-row-keys';
+import { phoneColumns } from './phone-columns';
 import { ProductImageCell, ProductNameCell } from './product-cells';
 import { UpcCell } from './upc-cell-view';
+import { useIsPhone } from './use-is-phone';
 import { t } from '../../i18n/index';
 
 /**
@@ -76,7 +78,7 @@ function isUntypedStock(params: { node?: IRowNode | null; data?: MerchantInvento
 /**
  * The grid's columns, as the Product feed's table has them: the product's image and name, the UPC with its sync tag (typed
  * only in the new rows), the editable fields, where Enter in a new row moves on to the next field, and Delete per row, or
- * Discard in a new row.
+ * Discard in a new row. On a phone the UPC comes first, where the new row's prompt is in view.
  *
  * @param onDeleteRow What the Delete button does, given the row's UPC.
  * @param onDiscard What Discard does, given the new row's key.
@@ -88,17 +90,19 @@ export function useInventoryColumns(
     onDiscard: (key: number) => void,
     toCleanRow: (api: GridApi<MerchantInventoryItem>) => void,
 ): ColDef<MerchantInventoryItem>[] {
+    const isPhone = useIsPhone();
+
     return useMemo<ColDef<MerchantInventoryItem>[]>(() => {
         const moveOnEnter = enterMover(toCleanRow);
 
-        return [
+        const columns: ColDef<MerchantInventoryItem>[] = [
             { colId: 'image', headerName: t('Image'), width: 60, sortable: false, cellRenderer: ProductImageCell, cellClass: 'inv-image-cell' },
             { colId: 'name', headerName: t('Name'), flex: 2, minWidth: 200, sortable: false, cellRenderer: ProductNameCell, cellClass: 'inv-name-cell' },
             {
                 field: 'upc',
                 headerName: 'UPC',
                 editable: isNewRow,
-                width: 200,
+                width: 215,
                 cellRenderer: UpcCell,
                 cellClass: 'inv-upc-cell',
                 cellClassRules: LOCKED_UPC,
@@ -147,5 +151,7 @@ export function useInventoryColumns(
                     : { component: DeleteRowCell, params: { onDeleteRow } }),
             },
         ];
-    }, [onDeleteRow, onDiscard, toCleanRow]);
+
+        return isPhone ? phoneColumns(columns) : columns;
+    }, [isPhone, onDeleteRow, onDiscard, toCleanRow]);
 }

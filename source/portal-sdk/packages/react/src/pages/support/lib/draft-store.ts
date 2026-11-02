@@ -206,7 +206,7 @@ function newDraftFile(file: File): DraftFile {
  * @param error What the upload rejected with.
  * @returns A short reason.
  */
-function uploadFailure(error: unknown): string {
+export function uploadFailure(error: unknown): string {
     const response = (error as { response?: { status?: number; headers?: Record<string, unknown> } } | null)?.response;
     const status = response?.status;
 
@@ -215,5 +215,5 @@ function uploadFailure(error: unknown): string {
     if (status === 429) return t('Too many uploads this hour');
     if (status === undefined) return t('Upload interrupted');
 
-    return withReference(t('Upload failed'), { reference: response?.headers?.[REFERENCE_HEADER] });
+    return withReference(t('Upload failed'), { status, reference: response?.headers?.[REFERENCE_HEADER] });
 }

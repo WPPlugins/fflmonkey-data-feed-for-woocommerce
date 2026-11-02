@@ -29,6 +29,7 @@ namespace Fflmonkey\Feed\Boot;
 
 use Fflmonkey\Feed\Plugin;
 use Fflmonkey\Feed\Sync\Queue;
+use Fflmonkey\Feed\Sync\PhotoRestore;
 use Fflmonkey\Feed\Cli\ReconcileCommand;
 use Fflmonkey\Feed\Support\LicenseState;
 use Fflmonkey\Feed\Sync\MissingProducts;
@@ -130,6 +131,19 @@ final class SyncHooks {
                 $plugin->merchantPriceEventHandler()->handle(
                     is_string($eventId) ? $eventId : '',
                     is_array($event) ? $event : []
+                );
+            },
+            10,
+            2
+        );
+
+        add_action(
+            PhotoRestore::HOOK,
+            static function ($productIds, $attempt = 1) use ($plugin): void {
+
+                $plugin->photoRestore()->handle(
+                    is_array($productIds) ? array_map('intval', $productIds) : [],
+                    is_numeric($attempt) ? (int) $attempt : 1
                 );
             },
             10,

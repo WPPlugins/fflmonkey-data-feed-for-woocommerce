@@ -34,7 +34,14 @@ export type Tone = 'ok' | 'warn' | 'bad' | 'info' | 'neutral';
 /** The one button the verdict offers, when there is something to do about it. */
 export type VerdictAction = 'update-card' | 'resume-updates' | 'check-connection';
 
-export type Verdict = { tone: Tone; title: string; detail: string; action: VerdictAction | null };
+export type Verdict = {
+    tone: Tone;
+    title: string;
+    detail: string;
+    action: VerdictAction | null;
+    /** True when the verdict is that the first import stopped, so the import's own line need not say it again. */
+    isImportStop?: boolean;
+};
 
 export type VerdictInput = {
     /** Null when the host cannot read the store (an older plugin, or the hosted shell). */
@@ -154,7 +161,7 @@ function updatesPaused({ facts, health, now }: VerdictInput): Verdict | null {
 }
 
 function importStopped({ facts }: VerdictInput): Verdict | null {
-    const sync = facts?.sync;
+    const sync = standingImport(facts);
 
     if (sync?.status !== 'failed') return null;
 
@@ -165,15 +172,17 @@ function importStopped({ facts }: VerdictInput): Verdict | null {
         title: t('Your first import stopped'),
         detail: isStoppedByPause(sync)
             ? t('It stopped at {progress} while updates were paused.', { progress })
+                + (sync.can_resume ? ' ' + t('It carries on by itself within the hour, or restart it now under More actions.') : '')
             : t('It stopped at {progress}.', { progress })
                 + (sync.last_error ? ' ' + t('The last error: {error}', { error: clip(sync.last_error) }) : '')
                 + (sync.can_resume ? ' ' + t('You can restart it under More actions.') : ''),
         action: null,
+        isImportStop: true,
     };
 }
 
 function importStuck({ facts }: VerdictInput): Verdict | null {
-    const sync = facts?.sync;
+    const sync = standingImport(facts);
 
     if (!sync?.stalled) return null;
 
@@ -220,7 +229,7 @@ function deliveriesFailing({ health, now }: VerdictInput): Verdict | null {
 }
 
 function importPaused({ facts }: VerdictInput): Verdict | null {
-    const sync = facts?.sync;
+    const sync = standingImport(facts);
 
     if (sync?.status !== 'paused') return null;
 
@@ -233,7 +242,7 @@ function importPaused({ facts }: VerdictInput): Verdict | null {
 }
 
 function importRunning({ facts }: VerdictInput): Verdict | null {
-    const sync = facts?.sync;
+    const sync = standingImport(facts);
 
     if (!sync?.is_running) return null;
 
@@ -246,7 +255,7 @@ function importRunning({ facts }: VerdictInput): Verdict | null {
 }
 
 function importNotStarted({ facts }: VerdictInput): Verdict | null {
-    const sync = facts?.sync;
+    const sync = standingImport(facts);
 
     if (!sync || sync.has_started) return null;
 
@@ -272,7 +281,7 @@ function healthUnknown({ facts, health }: VerdictInput): Verdict | null {
 
 /** Products are counted; distributors never are. */
 function allGood({ facts, health, now }: VerdictInput): Verdict {
-    const sync = facts?.sync;
+    const sync = standingImport(facts);
     const updates = health?.updates;
     const products = sync?.is_complete ? ' · ' + t('{count} products', { count: sync.imported.toLocaleString('en-US') }) : '';
 
@@ -284,6 +293,11 @@ function allGood({ facts, health, now }: VerdictInput): Verdict {
             : t('Connected. Nothing has needed sending yet')) + products,
         action: null,
     };
+}
+
+/** The first import's facts, none while the merchant's removal stands: nothing imports until they bring the products back. */
+function standingImport(facts: StoreFacts | null): StoreFacts['sync'] | undefined {
+    return facts?.catalogue_removed ? undefined : facts?.sync;
 }
 
 /** Up to 140 characters of a raw backend error, on one line. */

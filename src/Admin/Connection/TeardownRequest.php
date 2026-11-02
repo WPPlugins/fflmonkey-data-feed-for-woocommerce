@@ -53,6 +53,9 @@ final class TeardownRequest {
             return ActionOutcome::declined(__('A teardown is already running, or WooCommerce\'s scheduler is unavailable. Nothing new was queued.', 'fflmonkey-data-feed-for-woocommerce'));
         }
 
+        // A running import would write the products back.
+        Plugin::instance()->initialSync()->pause();
+
         return ActionOutcome::applied(__('Removing synced products in the background. They are set to draft, not deleted: reconnecting and re-syncing brings them back.', 'fflmonkey-data-feed-for-woocommerce'));
     }
 

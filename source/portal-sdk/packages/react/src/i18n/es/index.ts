@@ -22,6 +22,7 @@
 
 import type { Catalog } from '../../../../core/src/index';
 
+import { BACKEND_WORDING } from './backend-wording';
 import { CORE } from './core';
 import { FRAME } from './frame';
 import { SHELL } from './shell';
@@ -42,6 +43,7 @@ import { SUPPORT } from './support';
 
 /** Each area's Spanish, by area, so a phrase two areas translate differently can be caught. */
 export const ES_AREAS: Readonly<Record<string, Catalog>> = {
+    'backend-wording': BACKEND_WORDING,
     'core': CORE,
     'frame': FRAME,
     'shell': SHELL,

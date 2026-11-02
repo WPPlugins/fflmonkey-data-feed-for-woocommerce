@@ -25,6 +25,7 @@ import { toast } from 'sonner';
 
 import { useHost } from '../../host/context';
 import { t } from '../../i18n/index';
+import { explainFailure } from '../../lib/request-failure';
 import { useConfirm } from '../../shared/confirm-dialog';
 import { useOwnWebsite } from '../license/use-own-website';
 
@@ -124,8 +125,8 @@ function usePlanActions() {
         try {
             const result = await cancel().unwrap();
             setNote(planCancelledNote(result));
-        } catch {
-            toast.error(t('Could not cancel. Try again in a moment.'));
+        } catch (failure) {
+            toast.error(explainFailure(failure, t('Could not cancel. Try again in a moment.')));
         }
     };
 

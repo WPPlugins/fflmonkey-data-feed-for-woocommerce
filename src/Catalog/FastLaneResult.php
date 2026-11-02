@@ -28,7 +28,7 @@ declare(strict_types=1);
 namespace Fflmonkey\Feed\Catalog;
 
 /**
- * What a fast-lane batch did, per canonical product id: applied, stale, unknown or malformed.
+ * What a fast-lane batch did, per canonical product id: applied, stale, unknown or malformed; and which of the applied lost their photos.
  */
 final class FastLaneResult {
 
@@ -43,6 +43,9 @@ final class FastLaneResult {
 
     /** @var list<int> The payload row was unusable; the rest of the batch still applied. */
     public $malformed = [];
+
+    /** @var list<int> Also in applied, but the post has lost its photos: they are restored apart. */
+    public $withoutPhotos = [];
 
     /**
      * How many products the batch decided on.
@@ -68,21 +71,25 @@ final class FastLaneResult {
         $this->stale     = array_merge($this->stale, $other->stale);
         $this->unknown   = array_merge($this->unknown, $other->unknown);
         $this->malformed = array_merge($this->malformed, $other->malformed);
+
+        $this->withoutPhotos = array_merge($this->withoutPhotos, $other->withoutPhotos);
     }
 
     /**
      * The counts as one line for the log.
      *
-     * @return string "N applied, N stale, N unknown, N malformed".
+     * @return string "N applied, N stale, N unknown, N malformed", and how many lost their photos when any did.
      */
     public function summary(): string {
 
-        return sprintf(
+        $summary = sprintf(
             '%d applied, %d stale, %d unknown, %d malformed',
             count($this->applied),
             count($this->stale),
             count($this->unknown),
             count($this->malformed)
         );
+
+        return $this->withoutPhotos === [] ? $summary : sprintf('%s, %d without photos', $summary, count($this->withoutPhotos));
     }
 }

@@ -33,6 +33,7 @@ use Fflmonkey\Feed\Catalog\BackendClient;
 use Fflmonkey\Feed\Catalog\ProductMapper;
 use Fflmonkey\Feed\Catalog\ProductWriter;
 use Fflmonkey\Feed\Sync\Catchup\ReplayEvents;
+use Fflmonkey\Feed\Catalog\Teardown\CatalogueRemoval;
 
 /**
  * The catalog walk that seeds the store: one Action Scheduler action per page, with its controls.
@@ -107,6 +108,8 @@ final class InitialSync {
      * @return SyncState The walk's state.
      */
     public function start(): SyncState {
+
+        (new CatalogueRemoval())->clear();
 
         $state = $this->store->save($this->store->load()->start(WalkClock::now(), WalkClock::mintRunId()));
         $this->queue->enqueueNext();

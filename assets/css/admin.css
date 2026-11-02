@@ -1284,3 +1284,14 @@ body.ffl-feed-screen #wpbody-content {
     justify-content: flex-end;
     margin-top: 24px;
 }
+
+/* The screens take the whole page: out to the edges of wp-admin's content box. */
+.ffl-native--fills {
+    margin: 0 -20px 0 -22px;
+}
+
+@media screen and (max-width: 782px) {
+    .ffl-native--fills {
+        margin: 0 -12px 0 -10px;
+    }
+}

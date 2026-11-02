@@ -150,6 +150,9 @@ final class PlanChoiceView {
                             <?php if (PlanWording::monthsFreeNote($plan, $menu['monthly']) !== '') : ?>
                                 <span class="checkout__option-free"><?php echo esc_html(PlanWording::monthsFreeNote($plan, $menu['monthly'])); ?></span>
                             <?php endif; ?>
+                            <?php if (PlanWording::trialRefused($plan) !== '') : ?>
+                                <br><?php echo esc_html(PlanWording::trialRefused($plan)); ?>
+                            <?php endif; ?>
                         </span>
                     </span>
                     <span class="checkout__option-price">

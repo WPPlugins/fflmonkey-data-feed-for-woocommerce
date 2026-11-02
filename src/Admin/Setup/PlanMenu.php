@@ -144,7 +144,7 @@ final class PlanMenu {
      *
      * @param array<int,mixed> $plans The plans in the backend's answer.
      *
-     * @return list<array{slug:string, interval:string, amount_cents:int, annualised_cents:int, annual_saving_cents:int, trial_days:int, trial_ends:string}> The plans that can be bought, each with the free trial its checkout starts with.
+     * @return list<array{slug:string, interval:string, amount_cents:int, annualised_cents:int, annual_saving_cents:int, offered_days:int, trial_days:int, trial_ends:string}> The plans that can be bought, each with the free trial its checkout starts with.
      */
     private static function readable(array $plans): array {
 
@@ -162,6 +162,7 @@ final class PlanMenu {
                 'annualised_cents'    => (int) ($plan['annualised_cents'] ?? 0),
                 'annual_saving_cents' => (int) ($plan['annual_saving_cents'] ?? 0),
                 'trial_days'          => max(0, (int) ($plan['trial_days'] ?? 0)),
+                'offered_days'        => max(0, (int) ($plan['offered_days'] ?? 0)),
                 'trial_ends'          => is_string($plan['trial_ends'] ?? null) ? $plan['trial_ends'] : '',
             ];
         }

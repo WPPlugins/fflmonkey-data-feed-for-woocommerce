@@ -33,6 +33,7 @@ use Fflmonkey\Feed\Catalog\Teardown\TeardownPage;
 use Fflmonkey\Feed\Catalog\Teardown\TeardownBatch;
 use Fflmonkey\Feed\Catalog\Teardown\TeardownQueue;
 use Fflmonkey\Feed\Catalog\Teardown\ProductDrafter;
+use Fflmonkey\Feed\Catalog\Teardown\CatalogueRemoval;
 use Fflmonkey\Feed\Catalog\Teardown\TeardownProgress;
 use Fflmonkey\Feed\Catalog\Teardown\TeardownAuthorisation;
 
@@ -136,6 +137,7 @@ final class CancellationTeardown {
 
         // Recorded before the batch is queued: Action Scheduler may run it on the very next request.
         $this->authorisation->recordRequest();
+        (new CatalogueRemoval())->mark();
         $this->progress->start(true);
         $this->queue->queueBatch();
 

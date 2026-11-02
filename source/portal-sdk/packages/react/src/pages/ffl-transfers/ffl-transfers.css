@@ -23,7 +23,7 @@
 /* The Transfers tab (route `ffl-checkout.transfers`), from its approved prototype's soft card. */
 
 .transfers { max-width: 1100px; font-size: 14px; line-height: 1.5; color: var(--ffl-text); }
-.transfers-card { overflow: hidden; border: 1px solid var(--ffl-border); border-radius: 8px; background: #fff; box-shadow: 0 1px 3px rgba(26, 24, 21, .06); }
+.transfers-card { container-type: inline-size; overflow: hidden; border: 1px solid var(--ffl-border); border-radius: 8px; background: #fff; box-shadow: 0 1px 3px rgba(26, 24, 21, .06); }
 .transfers-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; padding: 18px 24px; border-bottom: 1px solid var(--ffl-border); }
 .transfers-card-head h2 { margin: 0; font-size: 17px; font-weight: 600; }
 .transfers-sub { margin: 2px 0 0; font-size: 13px; color: var(--ffl-dim); }
@@ -79,6 +79,17 @@
     .transfers-tiles button:nth-child(4) { border-top: 1px solid var(--ffl-border); }
     .transfers-skeleton-tile:nth-child(3) { border-top: 1px solid var(--ffl-border); border-left: 0; }
     .transfers-skeleton-tile:nth-child(4) { border-top: 1px solid var(--ffl-border); }
-    .transfers-rows td:nth-child(3) { display: none; }
     .transfers-card-head input { width: 100%; }
+}
+
+/* A card too narrow for the row's five columns: the order, then the dealer, then the status, the wait and the button. */
+@container (max-width: 899px) {
+    .transfers-rows, .transfers-rows tbody { display: block; }
+    .transfers-rows tr { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 12px 16px; border-bottom: 1px solid #f0ede7; }
+    .transfers-rows tr:last-child { border-bottom: 0; }
+    .transfers-rows tr.is-linked:hover { background: #fcfbf9; }
+    .transfers-rows tr.is-linked:hover td { background: none; }
+    .transfers-rows td, .transfers-rows td:first-child, .transfers-rows td:nth-child(2), .transfers-rows td:nth-child(3), .transfers-rows td:nth-child(4), .transfers-rows td:last-child { display: block; width: auto; padding: 0; border: 0; text-align: left; }
+    .transfers-rows td:first-child, .transfers-rows td:nth-child(2) { flex: 0 0 100%; }
+    .transfers-rows td:last-child { margin-left: auto; }
 }

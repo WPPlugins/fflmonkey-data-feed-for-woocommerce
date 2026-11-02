@@ -47,6 +47,8 @@ type InventoryViewProps = {
     pageBox: Ref<HTMLDivElement>;
     gridBox: Ref<HTMLDivElement>;
     columns: ColDef<MerchantInventoryItem>[];
+    /** The words the grid draws itself, in the screens' language. */
+    localeText: Record<string, string>;
     fastBound: FastBoundState;
     fastBoundDialog: FastBoundOpener;
     isFastBoundOfferable: boolean;
@@ -92,6 +94,7 @@ export function InventoryView({
     pageBox,
     gridBox,
     columns,
+    localeText,
     fastBound,
     fastBoundDialog,
     isFastBoundOfferable,
@@ -153,6 +156,7 @@ export function InventoryView({
                         newRows={newRows.rows}
                         isNewRowFocused={newRows.isStarted}
                         columns={columns}
+                        localeText={localeText}
                         typedUpcs={typedUpcs}
                         onCellChange={onCellChange}
                         onEditingStopped={onEditingStopped}

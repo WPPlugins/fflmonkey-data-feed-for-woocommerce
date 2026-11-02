@@ -32,6 +32,8 @@ export type FeedCardReady = {
     status: 'ready';
     sync: StoreFacts['sync'];
     importState: ImportState;
+    /** The merchant removed the catalogue and has not brought it back. */
+    isCatalogueRemoved: boolean;
     progress: string;
     isWorking: boolean;
     busyAction: string | null;
@@ -40,6 +42,7 @@ export type FeedCardReady = {
     runQuietly: (action: string, label: string) => Promise<unknown>;
     recheckEveryProduct: () => Promise<void>;
     forgetProgress: () => Promise<void>;
+    bringProductsBack: () => Promise<unknown>;
 };
 
 export type FeedCardState = { status: 'waiting' } | { status: 'unavailable' } | FeedCardReady;
@@ -79,6 +82,7 @@ export function useFeedCard(): FeedCardState {
         status: 'ready',
         sync,
         importState: importState(sync),
+        isCatalogueRemoved: store.facts.catalogue_removed === true,
         progress: importProgress(sync.imported, sync.total),
         isWorking: store.busyAction !== null,
         busyAction: store.busyAction,
@@ -87,5 +91,6 @@ export function useFeedCard(): FeedCardState {
         runQuietly: store.performQuietly,
         recheckEveryProduct,
         forgetProgress,
+        bringProductsBack: () => store.perform('start', t('Bring my products back')),
     };
 }

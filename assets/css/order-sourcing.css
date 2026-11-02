@@ -33,6 +33,7 @@
     --wp-blue-soft: #f0f6fc;
     --wp-green: #00752d;
     --wp-amber: #8a4b00;
+    container-type: inline-size;
     color: var(--wp-text);
 }
 
@@ -104,3 +105,18 @@
 .fflmonkey-sourcing .f-opt.is-off .name { color: #8c8f94; font-weight: 400; }
 .fflmonkey-sourcing .f-opt .diff.is-down { color: var(--wp-green); }
 .fflmonkey-sourcing .f-opt input:checked ~ .diff { color: var(--wp-blue); font-weight: 600; }
+
+/* A box too narrow for the columns, on a phone or beside the order screen's sidebar: each line stacks (the item, its distributor, its price), and an option's words sit beside its radio. */
+@container (max-width: 640px) {
+    .fflmonkey-sourcing .answer { flex-direction: column; gap: 8px; }
+    .fflmonkey-sourcing .quote { flex-wrap: wrap; white-space: normal; }
+    .fflmonkey-sourcing .f-row { grid-template-columns: minmax(0, 1fr) 16px; gap: 6px 10px; }
+    .fflmonkey-sourcing .f-row > .item, .fflmonkey-sourcing .f-row > .from, .fflmonkey-sourcing .f-row > .num { grid-column: 1; }
+    .fflmonkey-sourcing .f-row > :last-child { grid-column: 2; grid-row: 1; }
+    .fflmonkey-sourcing .f-row > .num { text-align: left; white-space: normal; }
+    .fflmonkey-sourcing .f-opts { padding: 4px 8px 10px; }
+    .fflmonkey-sourcing .f-opt { grid-template-columns: 18px minmax(0, 1fr); gap: 4px 10px; }
+    .fflmonkey-sourcing .f-opt > * { grid-column: 2; min-width: 0; }
+    .fflmonkey-sourcing .f-opt > input { grid-column: 1; grid-row: 1; }
+    .fflmonkey-sourcing .f-opt > .num { text-align: left; white-space: normal; }
+}

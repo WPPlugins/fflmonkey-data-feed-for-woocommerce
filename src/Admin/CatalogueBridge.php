@@ -80,7 +80,8 @@ final class CatalogueBridge {
         try {
             $answer = $this->run($operation, $categories);
         } catch (InvalidArgumentException $exception) {
-            wp_send_json_error(['message' => self::logged($exception->getMessage(), 'warning', $operation, $exception)], 422);
+            self::logged($exception->getMessage(), 'warning', $operation, $exception);
+            wp_send_json_error(['message' => $exception->getMessage()], 422);
 
             return;
         } catch (Throwable $exception) {

@@ -30,6 +30,7 @@ namespace Fflmonkey\Feed\Admin\Orders\Sourcing;
 use WC_Order;
 use Fflmonkey\Feed\Support\Settings;
 use Fflmonkey\Feed\Support\PluginLog;
+use Fflmonkey\Feed\Support\ErrorReference;
 use Fflmonkey\Feed\Admin\Orders\OrderLines;
 use Fflmonkey\Feed\Catalog\BackendException;
 use Fflmonkey\Feed\Admin\Views\SourcingPlanViews;
@@ -127,7 +128,7 @@ final class PlanAjax {
 
             return self::capture(static function () use ($exception, $reference, $order): void {
 
-                SourcingPlanViews::failed($exception->licenseState(), $reference);
+                SourcingPlanViews::failed($exception->licenseState(), ErrorReference::shownFor($exception->status(), $reference));
                 self::localTable($order);
             });
         }

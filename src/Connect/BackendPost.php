@@ -107,17 +107,17 @@ final class BackendPost {
      * @param array{ok: bool, status: int, body: array<string, mixed>, error: string} $answer The failure.
      * @param string $reference The backend's reference for its answer, else this store's own.
      *
-     * @return array{ok: bool, status: int, body: array<string, mixed>, error: string, reference: string} The failure, with its reference.
+     * @return array{ok: bool, status: int, body: array<string, mixed>, error: string, reference: string} The failure, with the reference to show.
      */
     private static function logged(string $path, array $answer, string $reference): array {
 
         $status = $answer['status'];
 
-        $answer['reference'] = PluginLog::write(
+        $answer['reference'] = ErrorReference::shownFor($status, PluginLog::write(
             $status === 0 || $status >= 500 ? 'error' : 'warning',
             sprintf('POST /api/v1%s answered %s: %s', $path, $status === 0 ? 'nothing' : 'HTTP ' . $status, $answer['error']),
             $reference
-        );
+        ));
 
         return $answer;
     }

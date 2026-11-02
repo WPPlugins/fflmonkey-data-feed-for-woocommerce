@@ -35,8 +35,10 @@ use Fflmonkey\Feed\Catalog\FastLane\StockHooks;
 use Fflmonkey\Feed\Catalog\FastLane\CurrentState;
 use Fflmonkey\Feed\Catalog\FastLane\LookupWriter;
 use Fflmonkey\Feed\Catalog\FastLane\PendingWrite;
+use Fflmonkey\Feed\Catalog\FastLane\ProductState;
 use Fflmonkey\Feed\Catalog\FastLane\StatusWriter;
 use Fflmonkey\Feed\Catalog\FastLane\VisibilityTerms;
+use Fflmonkey\Feed\Catalog\Teardown\CatalogueRemoval;
 use Fflmonkey\Feed\Catalog\FastLane\CacheInvalidation;
 use Fflmonkey\Feed\Catalog\FastLane\AttributeLookupWriter;
 
@@ -173,7 +175,8 @@ final class FastLaneWriter {
      */
     private function pendingWrites(array $projections, string $cursor, FastLaneResult $result): array {
 
-        $states = $this->currentState->read(array_map(static function (PriceProjection $projection): int {
+        $isRemoved = (new CatalogueRemoval())->isMarked();
+        $states    = $this->currentState->read(array_map(static function (PriceProjection $projection): int {
 
             return $projection->productId;
         }, $projections));
@@ -194,10 +197,31 @@ final class FastLaneWriter {
                 continue;
             }
 
-            $pending[] = new PendingWrite($projection, $state);
+            $isWithoutPhotos = !$isRemoved && $this->needsPhotosBack($projection, $state);
+
+            if ($isWithoutPhotos) {
+                $result->withoutPhotos[] = $projection->productId;
+            }
+
+            $pending[] = new PendingWrite($projection, $state, $isWithoutPhotos, $isRemoved);
         }
 
         return $pending;
+    }
+
+    /**
+     * Whether a product on sale would show no photo: the lane cannot attach one, so they are restored apart. A store that filters attachments is left alone.
+     *
+     * @param PriceProjection $projection What the backend says the product is now.
+     * @param ProductState $state What the store holds.
+     *
+     * @return bool True when the product's photos need restoring.
+     */
+    private function needsPhotosBack(PriceProjection $projection, ProductState $state): bool {
+
+        return $projection->isVisible
+            && $state->hasLostItsPhotos()
+            && !has_filter('fflmonkey_feed_attach_images');
     }
 
     /**

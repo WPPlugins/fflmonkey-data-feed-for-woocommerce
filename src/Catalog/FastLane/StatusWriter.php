@@ -80,7 +80,7 @@ final class StatusWriter {
         $transitions = ['publish' => [], 'draft' => []];
 
         foreach ($pending as $write) {
-            $want = $write->projection->postStatus();
+            $want = $write->targetPostStatus();
             $have = $write->state->postStatus;
 
             if ($want === $have) {

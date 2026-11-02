@@ -37,7 +37,7 @@ import type { FeedCardState } from './use-feed-card';
 export async function resumeStore(isUpdatesPaused: boolean, resumeUpdates: () => Promise<boolean>, feed: FeedCardState): Promise<void> {
     const isResumed = isUpdatesPaused ? await resumeUpdates() : true;
 
-    if (!isResumed || feed.status !== 'ready' || !feed.canRun('resume') || !needsImportResume(feed.importState, feed.sync)) return;
+    if (!isResumed || feed.status !== 'ready' || feed.isCatalogueRemoved || !feed.canRun('resume') || !needsImportResume(feed.importState, feed.sync)) return;
 
     if (isUpdatesPaused) {
         await feed.runQuietly('resume', t('Resume import'));

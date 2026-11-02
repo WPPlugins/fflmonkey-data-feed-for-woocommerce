@@ -224,6 +224,8 @@ export type StoreFacts = {
     inbox_url: string;
     can_call_backend: boolean;
     sync: StoreSyncFacts;
+    /** The merchant removed the catalogue and has not brought it back: nothing imports by itself. Absent from older plugins. */
+    catalogue_removed?: boolean;
 };
 
 /** One US state's orders and sales. */

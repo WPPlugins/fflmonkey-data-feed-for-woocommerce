@@ -32,6 +32,7 @@ use Fflmonkey\Feed\Support\LicenseState;
 use Fflmonkey\Feed\Sync\InitialSync\SyncState;
 use Fflmonkey\Feed\Catalog\CancellationTeardown;
 use Fflmonkey\Feed\Sync\InitialSync\InitialSync;
+use Fflmonkey\Feed\Catalog\Teardown\CatalogueRemoval;
 
 /**
  * Puts the catalog back when a suspended or canceled licence is active again: a fresh walk after a cancellation, a resumed one after a suspension.
@@ -127,7 +128,7 @@ final class LicenseReactivation {
      */
     private function resumeAfterSuspension(SyncState $state): void {
 
-        if ($state->status !== SyncState::FAILED) {
+        if ($state->status !== SyncState::FAILED || (new CatalogueRemoval())->isMarked()) {
             return;
         }
 

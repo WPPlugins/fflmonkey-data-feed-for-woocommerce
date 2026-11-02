@@ -25,7 +25,7 @@ import { t } from '../../i18n/index';
 import { capitalise } from '../../lib/capitalise';
 import { dayOf, timeAgo } from '../../lib/time-ago';
 
-import { importState, utc } from './feed-card-model';
+import { importState, isStoppedByPause, utc } from './feed-card-model';
 import type { StoreHealth } from './health-api';
 import type { Verdict } from './verdict';
 
@@ -87,7 +87,9 @@ export function storeCardFacts({ verdict, health, sync, now }: StoreCardFactsInp
  * @param sync The store's import, once the store has been read.
  * @returns True when the line is shown.
  */
-export function isImportLineShown(sync: StoreFacts['sync'] | null): boolean {
+export function isImportLineShown(sync: StoreFacts['sync'] | null, verdict: Verdict): boolean {
+    if (sync !== null && verdict.isImportStop === true && isStoppedByPause(sync)) return false;
+
     return sync === null || importState(sync) !== 'complete';
 }
 

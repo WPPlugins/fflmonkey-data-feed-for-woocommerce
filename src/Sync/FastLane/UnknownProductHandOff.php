@@ -34,6 +34,7 @@ use Fflmonkey\Feed\Catalog\PriceProjection;
 use Fflmonkey\Feed\Sync\Heartbeat\WalkStarter;
 use Fflmonkey\Feed\Catalog\InvalidPayloadException;
 use Fflmonkey\Feed\Sync\InitialSync\SyncStateStore;
+use Fflmonkey\Feed\Catalog\Teardown\CatalogueRemoval;
 
 /**
  * Hands the unknown products an event shows as visible to MissingProducts, which creates them, or to the first walk when none has started. A hidden one has nothing to create.
@@ -93,6 +94,12 @@ final class UnknownProductHandOff {
                 count($visible),
                 $hasStartedWalk ? ', started now' : ''
             ));
+
+            return;
+        }
+
+        if ((new CatalogueRemoval())->isMarked()) {
+            PluginLog::write('info', sprintf('%s The merchant removed the catalogue: none created.', $named));
 
             return;
         }

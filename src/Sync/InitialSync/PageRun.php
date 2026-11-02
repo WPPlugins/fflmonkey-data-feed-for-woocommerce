@@ -206,7 +206,7 @@ final class PageRun {
     }
 
     /**
-     * A 403 carrying a licence state is billing news and is recorded as such; anything else is reported as a case.
+     * A 403 carrying a licence state is billing news and is recorded as such; a pause of updates is the merchant's own; anything else is reported as a case.
      *
      * @param SyncState $state The walk's state.
      * @param LicenseState $licenseState Where a licence state is recorded.
@@ -218,7 +218,7 @@ final class PageRun {
 
         if ($exception->licenseState() !== null) {
             $licenseState->record($exception->licenseState(), $exception->getMessage(), 'pull_403');
-        } elseif ($this->connection !== null) {
+        } elseif ($this->connection !== null && !$exception->isSyncPaused()) {
             $this->connection->reportFailure(
                 'sync_failed',
                 'Catalog walk failed: ' . $exception->getMessage(),
@@ -226,7 +226,7 @@ final class PageRun {
             );
         }
 
-        $reference = PluginLog::write('error', 'Catalog walk failed: ' . $exception->getMessage(), $exception->reference());
+        $reference = ErrorReference::shownFor($exception->status(), PluginLog::write('error', 'Catalog walk failed: ' . $exception->getMessage(), $exception->reference()));
         $this->store->save($state->fail(ErrorReference::appendTo($exception->getMessage(), $reference), WalkClock::now()));
     }
 

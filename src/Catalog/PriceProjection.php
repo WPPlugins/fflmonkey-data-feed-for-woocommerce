@@ -176,16 +176,16 @@ final class PriceProjection {
      */
     public function metaValues(): array {
 
-        $price = $this->price ?? '';
+        $shelfPrice = $this->shelfPrice();
 
         return [
-            '_price'            => $price,
-            '_regular_price'    => $price,
+            '_price'            => $shelfPrice,
+            '_regular_price'    => $shelfPrice,
             '_sale_price'       => '',
             '_stock'            => (string) $this->stock,
             '_stock_status'     => $this->stockStatus(),
             '_manage_stock'     => $this->manageStock() ? 'yes' : 'no',
-            '_fflmonkey_price'  => $price,
+            '_fflmonkey_price'  => $this->price ?? '',
             '_fflmonkey_stock'  => (string) $this->stock,
             '_fflmonkey_source' => $this->sourcedFrom ?? '',
         ];
@@ -194,18 +194,28 @@ final class PriceProjection {
     /**
      * The `wp_wc_product_meta_lookup` columns this projection implies, as a full save would write them.
      *
-     * @return array{min_price:string,max_price:string,onsale:int,stock_quantity:int|null,stock_status:string} The columns; prices stay strings, an unpriced product stores ''.
+     * @return array{min_price:string|null,max_price:string|null,onsale:int,stock_quantity:int|null,stock_status:string} The columns; prices stay strings, an unpriced product stores ''.
      */
     public function lookupValues(): array {
 
-        $price = $this->price ?? '';
+        $listedPrice = $this->isVisible ? $this->shelfPrice() : null;
 
         return [
-            'min_price'      => $price,
-            'max_price'      => $price,
+            'min_price'      => $listedPrice,
+            'max_price'      => $listedPrice,
             'onsale'         => 0,
             'stock_quantity' => $this->manageStock() ? $this->stock : null,
             'stock_status'   => $this->stockStatus(),
         ];
+    }
+
+    /**
+     * The price WooCommerce sells at: empty on a hidden row, which WooCommerce cannot sell.
+     *
+     * @return string The price, or ''.
+     */
+    private function shelfPrice(): string {
+
+        return $this->isVisible ? ($this->price ?? '') : '';
     }
 }
