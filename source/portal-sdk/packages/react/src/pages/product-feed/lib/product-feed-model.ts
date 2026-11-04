@@ -21,6 +21,7 @@
  */
 
 import { msg, t } from '../../../i18n/index';
+import type { ImportFigure } from '../../../lib/import-figure';
 import type { PricingRule } from '../../pricing-rules/api';
 import type { ProductFeedFilters, SortColumn } from '../api';
 import { countActiveFilters } from '../url-state';
@@ -28,6 +29,21 @@ import type { PricingRuleOption } from './filters-panel-model';
 
 /** What an empty table says: nothing in the store, nothing matching, or nothing in the slice. A store with no distributor never reaches the table: the distributor gate stands in front of it. */
 export type EmptyState = 'nothing_in_store' | 'no_match' | 'nothing_carried';
+
+/**
+ * How much of the feed is in the store, as a sentence after "What your distributors offer".
+ *
+ * @param figure How far the store's products got.
+ * @returns The sentence, or null when the store has not said or nothing is priced.
+ */
+export function storeSentence(figure: ImportFigure): string | null {
+    if (figure.inStore === null || figure.total <= 0 || figure.isRemoved) return null;
+    if (figure.inStore >= figure.total) return t('All of them are on your website.');
+
+    const count = figure.inStore.toLocaleString('en-US');
+
+    return figure.isFinished || figure.isHeld ? t('{count} of them are on your website.', { count }) : t('{count} of them are on your website so far; the rest are on their way.', { count });
+}
 
 /**
  * Which empty state a list with no rows shows, the first that applies. The visibility slice is not a filter here: an
@@ -81,6 +97,6 @@ export function buildPricingRuleOptions(rules: readonly RuleSummary[]): PricingR
             value: rule.id,
             label: rule.disabled ? t('{name} (paused)', { name: rule.name }) : rule.name,
         })),
-        { value: 'default', label: t('Default margin (no rule matched)') },
+        { value: 'default', label: t('Your markup (no rule matched)') },
     ];
 }

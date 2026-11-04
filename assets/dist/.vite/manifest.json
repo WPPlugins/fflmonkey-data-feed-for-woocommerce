@@ -1,6 +1,6 @@
 {
   "../../node_modules/@fflmonkey/portal-sdk/packages/react/src/i18n/es/index.ts": {
-    "file": "chunks/index-pZPk5HDC.js",
+    "file": "chunks/index-DM4vlsvt.js",
     "name": "index",
     "src": "../../node_modules/@fflmonkey/portal-sdk/packages/react/src/i18n/es/index.ts",
     "isDynamicEntry": true
@@ -12,7 +12,7 @@
     "isDynamicEntry": true
   },
   "../../node_modules/@fflmonkey/portal-sdk/packages/react/src/pages/inventory/page.tsx": {
-    "file": "chunks/page-DjWKHAEJ.js",
+    "file": "chunks/page-aRGQ5Tk7.js",
     "name": "page",
     "src": "../../node_modules/@fflmonkey/portal-sdk/packages/react/src/pages/inventory/page.tsx",
     "isDynamicEntry": true,
@@ -36,7 +36,7 @@
     ]
   },
   "portal.ts": {
-    "file": "portal-DyfrG6MK.js",
+    "file": "portal-C8w_s8tM.js",
     "name": "portal",
     "src": "portal.ts",
     "isEntry": true,

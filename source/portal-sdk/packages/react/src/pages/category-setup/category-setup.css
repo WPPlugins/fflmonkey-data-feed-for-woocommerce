@@ -132,6 +132,12 @@
     color: #fff;
 }
 
+/* The icon's margins keep it inside the text's line, so the button stays its height. */
+.cs-seg__icon {
+    margin: -3px 7px -3px 0;
+    vertical-align: baseline;
+}
+
 .cs-says {
     margin: 6px 0 0;
     font-size: 12.5px;

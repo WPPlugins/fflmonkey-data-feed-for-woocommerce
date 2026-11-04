@@ -20,7 +20,7 @@
  * @link      https://fflmonkey.com
  */
 
-import { useRef, useState, type ClipboardEvent } from 'react';
+import { useEffect, useRef, useState, type ClipboardEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import { useHost } from '../../../host/context';
@@ -36,7 +36,7 @@ import { t } from '../../../i18n/index';
  * @param base The Support screen's own path.
  * @param products The products the store holds a licence for.
  * @param drafts The screen's drafts.
- * @returns The fields, the file picker, what is happening, and the handlers.
+ * @returns The fields, the file picker, what is happening, why a file was refused, and the handlers.
  */
 export function useNewTicket(base: string, products: SupportProduct[], drafts: Drafts) {
     const navigate = useNavigate();
@@ -45,11 +45,17 @@ export function useNewTicket(base: string, products: SupportProduct[], drafts: D
     const [product, setProduct] = useState<SupportProduct>(initialProduct(base, products));
     const [subject, setSubject] = useState('');
     const [error, setError] = useState<string | null>(null);
+    const [refusedFile, setRefusedFile] = useState<string | null>(null);
     const filePicker = useRef<HTMLInputElement>(null);
+    const refusal = useRef<HTMLParagraphElement>(null);
     const draft = drafts.get(NEW_TICKET);
 
+    useEffect(() => {
+        if (refusedFile !== null && typeof refusal.current?.scrollIntoView === 'function') refusal.current.scrollIntoView({ block: 'nearest' });
+    }, [refusedFile]);
+
     const attach = (picked: FileList | File[] | null) => {
-        if (picked) setError(drafts.attach(NEW_TICKET, Array.from(picked)));
+        if (picked) setRefusedFile(drafts.attach(NEW_TICKET, Array.from(picked)));
     };
 
     const submit = async () => {
@@ -57,6 +63,7 @@ export function useNewTicket(base: string, products: SupportProduct[], drafts: D
         const problem = formProblem(subject, message, uploadsReady(draft));
         if (problem !== null) return setError(problem);
         setError(null);
+        setRefusedFile(null);
 
         try {
             const { ticket } = await openTicket(openTicketBody(products.length > 1 ? product : null, subject, message, draft, support)).unwrap();
@@ -72,7 +79,9 @@ export function useNewTicket(base: string, products: SupportProduct[], drafts: D
     return {
         draft,
         error,
+        refusedFile,
         filePicker,
+        refusal,
         product,
         subject,
         isSending,
@@ -82,7 +91,7 @@ export function useNewTicket(base: string, products: SupportProduct[], drafts: D
         setMessage: (text: string) => drafts.setText(NEW_TICKET, text),
         attach,
         submit,
-        dropFiles: (files: File[]) => setError(drafts.attach(NEW_TICKET, files)),
+        dropFiles: (files: File[]) => setRefusedFile(drafts.attach(NEW_TICKET, files)),
         removeFile: (fileKey: string) => drafts.remove(NEW_TICKET, fileKey),
         retryFile: (fileKey: string) => drafts.retry(NEW_TICKET, fileKey),
         onPaste: (event: ClipboardEvent) => {

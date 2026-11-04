@@ -116,6 +116,12 @@ function HiddenExplainer({ pricing }: { pricing: PriceExplanation }) {
                     {t("We've retired this product from the catalogue. Nothing you or your distributors can do about this one.")}
                 </p>
             );
+        case 'no_image':
+            return (
+                <p className="pf-why-note">
+                    {t('This product has no picture yet, so it stays off your website. It is added by itself when a picture arrives.')}
+                </p>
+            );
         case 'no_offers':
         default:
             return (
@@ -208,7 +214,7 @@ function RuleStep({ pricing }: { pricing: PriceExplanation }) {
             <Step label={t('What set the markup')}>
                 <div>
                     <Link to="/data-feed/pricing-rules" className="pf-why-rule-link">
-                        {t('Your default margin')}
+                        {t('Your markup')}
                     </Link>
                 </div>
                 <div className="pf-why-detail">
@@ -225,8 +231,8 @@ function RuleStep({ pricing }: { pricing: PriceExplanation }) {
             <div className="pf-why-warn">{t('Nothing. This is being sold at your wholesale cost.')}</div>
             <div className="pf-why-detail">
                 {tNodes(
-                    'No pricing rule matched it and you have no default margin set, so it publishes at what you paid: no margin at all. {link} unless you mean that.',
-                    { link: <Link to="/data-feed/pricing-rules">{t('Set a default margin')}</Link> },
+                    'No pricing rule matched it and you have no markup set, so it publishes at what you paid: no markup at all. {link} unless you mean that.',
+                    { link: <Link to="/data-feed/pricing-rules">{t('Set your markup')}</Link> },
                 )}
             </div>
         </Step>

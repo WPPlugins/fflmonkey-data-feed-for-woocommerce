@@ -36,8 +36,6 @@ use Fflmonkey\Feed\Catalog\RemoteImageAttachments;
 final class ProductImages {
 
     /**
-     * @readonly
-     *
      * @var RemoteImageAttachments|null
      */
     private $attachments;
@@ -50,6 +48,28 @@ final class ProductImages {
     public function __construct(?RemoteImageAttachments $attachments = null) {
 
         $this->attachments = $attachments;
+    }
+
+    /**
+     * Asks once about every photograph a batch of catalog rows names.
+     *
+     * @param list<array<string,mixed>> $payloads The catalog rows.
+     *
+     * @return void
+     */
+    public function primeLookups(array $payloads): void {
+
+        $this->attachmentStore()->primeLookups($payloads);
+    }
+
+    /**
+     * Ends the batch: from here every lookup asks the database again.
+     *
+     * @return void
+     */
+    public function forgetPrimedLookups(): void {
+
+        $this->attachmentStore()->forgetPrimedLookups();
     }
 
     /**
@@ -70,7 +90,7 @@ final class ProductImages {
             return;
         }
 
-        $attachments = $this->attachments ?? new RemoteImageAttachments();
+        $attachments = $this->attachmentStore();
 
         // Read before set_post_thumbnail() replaces it.
         $previous = $this->attachedIds($postId);
@@ -84,6 +104,18 @@ final class ProductImages {
         update_post_meta($postId, '_product_image_gallery', implode(',', $result['gallery']));
 
         $attachments->forget(array_diff($previous, $this->attachedIdsIn($result)));
+    }
+
+    /**
+     * The attachment store, made on first use and kept, so a batch's lookups reach every product in it.
+     *
+     * @return RemoteImageAttachments
+     */
+    private function attachmentStore(): RemoteImageAttachments {
+
+        $this->attachments = $this->attachments ?? new RemoteImageAttachments();
+
+        return $this->attachments;
     }
 
     /**

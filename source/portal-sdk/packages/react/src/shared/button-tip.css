@@ -1,0 +1,80 @@
+/**
+ * FFL Monkey merchant screens (@fflmonkey/portal-sdk).
+ *
+ * The merchant's admin screens for Data Feed and FFL Checkout, compiled into
+ * the plugins and the backend.
+ *
+ * This program is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by the Free
+ * Software Foundation; either version 2 of the License, or (at your option)
+ * any later version.
+ *
+ * This program is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for
+ * more details.
+ *
+ * @author    FFL Monkey <support@fflmonkey.com>
+ * @copyright 2026 FFL Monkey
+ * @license   https://www.gnu.org/licenses/gpl-2.0.html GPL-2.0-or-later
+ * @link      https://fflmonkey.com
+ */
+
+/*
+ * A button's hint, in the screens' own style: `data-tip` holds the words, and
+ * `data-tip-side` and `data-tip-align` move it. Drawn only while wanted, so a hint
+ * near the edge never widens the page.
+ */
+[data-tip] {
+    position: relative;
+}
+
+[data-tip]:hover::after,
+[data-tip]:focus-visible::after {
+    content: attr(data-tip);
+    position: absolute;
+    z-index: 100;
+    top: calc(100% + 6px);
+    left: 50%;
+    width: max-content;
+    max-width: 280px;
+    padding: 5px 9px;
+    border-radius: 0;
+    background: var(--ffl-text);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.35;
+    letter-spacing: normal;
+    text-align: left;
+    text-transform: none;
+    white-space: normal;
+    pointer-events: none;
+    transform: translateX(-50%);
+    animation: ffl-tip-in 120ms ease-out 200ms both;
+}
+
+[data-tip][data-tip-side="top"]:hover::after,
+[data-tip][data-tip-side="top"]:focus-visible::after {
+    top: auto;
+    bottom: calc(100% + 6px);
+}
+
+[data-tip][data-tip-align="end"]:hover::after,
+[data-tip][data-tip-align="end"]:focus-visible::after {
+    left: auto;
+    right: 0;
+    transform: none;
+}
+
+@keyframes ffl-tip-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-tip]:hover::after,
+    [data-tip]:focus-visible::after {
+        animation: none;
+    }
+}

@@ -47,6 +47,7 @@ export function MarkupStep({ step, saved, onBack, onSaved }: MarkupStepProps) {
             percent={markup.percent}
             ending={markup.ending}
             isValid={markup.isValid}
+            problem={markup.problem}
             isCustom={markup.isCustom}
             isBusy={markup.isBusy}
             isLoadingSettings={markup.isLoadingSettings}

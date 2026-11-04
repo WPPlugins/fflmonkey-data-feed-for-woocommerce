@@ -32,6 +32,7 @@ use Fflmonkey\Feed\Support\PluginLog;
 use Fflmonkey\Feed\Sync\MissingProducts;
 use Fflmonkey\Feed\Catalog\PriceProjection;
 use Fflmonkey\Feed\Sync\Heartbeat\WalkStarter;
+use Fflmonkey\Feed\Sync\InitialSync\SyncState;
 use Fflmonkey\Feed\Catalog\InvalidPayloadException;
 use Fflmonkey\Feed\Sync\InitialSync\SyncStateStore;
 use Fflmonkey\Feed\Catalog\Teardown\CatalogueRemoval;
@@ -104,9 +105,37 @@ final class UnknownProductHandOff {
             return;
         }
 
-        MissingProducts::enqueue($visible, $event->cursor);
+        $unreached = $this->notReachedBy($walk, $visible);
 
-        PluginLog::write('info', sprintf('%s %d visible queued for creation.', $named, count($visible)));
+        MissingProducts::enqueue($unreached, $event->cursor);
+
+        PluginLog::write('info', sprintf(
+            '%s %d visible queued for creation, %d left to the running walk.',
+            $named,
+            count($unreached),
+            count($visible) - count($unreached)
+        ));
+    }
+
+    /**
+     * Of these products, those a running walk has no page left for.
+     *
+     * @param SyncState $walk The walk's state.
+     * @param list<int> $productIds The canonical product ids.
+     *
+     * @return list<int> The ids only a creation can bring.
+     */
+    private function notReachedBy(SyncState $walk, array $productIds): array {
+
+        $unreached = [];
+
+        foreach ($productIds as $productId) {
+            if (!$walk->willReach($productId)) {
+                $unreached[] = $productId;
+            }
+        }
+
+        return $unreached;
     }
 
     /**

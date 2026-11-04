@@ -41,7 +41,8 @@ export function Reactions({ reactions, onToggle }: ReactionsProps) {
                     key={reaction.emoji}
                     type="button"
                     className={reaction.is_yours ? 'ffl-reaction is-mine' : 'ffl-reaction'}
-                    title={reactionTitle(reaction)}
+                    data-tip={reactionTitle(reaction)}
+                    data-tip-side="top"
                     aria-label={t('{emoji} from {names}', { emoji: reaction.emoji, names: reactionTitle(reaction) })}
                     aria-pressed={reaction.is_yours}
                     onClick={() => onToggle(reaction.emoji)}

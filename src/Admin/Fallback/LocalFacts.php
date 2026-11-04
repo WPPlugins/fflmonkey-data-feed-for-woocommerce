@@ -79,6 +79,7 @@ final class LocalFacts {
             'status'       => $state->status,
             'imported'     => $state->imported,
             'total'        => $state->total,
+            'started_at'   => $state->startedAt,
             'last_page_at' => $state->lastPageAt,
             'last_error'   => $state->lastError,
             'stalled'      => $state->looksStalled(time()),

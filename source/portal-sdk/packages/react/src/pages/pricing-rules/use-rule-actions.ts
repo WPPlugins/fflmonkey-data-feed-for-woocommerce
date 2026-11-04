@@ -53,7 +53,7 @@ export function useRuleActions() {
     const remove = async (id: number) => {
         const isConfirmed = await confirm({
             title: t('Delete this pricing rule?'),
-            body: t('Its products move to the next rule that matches them, or to your default margin (their cost, if you have none), and your store’s prices update on their own. To stop it for a while, turn it off with its switch instead.'),
+            body: t('Its products move to the next rule that matches them, or to your markup (their cost, if you have none), and your website’s prices update on their own. To stop it for a while, turn it off with its switch instead.'),
             confirmLabel: t('Delete'),
             destructive: true,
         });

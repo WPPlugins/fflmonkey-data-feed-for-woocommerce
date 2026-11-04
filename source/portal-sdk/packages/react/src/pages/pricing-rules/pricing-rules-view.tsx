@@ -49,7 +49,7 @@ type PricingRulesViewProps = {
 };
 
 /**
- * The pricing rules page: store-wide pricing, then the list under the first-match rule.
+ * The pricing rules page: the list under the first-match rule, with Your markup in a box beside it.
  *
  * @param props The list's state and handlers.
  * @returns The page.
@@ -69,42 +69,44 @@ export function PricingRulesView({
     onDelete,
 }: PricingRulesViewProps) {
     return (
-        <div className="content-wrapper" ref={listRef}>
+        <div className="content-wrapper pr-with-side" ref={listRef}>
             <StorePricingSection />
 
-            <div className="content-header">
-                <h3>{t('Pricing rules')}</h3>
-                <Link className="button" to="/data-feed/pricing-rules/new">
-                    {t('+ Add new')}
-                </Link>
-            </div>
-
-            <p className="content-description pr-lead">
-                {t('Each rule names some products and the price they sell at, from your cost, the MSRP or the MAP. Products no rule names get your default margin, above.')}
-            </p>
-
-            <p className="content-description">
-                {t('Only one rule prices a product: the first one from the top that fits it. Drag a rule to change the order.')}
-            </p>
-
-            {isLoading && <RulesTableSkeletonView />}
-            {isError && (
-                <div className="notice notice-error">
-                    <p>{explainFailure(error, t('Failed to load rules.'))}</p>
+            <div className="pr-side-main">
+                <div className="content-header">
+                    <h3>{t('Pricing rules')}</h3>
+                    <Link className="button" to="/data-feed/pricing-rules/new">
+                        {t('+ Add new')}
+                    </Link>
                 </div>
-            )}
 
-            {hasLoaded && (
-                <RulesTableView
-                    ordered={ordered}
-                    isReordering={isReordering}
-                    options={options}
-                    drag={drag}
-                    onMove={onMove}
-                    onToggle={onToggle}
-                    onDelete={onDelete}
-                />
-            )}
+                <p className="content-description pr-lead">
+                    {t('Each rule names some products and the price they sell at, from your cost, the MSRP or the MAP. Products no rule names get your markup.')}
+                </p>
+
+                <p className="content-description">
+                    {t('Only one rule prices a product: the first one from the top that fits it. Drag a rule to change the order.')}
+                </p>
+
+                {isLoading && <RulesTableSkeletonView />}
+                {isError && (
+                    <div className="notice notice-error">
+                        <p>{explainFailure(error, t('Failed to load rules.'))}</p>
+                    </div>
+                )}
+
+                {hasLoaded && (
+                    <RulesTableView
+                        ordered={ordered}
+                        isReordering={isReordering}
+                        options={options}
+                        drag={drag}
+                        onMove={onMove}
+                        onToggle={onToggle}
+                        onDelete={onDelete}
+                    />
+                )}
+            </div>
         </div>
     );
 }

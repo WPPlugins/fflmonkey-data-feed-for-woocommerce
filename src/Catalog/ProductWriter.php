@@ -116,6 +116,28 @@ final class ProductWriter {
     }
 
     /**
+     * Asks once about every photograph a batch of catalog rows names, for the writes that follow.
+     *
+     * @param list<array<string,mixed>> $payloads The catalog rows.
+     *
+     * @return void
+     */
+    public function primeImageLookups(array $payloads): void {
+
+        $this->images->primeLookups($payloads);
+    }
+
+    /**
+     * Ends the batch: from here every image lookup asks the database again.
+     *
+     * @return void
+     */
+    public function forgetImageLookups(): void {
+
+        $this->images->forgetPrimedLookups();
+    }
+
+    /**
      * Creates or updates the WooCommerce product for a mapped canonical product.
      *
      * @param MappedProduct $mapped The product, every field decided.

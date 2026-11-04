@@ -63,6 +63,7 @@ export type SupportMessage = {
     id: number;
     author: 'merchant' | 'operator';
     author_name: string | null;
+    author_avatar_url?: string | null;
     body: string;
     created_at: string;
     attachments: SupportAttachment[];
@@ -170,6 +171,15 @@ const supportApi = api.injectEndpoints({
                 { type: 'Support', id: 'LIST' },
             ],
         }),
+
+        /** Opens a solved ticket again; the ticket and the list refetch. */
+        reopenSupportTicket: build.mutation<{ ticket: SupportThread }, string>({
+            query: code => ({ url: `/support/tickets/${encodeURIComponent(code)}/reopen`, method: 'POST' }),
+            invalidatesTags: (_result, _error, code) => [
+                { type: 'Support', id: code.toUpperCase() },
+                { type: 'Support', id: 'LIST' },
+            ],
+        }),
     }),
 });
 
@@ -180,6 +190,7 @@ export const {
     useReplySupportTicketMutation,
     useReactToSupportMessageMutation,
     useCloseSupportTicketMutation,
+    useReopenSupportTicketMutation,
 } = supportApi;
 
 /**

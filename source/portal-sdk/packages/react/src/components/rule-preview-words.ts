@@ -69,6 +69,8 @@ export function hiddenReasonWords(reason: string | null): string {
             return t('no wholesale price');
         case 'not_published':
             return t('retired');
+        case 'no_image':
+            return t('no picture yet');
         case 'no_offers':
         default:
             return t('nobody has stock');

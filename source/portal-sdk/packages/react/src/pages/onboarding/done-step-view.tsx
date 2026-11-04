@@ -23,11 +23,15 @@
 import { Truck } from 'lucide-react';
 
 import type { HomePayload, SetupStep } from '../home/api';
-import { t, tn } from '../../i18n/index';
+import { t } from '../../i18n/index';
 
 type DoneStepViewProps = {
     data: HomePayload | undefined;
     laterSteps: SetupStep[];
+    /** What the merchant set up, a line each. */
+    setUp: string[];
+    /** The platform's sentence for where the products go; takes `{count}`. */
+    productsGoing: string;
     isBusy: boolean;
     onFinish: () => void;
     onPickDistributors: () => void;
@@ -36,10 +40,10 @@ type DoneStepViewProps = {
 /**
  * The last screen's markup: loading, no distributor turned on (one way on: add one), or the import under way.
  *
- * @param props Home's payload, the steps left for later, whether finishing is out, and the handlers.
+ * @param props Home's payload, the steps left for later, what was set up, whether finishing is out, and the handlers.
  * @returns The card for the store's state.
  */
-export function DoneStepView({ data, laterSteps, isBusy, onFinish, onPickDistributors }: DoneStepViewProps) {
+export function DoneStepView({ data, laterSteps, setUp, productsGoing, isBusy, onFinish, onPickDistributors }: DoneStepViewProps) {
     if (!data) {
         return <section className="ob-card ob-welcome" aria-busy="true" />;
     }
@@ -64,23 +68,37 @@ export function DoneStepView({ data, laterSteps, isBusy, onFinish, onPickDistrib
     return (
         <section className="ob-card ob-welcome">
             <span className="ob-tick" aria-hidden="true">✓</span>
-            <h2>{t('That’s it. We started importing products.')}</h2>
+            <h2>{t('Your products are on their way')}</h2>
             <p className="ob-lead">
                 {data.feed.visible > 0
-                    ? t('You can close this page, the import carries on in the background.')
+                    ? t(productsGoing, { count: data.feed.visible.toLocaleString('en-US') })
                     : t('Your store imports its products by itself, starting as soon as they are priced. You can close this page, it carries on in the background.')}
             </p>
 
-            <div className="ob-stats">
-                {data.feed.visible > 0 && (
-                    <div>
-                        <b>{data.feed.visible.toLocaleString()}</b>
-                        <span>{t('Products available to import')}</span>
-                    </div>
-                )}
+            <div className="ob-cols">
                 <div>
-                    <b>{data.feed.distributor_count}</b>
-                    <span>{tn('Distributor selected', 'Distributors selected', data.feed.distributor_count)}</span>
+                    <h4>{t('What you set up')}</h4>
+                    <ul>
+                        {setUp.map(line => (
+                            <li key={line}>
+                                <i aria-hidden="true">✓</i>
+                                <span>{line}</span>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+                <div>
+                    <h4>{t('What happens now')}</h4>
+                    <ul>
+                        <li>
+                            <u aria-hidden="true">1</u>
+                            <span>{t('Products arrive by themselves, then price and stock stay current.')}</span>
+                        </li>
+                        <li>
+                            <u aria-hidden="true">2</u>
+                            <span>{t('Your Home screen lists what is left before you can sell.')}</span>
+                        </li>
+                    </ul>
                 </div>
             </div>
 

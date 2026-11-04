@@ -24,17 +24,29 @@ import type { CSSProperties, ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 
 import type { HomePayload } from './api';
-import { productsInStore, type HomeFigures } from './home-model';
+import type { HomeFigures } from './home-model';
+import { AllClearView, ImportLineView, type ProductsLink } from './import-line-view';
 import { AttentionList, Departments, MonthPicker, NoteLines, TopSellers } from './panels';
+import { HomeReadyList } from './ready-list';
 import { money, type HostSales } from './sales';
 import { SalesCard } from './sales-card';
 import { SetupChecklist } from './setup-checklist';
 import { StoreIcon } from './store-icon';
 import { t, tn } from '../../i18n/index';
+import type { ImportFigure } from '../../lib/import-figure';
+import type { ReadyRow } from '../../shared/ready-list-view';
 
 type HomeViewProps = {
     data: HomePayload;
     figures: HomeFigures;
+    /** How far the store's products got. */
+    importing: ImportFigure;
+    /** Where the products are in the platform's own admin, when the store says. */
+    productsLink: ProductsLink | null;
+    /** What to say about an import that crawls, when it does. */
+    slowNote: string | null;
+    /** What the store has and what is left before it can sell, and whether that shows in place of the board. */
+    readyList: { rows: readonly ReadyRow[]; isShown: boolean; note: string; hide: () => void };
     month: string;
     currentMonth: string;
     sales: HostSales;
@@ -43,11 +55,15 @@ type HomeViewProps = {
     isOwnWebsite: boolean;
 };
 
-/** The Home board: the store's health, what needs doing, the month's sales and its tiles. */
-export function HomeView({ data, figures, month, currentMonth, sales, onMonthChange, isOwnWebsite }: HomeViewProps) {
+/** The Home board: the store's health, what needs doing, the month's sales and its tiles; while setup or the list on Home is open, those in place of the month and the tiles. */
+export function HomeView({ data, figures, importing, productsLink, slowNote, readyList, month, currentMonth, sales, onMonthChange, isOwnWebsite }: HomeViewProps) {
     const { actions, notes, isSettingUp, report, hasSales, period, marginPercent } = figures;
     const hasSalesBoard = !isOwnWebsite;
     const noteLines = notes.length > 0 ? <NoteLines notes={notes} /> : undefined;
+    const isListShown = !isSettingUp && readyList.isShown;
+    const hasBoard = !isSettingUp && !isListShown;
+    const isRemoved = !isOwnWebsite && importing.isRemoved;
+    const isImportLineShown = !isOwnWebsite && !importing.isFinished && !importing.isRemoved && (importing.inStore !== null || importing.total > 0);
 
     return (
         <div className="content-wrapper">
@@ -63,7 +79,7 @@ export function HomeView({ data, figures, month, currentMonth, sales, onMonthCha
                         </p>
                     )}
                 </div>
-                {!isSettingUp && hasSalesBoard && (
+                {hasBoard && hasSalesBoard && (
                     <MonthPicker month={month} latest={currentMonth} earliest={figures.earliestMonth} onChange={onMonthChange} />
                 )}
             </div>
@@ -74,16 +90,21 @@ export function HomeView({ data, figures, month, currentMonth, sales, onMonthCha
 
             {isSettingUp && <SetupChecklist progress={figures.setup} />}
 
-            {!isSettingUp && actions.length === 0 && (
-                <div className="hd-allclear">
-                    <span className="hd-allclear__tick" aria-hidden="true">✓</span>
-                    <span>
-                        <b>{t('Nothing needs you.')}</b> {t('Your distributors are connected and every change reached your store.')}
-                    </span>
+            {isListShown && <HomeReadyList rows={readyList.rows} note={readyList.note} onHide={readyList.hide} />}
+
+            {hasBoard && isImportLineShown && <ImportLineView importing={importing} productsLink={productsLink} slowNote={slowNote} />}
+
+            {hasBoard && isRemoved && (
+                <div className="hd-import">
+                    {t('You removed your products from the store. They stay off sale until you bring them back.')}
                 </div>
             )}
 
-            {!isSettingUp && actions.length === 0 && noteLines && <p className="hd-notes">{noteLines}</p>}
+            {hasBoard && actions.length === 0 && !isRemoved && (isOwnWebsite || importing.isFinished) && (
+                <AllClearView importing={isOwnWebsite ? { ...importing, inStore: null } : importing} productsLink={productsLink} />
+            )}
+
+            {hasBoard && actions.length === 0 && noteLines && <p className="hd-notes">{noteLines}</p>}
 
             {hasSalesBoard && (
                 <div className={`hd-top${actions.length === 0 || isSettingUp ? ' is-solo' : ''}`}>
@@ -104,13 +125,13 @@ export function HomeView({ data, figures, month, currentMonth, sales, onMonthCha
                 </div>
             )}
 
-            {!isSettingUp && !hasSalesBoard && (
+            {hasBoard && !hasSalesBoard && (
                 <div className="hd-tiles">
-                    <ProductsTile data={data} />
+                    <ProductsTile importing={importing} />
                 </div>
             )}
 
-            {!isSettingUp && hasSalesBoard && (
+            {hasBoard && hasSalesBoard && (
                 <div className="hd-tiles">
                     <Tile
                         label={t('Orders')}
@@ -127,11 +148,11 @@ export function HomeView({ data, figures, month, currentMonth, sales, onMonthCha
                         value={report && report.cost !== null && marginPercent !== null ? money(report.total * (marginPercent / 100), false, report.currency) : t('Not known')}
                         sub={marginPercent !== null ? t("{percent}% of sales, at today's cost", { percent: marginPercent }) : t('needs a cost on your products')}
                     />
-                    <ProductsTile data={data} />
+                    <ProductsTile importing={importing} />
                 </div>
             )}
 
-            {!isSettingUp && hasSalesBoard && hasSales && report && (
+            {hasBoard && hasSalesBoard && hasSales && report && (
                 <div className="hd-pair">
                     <TopSellers rows={report.top} period={period} currency={report.currency} />
                     <Departments
@@ -148,16 +169,14 @@ export function HomeView({ data, figures, month, currentMonth, sales, onMonthCha
 }
 
 /** The products tile: how many are in the store, and how many it could import. */
-function ProductsTile({ data }: { data: HomePayload }) {
-    const count = productsInStore(data.store);
-
+function ProductsTile({ importing }: { importing: ImportFigure }) {
     return (
         <Tile
             label={t('Products in your store')}
-            value={count === null ? t('Not known') : count.toLocaleString()}
+            value={importing.inStore === null ? t('Not known') : importing.inStore.toLocaleString()}
             sub={
                 <Link to="/data-feed/product-feed">
-                    {t('{count} available to import', { count: data.feed.visible.toLocaleString() })}
+                    {t('{count} available to import', { count: importing.total.toLocaleString() })}
                 </Link>
             }
         />

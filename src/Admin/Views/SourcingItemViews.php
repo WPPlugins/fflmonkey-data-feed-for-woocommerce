@@ -134,7 +134,7 @@ final class SourcingItemViews {
      */
     private static function options(array $line): void {
 
-        ?><fieldset class="f-opts" id="<?php echo esc_attr(self::optionsId($line['key'])); ?>" data-fflmonkey-sourcing-line="<?php echo esc_attr($line['key']); ?>" hidden><legend class="muted small"><?php echo esc_html(PlanWords::legend($line['name'])); ?></legend><?php foreach ($line['options'] as $option) : ?><?php self::option($line, $option); ?><?php endforeach; ?></fieldset><?php
+        ?><fieldset class="f-opts" id="<?php echo esc_attr(self::optionsId($line['key'])); ?>" data-fflmonkey-sourcing-line="<?php echo esc_attr($line['key']); ?>" hidden><legend class="screen-reader-text"><?php echo esc_html(PlanWords::legend($line['name'])); ?></legend><?php foreach ($line['options'] as $option) : ?><?php self::option($line, $option); ?><?php endforeach; ?></fieldset><?php
     }
 
     /**

@@ -315,7 +315,8 @@ final class Plugin {
             $this->backendClient(),
             new ProductMapper(),
             $this->productWriter(),
-            $this->supersession()
+            $this->supersession(),
+            new SyncStateStore()
         );
     }
 

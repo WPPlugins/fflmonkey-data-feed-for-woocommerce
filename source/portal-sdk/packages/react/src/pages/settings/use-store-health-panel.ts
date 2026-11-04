@@ -21,6 +21,8 @@
  */
 
 import { t } from '../../i18n/index';
+import { withStoreCounts } from '../../lib/import-figure';
+import { useImportFigure } from '../../lib/use-import-figure';
 import { useTick } from '../inventory/use-tick';
 
 import { useGetPortalBillingQuery } from './billing-api';
@@ -44,9 +46,10 @@ export function useStoreHealthPanel() {
     const health = useGetStoreHealthQuery(undefined, { pollingInterval: HEALTH_POLL_MS, skipPollingIfUnfocused: true });
     const billing = useGetPortalBillingQuery();
     const pause = useUpdatesPause();
+    const { figure } = useImportFigure();
 
     const verdict = storeVerdict({
-        facts: store.isReady ? store.facts : null,
+        facts: store.isReady && store.facts ? { ...store.facts, sync: withStoreCounts(store.facts.sync, figure) } : null,
         health: health.currentData,
         healthLoading: health.isLoading,
         subscription: billing.currentData?.subscription,

@@ -42,14 +42,19 @@ export function ProductFeedView({ page }: { page: ProductFeedPage }) {
                 <h3>
                     {t('Product feed')}{' '}
                     <span style={{ opacity: 0.6 }}>
-                        ({page.meta ? tn('{count} product', '{count} products', page.meta.total) : '…'})
+                        ({page.meta ? tn('{count} product', '{count} products', page.meta.total, { count: page.meta.total.toLocaleString('en-US') }) : '…'})
                     </span>
                 </h3>
             </div>
 
             <p className="content-description">
-                {t(
-                    "This page displays a live feed of products under current pricing rules and restrictions. It provides an overview of product data being synchronized with your store. Updates to your store's product listings will occur automatically.",
+                {t('What your distributors offer, at your prices.')}
+                {page.storeLine && <> {page.storeLine}</>}
+                {page.productsLink && (
+                    <>
+                        {' '}
+                        <a href={page.productsLink.url} target="_top">{page.productsLink.label}</a>
+                    </>
                 )}
             </p>
 

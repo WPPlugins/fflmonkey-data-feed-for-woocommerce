@@ -42,6 +42,7 @@ export const IS_MAC = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test
  * @param contactName The signed-in person's name, sent with the reply.
  * @param replyingTo The message the reply answers, when Reply was pressed on one.
  * @param onCancelReply Stops answering that message.
+ * @param shouldTakeFocus Whether the box takes the cursor as it appears.
  * @returns The draft, the element refs, what can be done, the quote, the hint, and the handlers.
  */
 export function useComposer(
@@ -51,6 +52,7 @@ export function useComposer(
     contactName?: string,
     replyingTo: SupportMessage | null = null,
     onCancelReply?: () => void,
+    shouldTakeFocus = false,
 ) {
     const [reply, { isLoading: isSending }] = useReplySupportTicketMutation();
     const [error, setError] = useState<string | null>(null);
@@ -65,8 +67,8 @@ export function useComposer(
     useAutosize(replyBox, draft.text);
 
     useEffect(() => {
-        if (replyingTo) replyBox.current?.focus();
-    }, [replyingTo]);
+        if (replyingTo || shouldTakeFocus) replyBox.current?.focus();
+    }, [replyingTo, shouldTakeFocus]);
 
     const attach = (picked: FileList | File[] | null) => {
         if (!picked) return;
@@ -99,7 +101,7 @@ export function useComposer(
         isSending,
         canSend: !isSending && draft.text.trim() !== '' && isReady,
         isReady,
-        hint: composerHint(uploadingCount, hasFailed, ticket.status === 'resolved'),
+        hint: composerHint(uploadingCount, hasFailed),
         quote: replyingTo ? { name: senderName(replyingTo), text: messageQuoteText(replyingTo) } : null,
         cancelReply: () => {
             onCancelReply?.();
@@ -135,14 +137,12 @@ export function useComposer(
  *
  * @param uploadingCount How many files are still uploading.
  * @param hasFailed Whether a file failed to upload.
- * @param isResolved Whether the ticket is solved.
  * @returns What to say.
  */
-function composerHint(uploadingCount: number, hasFailed: boolean, isResolved: boolean): string {
+function composerHint(uploadingCount: number, hasFailed: boolean): string {
     if (uploadingCount === 1) return t('Uploading a file. Send once it is up.');
     if (uploadingCount > 1) return t('Uploading {count} files. Send once they are up.', { count: uploadingCount });
     if (hasFailed) return t('A file did not upload. Retry it or take it out.');
-    if (isResolved) return t('Solved. Writing on it reopens it.');
 
     return t('FFL Monkey is emailed when you reply. Drop or paste files to attach them.');
 }

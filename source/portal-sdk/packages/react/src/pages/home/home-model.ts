@@ -20,8 +20,11 @@
  * @link      https://fflmonkey.com
  */
 
+import type { Platform } from '../../../../core/src/index';
 import { msg, t } from '../../i18n/index';
 import type { SyncWarningKind } from '../../layout/sync-warning-model';
+import { slowImportDays, type ImportFigure } from '../../lib/import-figure';
+import { platformWords } from '../../lib/platform-words';
 
 import type { HomePayload, PendingAction, SetupStep } from './api';
 import { monthLabel, shiftMonth, type HostSales, type SalesReport } from './sales';
@@ -102,13 +105,20 @@ export function ctaTarget(cta: PendingAction['cta']): string {
 }
 
 /**
- * The products in the store: what the store says it published, else the first import's count.
+ * What Home says about an import that crawls.
  *
- * @param store The payload's store block.
- * @returns The count, or null when neither was reported.
+ * @param importing How far the store's products got.
+ * @param startedAt When the import started, or null when the store did not say.
+ * @param platform The host's platform.
+ * @param now The time now, in milliseconds.
+ * @returns The note, or null while it is not slow or its pace is not known.
  */
-export function productsInStore(store: HomePayload['store']): number | null {
-    return store.products_published ?? store.sync_imported;
+export function slowImportNote(importing: ImportFigure, startedAt: string | null, platform: Platform, now: number): string | null {
+    const days = slowImportDays(importing, startedAt, now);
+
+    if (days === null) return null;
+
+    return `${t('This is going slowly: at this pace, about {days} days.', { days })} ${t(platformWords(platform).slowAdvice)}`;
 }
 
 /**
@@ -135,6 +145,9 @@ export function marginPercent(report: SalesReport | null): number | null {
         : null;
 }
 
+/** The attention item for a first import that stopped, as the backend names it. */
+const IMPORT_STOPPED_KEY = 'import-stopped';
+
 /**
  * The figures the Home board renders.
  *
@@ -143,13 +156,15 @@ export function marginPercent(report: SalesReport | null): number | null {
  * @param currentMonth The calendar month today, 'YYYY-MM'.
  * @param sales The host's answer for the month on screen.
  * @param shownWarning The warning the shell shows above the tabs, whose attention item is left out; null for none.
+ * @param syncStatus The first import's status as the store says it now, or null where the store did not say. The check-in behind the attention list can be up to an hour old.
  * @returns The derived figures.
  */
-export function homeFigures(data: HomePayload, month: string, currentMonth: string, sales: HostSales, shownWarning: SyncWarningKind | null = null): HomeFigures {
+export function homeFigures(data: HomePayload, month: string, currentMonth: string, sales: HostSales, shownWarning: SyncWarningKind | null = null, syncStatus: string | null = null): HomeFigures {
     const remaining = data.setup.filter(step => !step.done);
     const nextStep = remaining[0] ?? null;
     const repeatedKey = shownWarning ? WARNING_ITEM_KEYS[shownWarning] : null;
-    const listed: PendingAction[] = (data.actions ?? []).filter(action => action.key !== repeatedKey);
+    const importHasResumed = syncStatus !== null && syncStatus !== 'failed';
+    const listed: PendingAction[] = (data.actions ?? []).filter(action => action.key !== repeatedKey && !(importHasResumed && action.key === IMPORT_STOPPED_KEY));
     const actions = listed.filter(action => action.severity !== 'info');
     const report = sales.report && sales.report.month === month ? sales.report : null;
     const isRunning = report ? report.through < report.days_in_month : false;

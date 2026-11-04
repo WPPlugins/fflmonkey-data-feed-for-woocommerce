@@ -26,23 +26,24 @@ import type { ReactNode } from 'react';
 import { useDropZone } from '../hooks/use-drop-zone';
 import { t } from '../../../i18n/index';
 
-type DropZoneProps = { className: string; onFiles: (files: File[]) => void; children: ReactNode };
+type DropZoneProps = { className: string; isEnabled?: boolean; onFiles: (files: File[]) => void; children: ReactNode };
 
 /**
  * A pane that takes files dropped on it, with a panel saying where they go.
  *
  * @param props.className The pane's classes.
+ * @param props.isEnabled Whether the pane takes files; without it a drag says nothing and a drop is ignored.
  * @param props.onFiles Takes the files dropped.
  * @param props.children The pane's content.
  * @returns The pane.
  */
-export function DropZone({ className, onFiles, children }: DropZoneProps) {
+export function DropZone({ className, isEnabled = true, onFiles, children }: DropZoneProps) {
     const dropZone = useDropZone(onFiles);
 
     return (
-        <div className={`${className} ffl-has-dropzone`} {...dropZone.handlers}>
+        <div className={`${className} ffl-has-dropzone`} {...(isEnabled ? dropZone.handlers : {})}>
             {children}
-            {dropZone.isOver && (
+            {isEnabled && dropZone.isOver && (
                 <div className="ffl-dropzone" role="status">
                     <div>
                         <span className="ffl-dropzone__icon">

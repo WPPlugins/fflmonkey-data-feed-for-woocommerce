@@ -23,14 +23,15 @@
 import { useEffect, useState } from 'react';
 
 import { useConfirm } from '../../../shared/confirm-dialog';
-import { useCloseSupportTicketMutation, useGetSupportTicketQuery } from '../api';
+import { useCloseSupportTicketMutation, useGetSupportTicketQuery, useReopenSupportTicketMutation } from '../api';
 import type { Drafts } from '../lib/draft';
+import { useLiveUpdates } from './use-live-updates';
 import { useMessageActions } from './use-message-actions';
 import { useThreadScroll } from './use-thread-scroll';
 import { t } from '../../../i18n/index';
 
 /**
- * One open ticket: its thread kept on the newest message, reactions and replies on its messages, "Mark as solved" once the merchant confirms it, and files dropped on it.
+ * One open ticket, kept current: its thread kept on the newest message, reactions and replies on its messages, "Mark as solved" once the merchant confirms it, Reopen, and files dropped on it.
  *
  * @param code The ticket's code, as in the address.
  * @param drafts The screen's drafts.
@@ -40,13 +41,16 @@ import { t } from '../../../i18n/index';
  * @returns The ticket, what is happening, the thread's ref and scroll handlers, the message actions, and the actions.
  */
 export function useConversation(code: string, drafts: Drafts, isUnreadInList: boolean, onReadInList: () => void, contactName?: string) {
-    const { currentData, isError } = useGetSupportTicketQuery(code, { refetchOnMountOrArgChange: true });
+    const { currentData, isError } = useGetSupportTicketQuery(code, { refetchOnMountOrArgChange: true, ...useLiveUpdates() });
     const [closeTicket, { isLoading: isClosing }] = useCloseSupportTicketMutation();
+    const [reopenTicket, { isLoading: isReopening }] = useReopenSupportTicketMutation();
+    const [hasReopened, setHasReopened] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const confirm = useConfirm();
     const ticket = currentData?.ticket;
+    const isSolved = ticket?.status === 'resolved';
     const scroll = useThreadScroll(code, ticket?.messages.length ?? 0, ticket?.status);
-    const messages = useMessageActions(code, contactName, scroll.thread);
+    const messages = useMessageActions(code, contactName, scroll.thread, !isSolved);
 
     useEffect(() => {
         if (ticket && isUnreadInList) onReadInList();
@@ -54,8 +58,11 @@ export function useConversation(code: string, drafts: Drafts, isUnreadInList: bo
 
     return {
         ticket,
-        isError,
+        isError: isError && ticket === undefined,
+        isSolved,
         isClosing,
+        isReopening,
+        hasReopened,
         error: error ?? messages.error,
         thread: scroll.thread,
         onScroll: scroll.onScroll,
@@ -71,23 +78,35 @@ export function useConversation(code: string, drafts: Drafts, isUnreadInList: bo
             scroll.scrollSmoothlyNext();
         },
         dropFiles: (files: File[]) => {
-            if (ticket) setError(drafts.attach(ticket.code, files));
+            if (ticket && !isSolved) setError(drafts.attach(ticket.code, files));
         },
         markSolved: async () => {
             if (!ticket) return;
 
             const isConfirmed = await confirm({
                 title: t('Mark this conversation as solved?'),
-                body: t('You can reopen it any time by replying.'),
+                body: t('You can reopen it any time.'),
                 confirmLabel: t('Mark as solved'),
                 cancelLabel: t('Cancel'),
             });
             if (!isConfirmed) return;
 
             setError(null);
+            setHasReopened(false);
+            messages.cancelReply();
+            scroll.scrollSmoothlyNext();
             closeTicket(ticket.code)
                 .unwrap()
                 .catch(() => setError(t('It could not be marked as solved. Try again.')));
+        },
+        reopen: () => {
+            if (!ticket) return;
+
+            setError(null);
+            reopenTicket(ticket.code)
+                .unwrap()
+                .then(() => setHasReopened(true))
+                .catch(() => setError(t('It could not be reopened. Try again.')));
         },
     };
 }

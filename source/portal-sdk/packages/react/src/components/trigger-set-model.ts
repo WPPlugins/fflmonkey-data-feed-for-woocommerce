@@ -55,9 +55,11 @@ export function unknownOption(value: TriggerValue): TriggerOption {
 export function describeTriggerSet(values: TriggerValue[], options: TriggerOption[], isLoading: boolean): TriggerSet {
     const byValue = new Map(options.map(option => [String(option.value), option]));
     const selected = values.map(value => byValue.get(String(value)) ?? unknownOption(value));
-    const allOptions = [...options, ...selected.filter(option => !byValue.has(String(option.value)))];
+    const pickedValues = new Set(values.map(String));
+    const offered = options.filter(option => !option.isOff || pickedValues.has(String(option.value)));
+    const allOptions = [...offered, ...selected.filter(option => !byValue.has(String(option.value)))];
 
-    return { selected, allOptions, hasNoOptions: !isLoading && options.length === 0 };
+    return { selected, allOptions, hasNoOptions: !isLoading && offered.length === 0 };
 }
 
 /**

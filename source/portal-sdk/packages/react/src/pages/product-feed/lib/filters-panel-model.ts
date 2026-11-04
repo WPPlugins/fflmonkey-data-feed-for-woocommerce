@@ -50,6 +50,7 @@ const VISIBILITY_OPTIONS: StringOption[] = [
     { value: 'no_offers', label: msg('Not stocked by your distributors') },
     { value: 'no_price', label: msg('Stocked, but sent with no price') },
     { value: 'not_published', label: msg('Retired from the catalogue') },
+    { value: 'no_image', label: msg('No picture yet') },
 ];
 
 /**

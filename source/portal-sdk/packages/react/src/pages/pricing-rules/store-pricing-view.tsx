@@ -23,115 +23,80 @@
 import type { Ref } from 'react';
 import { Link } from 'react-router-dom';
 
-import { ModalShell } from '../../shared/modal-shell';
 import type { PricingRule } from './api';
 import { StorePricingExample } from './store-pricing-example';
 import { MarginField, RoundingField } from './store-pricing-fields-view';
 import type { ExamplePrice, StoredPricing, StorePricingDraft } from './store-pricing-model';
 import { t, tNodes } from '../../i18n/index';
 
-type StorePricingViewProps = {
+type StorePricingBodyProps = {
     draft: StorePricingDraft;
     marginInput: Ref<HTMLInputElement>;
+    saveButton: Ref<HTMLButtonElement>;
     stored: StoredPricing;
-    /** The stored settings in words, for the folded line. */
-    facts: string[];
-    /** The draft differs from what is saved, which the folded line says. */
+    /** The draft differs from what is saved, so there is something to save. */
     hasUnsavedChanges: boolean;
-    /** Whether the modal with the fields is open. */
-    isOpen: boolean;
     isSaving: boolean;
-    changeButton: Ref<HTMLButtonElement>;
-    dialogBody: Ref<HTMLDivElement>;
     example: ExamplePrice;
     everyProductRule: PricingRule | null;
-    onOpen: () => void;
-    onClose: () => void;
     onPatch: (patch: Partial<StorePricingDraft>) => void;
     onSave: () => void;
 };
 
+type StorePricingViewProps = StorePricingBodyProps & {
+    /** The settings have been read, so the fields say what the store holds. */
+    isLoaded: boolean;
+    hasFailedToLoad: boolean;
+    boxTitle: Ref<HTMLHeadingElement>;
+};
+
 /**
- * The store-wide pricing card: one line with the settings in words and Change, which opens the setup's design in a modal.
+ * The Your markup box beside the rules. Its fields wait for the settings, so they never show a store as having no markup.
  *
- * @param props The draft, what the server holds and in words, whether the modal is open, the example walk, a rule that leaves
- * the margin unused, the refs, and the handlers.
- * @returns The card, and the modal while it is open.
+ * @param props Whether the settings have been read, the box title's ref, and what the fields need.
+ * @returns The box.
  */
-export function StorePricingView(props: StorePricingViewProps) {
-    const { facts, hasUnsavedChanges, isOpen, everyProductRule, changeButton, onOpen } = props;
-
+export function StorePricingView({ isLoaded, hasFailedToLoad, boxTitle, ...body }: StorePricingViewProps) {
     return (
-        <>
-            <section className="pr-store" aria-labelledby="pr-store-title">
-                <div className="pr-store-head">
-                    <h4 id="pr-store-title">{t('Store-wide pricing')}</h4>
-                    <span className="pr-store-facts">{facts.join(' · ')}</span>
-                    {!isOpen && hasUnsavedChanges && <span className="pr-store-unsaved">{t('Changes not saved')}</span>}
-                    <button ref={changeButton} type="button" className="pr-store-change" aria-haspopup="dialog" onClick={onOpen}>
-                        {t('Change')}
-                    </button>
-                </div>
-
-                {!isOpen && everyProductRule && <EveryProductRuleNote rule={everyProductRule} />}
-            </section>
-
-            {isOpen && <StorePricingModal {...props} />}
-        </>
+        <aside className="pr-store" aria-labelledby="pr-store-title">
+            <h4 id="pr-store-title" ref={boxTitle} tabIndex={-1}>{t('Your markup')}</h4>
+            {isLoaded ? (
+                <StorePricingBody {...body} />
+            ) : (
+                <p className="pr-note">{hasFailedToLoad ? t('Your markup could not be loaded. Reload the page to try again.') : t('Loading your markup…')}</p>
+            )}
+        </aside>
     );
 }
 
 /**
- * The modal with the fields, and Cancel and Save under them.
+ * The box's fields: the margin presets, the price endings, the MAP floor, the example and Save.
  *
- * @param props The draft, what the server holds, the example walk, a rule that leaves the margin unused, the refs, and the
- * handlers.
- * @returns The modal.
- */
-function StorePricingModal(props: StorePricingViewProps) {
-    const { isSaving, onClose, onSave } = props;
-
-    return (
-        <ModalShell
-            title={t('Store-wide pricing')}
-            onClose={onClose}
-            wide
-            footer={
-                <>
-                    <span className="pr-store-space" />
-                    <button type="button" className="button" onClick={onClose}>
-                        {t('Cancel')}
-                    </button>
-                    <button type="button" className="button button-primary" onClick={onSave} disabled={isSaving}>
-                        {isSaving ? t('Saving…') : t('Save')}
-                    </button>
-                </>
-            }
-        >
-            <StorePricingBody {...props} />
-        </ModalShell>
-    );
-}
-
-/**
- * The fields in the setup's design: the margin presets, the price endings, the MAP floor and the example.
- *
- * @param props The draft, what the server holds, the example walk, a rule that leaves the margin unused, the modal body's ref,
- * and the change handler.
+ * @param props The draft, what the server holds, whether the draft differs from it, the example, a rule that leaves the margin unused, the refs, and
+ * the handlers.
  * @returns The fields.
  */
-function StorePricingBody({ draft, marginInput, stored, example, everyProductRule, dialogBody, onPatch }: StorePricingViewProps) {
+function StorePricingBody({
+    draft,
+    marginInput,
+    saveButton,
+    stored,
+    hasUnsavedChanges,
+    isSaving,
+    example,
+    everyProductRule,
+    onPatch,
+    onSave,
+}: StorePricingBodyProps) {
     return (
-        <div ref={dialogBody} className="pr-store-body">
+        <div className="pr-store-body">
             <div>
                 <MarginField margin={draft.margin} marginInput={marginInput} onPatch={onPatch} />
-                <p className="pr-note">
-                    {t('For products no rule names.')}{' '}
-                    <strong>
-                        {t('Leave it empty and they are published at your wholesale cost, with no markup at all.')}
-                    </strong>{' '}
-                    <Link to="/data-feed/product-feed?pricing_rules=default">{t('See the products it prices')}</Link>
-                </p>
+                {draft.margin.trim() === '' && (
+                    <p className="pr-note is-warning">
+                        {t('With no markup, products no rule names are published at your wholesale cost.')}
+                    </p>
+                )}
                 {everyProductRule && <EveryProductRuleNote rule={everyProductRule} />}
             </div>
 
@@ -149,12 +114,22 @@ function StorePricingBody({ draft, marginInput, stored, example, everyProductRul
             </label>
 
             <StorePricingExample example={example} />
+
+            <Link className="pr-store-products" to="/data-feed/product-feed?pricing_rules=default">
+                {t('See the products it prices')}
+            </Link>
+
+            <div>
+                <button ref={saveButton} type="button" className="button button-primary" onClick={onSave} disabled={!hasUnsavedChanges || isSaving}>
+                    {isSaving ? t('Saving…') : t('Save')}
+                </button>
+            </div>
         </div>
     );
 }
 
 /**
- * Says a rule below applies to every product, so the margin is not used.
+ * Says a rule applies to every product, so the margin is not used.
  *
  * @param props The rule.
  * @returns The note, linking to the rule.
@@ -162,7 +137,7 @@ function StorePricingBody({ draft, marginInput, stored, example, everyProductRul
 function EveryProductRuleNote({ rule }: { rule: PricingRule }) {
     return (
         <p className="pr-note is-warning" role="note">
-            {tNodes("A rule below applies to every product, so this margin isn't used: {rule}.", {
+            {tNodes("A rule applies to every product, so this markup isn't used: {rule}.", {
                 rule: <Link to={`/data-feed/pricing-rules/${rule.id}`}>{rule.name}</Link>,
             })}
         </p>

@@ -60,6 +60,7 @@ export type HomePayload = {
             restricted: number;
             no_offers: number;
             not_published: number;
+            no_image: number;
         };
         last_computed_at: string | null;
         distributor_count: number;

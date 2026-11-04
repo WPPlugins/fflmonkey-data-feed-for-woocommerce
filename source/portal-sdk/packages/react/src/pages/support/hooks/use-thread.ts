@@ -25,14 +25,14 @@ import { useState } from 'react';
 import type { SupportThread } from '../api';
 import { isVideo, threadMedia } from '../lib/attachments';
 import { longTime, senderName } from '../lib/format';
-import { threadItems } from '../lib/thread-items';
+import { awaitsFirstReply, threadItems } from '../lib/thread-items';
 import type { ViewerItem } from '../lib/viewer-item';
 
 /**
  * The thread as the chat draws it, and its pictures and videos as viewer items with which one is open.
  *
  * @param ticket The ticket.
- * @returns The entries to draw, the viewer's items, which is open, and how to open and close it.
+ * @returns The entries to draw, whether it still awaits our first answer, the viewer's items, which is open, and how to open and close it.
  */
 export function useThread(ticket: SupportThread) {
     const [openIndex, setOpenIndex] = useState<number | null>(null);
@@ -51,6 +51,7 @@ export function useThread(ticket: SupportThread) {
 
     return {
         entries: threadItems(ticket.messages, ticket.status === 'resolved' ? ticket.resolved_at : null),
+        isAwaitingFirstReply: awaitsFirstReply(ticket.messages, ticket.status === 'resolved'),
         viewerItems,
         openIndex,
         openAttachment: (attachmentId: number) => {

@@ -21,6 +21,7 @@
  */
 
 import { t } from '../../i18n/index';
+import { ReadyListView } from '../../shared/ready-list-view';
 
 import { TransferRowView } from './transfer-row-view';
 import { TransfersSkeletonView } from './transfers-skeleton-view';
@@ -43,6 +44,10 @@ export function FflTransfersView({ state }: { state: FflTransfersState }) {
                 <p>{state.failureMessage}</p>
             </div>
         );
+    }
+
+    if (state.isBeforeFirstOrder) {
+        return <BeforeFirstOrderView state={state} />;
     }
 
     return (
@@ -87,7 +92,7 @@ export function FflTransfersView({ state }: { state: FflTransfersState }) {
                 ))}
                 {state.groups.length === 0 ? (
                     <p className="transfers-empty">
-                        {state.hasOpen ? t('No open transfer matches that search.') : t('No open transfers: every firearm order has shipped or been collected.')}
+                        {state.hasOpen ? t('No open transfer matches that search.') : t('No open transfers. Nothing is waiting on anyone right now.')}
                     </p>
                 ) : null}
                 <div className="transfers-card-foot">
@@ -95,6 +100,34 @@ export function FflTransfersView({ state }: { state: FflTransfersState }) {
                     {state.shippedHref ? <a href={state.shippedHref}>{t('See shipped transfers')}</a> : null}
                 </div>
             </section>
+        </div>
+    );
+}
+
+/**
+ * The tab on a store that has never had a firearm order: what stands between it and its first one, and what will show here.
+ *
+ * @param props.state The tab's state and actions.
+ * @returns The screen.
+ */
+function BeforeFirstOrderView({ state }: { state: FflTransfersState }) {
+    return (
+        <div className="transfers">
+            <h2 className="transfers-first-title">{t('Transfers')}</h2>
+            {state.firstOrderRows.length > 0 && (
+                <ReadyListView title={t('Getting ready for your first firearm order')} rows={state.firstOrderRows}>
+                    <span>
+                        {state.shopUrl && (
+                            <>
+                                {t('Try it: put a firearm in your cart and go to checkout.')}{' '}
+                                <a href={state.shopUrl} target="_top">{t('Open my website')}</a>
+                            </>
+                        )}
+                    </span>
+                    <span>{t('Goes away with your first order.')}</span>
+                </ReadyListView>
+            )}
+            <p className="transfers-first-empty">{t('No firearm orders yet. Each one appears here, with the request to its dealer.')}</p>
         </div>
     );
 }

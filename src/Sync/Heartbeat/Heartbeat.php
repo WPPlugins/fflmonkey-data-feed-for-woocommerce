@@ -135,6 +135,13 @@ final class Heartbeat {
     private $licenseStatusCheck;
 
     /**
+     * @readonly
+     *
+     * @var ResumedWalkCheckIn
+     */
+    private $resumedWalkCheckIn;
+
+    /**
      * Wires the check-in. Each optional collaborator switches its step off when null.
      *
      * @param BackendClient $client Sends the check-in.
@@ -169,6 +176,7 @@ final class Heartbeat {
         $this->attributeFilterCheck  = new AttributeFilterCheck($attributeRefile);
         $this->autoCatchUp           = new AutoCatchUp($replayEvents);
         $this->licenseStatusCheck    = new LicenseStatusCheck();
+        $this->resumedWalkCheckIn    = new ResumedWalkCheckIn();
     }
 
     /**
@@ -204,7 +212,12 @@ final class Heartbeat {
             $reported
         );
 
-        return $this->remember($this->actOn($reply, $result, $state, $cursor));
+        $result = $this->actOn($reply, $result, $state, $cursor);
+
+        return $this->remember($this->resumedWalkCheckIn->run($result, $this->last(), $state, $this->syncStateStore->load(), function () use ($cursor): array {
+
+            return $this->client->sendHeartbeat($this->payload->build($this->syncStateStore->load(), $cursor, ProductCounts::read()['published']));
+        }));
     }
 
     /**
@@ -278,6 +291,13 @@ final class Heartbeat {
 
         // So is a walk the end of a pause of updates just resumed.
         if ($this->walkStarter->resumeIfPauseEnded($state, $reply->isSyncPaused())) {
+            $result['walk_resumed'] = true;
+
+            return $result;
+        }
+
+        // So is a walk a failed read stopped, tried again now the backend has answered.
+        if ($this->walkStarter->retryIfFailedTransiently($state, $reply->isSyncPaused())) {
             $result['walk_resumed'] = true;
 
             return $result;

@@ -83,7 +83,7 @@ export type DistributorsBoard = {
 type ConnectedResult = { slug: string; verified: boolean };
 
 /**
- * The Distributors board: the lists, the search, the credentials dialog and the two row actions.
+ * The Distributors board: the lists, the search, the credentials dialog and the two row actions. A connect clears the search it was submitted under.
  *
  * @returns The board's state and handlers.
  */
@@ -129,10 +129,12 @@ export function useDistributorsBoard(): DistributorsBoard {
     const submitCredentials = async (input: CredentialsInput) => {
         setFormError(null);
         const name = nameOf(input.slug);
+        const searchAtSubmit = search;
 
         try {
             const result = await upsert(input).unwrap();
             toast.success(connectedMessage(name, result.verified));
+            setSearch(current => (current === searchAtSubmit ? '' : current));
             if (openSlug.current === input.slug) {
                 setConnected({ slug: input.slug, verified: result.verified });
                 closeTimer.current = window.setTimeout(() => openDialog(null), CONNECTED_HOLD_MS);

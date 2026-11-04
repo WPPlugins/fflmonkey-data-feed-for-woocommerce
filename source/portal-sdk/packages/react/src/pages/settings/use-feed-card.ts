@@ -22,6 +22,8 @@
 
 import type { StoreFacts } from '../../../../core/src/index';
 import { t } from '../../i18n/index';
+import { withStoreCounts } from '../../lib/import-figure';
+import { useImportFigure } from '../../lib/use-import-figure';
 import { useConfirm } from '../../shared/confirm-dialog';
 
 import { forgetProgressQuestion, importState, recheckQuestion, type ImportState } from './feed-card-model';
@@ -48,13 +50,14 @@ export type FeedCardReady = {
 export type FeedCardState = { status: 'waiting' } | { status: 'unavailable' } | FeedCardReady;
 
 /**
- * The import card's state: how far the store's first import got, and the controls that fit.
+ * The import card's state: how far the store's first import got, in the figures Home shows, and the controls that fit.
  *
  * @returns The card's state, read from the store or not.
  */
 export function useFeedCard(): FeedCardState {
     const store = useStoreAction();
     const confirm = useConfirm();
+    const { figure } = useImportFigure();
 
     if (store.status === 'waiting') {
         return { status: 'waiting' };
@@ -64,7 +67,7 @@ export function useFeedCard(): FeedCardState {
         return { status: 'unavailable' };
     }
 
-    const sync = store.facts.sync;
+    const sync = withStoreCounts(store.facts.sync, figure);
 
     const recheckEveryProduct = async () => {
         const isConfirmed = await confirm(recheckQuestion());

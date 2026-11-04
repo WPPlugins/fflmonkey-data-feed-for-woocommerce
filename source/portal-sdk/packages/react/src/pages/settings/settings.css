@@ -49,7 +49,7 @@
  * ## Rounded, on purpose
  *
  * The theme is square everywhere (theme-wordpress.css, "Square"). This screen
- * and the Store-wide pricing card follow the approved prototype instead, which
+ * follows the approved prototype instead, which
  * has soft cards. Every radius comes from the variables on `.sp` (and on
  * `.sp-door-dialog`, which renders outside it), so going back to square is
  * setting them to 0.

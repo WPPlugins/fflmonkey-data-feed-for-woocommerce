@@ -57,9 +57,9 @@
  * ## Square
  *
  * No rounded corners anywhere except true circles (status dots, spinners), as
- * on the Checkout screen. One exception, on purpose: the Settings screen and
- * the Store-wide pricing card follow their approved prototype's soft cards, with
- * every radius in variables (settings.css, pricing-rules.css). The radii in
+ * on the Checkout screen. One exception, on purpose: the Settings screen
+ * follows its approved prototype's soft cards, with
+ * every radius in variables (settings.css). The radii in
  * the page stylesheets were set to 0 in the same change rather than overridden
  * from here, because a page stylesheet loads after this one and would win.
  */

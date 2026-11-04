@@ -28,7 +28,7 @@ import type { TicketStatus } from '../api';
 const AT_BOTTOM = 80;
 
 /**
- * Keeps the thread on its newest message: scrolled to the bottom when the ticket changes, and held there as pictures load.
+ * Keeps the thread on its newest message: scrolled to the bottom when it opens, when a message arrives or the status moves while the reader is there, on the reader's own message, and held there as pictures load.
  *
  * @param code The ticket's code.
  * @param messageCount How many messages the thread shows.
@@ -43,6 +43,7 @@ export function useThreadScroll(code: string, messageCount: number, status: Tick
     useLayoutEffect(() => {
         const element = thread.current;
         if (!element) return;
+        if (!isAtBottom.current && !scrollsSmoothly) return;
         isAtBottom.current = true;
         if (typeof element.scrollTo === 'function') element.scrollTo({ top: element.scrollHeight, behavior: scrollsSmoothly ? 'smooth' : 'auto' });
         setScrollsSmoothly(false);

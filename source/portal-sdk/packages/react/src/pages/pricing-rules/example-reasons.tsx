@@ -61,5 +61,5 @@ export function whyNotThisRule(
         return t('It has no MSRP, so your other rules price it.');
     }
 
-    return t('No rule prices this, so your default margin does.');
+    return t('No rule prices this, so your markup does.');
 }

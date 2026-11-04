@@ -34,4 +34,6 @@ export type TriggerOption = {
     depth?: number;
     /** Short flags rendered beside the label: 'FFL', 'NFA', 'Ammo'. */
     badges?: string[];
+    /** Named only by a set that already holds it, never offered as a new choice. */
+    isOff?: boolean;
 };

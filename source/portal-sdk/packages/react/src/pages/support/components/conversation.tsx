@@ -33,6 +33,7 @@ import { DropZone } from './drop-zone';
 import { EmojiPicker } from './emoji-picker';
 import { Status } from './inbox';
 import { ScreenLink } from './screen-link';
+import { SolvedBar } from './solved-bar';
 import { Thread } from './thread';
 import { t } from '../../../i18n/index';
 
@@ -46,7 +47,7 @@ type ConversationProps = {
 };
 
 /**
- * One ticket: its header with "Mark as solved", the thread with its reactions and replies, the reply box, and the emoji list when open.
+ * One ticket: its header with "Mark as solved", the thread with its reactions and replies, the reply box or Reopen once it is solved, and the emoji list when open.
  *
  * @param props.code The ticket's code, as in the address.
  * @param props.base The Support screen's own path.
@@ -64,7 +65,7 @@ export function Conversation({ code, base, isUnreadInList, drafts, contactName, 
     if (!ticket) return <ConversationSkeleton />;
 
     return (
-        <DropZone className="ffl-conv__in" onFiles={conversation.dropFiles}>
+        <DropZone className="ffl-conv__in" isEnabled={!conversation.isSolved} onFiles={conversation.dropFiles}>
             <ConversationHead ticket={ticket} base={base} isClosing={conversation.isClosing} onSolve={() => void conversation.markSolved()} />
             {conversation.error && (
                 <p className="ffl-conv__error" role="alert">
@@ -74,14 +75,19 @@ export function Conversation({ code, base, isUnreadInList, drafts, contactName, 
             <MessageActionsContext.Provider value={conversation.messageActions}>
                 <Thread ref={conversation.thread} ticket={ticket} contactName={contactName} onScroll={conversation.onScroll} onGrow={conversation.onGrow} />
             </MessageActionsContext.Provider>
-            <Composer
-                ticket={ticket}
-                drafts={drafts}
-                contactName={contactName}
-                onSent={conversation.onSent}
-                replyingTo={conversation.replyingTo}
-                onCancelReply={conversation.cancelReply}
-            />
+            {conversation.isSolved ? (
+                <SolvedBar base={base} isReopening={conversation.isReopening} onReopen={conversation.reopen} />
+            ) : (
+                <Composer
+                    ticket={ticket}
+                    drafts={drafts}
+                    contactName={contactName}
+                    onSent={conversation.onSent}
+                    replyingTo={conversation.replyingTo}
+                    onCancelReply={conversation.cancelReply}
+                    shouldTakeFocus={conversation.hasReopened}
+                />
+            )}
             {conversation.picker && <EmojiPicker position={conversation.picker} onPick={conversation.pickReaction} onClose={conversation.closePicker} />}
         </DropZone>
     );
@@ -119,7 +125,7 @@ function ConversationHead({ ticket, base, isClosing, onSolve }: ConversationHead
             </div>
             {ticket.status !== 'resolved' && (
                 <div className={isClosing ? 'ffl-conv__solve is-sending' : 'ffl-conv__solve'}>
-                    <button type="button" className="button" title={t('You can reopen it any time by replying.')} disabled={isClosing} onClick={onSolve}>
+                    <button type="button" className="button" data-tip={t('You can reopen it any time.')} data-tip-align="end" disabled={isClosing} onClick={onSolve}>
                         <Check className="ffl-icon" />
                         <span className="ffl-conv__solve-label">{t('Mark as solved')}</span>
                     </button>

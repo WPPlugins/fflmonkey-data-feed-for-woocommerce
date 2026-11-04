@@ -94,6 +94,15 @@ export interface PortalHost {
         month(month: string): Promise<SalesReport>;
     };
 
+    /** What the store has that lets it sell, read locally. Absent where the host has nothing to say; a fact it cannot read is absent from the answer. */
+    readiness?: {
+        /** The facts now. Rejects when the store does not answer. */
+        read(): Promise<StoreReadiness>;
+    };
+
+    /** What the tour needs from the page around the screens. Absent where the host has none of it: the tour then keeps to the screens' own tabs and draws its own link. */
+    tour?: StoreTour;
+
     /** Links into the platform's own orders. Absent where the host has no orders screen to open. */
     orders?: {
         /** The order's page in the platform's admin, by the order's id, opened at the place named, or null when it has none. A host that ignores the place opens the page at its top. */
@@ -205,6 +214,8 @@ export type StoreSyncFacts = {
     is_running: boolean;
     is_complete: boolean;
     can_resume: boolean;
+    /** When the import started, zoneless UTC as the plugin writes it or with a zone. Absent from older plugins. */
+    started_at?: string | null;
 };
 
 /** The store's connection facts. No secret is ever a value here: keys are reported present or absent. */
@@ -226,6 +237,43 @@ export type StoreFacts = {
     sync: StoreSyncFacts;
     /** The merchant removed the catalogue and has not brought it back: nothing imports by itself. Absent from older plugins. */
     catalogue_removed?: boolean;
+};
+
+/**
+ * What a store has that lets it sell, as its platform says. Nothing here leaves the store. Every member is optional: one
+ * the platform cannot read, or an older host does not send, is absent, and the screens show nothing for it.
+ */
+export type StoreReadiness = {
+    /** The products published in the store, counted now. */
+    products_published?: number;
+    /** The platform's own list of products. */
+    products_url?: string;
+    /** The payment methods switched on, and where they are set up. */
+    payments?: { enabled: number; url: string };
+    /** The shipping zones or methods set up, and where. */
+    shipping?: { count: number; url: string };
+    /** Whether the store hides behind WooCommerce's Coming soon, and where that is changed. Absent on a platform with no such mode. */
+    coming_soon?: { is_on: boolean; url: string };
+    /** FFL Checkout on this store, and where to add it or finish setting it up. */
+    ffl_checkout?: { is_installed: boolean; is_connected: boolean; url: string };
+    /** FFL Checkout's own view: whether a buyer can be shown the dealer picker. */
+    picker_is_live?: boolean;
+    /** The products marked as needing a dealer. Absent where the store decides that some other way. */
+    dealer_products?: number;
+    /** Whether the store has ever had a firearm order. */
+    has_firearm_orders?: boolean;
+    /** The store's own front page, to try the checkout from. */
+    shop_url?: string;
+};
+
+/** The page around the screens, as the tour reads it. */
+export type StoreTour = {
+    /** The platform's own element for a step, by the step's key: a tab of the host's own, or `products`, its products menu. Null when the page has none. */
+    target(key: string): Element | null;
+    /** The platform's own "Take the tour" link beside its Support, which the screens reveal and start the tour from. */
+    startLink?(): HTMLElement | null;
+    /** Whether this page was opened to start the tour; answers true once, for a link from a page with no screens on it. */
+    takeRequest?(): boolean;
 };
 
 /** One US state's orders and sales. */

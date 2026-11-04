@@ -38,6 +38,8 @@ export function DoneStep({ onFinish, onPickDistributors, isBusy }: DoneStepProps
         <DoneStepView
             data={done.data}
             laterSteps={done.laterSteps}
+            setUp={done.setUp}
+            productsGoing={done.productsGoing}
             isBusy={isBusy}
             onFinish={onFinish}
             onPickDistributors={onPickDistributors}

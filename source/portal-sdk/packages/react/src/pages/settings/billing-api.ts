@@ -59,6 +59,8 @@ export type PortalSubscription = {
     ends_at?: string | null;
     /** When the free access a beta code gives ends; null with none, and absent from an older backend. */
     free_access_ends_at?: string | null;
+    /** Free access running now, from a code or an operator, and when it ends (null for no end); null without, absent from an older backend. */
+    free_access?: { ends_at: string | null } | null;
 
     plan: {
         name: string;

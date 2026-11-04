@@ -136,6 +136,11 @@ export function NewTicket({ base, products, drafts }: NewTicketProps) {
                                     event.target.value = '';
                                 }}
                             />
+                            {form.refusedFile && (
+                                <p ref={form.refusal} className="ffl-attachments__note" role="alert">
+                                    {form.refusedFile}
+                                </p>
+                            )}
                             <Tray files={form.draft.files} onRemove={form.removeFile} onRetry={form.retryFile} />
                         </FormRow>
                     </tbody>

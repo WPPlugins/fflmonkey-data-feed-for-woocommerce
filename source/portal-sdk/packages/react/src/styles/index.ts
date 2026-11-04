@@ -42,8 +42,10 @@
  */
 import sonner from 'sonner/dist/styles.css?inline';
 
+import buttonTip from '../shared/button-tip.css?inline';
 import confirmDialog from '../shared/confirm-dialog.css?inline';
 import distributorGate from '../shared/distributor-gate.css?inline';
+import readyList from '../shared/ready-list.css?inline';
 import pagination from '../components/pagination/pagination.css?inline';
 import rulePreview from '../components/rule-preview.css?inline';
 import triggerSetEditor from '../components/trigger-set-editor.css?inline';
@@ -68,6 +70,7 @@ import support from '../pages/support/support.css?inline';
 import supportReactions from '../pages/support/reactions.css?inline';
 import emojiPicker from '../pages/support/emoji-picker.css?inline';
 import syncWarning from '../layout/sync-warning.css?inline';
+import tour from '../layout/tour.css?inline';
 import base from './iframe.css?inline';
 import themeBigcommerce from './theme-bigcommerce.css?inline';
 import themeMagento from './theme-magento.css?inline';
@@ -77,7 +80,9 @@ export const PORTAL_CSS: string = [
     sonner,
     base,
     themeWordpress,
+    buttonTip,
     confirmDialog,
+    readyList,
     distributorGate,
     pagination,
     rulePreview,
@@ -103,6 +108,7 @@ export const PORTAL_CSS: string = [
     supportReactions,
     emojiPicker,
     syncWarning,
+    tour,
 ].join('\n');
 
 /** The per-platform deltas, layered over the WordPress theme. WooCommerce has none. */

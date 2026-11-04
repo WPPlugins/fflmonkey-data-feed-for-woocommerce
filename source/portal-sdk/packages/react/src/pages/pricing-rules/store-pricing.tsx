@@ -24,29 +24,27 @@ import { StorePricingView } from './store-pricing-view';
 import { useStorePricing } from './use-store-pricing';
 
 /**
- * Store-wide pricing: what applies to every product, in the order a price is built (margin, then rounding, then the MAP
- * floor), as one line whose Change opens the fields in a modal.
+ * Your markup: what prices every product no rule names, in the order a price is built (margin, then rounding, then the MAP
+ * floor), in a box beside the rules.
  *
- * @returns The card.
+ * @returns The box.
  */
 export function StorePricingSection() {
     const storePricing = useStorePricing();
 
     return (
         <StorePricingView
+            isLoaded={storePricing.isLoaded}
+            hasFailedToLoad={storePricing.hasFailedToLoad}
             draft={storePricing.draft}
             marginInput={storePricing.marginInput}
+            saveButton={storePricing.saveButton}
+            boxTitle={storePricing.boxTitle}
             stored={storePricing.stored}
-            facts={storePricing.facts}
             hasUnsavedChanges={storePricing.hasUnsavedChanges}
-            isOpen={storePricing.isOpen}
             isSaving={storePricing.isSaving}
-            changeButton={storePricing.changeButton}
-            dialogBody={storePricing.dialogBody}
             example={storePricing.example}
             everyProductRule={storePricing.everyProductRule}
-            onOpen={storePricing.open}
-            onClose={storePricing.close}
             onPatch={storePricing.patchDraft}
             onSave={storePricing.save}
         />

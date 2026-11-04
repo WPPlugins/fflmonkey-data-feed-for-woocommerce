@@ -92,13 +92,13 @@ function pricingWords(savedCount: number): GateWords {
         sentence: t('Pricing rules set the price of what your distributors carry. Once one is on, this page works in three steps.'),
         steps: [
             chooseStep(t('Your prices start from what it charges you, its MSRP or its MAP.')),
-            { title: t('Set your default margin.'), detail: t('Products no rule names sell at your cost plus this margin.') },
+            { title: t('Set your markup.'), detail: t('Products no rule names sell at your cost plus this markup.') },
             { title: t('Add rules for the exceptions.'), detail: t('A category, a brand or a cost band at its own price. The first rule from the top that fits prices it.') },
         ],
         kept: savedCount > 0
             ? tn(
-                'Your store-wide pricing and your {count} rule are kept, and used once a distributor is on.',
-                'Your store-wide pricing and your {count} rules are kept, and used once a distributor is on.',
+                'Your markup and your {count} rule are kept, and used once a distributor is on.',
+                'Your markup and your {count} rules are kept, and used once a distributor is on.',
                 savedCount,
             )
             : '',

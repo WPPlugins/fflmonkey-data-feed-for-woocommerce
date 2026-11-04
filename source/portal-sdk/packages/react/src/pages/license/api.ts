@@ -22,6 +22,13 @@
 
 import { api } from '../../redux/api';
 
+/** What the screens have already shown this store once. */
+export type FirstRun = {
+    tour_seen: boolean;
+    /** The merchant hid the list on Home. */
+    ready_list_hidden: boolean;
+};
+
 /** The licence these screens run on, as `GET /license` answers it. */
 export type PortalLicense = {
     id: string;
@@ -35,6 +42,8 @@ export type PortalLicense = {
     last_sync_at: string | null;
     /** True right after a Data Feed licence's first payment, until the guided setup is finished or skipped; absent reads as false. */
     onboarding_pending?: boolean;
+    /** Absent from an older backend. */
+    first_run?: FirstRun;
     /** Screens this copy must not open, by route id, each with why (`update_plugin`); absent means every screen is on. */
     screens?: Record<string, string>;
 };
@@ -80,10 +89,27 @@ const licenseApi = api.injectEndpoints({
                 { type: 'Home', id: 'CURRENT' },
             ],
         }),
+
+        /** Turns on what the screens remember for the store. What answers `GET /license` is changed at once, by `rememberFirstRunHere`. */
+        rememberFirstRun: build.mutation<{ first_run: FirstRun }, Partial<Record<keyof FirstRun, true>>>({
+            query: facts => ({ url: '/first-run', method: 'PUT', data: facts }),
+        }),
     }),
 });
 
-export const { useGetLicenseQuery, useCompleteOnboardingMutation } = licenseApi;
+export const { useGetLicenseQuery, useCompleteOnboardingMutation, useRememberFirstRunMutation } = licenseApi;
+
+/**
+ * Turns one fact on in this page's copy of the licence, so a screen moves on whether or not the backend can remember it.
+ *
+ * @param fact The fact.
+ * @returns The action to dispatch.
+ */
+export function rememberFirstRunHere(fact: keyof FirstRun) {
+    return licenseApi.util.updateQueryData('getLicense', undefined, bootstrap => {
+        bootstrap.license.first_run = { tour_seen: false, ready_list_hidden: false, ...bootstrap.license.first_run, [fact]: true };
+    });
+}
 
 /** The licence as the cache holds it, read without asking for it. */
 export const selectLicense = licenseApi.endpoints.getLicense.select();

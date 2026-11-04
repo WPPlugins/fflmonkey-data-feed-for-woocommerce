@@ -27,7 +27,7 @@ import { gateWords } from '../../shared/distributor-gate-words';
 import { useDistributorGate } from '../../shared/use-distributor-gate';
 
 /**
- * Pricing rules: the list, under the store-wide pricing every product gets. Adding or editing a rule is its own page.
+ * Pricing rules: the list, beside the markup every other product gets. Adding or editing a rule is its own page.
  * With no distributor chosen, the page waits behind the distributor gate.
  *
  * @returns The page.

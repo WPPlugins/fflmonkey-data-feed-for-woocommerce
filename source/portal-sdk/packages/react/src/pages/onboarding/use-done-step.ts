@@ -22,23 +22,36 @@
 
 import { useEffect, useState } from 'react';
 
+import { useHost } from '../../host/context';
+import { platformWords } from '../../lib/platform-words';
 import { useStartFirstImport } from '../../lib/start-first-import';
+import { useGetCategoryMappingsQuery } from '../category-mappings/api';
 import { useGetHomeQuery } from '../home/api';
+import { useGetSettingsQuery } from '../settings/api';
+import { setUpLines } from './done-step-model';
 import { stepsLeftForLater } from './onboarding-model';
 
 /**
  * The last screen's facts: Home read fresh, polled while distributors are on and nothing is priced yet, and the first import started.
  *
- * @returns Home's payload, and the setup steps left for later.
+ * @returns Home's payload, the setup steps left for later, what was set up, and the platform's words for where the products go.
  */
 export function useDoneStep() {
     const [isPricing, setIsPricing] = useState(false);
     const home = useGetHomeQuery(undefined, { refetchOnMountOrArgChange: true, pollingInterval: isPricing ? 5000 : 0 });
     const data = home.currentData;
+    const settings = useGetSettingsQuery();
+    const categories = useGetCategoryMappingsQuery();
+    const { platform } = useHost();
     const isStillPricing = !!data && data.feed.distributor_count > 0 && data.feed.visible === 0;
     useEffect(() => setIsPricing(isStillPricing), [isStillPricing]);
 
     useStartFirstImport(data?.feed.visible ?? 0);
 
-    return { data, laterSteps: data ? stepsLeftForLater(data.setup) : [] };
+    return {
+        data,
+        laterSteps: data ? stepsLeftForLater(data.setup) : [],
+        setUp: data ? setUpLines(data, settings.currentData?.settings, categories.currentData?.mode) : [],
+        productsGoing: platformWords(platform).productsGoing,
+    };
 }

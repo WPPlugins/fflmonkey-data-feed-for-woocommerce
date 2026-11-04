@@ -465,6 +465,13 @@
     flex-direction: column;
 }
 
+.ffl-support .ffl-thread__promise {
+    align-self: center;
+    margin: 0 0 12px;
+    font-size: 12.5px;
+    color: var(--ffl-chat-faint);
+}
+
 .ffl-support .ffl-day {
     display: flex;
     align-items: center;
@@ -523,6 +530,14 @@
     font-weight: 600;
     letter-spacing: .02em;
     user-select: none;
+}
+
+.ffl-support .ffl-av img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
 }
 
 .ffl-support .ffl-av--theirs {
@@ -872,6 +887,24 @@
     flex: 1;
 }
 
+.ffl-support .ffl-solved {
+    display: flex;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    padding: 14px 32px;
+    border-top: 1px solid var(--ffl-border);
+}
+
+.ffl-support .ffl-solved__words {
+    flex: 1;
+    min-width: 12em;
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--ffl-dim);
+}
+
 /* ── Files waiting to be sent ────────────────────────────────────────────── */
 
 .ffl-support .ffl-attachments__list {
@@ -1024,6 +1057,10 @@
 
 .ffl-support .ffl-attachments__note:empty {
     display: none;
+}
+
+.ffl-support .ffl-newticket .ffl-attachments__note {
+    margin: 8px 0 0;
 }
 
 /* ── Dropping files ──────────────────────────────────────────────────────── */
@@ -1457,6 +1494,10 @@
 
     .ffl-support .ffl-composer {
         padding: 4px 10px 10px;
+    }
+
+    .ffl-support .ffl-solved {
+        padding: 10px 14px;
     }
 
     .ffl-support .ffl-group .ffl-av {

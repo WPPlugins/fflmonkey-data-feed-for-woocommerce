@@ -28,6 +28,7 @@ import {
     type StoreAction,
     type StoreActionResult,
     type StoreFacts,
+    type StoreReadiness,
 } from '@fflmonkey/portal-sdk/core';
 
 /**
@@ -39,8 +40,8 @@ export type PortalConfig = {
     apiBase: string;
     token: { token: string; expires_at: number };
     ajax: string;
-    nonces: { token: string; connection: string; sales: string; catalogue?: string; productEdit?: string };
-    actions: { token: string; connection: string; sales: string; catalogue?: string; productEdit?: string };
+    nonces: { token: string; connection: string; sales: string; catalogue?: string; productEdit?: string; readiness?: string };
+    actions: { token: string; connection: string; sales: string; catalogue?: string; productEdit?: string; readiness?: string };
     facts: StoreFacts;
     can: string[];
     route: string;
@@ -317,7 +318,46 @@ function products(config: PortalConfig): PortalHost['products'] {
     };
 }
 
-/** The host for this page: the token, the route in the address, the connection panel, the sales report, the store's own catalogue and where its products open. */
+/** What the store has that lets it sell, through ReadinessBridge's `fflmonkey_feed_readiness`; absent when the page was not given its nonce. */
+function readiness(config: PortalConfig): PortalHost['readiness'] {
+    const action = config.actions.readiness;
+    const nonce = config.nonces.readiness;
+
+    if (!action || !nonce) return undefined;
+
+    return {
+        read: async (): Promise<StoreReadiness> => {
+            const answer = await ajax<StoreReadiness>(config, action, nonce);
+
+            if (answer.body?.success && answer.body.data) return answer.body.data;
+
+            throw new HostUnavailableError();
+        },
+    };
+}
+
+/** The parameter a link from elsewhere opens this page with, to start the tour. */
+const TOUR_PARAM = 'ffl_tour';
+
+/** What the tour reads from wp-admin around the screens: the Products menu, and the link beside Support. */
+function tour(hostWindow: Window): NonNullable<PortalHost['tour']> {
+    return {
+        target: key => (key === 'products' ? hostWindow.document.querySelector('#menu-posts-product > a') : null),
+        startLink: () => hostWindow.document.querySelector<HTMLElement>('[data-fflmonkey-tour]'),
+        takeRequest: () => {
+            const url = new URL(hostWindow.location.href);
+
+            if (url.searchParams.get(TOUR_PARAM) !== '1') return false;
+
+            url.searchParams.delete(TOUR_PARAM);
+            hostWindow.history.replaceState(hostWindow.history.state, '', url.toString());
+
+            return true;
+        },
+    };
+}
+
+/** The host for this page: the token, the route in the address, the connection panel, the sales report, the store's own catalogue, where its products open, what it has to sell with and the tour. */
 export function createWordPressHost(config: PortalConfig, hostWindow: Window = window, now: () => number = () => Math.floor(Date.now() / 1000)): PortalHost {
     const host: PortalHost = {
         platform: 'woocommerce',
@@ -333,6 +373,8 @@ export function createWordPressHost(config: PortalConfig, hostWindow: Window = w
         sales: sales(config),
         categories: categories(config),
         products: products(config),
+        readiness: readiness(config),
+        tour: tour(hostWindow),
         support: config.support ?? undefined,
     };
 

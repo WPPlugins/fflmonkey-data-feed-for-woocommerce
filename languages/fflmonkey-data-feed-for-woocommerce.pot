@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: FFL Monkey Data Feed for WooCommerce 0.11.0\n"
+"Project-Id-Version: FFL Monkey Data Feed for WooCommerce 0.13.1\n"
 "Report-Msgid-Bugs-To: support@fflmonkey.com\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-26T13:39:00+00:00\n"
+"POT-Creation-Date: 2026-11-04T13:54:18+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: fflmonkey-data-feed-for-woocommerce\n"
@@ -73,50 +73,51 @@ msgstr ""
 msgid "You are not allowed to change this store's catalogue."
 msgstr ""
 
-#: src/Admin/CatalogueBridge.php:87
-#: src/Admin/NativePortal.php:186
+#: src/Admin/CatalogueBridge.php:88
+#: src/Admin/NativePortal.php:188
 msgid "Your store could not make that change. Reload the page and try again."
 msgstr ""
 
-#: src/Admin/CatalogueBridge.php:177
+#: src/Admin/CatalogueBridge.php:178
 msgid "Your store changed its categories but could not tell FFL Monkey. Try again."
 msgstr ""
 
-#: src/Admin/Connection/ActionDispatcher.php:81
+#: src/Admin/Connection/ActionDispatcher.php:82
+#: src/Admin/Connection/ActionDispatcher.php:109
 msgid "Import started. Products appear as pages are processed."
 msgstr ""
 
-#: src/Admin/Connection/ActionDispatcher.php:93
+#: src/Admin/Connection/ActionDispatcher.php:94
 msgid "Paused. The page in flight will finish; no further pages are queued."
 msgstr ""
 
-#: src/Admin/Connection/ActionDispatcher.php:105
+#: src/Admin/Connection/ActionDispatcher.php:114
 msgid "Resumed from the saved cursor."
 msgstr ""
 
-#: src/Admin/Connection/ActionDispatcher.php:117
+#: src/Admin/Connection/ActionDispatcher.php:126
 msgid "Import state cleared. Products already imported were left alone."
 msgstr ""
 
-#: src/Admin/Connection/ActionDispatcher.php:131
+#: src/Admin/Connection/ActionDispatcher.php:140
 msgid "Heartbeat failed: "
 msgstr ""
 
 #. translators: 1: number of events behind, 2: catalog total reported by the backend.
-#: src/Admin/Connection/ActionDispatcher.php:138
+#: src/Admin/Connection/ActionDispatcher.php:147
 #, php-format
 msgid "Heartbeat sent. %1$d update(s) behind; the backend reports %2$s products."
 msgstr ""
 
-#: src/Admin/Connection/ActionDispatcher.php:157
+#: src/Admin/Connection/ActionDispatcher.php:166
 msgid "Disconnected. Your products and history were left alone. Your subscription is not cancelled: it is billed separately, in your FFL Monkey account."
 msgstr ""
 
-#: src/Admin/Connection/ActionDispatcher.php:160
+#: src/Admin/Connection/ActionDispatcher.php:169
 msgid "Disconnected. Your products and sync history were left alone; reconnecting will not re-import them."
 msgstr ""
 
-#: src/Admin/Connection/ActionDispatcher.php:172
+#: src/Admin/Connection/ActionDispatcher.php:181
 msgid "Credentials cleared. Press Connect to set this store up again; you can choose a different licence."
 msgstr ""
 
@@ -154,7 +155,7 @@ msgstr ""
 #: src/Admin/ConnectPage.php:126
 #: src/Admin/Setup/SetupActions.php:157
 #: src/Admin/SharedMenu.php:118
-#: src/Admin/Subscribe/RenewalCheckout.php:55
+#: src/Admin/Subscribe/RenewalCheckout.php:56
 #: src/Admin/SupportPage.php:188
 msgid "Insufficient permissions."
 msgstr ""
@@ -167,7 +168,7 @@ msgstr ""
 msgid "A teardown is already running, or WooCommerce's scheduler is unavailable. Nothing new was queued."
 msgstr ""
 
-#: src/Admin/Connection/TeardownRequest.php:56
+#: src/Admin/Connection/TeardownRequest.php:59
 msgid "Removing synced products in the background. They are set to draft, not deleted: reconnecting and re-syncing brings them back."
 msgstr ""
 
@@ -183,80 +184,80 @@ msgstr ""
 msgid "Type REMOVE in the box above to enable this."
 msgstr ""
 
-#: src/Admin/ConnectSetup.php:152
+#: src/Admin/ConnectSetup.php:149
 msgid "The first name field is required."
 msgstr ""
 
-#: src/Admin/ConnectSetup.php:153
+#: src/Admin/ConnectSetup.php:150
 msgid "The first name field must not be greater than 120 characters."
 msgstr ""
 
-#: src/Admin/ConnectSetup.php:154
+#: src/Admin/ConnectSetup.php:151
 msgid "The last name field is required."
 msgstr ""
 
-#: src/Admin/ConnectSetup.php:155
+#: src/Admin/ConnectSetup.php:152
 msgid "The last name field must not be greater than 120 characters."
 msgstr ""
 
-#: src/Admin/ConnectSetup.php:156
+#: src/Admin/ConnectSetup.php:153
 msgid "The business name field is required."
 msgstr ""
 
-#: src/Admin/ConnectSetup.php:157
+#: src/Admin/ConnectSetup.php:154
 msgid "The business name field must not be greater than 255 characters."
 msgstr ""
 
-#: src/Admin/ConnectSetup.php:158
+#: src/Admin/ConnectSetup.php:155
 #: src/Admin/Setup/SignIn.php:71
 msgid "Tick the box to agree to the Terms of Sale and Services and the Privacy Policy."
 msgstr ""
 
-#: src/Admin/ConnectSetup.php:159
+#: src/Admin/ConnectSetup.php:156
 msgid "The email field is required."
 msgstr ""
 
-#: src/Admin/ConnectSetup.php:160
+#: src/Admin/ConnectSetup.php:157
 msgid "The email field must be a valid email address."
 msgstr ""
 
-#: src/Admin/ConnectSetup.php:161
+#: src/Admin/ConnectSetup.php:158
 msgid "The email field must not be greater than 255 characters."
 msgstr ""
 
-#: src/Admin/ConnectSetup.php:162
+#: src/Admin/ConnectSetup.php:159
 msgid "The password field is required."
 msgstr ""
 
 #. translators: %d: the shortest password allowed, in characters.
-#: src/Admin/ConnectSetup.php:164
+#: src/Admin/ConnectSetup.php:161
 #, php-format
 msgid "The password field must be at least %d characters."
 msgstr ""
 
-#: src/Admin/ConnectSetup.php:165
+#: src/Admin/ConnectSetup.php:162
 msgid "The password field confirmation does not match."
 msgstr ""
 
-#: src/Admin/ConnectSetup.php:166
+#: src/Admin/ConnectSetup.php:163
 msgid "Show password"
 msgstr ""
 
-#: src/Admin/ConnectSetup.php:167
+#: src/Admin/ConnectSetup.php:164
 msgid "Hide password"
 msgstr ""
 
-#: src/Admin/ConnectSetup.php:168
+#: src/Admin/ConnectSetup.php:165
 msgid "Could not reach the server. Check your connection and try again."
 msgstr ""
 
-#: src/Admin/ConnectSetup.php:169
+#: src/Admin/ConnectSetup.php:166
 msgid "Something went wrong creating the account. Please try again."
 msgstr ""
 
 #. translators: %s: the reference the store's log knows this error by, such as WP-7K3QX9PM.
-#: src/Admin/ConnectSetup.php:171
-#: src/Support/ErrorReference.php:161
+#: src/Admin/ConnectSetup.php:168
+#: src/Support/ErrorReference.php:177
 #, php-format
 msgid "Reference: %s"
 msgstr ""
@@ -469,20 +470,20 @@ msgstr ""
 msgid "FFL Monkey did not sign this page in. Reload it; if it keeps happening, contact support from the Support button above."
 msgstr ""
 
-#: src/Admin/NativePortal.php:183
-#: src/Admin/NativePortal.php:210
+#: src/Admin/NativePortal.php:185
+#: src/Admin/NativePortal.php:212
 msgid "This store could not be signed in again. Reload the page."
 msgstr ""
 
-#: src/Admin/NativePortal.php:184
+#: src/Admin/NativePortal.php:186
 msgid "The store did not answer. Reload this page and try again."
 msgstr ""
 
-#: src/Admin/NativePortal.php:185
+#: src/Admin/NativePortal.php:187
 msgid "The sales report could not be built."
 msgstr ""
 
-#: src/Admin/NativePortal.php:201
+#: src/Admin/NativePortal.php:203
 msgid "You are not allowed to manage this store."
 msgstr ""
 
@@ -688,11 +689,11 @@ msgstr ""
 msgid "Cannot fill this line"
 msgstr ""
 
-#: src/Admin/Orders/Sourcing/PlanAjax.php:82
+#: src/Admin/Orders/Sourcing/PlanAjax.php:83
 msgid "You are not allowed to see what this order costs."
 msgstr ""
 
-#: src/Admin/Orders/Sourcing/PlanAjax.php:91
+#: src/Admin/Orders/Sourcing/PlanAjax.php:92
 msgid "This order could not be found."
 msgstr ""
 
@@ -972,12 +973,12 @@ msgstr ""
 #. translators: %s: a percentage, without the % sign.
 #: src/Admin/ProductBoxes/History/SettingWords.php:52
 #, php-format
-msgid "You changed your default margin to %s%%."
+msgid "You changed your markup to %s%%."
 msgstr ""
 
 #. translators: %s: a percentage, without the % sign.
 #: src/Admin/ProductBoxes/History/SettingWords.php:52
-msgid "You removed your default margin."
+msgid "You removed your markup."
 msgstr ""
 
 #. translators: %s: the rounding, such as "prices end in .99".
@@ -987,7 +988,7 @@ msgid "You changed your price rounding: %s."
 msgstr ""
 
 #: src/Admin/ProductBoxes/History/SettingWords.php:71
-msgid "You changed your default margin."
+msgid "You changed your markup."
 msgstr ""
 
 #: src/Admin/ProductBoxes/History/SettingWords.php:72
@@ -1039,26 +1040,34 @@ msgid "A distributor stopped carrying it."
 msgstr ""
 
 #: src/Admin/ProductBoxes/History/SettingWords.php:84
+msgid "Its picture arrived."
+msgstr ""
+
+#: src/Admin/ProductBoxes/History/SettingWords.php:85
+msgid "It lost its picture."
+msgstr ""
+
+#: src/Admin/ProductBoxes/History/SettingWords.php:86
 msgid "Your updates were resumed."
 msgstr ""
 
 #. translators: %s: two digits of cents, such as "99".
-#: src/Admin/ProductBoxes/History/SettingWords.php:102
+#: src/Admin/ProductBoxes/History/SettingWords.php:104
 #, php-format
 msgid "prices end in .%s"
 msgstr ""
 
-#: src/Admin/ProductBoxes/History/SettingWords.php:104
+#: src/Admin/ProductBoxes/History/SettingWords.php:106
 msgid "rounded to the dollar"
 msgstr ""
 
 #. translators: %s: an amount in dollars, such as "$5".
-#: src/Admin/ProductBoxes/History/SettingWords.php:107
+#: src/Admin/ProductBoxes/History/SettingWords.php:109
 #, php-format
 msgid "rounded to the nearest %s"
 msgstr ""
 
-#: src/Admin/ProductBoxes/History/SettingWords.php:109
+#: src/Admin/ProductBoxes/History/SettingWords.php:111
 msgid "no rounding"
 msgstr ""
 
@@ -1146,7 +1155,11 @@ msgstr ""
 msgid "it was retired from the catalog"
 msgstr ""
 
-#: src/Admin/ProductBoxes/History/StoreWords.php:152
+#: src/Admin/ProductBoxes/History/StoreWords.php:138
+msgid "it had no picture yet"
+msgstr ""
+
+#: src/Admin/ProductBoxes/History/StoreWords.php:153
 msgid "your own stock"
 msgstr ""
 
@@ -1159,7 +1172,7 @@ msgstr ""
 #. translators: 1: a distributor's name, 2: a percentage, without the % sign.
 #: src/Admin/ProductBoxes/PriceSentence.php:52
 #, php-format
-msgid "%1$s's cost plus your default margin of %2$s%%."
+msgid "%1$s's cost plus your markup of %2$s%%."
 msgstr ""
 
 #. translators: %s: a distributor's name.
@@ -1189,6 +1202,10 @@ msgid "Not in your store: FFL Monkey retired it from the catalog."
 msgstr ""
 
 #: src/Admin/ProductBoxes/PriceSentence.php:84
+msgid "Not on your website: it has no picture yet. It is added by itself when one arrives."
+msgstr ""
+
+#: src/Admin/ProductBoxes/PriceSentence.php:86
 msgid "Not in your store: none of your distributors has it in stock."
 msgstr ""
 
@@ -1253,6 +1270,10 @@ msgstr ""
 msgid "Loading…"
 msgstr ""
 
+#: src/Admin/ReadinessBridge.php:59
+msgid "You are not allowed to manage this website."
+msgstr ""
+
 #: src/Admin/SalesBridge.php:63
 msgid "You are not allowed to see sales."
 msgstr ""
@@ -1261,7 +1282,7 @@ msgstr ""
 msgid "WooCommerce is not active."
 msgstr ""
 
-#: src/Admin/SalesBridge.php:77
+#: src/Admin/SalesBridge.php:78
 msgid "Your store could not add up its sales."
 msgstr ""
 
@@ -1448,6 +1469,19 @@ msgstr ""
 msgid "Data Feed"
 msgstr ""
 
+#: src/Admin/Setup/FinishView.php:45
+msgid "Connecting your store"
+msgstr ""
+
+#: src/Admin/Setup/FinishView.php:47
+msgid "This licence is ready. Connecting your store now."
+msgstr ""
+
+#: src/Admin/Setup/FinishView.php:53
+#: src/Admin/Setup/RetryView.php:67
+msgid "Continue"
+msgstr ""
+
 #: src/Admin/Setup/HeardFromAnswers.php:56
 msgid "Google search"
 msgstr ""
@@ -1621,35 +1655,39 @@ msgstr ""
 msgid "Cancel before %s and you pay nothing."
 msgstr ""
 
-#: src/Admin/Setup/PlanViews.php:93
+#: src/Admin/Setup/PlanViews.php:94
 msgid "Checkout was cancelled, and nothing was charged. Pick a plan when you are ready."
 msgstr ""
 
-#: src/Admin/Setup/PlanViews.php:106
+#: src/Admin/Setup/PlanViews.php:108
+msgid "Checkout could not be started, and nothing was charged. Pick a plan to try again."
+msgstr ""
+
+#: src/Admin/Setup/PlanViews.php:121
 msgid "No plan is on sale right now. Contact support and we will sort it out."
 msgstr ""
 
-#: src/Admin/Setup/PlanViews.php:132
+#: src/Admin/Setup/PlanViews.php:147
 msgid "Waiting for payment"
 msgstr ""
 
-#: src/Admin/Setup/PlanViews.php:134
+#: src/Admin/Setup/PlanViews.php:149
 msgid "Finish checkout in the tab that just opened. This page carries on by itself once the payment lands."
 msgstr ""
 
-#: src/Admin/Setup/PlanViews.php:136
+#: src/Admin/Setup/PlanViews.php:151
 msgid "Open the payment page again"
 msgstr ""
 
-#: src/Admin/Setup/PlanViews.php:138
+#: src/Admin/Setup/PlanViews.php:153
 msgid "Closed the tab or changed your mind?"
 msgstr ""
 
-#: src/Admin/Setup/PlanViews.php:138
+#: src/Admin/Setup/PlanViews.php:153
 msgid "Choose a plan again"
 msgstr ""
 
-#: src/Admin/Setup/PlanViews.php:158
+#: src/Admin/Setup/PlanViews.php:173
 #: src/Admin/Subscribe/SubscribeViews.php:173
 msgid "I have paid, continue"
 msgstr ""
@@ -1732,8 +1770,16 @@ msgstr ""
 msgid "%s billed once a year"
 msgstr ""
 
+#. translators: %d: the number of days the free trial lasts.
+#: src/Admin/Setup/PlanWording.php:189
+#, php-format
+msgid "The %d free day is once per account, for a store new to FFL Monkey."
+msgid_plural "The %d free days are once per account, for a store new to FFL Monkey."
+msgstr[0] ""
+msgstr[1] ""
+
 #. translators: %d: how many months of the year are free.
-#: src/Admin/Setup/PlanWording.php:190
+#: src/Admin/Setup/PlanWording.php:209
 #, php-format
 msgid "(%d month free)"
 msgid_plural "(%d months free)"
@@ -1741,19 +1787,19 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: the percentage the plan saves.
-#: src/Admin/Setup/PlanWording.php:207
+#: src/Admin/Setup/PlanWording.php:226
 #, php-format
 msgid "Save %d%%"
 msgstr ""
 
 #. translators: %s: how much the plan saves in a year.
-#: src/Admin/Setup/PlanWording.php:211
+#: src/Admin/Setup/PlanWording.php:230
 #, php-format
 msgid "Save %s a year"
 msgstr ""
 
 #. translators: %d: the number of days the free trial lasts.
-#: src/Admin/Setup/PlanWording.php:224
+#: src/Admin/Setup/PlanWording.php:243
 #, php-format
 msgid "%d-day free trial included"
 msgid_plural "%d-day free trial included"
@@ -1761,36 +1807,36 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: the number of days the free trial lasts.
-#: src/Admin/Setup/PlanWording.php:237
+#: src/Admin/Setup/PlanWording.php:256
 #, php-format
 msgid "%d-day free trial on the yearly plan"
 msgid_plural "%d-day free trial on the yearly plan"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/Setup/PlanWording.php:250
+#: src/Admin/Setup/PlanWording.php:269
 msgid "First charge, after the trial"
 msgstr ""
 
 #. translators: %s: the date the first charge is taken.
-#: src/Admin/Setup/PlanWording.php:254
+#: src/Admin/Setup/PlanWording.php:273
 #, php-format
 msgid "First charge on %s"
 msgstr ""
 
 #. translators: %d: the number of days the free trial lasts.
-#: src/Admin/Setup/PlanWording.php:269
+#: src/Admin/Setup/PlanWording.php:288
 #, php-format
 msgid "Start my %d-day free trial"
 msgid_plural "Start my %d-day free trial"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/Setup/PlanWording.php:272
+#: src/Admin/Setup/PlanWording.php:291
 msgid "Subscribe yearly"
 msgstr ""
 
-#: src/Admin/Setup/PlanWording.php:272
+#: src/Admin/Setup/PlanWording.php:291
 msgid "Subscribe monthly"
 msgstr ""
 
@@ -1895,10 +1941,6 @@ msgstr ""
 #: src/Admin/Setup/RetryView.php:54
 #: src/Admin/Setup/TakeoverView.php:52
 msgid "Connecting"
-msgstr ""
-
-#: src/Admin/Setup/RetryView.php:67
-msgid "Continue"
 msgstr ""
 
 #: src/Admin/Setup/SetupActions.php:185
@@ -2145,6 +2187,10 @@ msgstr ""
 
 #: src/Admin/Views/BoundaryViews.php:153
 msgid "Reconnect"
+msgstr ""
+
+#: src/Admin/Views/ConnectPageViews.php:85
+msgid "Take the tour"
 msgstr ""
 
 #: src/Admin/Views/DashboardWidgetViews.php:85

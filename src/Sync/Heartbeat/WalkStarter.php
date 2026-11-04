@@ -89,6 +89,25 @@ final class WalkStarter {
     }
 
     /**
+     * Tries a walk again that stopped on a failure that may well not repeat, as the backend has just answered this store.
+     *
+     * @param SyncState $state The walk's state.
+     * @param bool|null $isSyncPaused Whether updates are paused; null when the backend did not say.
+     *
+     * @return bool Whether a walk was resumed.
+     */
+    public function retryIfFailedTransiently(SyncState $state, ?bool $isSyncPaused): bool {
+
+        if ($this->initialSync === null || $isSyncPaused === true || !$state->canRetryByItself() || (new CatalogueRemoval())->isMarked()) {
+            return false;
+        }
+
+        $this->initialSync->resume();
+
+        return true;
+    }
+
+    /**
      * Starts the first walk when none ever ran, the catalog holds something and the merchant has not removed it. Never resumes one: that is the merchant's call.
      *
      * @param SyncState $state The walk's state.

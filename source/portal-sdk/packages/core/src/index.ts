@@ -36,7 +36,9 @@ export type {
     StoreActionResult,
     StoreCatalogue,
     StoreFacts,
+    StoreReadiness,
     StoreSyncFacts,
+    StoreTour,
     SupportFacts,
 } from './host';
 export { HostUnavailableError } from './host';

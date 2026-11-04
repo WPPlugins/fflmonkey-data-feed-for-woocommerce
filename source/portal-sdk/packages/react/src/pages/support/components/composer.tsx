@@ -37,6 +37,7 @@ type ComposerProps = {
     contactName?: string;
     replyingTo?: SupportMessage | null;
     onCancelReply?: () => void;
+    shouldTakeFocus?: boolean;
 };
 
 /**
@@ -48,10 +49,11 @@ type ComposerProps = {
  * @param props.contactName The signed-in person's name, sent with the reply.
  * @param props.replyingTo The message the reply answers, when Reply was pressed on one.
  * @param props.onCancelReply Stops answering that message.
+ * @param props.shouldTakeFocus Whether the box takes the cursor as it appears.
  * @returns The form.
  */
-export function Composer({ ticket, drafts, onSent, contactName, replyingTo = null, onCancelReply }: ComposerProps) {
-    const composer = useComposer(ticket, drafts, onSent, contactName, replyingTo, onCancelReply);
+export function Composer({ ticket, drafts, onSent, contactName, replyingTo = null, onCancelReply, shouldTakeFocus = false }: ComposerProps) {
+    const composer = useComposer(ticket, drafts, onSent, contactName, replyingTo, onCancelReply, shouldTakeFocus);
 
     return (
         <form
@@ -70,7 +72,7 @@ export function Composer({ ticket, drafts, onSent, contactName, replyingTo = nul
             <div className="ffl-composer__box">
                 <Tray files={composer.draft.files} onRemove={composer.removeFile} onRetry={composer.retryFile} />
                 <div className="ffl-composer__row">
-                    <button type="button" className="ffl-composer__attach" aria-label={t('Attach files')} title={t('Attach files')} onClick={() => composer.filePicker.current?.click()}>
+                    <button type="button" className="ffl-composer__attach" aria-label={t('Attach files')} data-tip={t('Attach files')} data-tip-side="top" onClick={() => composer.filePicker.current?.click()}>
                         <Paperclip className="ffl-icon" />
                     </button>
                     <input
@@ -101,7 +103,9 @@ export function Composer({ ticket, drafts, onSent, contactName, replyingTo = nul
                         type="submit"
                         className="ffl-composer__send"
                         aria-label={t('Send reply')}
-                        title={composer.isReady ? t('Send reply') : t('Sends once the files have uploaded')}
+                        data-tip={composer.isReady ? t('Send reply') : t('Sends once the files have uploaded')}
+                        data-tip-side="top"
+                        data-tip-align="end"
                         disabled={!composer.canSend}
                     >
                         <Send className="ffl-icon" />

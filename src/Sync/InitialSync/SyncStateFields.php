@@ -62,6 +62,20 @@ final class SyncStateFields {
     }
 
     /**
+     * Products per page.
+     *
+     * @param array<string,mixed> $raw The stored array.
+     *
+     * @return int The stored size from 1 to a full page; a full page when it is absent or out of range.
+     */
+    public static function pageSize(array $raw): int {
+
+        $pageSize = self::count($raw, 'page_size');
+
+        return $pageSize >= 1 && $pageSize <= SyncState::FULL_PAGE ? $pageSize : SyncState::FULL_PAGE;
+    }
+
+    /**
      * An optional text field.
      *
      * @param array<string,mixed> $raw The stored array.

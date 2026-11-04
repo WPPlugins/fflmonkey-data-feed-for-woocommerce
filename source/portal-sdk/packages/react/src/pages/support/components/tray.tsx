@@ -82,12 +82,12 @@ function TrayTile({ item, file, onPreview, onRemove, onRetry }: TrayTileProps) {
 
     return (
         <li className="ffl-attachment">
-            <button type="button" className={`ffl-attachment__preview${tileModifier(item.kind)}`} aria-label={t('Preview {name}', { name: item.name })} title={t('Preview {name}', { name: item.name })} onClick={onPreview}>
+            <button type="button" className={`ffl-attachment__preview${tileModifier(item.kind)}`} aria-label={t('Preview {name}', { name: item.name })} data-tip={t('Preview {name}', { name: item.name })} data-tip-side="top" onClick={onPreview}>
                 <Tile item={item} />
                 {file.state === 'uploading' && <Progress fraction={file.progress} />}
             </button>
             {hasFailed && (
-                <button type="button" className="ffl-attachment__retry" aria-label={t('Upload {name} again', { name: item.name })} title={file.error ?? t('Upload failed')} onClick={onRetry}>
+                <button type="button" className="ffl-attachment__retry" aria-label={t('Upload {name} again', { name: item.name })} data-tip={file.error ?? t('Upload failed')} data-tip-side="top" onClick={onRetry}>
                     <RotateCcw />
                     {t('Retry')}
                 </button>

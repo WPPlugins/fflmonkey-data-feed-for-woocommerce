@@ -28,10 +28,11 @@ import { useAppDispatch } from '../../../redux/hooks';
 import { useGetSupportTicketsQuery } from '../api';
 import { inboxHeading } from '../lib/format';
 import { useDrafts } from './use-drafts';
+import { useLiveUpdates } from './use-live-updates';
 import { useSupportRoute } from './use-support-route';
 
 /**
- * The Support screen's state: where it is, the store's tickets, and the unsent drafts.
+ * The Support screen's state: where it is, the store's tickets kept current, and the unsent drafts.
  *
  * @returns The route, the drafts, the tickets payload and what is drawn from it (the list's heading among it), and a way to refresh the list.
  */
@@ -40,7 +41,7 @@ export function useSupportScreen() {
     const dispatch = useAppDispatch();
     const { support } = useHost();
     const drafts = useDrafts();
-    const { currentData, isError } = useGetSupportTicketsQuery();
+    const { currentData, isError } = useGetSupportTicketsQuery(undefined, useLiveUpdates());
 
     const refreshList = useCallback(() => {
         dispatch(api.util.invalidateTags([{ type: 'Support', id: 'LIST' }]));
@@ -52,7 +53,7 @@ export function useSupportScreen() {
         ...route,
         drafts,
         payload: currentData,
-        isError,
+        isError: isError && currentData === undefined,
         products: currentData?.products ?? [],
         inboxHeading: inboxHeading(currentData?.products ?? []),
         isCurrentUnread: currentTicket?.unread === true,

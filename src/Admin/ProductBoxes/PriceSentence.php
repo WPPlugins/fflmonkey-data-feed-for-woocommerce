@@ -49,7 +49,7 @@ final class PriceSentence {
                 return sprintf(__('from %1$s, through your pricing rule "%2$s".', 'fflmonkey-data-feed-for-woocommerce'), $source, $price['rule'] ?? '');
             case 'default_margin':
                 /* translators: 1: a distributor's name, 2: a percentage, without the % sign. */
-                return sprintf(__('%1$s\'s cost plus your default margin of %2$s%%.', 'fflmonkey-data-feed-for-woocommerce'), $source, $price['margin'] ?? '');
+                return sprintf(__('%1$s\'s cost plus your markup of %2$s%%.', 'fflmonkey-data-feed-for-woocommerce'), $source, $price['margin'] ?? '');
             case 'at_cost':
                 /* translators: %s: a distributor's name. */
                 return sprintf(__('%s\'s cost, with no margin.', 'fflmonkey-data-feed-for-woocommerce'), $source);
@@ -80,6 +80,8 @@ final class PriceSentence {
                 return __('Not in your store: a distributor holding stock sent no wholesale price.', 'fflmonkey-data-feed-for-woocommerce');
             case 'not_published':
                 return __('Not in your store: FFL Monkey retired it from the catalog.', 'fflmonkey-data-feed-for-woocommerce');
+            case 'no_image':
+                return __('Not on your website: it has no picture yet. It is added by itself when one arrives.', 'fflmonkey-data-feed-for-woocommerce');
             default:
                 return __('Not in your store: none of your distributors has it in stock.', 'fflmonkey-data-feed-for-woocommerce');
         }

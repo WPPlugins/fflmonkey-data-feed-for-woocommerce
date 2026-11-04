@@ -40,9 +40,6 @@ use Fflmonkey\Feed\Catalog\BackendException;
  */
 final class PageRun {
 
-    /** Products per page: a page is a page of `WC_Product::save()` calls. */
-    private const PAGE_SIZE = 50;
-
     /** Seconds of PHP time each page restarts the clock with. */
     private const PAGE_TIME_LIMIT = 120;
 
@@ -197,7 +194,7 @@ final class PageRun {
     private function fetch(SyncState $state, LicenseState $licenseState): ?CatalogPage {
 
         try {
-            return $this->client->fetchCatalogPage($state->cursor, self::PAGE_SIZE);
+            return $this->client->fetchCatalogPage($state->cursor, $state->pageSize);
         } catch (BackendException $exception) {
             $this->recordFetchFailure($state, $licenseState, $exception);
 
@@ -226,8 +223,9 @@ final class PageRun {
             );
         }
 
-        $reference = ErrorReference::shownFor($exception->status(), PluginLog::write('error', 'Catalog walk failed: ' . $exception->getMessage(), $exception->reference()));
-        $this->store->save($state->fail(ErrorReference::appendTo($exception->getMessage(), $reference), WalkClock::now()));
+        $isTransient = !$exception->isPermanent() && $exception->licenseState() === null && !$exception->isSyncPaused();
+        $reference   = ErrorReference::shownFor($exception->status(), PluginLog::write('error', 'Catalog walk failed: ' . $exception->getMessage(), $exception->reference()));
+        $this->store->save($state->fail(ErrorReference::appendTo($exception->getMessage(), $reference), WalkClock::now(), $isTransient));
     }
 
     /**

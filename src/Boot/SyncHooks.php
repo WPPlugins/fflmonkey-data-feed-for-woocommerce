@@ -32,6 +32,7 @@ use Fflmonkey\Feed\Sync\Queue;
 use Fflmonkey\Feed\Sync\PhotoRestore;
 use Fflmonkey\Feed\Cli\ReconcileCommand;
 use Fflmonkey\Feed\Support\LicenseState;
+use Fflmonkey\Feed\Sync\BackgroundChain;
 use Fflmonkey\Feed\Sync\MissingProducts;
 use Fflmonkey\Feed\Catalog\CategoryRefile;
 use Fflmonkey\Feed\Catalog\AttributeRefile;
@@ -78,7 +79,7 @@ final class SyncHooks {
     }
 
     /**
-     * The walk's page action, the hourly heartbeat, and the CLI reconcile command.
+     * The walk's page action, the hourly heartbeat, the background chain after a WP-Cron run, and the CLI reconcile command.
      *
      * @return void
      */
@@ -97,6 +98,11 @@ final class SyncHooks {
         });
 
         Heartbeat::schedule();
+
+        add_action('action_scheduler_after_process_queue', static function (): void {
+
+            (new BackgroundChain(new Queue()))->continueAfterCronRun();
+        });
 
         // CLI only, and not scheduled: it is the one operation that can un-list a merchant's products.
         ReconcileCommand::register();

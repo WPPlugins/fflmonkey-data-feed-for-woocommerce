@@ -1,0 +1,31 @@
+/**
+ * FFL Monkey merchant screens (@fflmonkey/portal-sdk).
+ *
+ * The merchant's admin screens for Data Feed and FFL Checkout, compiled into
+ * the plugins and the backend.
+ *
+ * This program is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by the Free
+ * Software Foundation; either version 2 of the License, or (at your option)
+ * any later version.
+ *
+ * This program is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for
+ * more details.
+ *
+ * @author    FFL Monkey <support@fflmonkey.com>
+ * @copyright 2026 FFL Monkey
+ * @license   https://www.gnu.org/licenses/gpl-2.0.html GPL-2.0-or-later
+ * @link      https://fflmonkey.com
+ */
+
+/* The tour: a ring round one thing, a small card beside it. Above the platform's own bar and menu. */
+.tour-shade { position: fixed; z-index: 100000; box-sizing: border-box; border: 2px solid var(--ffl-tan-ink); box-shadow: 0 0 0 9999px rgba(20, 16, 10, .42); pointer-events: none; transition: all .16s ease-out; }
+.tour-card { position: fixed; z-index: 100001; box-sizing: border-box; width: 310px; padding: 14px 16px; background: #fff; border: 1px solid var(--ffl-border-strong); box-shadow: 0 12px 34px -14px rgba(0, 0, 0, .5); font-size: 13.5px; line-height: 1.5; color: var(--ffl-text); transition: top .16s ease-out, left .16s ease-out; }
+.tour-card h4 { margin: 0 0 4px; font-size: 14.5px; font-weight: 600; }
+.tour-card p { margin: 0; }
+.tour-card footer { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 12px; color: var(--ffl-dim); }
+.tour-card footer .button { margin-left: auto; }
+.tour-card__skip { padding: 0; border: 0; background: none; color: var(--ffl-tan-ink); font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer; }
+.nav-tab-tour { margin-right: 12px; padding: 0; border: 0; background: none; color: var(--ffl-tan-ink); font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer; }

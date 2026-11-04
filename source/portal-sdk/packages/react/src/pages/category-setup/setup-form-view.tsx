@@ -20,6 +20,7 @@
  * @link      https://fflmonkey.com
  */
 
+import { AnswerIcon } from './answer-icon';
 import type { FormRow, SetupAnswers } from './setup-answers';
 import { t } from '../../i18n/index';
 
@@ -44,7 +45,7 @@ export function SetupFormView({ rows, answers, onAnswer }: SetupFormViewProps) {
     );
 }
 
-/** One row: its label and hint, its choices as one segmented control, and the picked one's line. */
+/** One row: its label and hint, its choices as one segmented control (each with its icon), and the picked one's line. */
 function FormRowView({ row, value, onAnswer }: { row: FormRow; value: string; onAnswer: SetupFormViewProps['onAnswer'] }) {
     const picked = row.choices.find(choice => choice.value === value) ?? row.choices[0];
 
@@ -65,6 +66,7 @@ function FormRowView({ row, value, onAnswer }: { row: FormRow; value: string; on
                             className={choice.isDanger ? 'is-danger' : undefined}
                             onClick={() => onAnswer(row.key, choice.value)}
                         >
+                            <AnswerIcon row={row.key} value={choice.value} />
                             {choice.label}
                         </button>
                     ))}

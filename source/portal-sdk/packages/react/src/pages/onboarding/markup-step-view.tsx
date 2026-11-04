@@ -30,6 +30,7 @@ type MarkupStepViewProps = {
     percent: string;
     ending: Ending | null;
     isValid: boolean;
+    problem: string | null;
     isCustom: boolean;
     isBusy: boolean;
     isLoadingSettings: boolean;
@@ -51,6 +52,7 @@ export function MarkupStepView({
     percent,
     ending,
     isValid,
+    problem,
     isCustom,
     isBusy,
     isLoadingSettings,
@@ -65,7 +67,7 @@ export function MarkupStepView({
             <StepHead
                 step={step}
                 title={t('Set your markup')}
-                text={t('How much do you add on top of what the distributor charges you? This becomes your default margin. You can add finer rules later, per category, brand or distributor.')}
+                text={t('How much do you add on top of what the distributor charges you? This becomes your markup. You can add finer rules later, per category, brand or distributor.')}
             />
 
             <fieldset className="ob-field">
@@ -97,6 +99,7 @@ export function MarkupStepView({
                         <span className="ob-custom__unit" aria-hidden="true">%</span>
                     </label>
                 </div>
+                {problem !== null && <p className="ob-field__error" role="alert">{problem}</p>}
             </fieldset>
 
             <fieldset className="ob-field">

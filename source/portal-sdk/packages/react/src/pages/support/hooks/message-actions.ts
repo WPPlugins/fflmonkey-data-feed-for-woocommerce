@@ -29,6 +29,7 @@ export type MessageActions = {
     react: (messageId: number, emoji: string) => void;
     openPicker: (messageId: number, anchor: HTMLElement) => void;
     startReply: (message: SupportMessage) => void;
+    canReply: boolean;
     jumpTo: (messageId: number) => void;
     flashedId: number | null;
     pickerMessageId: number | null;

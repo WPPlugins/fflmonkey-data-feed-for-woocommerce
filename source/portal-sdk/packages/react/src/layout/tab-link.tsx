@@ -29,11 +29,13 @@ type TabLinkProps = {
     to: string;
     /** Match the path exactly (the index). */
     end?: boolean;
+    /** What the tour calls this tab. */
+    tourKey?: string;
     children: ReactNode;
 };
 
 /** One nav tab: the host's own URL as its href, routed on a plain click; a `NavLink` when the host has no URL to give. */
-export function TabLink({ to, end, children }: TabLinkProps) {
+export function TabLink({ to, end, tourKey, children }: TabLinkProps) {
     const link = useTabLink(to, end === true);
 
     if (link.href === null) {
@@ -41,6 +43,7 @@ export function TabLink({ to, end, children }: TabLinkProps) {
             <NavLink
                 to={to}
                 end={end}
+                data-ffl-tour={tourKey}
                 className={({ isActive }) => (isActive ? 'nav-tab nav-tab-active' : 'nav-tab')}
             >
                 {children}
@@ -51,6 +54,7 @@ export function TabLink({ to, end, children }: TabLinkProps) {
     return (
         <a
             href={link.href}
+            data-ffl-tour={tourKey}
             className={link.isActive ? 'nav-tab nav-tab-active' : 'nav-tab'}
             aria-current={link.isActive ? 'page' : undefined}
             onClick={link.onClick}

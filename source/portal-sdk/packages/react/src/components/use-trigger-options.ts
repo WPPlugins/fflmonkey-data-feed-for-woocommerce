@@ -65,6 +65,7 @@ export function useTriggerOptions() {
             label: distributor.name,
             searchText: distributor.slug,
             badges: distributor.enabled ? [] : [t('not enabled')],
+            isOff: !distributor.enabled,
         })),
         [distributors.currentData?.distributors],
     );

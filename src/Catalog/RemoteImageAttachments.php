@@ -80,6 +80,28 @@ final class RemoteImageAttachments {
     }
 
     /**
+     * Asks once about every photograph a batch of catalog rows names.
+     *
+     * @param list<array<string,mixed>> $payloads The catalog rows.
+     *
+     * @return void
+     */
+    public function primeLookups(array $payloads): void {
+
+        $this->finder->prime($payloads);
+    }
+
+    /**
+     * Ends the batch: from here every lookup asks the database again.
+     *
+     * @return void
+     */
+    public function forgetPrimedLookups(): void {
+
+        $this->finder->forgetPrimed();
+    }
+
+    /**
      * Points a product at its images: the first primary becomes the featured image, the rest the gallery.
      *
      * @param MappedProduct $mapped The product, with its images.

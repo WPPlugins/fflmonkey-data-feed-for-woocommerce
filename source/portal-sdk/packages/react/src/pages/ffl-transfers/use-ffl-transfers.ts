@@ -25,8 +25,10 @@ import { useCallback, useRef, useState } from 'react';
 import { useHost } from '../../host/context';
 import { t } from '../../i18n/index';
 import { explainFailure } from '../../lib/request-failure';
+import { useStoreReadiness } from '../../lib/use-store-readiness';
 
 import { useGetFflTransfersQuery, type OpenTransfer, type TransferParty } from './api';
+import { firstOrderRows } from './ready-rows';
 import {
     PARTIES,
     isLate,
@@ -68,13 +70,14 @@ export type TransferGroup = { party: TransferParty; title: string; rows: Transfe
 export type TransferTile = { party: TransferParty; title: string; hint: string | null; count: number };
 
 /**
- * The Transfers tab's state: the store's open transfers by who they wait on, the search, and the links into the orders.
+ * The Transfers tab's state: the store's open transfers by who they wait on, the search, the links into the orders, and what stands between a store with no orders and its first one.
  *
  * @returns What the view renders from, and its actions.
  */
 export function useFflTransfers() {
     const host = useHost();
     const { currentData, isFetching, isError, error } = useGetFflTransfersQuery();
+    const { readiness, isWaiting } = useStoreReadiness();
     const [query, setQuery] = useState('');
     const groupNodes = useRef(new Map<TransferParty, HTMLElement>());
     const now = Date.now();
@@ -105,6 +108,7 @@ export function useFflTransfers() {
     })).filter(group => group.rows.length > 0);
     const tiles: TransferTile[] = PARTIES.map(party => ({ party, title: partyTitle(party), hint: partyHint(party), count: currentData?.counts?.[party] ?? 0 }));
     const shipped = currentData?.shipped_this_month ?? { shipped: 0, received: 0 };
+    const hasOpen = (currentData?.transfers?.length ?? 0) > 0;
 
     const registerGroup = useCallback((party: TransferParty, node: HTMLElement | null) => {
         if (node) groupNodes.current.set(party, node);
@@ -112,14 +116,18 @@ export function useFflTransfers() {
     }, []);
 
     return {
-        isLoading: isFetching && !currentData,
+        isLoading: (isFetching && !currentData) || isWaiting,
         hasFailed: isError || (!isFetching && !currentData),
         failureMessage: explainFailure(error, t('Failed to load transfers.')),
         query,
         setQuery,
         tiles,
         groups,
-        hasOpen: (currentData?.transfers?.length ?? 0) > 0,
+        hasOpen,
+        /** The store has never had a firearm order, which it knows and FFL Monkey may not yet. */
+        isBeforeFirstOrder: readiness?.has_firearm_orders === false && !hasOpen,
+        firstOrderRows: readiness ? firstOrderRows(readiness, host.platform) : [],
+        shopUrl: readiness?.shop_url ?? null,
         shippedLine: shippedLine(shipped.shipped, shipped.received),
         shippedHref: host.orders?.shipped() ?? null,
         registerGroup,

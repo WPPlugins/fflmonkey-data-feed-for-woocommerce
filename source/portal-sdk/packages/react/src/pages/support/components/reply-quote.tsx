@@ -37,7 +37,7 @@ type ReplyQuoteProps = { quote: SupportReplyQuote; onJump?: (messageId: number) 
  */
 export function ReplyQuote({ quote, onJump }: ReplyQuoteProps) {
     return (
-        <button type="button" className="ffl-quote" title={t('Show the message this answers')} onClick={() => onJump?.(quote.id)}>
+        <button type="button" className="ffl-quote" data-tip={t('Show the message this answers')} onClick={() => onJump?.(quote.id)}>
             <b>{quoteName(quote)}</b>
             <span>{quote.snippet}</span>
         </button>
@@ -61,7 +61,7 @@ export function ComposerQuote({ name, text, onCancel }: ComposerQuoteProps) {
                 <b>{name}</b>
                 <span>{text}</span>
             </div>
-            <button type="button" aria-label={t('Cancel the reply')} title={t('Cancel the reply')} onClick={onCancel}>
+            <button type="button" aria-label={t('Cancel the reply')} data-tip={t('Cancel the reply')} data-tip-side="top" data-tip-align="end" onClick={onCancel}>
                 <X className="ffl-icon" aria-hidden="true" />
             </button>
         </div>

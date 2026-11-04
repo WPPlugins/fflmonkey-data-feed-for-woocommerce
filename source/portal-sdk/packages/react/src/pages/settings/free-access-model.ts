@@ -24,19 +24,21 @@ import type { PortalSubscription } from './billing-api';
 import { isAbandonedCheckout } from './billing-format';
 
 /** The fields that say whether a licence runs free, and until when. */
-type FreeAccessFields = Pick<PortalSubscription, 'license_status' | 'billing_status' | 'free_access_ends_at'>;
+type FreeAccessFields = Pick<PortalSubscription, 'license_status' | 'billing_status' | 'free_access_ends_at' | 'free_access'>;
 
 /**
  * Whether the licence runs free: active, with nothing subscribed at Stripe (no billing row, or a checkout started and
- * not finished).
+ * not finished), or with a cancelled plan while a free access the server reports runs (an operator's grant ends a paid
+ * plan, which Stripe then calls `canceled`). A running subscription is never free access.
  *
  * @param subscription The licence's subscription.
  * @returns True for an active licence with no subscription.
  */
 export function isFreeAccess(subscription: FreeAccessFields): boolean {
     if (subscription.license_status !== 'active') return false;
+    if (subscription.billing_status === null || isAbandonedCheckout(subscription.billing_status)) return true;
 
-    return subscription.billing_status === null || isAbandonedCheckout(subscription.billing_status);
+    return subscription.billing_status === 'canceled' && Boolean(subscription.free_access);
 }
 
 /**
@@ -47,6 +49,7 @@ export function isFreeAccess(subscription: FreeAccessFields): boolean {
  */
 export function freeAccessEnd(subscription: FreeAccessFields): string | null {
     if (!isFreeAccess(subscription)) return null;
+    if (subscription.free_access) return subscription.free_access.ends_at;
 
     return subscription.free_access_ends_at || null;
 }

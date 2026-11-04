@@ -31,6 +31,7 @@ const VISIBILITY_VALUES: readonly VisibilityFilter[] = [
     'no_offers',
     'no_price',
     'not_published',
+    'no_image',
 ];
 
 /**

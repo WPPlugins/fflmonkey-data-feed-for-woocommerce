@@ -37,7 +37,7 @@ import type {
 export type HistoryLine = { key: string; when: string; what: string; why: string | null };
 
 const REASONS: Record<StoreChangeReason, string | null> = {
-    default_margin: msg('You changed your default margin.'),
+    default_margin: msg('You changed your markup.'),
     price_rounding: msg('You changed your price rounding.'),
     map_floor: msg('You changed your MAP floor setting.'),
     keep_out_of_stock: msg('You changed whether products nobody has in stock stay in your store.'),
@@ -50,6 +50,8 @@ const REASONS: Record<StoreChangeReason, string | null> = {
     distributor_feed: msg("A distributor's cost or stock changed."),
     distributor_listed: msg('A distributor started carrying it.'),
     distributor_dropped: msg('A distributor stopped carrying it.'),
+    picture_arrived: msg('Its picture arrived.'),
+    picture_lost: msg('It lost its picture.'),
     updates_resumed: msg('Your updates were resumed.'),
     other: null,
 };
@@ -59,6 +61,7 @@ const WHY_HIDDEN: Record<HiddenReason, string> = {
     restricted: msg('your exclusions held it back'),
     no_price: msg('a distributor sent it with no price'),
     not_published: msg('it was retired from the catalog'),
+    no_image: msg('it had no picture yet'),
 };
 
 const VALUE_CHANGES: Record<string, string> = {
@@ -154,8 +157,8 @@ function settingSentence(setting: HistorySetting): string | null {
             return setting.value === false ? t('You turned your MAP floor off.') : t('You turned your MAP floor on.');
         case 'default_margin':
             return typeof setting.value === 'string' && setting.value !== ''
-                ? t('You changed your default margin to {margin}%.', { margin: setting.value })
-                : t('You removed your default margin.');
+                ? t('You changed your markup to {margin}%.', { margin: setting.value })
+                : t('You removed your markup.');
         case 'price_rounding':
             return t('You changed your price rounding: {rounding}.', { rounding: roundingWords(setting.value) });
         default:

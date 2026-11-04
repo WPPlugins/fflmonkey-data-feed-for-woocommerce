@@ -72,6 +72,18 @@ export function isValidPercent(percent: number): boolean {
 }
 
 /**
+ * What is wrong with a typed markup, in the merchant's words.
+ *
+ * @param percent The markup as typed.
+ * @returns The problem to show beside the field; null while it is empty or can be saved.
+ */
+export function percentProblem(percent: string): string | null {
+    if (percent.trim() === '' || isValidPercent(Number.parseFloat(percent))) return null;
+
+    return t('Enter a markup from 0 to 999%.');
+}
+
+/**
  * Whether the typed markup is one of the preset buttons.
  *
  * @param percent The markup as typed.

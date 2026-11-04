@@ -54,7 +54,7 @@ export function useBubble(message: SupportMessage, isMine: boolean) {
         measureBar: actions ? bar.measure : undefined,
         react: (emoji: string) => actions?.react(message.id, emoji),
         openPicker: (anchor: HTMLElement) => actions?.openPicker(message.id, anchor),
-        startReply: () => actions?.startReply(message),
+        startReply: actions?.canReply ? () => actions.startReply(message) : undefined,
         hasMedia: media.length > 0,
         gridColumns: Math.min(media.length, MEDIA_SHOWN),
         shownMedia: media.slice(0, MEDIA_SHOWN).map<ShownMedia>((attachment, position) => ({

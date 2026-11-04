@@ -49,7 +49,7 @@ final class SettingWords {
                 return $value === false ? __('You turned your MAP floor off.', 'fflmonkey-data-feed-for-woocommerce') : __('You turned your MAP floor on.', 'fflmonkey-data-feed-for-woocommerce');
             case 'default_margin':
                 /* translators: %s: a percentage, without the % sign. */
-                return is_string($value) && $value !== '' ? sprintf(__('You changed your default margin to %s%%.', 'fflmonkey-data-feed-for-woocommerce'), $value) : __('You removed your default margin.', 'fflmonkey-data-feed-for-woocommerce');
+                return is_string($value) && $value !== '' ? sprintf(__('You changed your markup to %s%%.', 'fflmonkey-data-feed-for-woocommerce'), $value) : __('You removed your markup.', 'fflmonkey-data-feed-for-woocommerce');
             case 'price_rounding':
                 /* translators: %s: the rounding, such as "prices end in .99". */
                 return sprintf(__('You changed your price rounding: %s.', 'fflmonkey-data-feed-for-woocommerce'), self::rounding(RoundingRule::describe($value)));
@@ -68,7 +68,7 @@ final class SettingWords {
     public static function reason(string $reason): string {
 
         $reasons = [
-            'default_margin'      => __('You changed your default margin.', 'fflmonkey-data-feed-for-woocommerce'),
+            'default_margin'      => __('You changed your markup.', 'fflmonkey-data-feed-for-woocommerce'),
             'price_rounding'      => __('You changed your price rounding.', 'fflmonkey-data-feed-for-woocommerce'),
             'map_floor'           => __('You changed your MAP floor setting.', 'fflmonkey-data-feed-for-woocommerce'),
             'keep_out_of_stock'   => __('You changed whether products nobody has in stock stay in your store.', 'fflmonkey-data-feed-for-woocommerce'),
@@ -81,6 +81,8 @@ final class SettingWords {
             'distributor_feed'    => __('A distributor\'s cost or stock changed.', 'fflmonkey-data-feed-for-woocommerce'),
             'distributor_listed'  => __('A distributor started carrying it.', 'fflmonkey-data-feed-for-woocommerce'),
             'distributor_dropped' => __('A distributor stopped carrying it.', 'fflmonkey-data-feed-for-woocommerce'),
+            'picture_arrived'     => __('Its picture arrived.', 'fflmonkey-data-feed-for-woocommerce'),
+            'picture_lost'        => __('It lost its picture.', 'fflmonkey-data-feed-for-woocommerce'),
             'updates_resumed'     => __('Your updates were resumed.', 'fflmonkey-data-feed-for-woocommerce'),
         ];
 

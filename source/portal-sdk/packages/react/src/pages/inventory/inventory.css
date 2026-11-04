@@ -43,6 +43,8 @@
     --ag-border-color: var(--ffl-border);
     --ag-row-border-color: var(--ffl-border);
     --ag-row-hover-color: var(--ffl-surface-raised);
+    /* A ticked row: the accent's tint over the row, which the hover shows through. */
+    --ag-selected-row-background-color: color-mix(in srgb, var(--ffl-tan) 18%, transparent);
     --ag-pinned-row-border: 1px solid var(--ffl-border);
     --ag-cell-horizontal-padding: 8px;
     --ag-input-focus-border-color: var(--ffl-tan-ink);
@@ -51,6 +53,35 @@
 
 .ag-theme-quartz.inv-grid .ag-root-wrapper {
     border: 0;
+}
+
+/* The tick boxes in the first column and the header: the browser's own checkbox in the screens' accent, light in either
+   colour scheme, as on the screens' other forms. The theme's icon box, its white backing and its focus ring are not drawn. */
+.ag-theme-quartz.inv-grid .ag-checkbox-input-wrapper {
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+}
+
+.ag-theme-quartz.inv-grid .ag-checkbox-input-wrapper::before,
+.ag-theme-quartz.inv-grid .ag-checkbox-input-wrapper::after {
+    display: none;
+}
+
+.ag-theme-quartz.inv-grid .ag-checkbox-input-wrapper input {
+    -webkit-appearance: auto;
+    appearance: auto;
+    display: block;
+    margin: 0;
+    opacity: 1;
+    accent-color: var(--ffl-tan-ink);
+    color-scheme: light;
+    cursor: pointer;
+}
+
+/* A tick box's cell is framed when the keyboard moves to it, not when the box is clicked. */
+.ag-theme-quartz.inv-grid .ag-cell-focus:has(.ag-selection-checkbox):not(:focus-visible) {
+    border-color: transparent;
 }
 
 /* As tall as its rows, the new row included, with no empty band under them. */

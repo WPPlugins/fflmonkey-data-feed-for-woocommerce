@@ -93,6 +93,17 @@ export function lastMessage(group: ThreadGroup): SupportMessage {
 }
 
 /**
+ * Whether a ticket is still waiting for FFL Monkey's first answer.
+ *
+ * @param messages The thread's messages.
+ * @param isResolved Whether the ticket is solved.
+ * @returns True while it is open and nobody at FFL Monkey has written on it.
+ */
+export function awaitsFirstReply(messages: SupportMessage[], isResolved: boolean): boolean {
+    return !isResolved && messages.every(message => message.author !== 'operator');
+}
+
+/**
  * The messages and the solved line by time: a message before the solved line at the same moment, otherwise as sent.
  *
  * @param messages The thread's messages.

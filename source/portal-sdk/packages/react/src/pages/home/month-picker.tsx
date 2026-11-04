@@ -43,7 +43,7 @@ export function MonthPicker({ month, latest, earliest, onChange }: MonthPickerPr
                 type="button"
                 className="hd-month__arrow"
                 aria-label={t('Previous month')}
-                title={isEarliest ? t('No earlier months to show.') : undefined}
+                data-tip={isEarliest ? t('No earlier months to show.') : undefined}
                 disabled={isEarliest}
                 onClick={() => onChange(shiftMonth(month, -1))}
             >
@@ -56,7 +56,8 @@ export function MonthPicker({ month, latest, earliest, onChange }: MonthPickerPr
                 type="button"
                 className="hd-month__arrow"
                 aria-label={t('Next month')}
-                title={isLatest ? t('This is the current month.') : undefined}
+                data-tip={isLatest ? t('This is the current month.') : undefined}
+                data-tip-align="end"
                 disabled={isLatest}
                 onClick={() => onChange(shiftMonth(month, 1))}
             >

@@ -149,6 +149,31 @@ final class Queue {
     }
 
     /**
+     * Whether any of this plugin's actions is due now.
+     *
+     * @return bool False without Action Scheduler.
+     */
+    public function hasDueWork(): bool {
+
+        if (!function_exists('as_get_scheduled_actions')) {
+            return false;
+        }
+
+        $due = as_get_scheduled_actions(
+            [
+                'group'        => self::GROUP,
+                'status'       => ActionScheduler_Store::STATUS_PENDING,
+                'date'         => gmdate('Y-m-d H:i:s'),
+                'date_compare' => '<=',
+                'per_page'     => 1,
+            ],
+            'ids'
+        );
+
+        return is_array($due) && $due !== [];
+    }
+
+    /**
      * How soon a lane's work is claimed: the licence lane ahead of catalog throughput. Lower is sooner; 10 is Action Scheduler's default.
      *
      * @param string $hook The lane.

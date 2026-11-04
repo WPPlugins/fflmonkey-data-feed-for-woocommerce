@@ -63,6 +63,8 @@
 .transfers-btn.is-primary { border-color: var(--ffl-tan-ink); background: var(--ffl-tan-ink); color: #fff; font-weight: 600; }
 .transfers-btn.is-primary:hover { background: #82592f; color: #fff; }
 .transfers-empty { margin: 0; padding: 24px; color: var(--ffl-dim); }
+.transfers-first-title { margin: 0 0 12px; font-size: 17px; font-weight: 600; }
+.transfers-first-empty { margin: 0; padding: 4px 0 0; font-size: 13px; color: var(--ffl-dim); }
 .transfers-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; padding: 12px 24px; border-top: 1px solid var(--ffl-border); background: var(--ffl-bg); font-size: 13px; color: var(--ffl-dim); }
 .transfers-card-foot a { font-weight: 500; color: var(--ffl-tan-ink); text-decoration: none; }
 

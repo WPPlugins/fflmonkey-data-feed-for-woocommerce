@@ -82,6 +82,8 @@ export function planLine(subscription: PortalSubscription, arePlansConfigured: b
     const price = subscription.plan ? pricePerInterval(subscription.plan.amount_cents, subscription.plan.interval) : null;
     const priced = (rest: string) => (price ? `${price} · ${rest}` : rest);
 
+    if (isFreeAccess(subscription)) return noSubscriptionLine(subscription, arePlansConfigured);
+
     const endingPart = plannedEndPart(subscription);
 
     if (endingPart !== null) return priced(endingPart);
@@ -119,7 +121,7 @@ export function planLine(subscription: PortalSubscription, arePlansConfigured: b
  * The sentence for a licence with no subscription: free during the beta while nothing is on sale; on free access, until
  * when.
  *
- * @param subscription The licence's subscription, with no billing row.
+ * @param subscription The licence's subscription, with no billing row or on free access.
  * @param arePlansConfigured Whether there is a plan to subscribe to at all.
  * @returns The sentence, empty when there is nothing to say.
  */

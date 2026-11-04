@@ -39,9 +39,10 @@ type OpenPicker = { messageId: number; top: number; left: number; anchor: HTMLEl
  * @param code The ticket's code, as the conversation fetched it.
  * @param contactName The signed-in person's name, which the store's reactions go by.
  * @param thread The thread's scrolling element.
+ * @param canReply Whether its messages can be answered: not while it is solved.
  * @returns The actions for the bubbles, the message being answered, the open picker, an error to show, and their handlers.
  */
-export function useMessageActions(code: string, contactName: string | undefined, thread: RefObject<HTMLDivElement | null>) {
+export function useMessageActions(code: string, contactName: string | undefined, thread: RefObject<HTMLDivElement | null>, canReply = true) {
     const [reactToMessage] = useReactToSupportMessageMutation();
     const [replyingTo, setReplyingTo] = useState<SupportMessage | null>(null);
     const [flashedId, setFlashedId] = useState<number | null>(null);
@@ -84,8 +85,8 @@ export function useMessageActions(code: string, contactName: string | undefined,
 
     const pickerMessageId = picker?.messageId ?? null;
     const actions = useMemo<MessageActions>(
-        () => ({ react, openPicker, startReply: setReplyingTo, jumpTo, flashedId, pickerMessageId }),
-        [react, openPicker, jumpTo, flashedId, pickerMessageId],
+        () => ({ react, openPicker, startReply: setReplyingTo, canReply, jumpTo, flashedId, pickerMessageId }),
+        [react, openPicker, canReply, jumpTo, flashedId, pickerMessageId],
     );
 
     // Back to the "+" that opened it after Escape or a choice, not after a press elsewhere.

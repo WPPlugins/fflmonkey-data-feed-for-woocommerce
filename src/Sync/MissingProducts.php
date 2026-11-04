@@ -34,6 +34,7 @@ use Fflmonkey\Feed\Catalog\ProductMapper;
 use Fflmonkey\Feed\Catalog\ProductWriter;
 use Fflmonkey\Feed\Catalog\BackendException;
 use Fflmonkey\Feed\Catalog\InvalidPayloadException;
+use Fflmonkey\Feed\Sync\InitialSync\SyncStateStore;
 
 /**
  * Creates the products a price event made visible that this store does not have, fifty per Action Scheduler action.
@@ -77,24 +78,34 @@ final class MissingProducts {
     private $supersession;
 
     /**
+     * @readonly
+     *
+     * @var SyncStateStore
+     */
+    private $walkState;
+
+    /**
      * Wires the action.
      *
      * @param BackendClient $client The catalog read API.
      * @param ProductMapper $mapper Turns a catalog payload into a product.
      * @param ProductWriter $writer Writes the product through WooCommerce.
      * @param Supersession $supersession The per-product high-water mark.
+     * @param SyncStateStore $walkState The walk's state.
      */
     public function __construct(
         BackendClient $client,
         ProductMapper $mapper,
         ProductWriter $writer,
-        Supersession $supersession
+        Supersession $supersession,
+        SyncStateStore $walkState
     ) {
 
         $this->client       = $client;
         $this->mapper       = $mapper;
         $this->writer       = $writer;
         $this->supersession = $supersession;
+        $this->walkState    = $walkState;
     }
 
     /**
@@ -148,7 +159,7 @@ final class MissingProducts {
     }
 
     /**
-     * The ids the store still lacks as of the cursor: a product that arrived meanwhile carries a newer mark.
+     * The ids the store still lacks as of the cursor: a product that arrived meanwhile carries a newer mark, and a running walk brings those still ahead of it.
      *
      * @param list<int> $productIds The canonical product ids.
      * @param string $cursor The event's cursor.
@@ -157,12 +168,13 @@ final class MissingProducts {
      */
     private function stillWanted(array $productIds, string $cursor): array {
 
+        $walk   = $this->walkState->load();
         $wanted = [];
 
         foreach ($productIds as $productId) {
             $productId = (int) $productId;
 
-            if ($productId > 0 && !Cursor::isStale($cursor, $this->supersession->lastAppliedFor($productId))) {
+            if ($productId > 0 && !$walk->willReach($productId) && !Cursor::isStale($cursor, $this->supersession->lastAppliedFor($productId))) {
                 $wanted[] = $productId;
             }
         }
@@ -206,21 +218,27 @@ final class MissingProducts {
 
         $created = 0;
 
-        foreach ($payloads as $payload) {
-            try {
-                $mapped = $this->mapper->map($payload);
-            } catch (InvalidPayloadException $exception) {
-                PluginLog::write('error', sprintf('Unmappable payload skipped: %s', $exception->getMessage()));
+        $this->writer->primeImageLookups($payloads);
 
-                continue;
+        try {
+            foreach ($payloads as $payload) {
+                try {
+                    $mapped = $this->mapper->map($payload);
+                } catch (InvalidPayloadException $exception) {
+                    PluginLog::write('error', sprintf('Unmappable payload skipped: %s', $exception->getMessage()));
+
+                    continue;
+                }
+
+                if (!$mapped->isVisible()) {
+                    continue;
+                }
+
+                $this->writer->write($mapped, $cursor);
+                $created++;
             }
-
-            if (!$mapped->isVisible()) {
-                continue;
-            }
-
-            $this->writer->write($mapped, $cursor);
-            $created++;
+        } finally {
+            $this->writer->forgetImageLookups();
         }
 
         return $created;

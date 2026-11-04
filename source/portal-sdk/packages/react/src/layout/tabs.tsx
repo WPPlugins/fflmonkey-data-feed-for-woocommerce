@@ -21,6 +21,7 @@
  */
 
 import { t } from '../i18n/index';
+import { routeIdForPath } from '../lib/tab-sync';
 import type { PortalLicense } from '../pages/license/api';
 import { tabsFor } from './tab-definitions';
 import { TabLink } from './tab-link';
@@ -29,18 +30,21 @@ type TabsProps = {
     product: PortalLicense['product'];
     /** A store's own website, which has no Categories mapping tab. */
     isOwnWebsite: boolean;
+    /** Starts the tour from here, on a host with no link of its own beside its Support. */
+    onStartTour?: () => void;
 };
 
 /** The nav tab bar for the licence's product, with the host's `tab-end` slot at its right end (Magento's Support). */
-export function Tabs({ product, isOwnWebsite }: TabsProps) {
+export function Tabs({ product, isOwnWebsite, onStartTour }: TabsProps) {
     return (
         <div className="nav-tab-wrapper">
             {tabsFor(product, isOwnWebsite).map(tab => (
-                <TabLink key={tab.to} to={tab.to} end={tab.end}>
+                <TabLink key={tab.to} to={tab.to} end={tab.end} tourKey={routeIdForPath(tab.to)}>
                     {t(tab.label)}
                 </TabLink>
             ))}
             <span className="nav-tab-end">
+                {onStartTour && <button type="button" className="nav-tab-tour" onClick={onStartTour}>{t('Take the tour')}</button>}
                 <slot name="tab-end" />
             </span>
         </div>

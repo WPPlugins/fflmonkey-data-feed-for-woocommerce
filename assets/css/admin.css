@@ -213,6 +213,22 @@ body.ffl-feed-screen .ffl-admin *::after {
     transition: background 120ms ease-out, border-color 120ms ease-out;
 }
 
+/* The tour's link, beside Support once the screens have revealed it. */
+.ffl-admin .ffl-tour-link {
+    margin-left: auto;
+    color: var(--ffl-tan-ink);
+    font-size: 13px;
+    text-decoration: underline;
+}
+
+.ffl-admin .ffl-tour-link[hidden] {
+    display: none;
+}
+
+.ffl-admin .ffl-tour-link:not([hidden]) + .ffl-support-btn {
+    margin-left: 0;
+}
+
 .ffl-admin .ffl-support-btn:hover {
     background: var(--ffl-surface-raised);
     border-color: var(--ffl-dim);

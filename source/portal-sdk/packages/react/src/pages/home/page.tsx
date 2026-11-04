@@ -33,7 +33,7 @@ export function Home() {
         return <HomeSkeletonView />;
     }
 
-    if (home.isError || !home.data || !home.figures) {
+    if (home.isError || !home.data || !home.figures || !home.importing) {
         return (
             <div className="content-wrapper">
                 <div className="content-header">
@@ -50,6 +50,10 @@ export function Home() {
         <HomeView
             data={home.data}
             figures={home.figures}
+            importing={home.importing}
+            productsLink={home.productsLink}
+            slowNote={home.slowNote}
+            readyList={home.readyList}
             month={home.month}
             currentMonth={home.currentMonth}
             sales={home.sales}

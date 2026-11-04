@@ -36,6 +36,7 @@ use Fflmonkey\Feed\Admin\LicenseNotices;
 use Fflmonkey\Feed\Admin\CatalogueBridge;
 use Fflmonkey\Feed\Admin\DashboardWidget;
 use Fflmonkey\Feed\Admin\ProductEditLink;
+use Fflmonkey\Feed\Admin\ReadinessBridge;
 use Fflmonkey\Feed\Admin\ProductMetaBoxes;
 use Fflmonkey\Feed\Admin\SchedulerNotices;
 use Fflmonkey\Feed\Admin\OrderFulfillmentBox;
@@ -91,13 +92,14 @@ final class AdminHooks {
     }
 
     /**
-     * Registers the sales bridge for the screens' Home and the Dashboard widget.
+     * Registers the sales and readiness bridges for the screens' Home, and the Dashboard widget.
      *
      * @return void
      */
     public function registerSales(): void {
 
         (new SalesBridge())->register();
+        (new ReadinessBridge())->register();
         (new DashboardWidget())->register();
     }
 

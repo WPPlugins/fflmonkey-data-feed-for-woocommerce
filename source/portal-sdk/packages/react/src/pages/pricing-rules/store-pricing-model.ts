@@ -20,7 +20,7 @@
  * @link      https://fflmonkey.com
  */
 
-import { applyRounding, roundingRule, roundingWords } from '../../lib/price-rounding';
+import { applyRounding, roundingRule } from '../../lib/price-rounding';
 import type { LicenseSettingRow } from '../settings/api';
 import type { PricingRule } from './api';
 import { msg, t } from '../../i18n/index';
@@ -38,8 +38,8 @@ export const ROUNDING_CHOICES = [
 /** The radio for a rounding value none of the named choices covers. */
 export const OTHER_ROUNDING = 'other';
 
-/** One price a merchant recognises, walked through the three settings. */
-export const EXAMPLE_COST = 467.63;
+/** One round price a merchant can follow, taken through the three settings. */
+export const EXAMPLE_COST = 500;
 export const EXAMPLE_MAP = 599;
 
 /**
@@ -75,31 +75,12 @@ export type StoredPricing = { margin: string; rounding: string; floor: boolean; 
 /** What the card shows. Rounding is a choice plus the Other box. */
 export type StorePricingDraft = { margin: string; choice: string; other: string; floor: boolean };
 
-/** The example price at each step. */
+/** What the example sells at, and how the MAP floor bore on it. */
 export type ExamplePrice = {
-    percent: number;
-    isMarginKnown: boolean;
-    marked: number;
-    isRounded: boolean;
-    rounded: number;
-    isRaised: boolean;
     sells: number;
+    isRaised: boolean;
     isUnderMap: boolean;
 };
-
-/**
- * The folded card's line: the three stored settings in words, in the order a price is built.
- *
- * @param stored The settings as the server holds them.
- * @returns The margin, the rounding and the MAP floor, each in a few words.
- */
-export function storePricingFacts(stored: Pick<StoredPricing, 'margin' | 'rounding' | 'floor'>): string[] {
-    return [
-        stored.margin === '' ? t('no markup') : t('{margin}% over cost', { margin: stored.margin }),
-        roundingWords(stored.rounding),
-        stored.floor ? t('never below MAP') : t('may go below MAP'),
-    ];
-}
 
 /**
  * The radio and the Other box for a stored rounding value.
@@ -178,7 +159,7 @@ export function hasUnsavedPricing(draft: StorePricingDraft, saved: Pick<StoredPr
  * @returns The message to show, or null.
  */
 export function draftProblem(draft: StorePricingDraft, isMarginUnreadable: boolean): string | null {
-    if (isMarginUnreadable) return t('Enter a margin percentage.');
+    if (isMarginUnreadable) return t('Enter a markup percentage.');
     if (draft.choice === OTHER_ROUNDING && roundingRule(roundingOf(draft)) === null) {
         return t('Enter a price ending such as 0.49, or a step such as 10.');
     }
@@ -192,23 +173,17 @@ export function draftProblem(draft: StorePricingDraft, isMarginUnreadable: boole
  * @param margin The margin as typed.
  * @param rounding The rounding value the draft stands for.
  * @param floor Whether the MAP floor is on.
- * @returns The price at each step.
+ * @returns What it sells at, and how the MAP floor bore on it.
  */
 export function walkExamplePrice(margin: string, rounding: string, floor: boolean): ExamplePrice {
     const percent = Number.parseFloat(margin);
-    const isMarginKnown = Number.isFinite(percent);
-    const marked = isMarginKnown ? Math.round(EXAMPLE_COST * (1 + percent / 100) * 100 + 1e-6) / 100 : EXAMPLE_COST;
+    const marked = Number.isFinite(percent) ? Math.round(EXAMPLE_COST * (1 + percent / 100) * 100 + 1e-6) / 100 : EXAMPLE_COST;
     const rounded = applyRounding(marked, rounding);
     const isRaised = floor && rounded < EXAMPLE_MAP;
 
     return {
-        percent,
-        isMarginKnown,
-        marked,
-        isRounded: rounding !== '',
-        rounded,
-        isRaised,
         sells: isRaised ? EXAMPLE_MAP : rounded,
+        isRaised,
         isUnderMap: !floor && rounded < EXAMPLE_MAP,
     };
 }

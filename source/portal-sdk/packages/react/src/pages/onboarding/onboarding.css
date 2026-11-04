@@ -194,31 +194,53 @@
     font-size: clamp(15px, 1.1vw, 17px);
 }
 
-.ob-stats {
-    display: flex;
-    justify-content: center;
-    gap: 14px;
-    margin: 0 0 22px;
+.ob-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 26px;
+    max-width: 660px;
+    margin: 0 auto 26px;
+    text-align: left;
 }
 
-.ob-stats > div {
-    min-width: 180px;
-    padding: 14px 18px;
-    border: 1px solid var(--ffl-border);
-    border-radius: 0;
-    background: var(--ffl-surface-raised);
+.ob-cols h4 {
+    margin: 0 0 8px;
+    font-size: 13.5px;
+    font-weight: 600;
 }
 
-.ob-stats b {
-    display: block;
-    font-size: 24px;
-    line-height: 1.2;
-    color: var(--ffl-text);
+.ob-cols ul {
+    margin: 0;
+    padding: 0;
 }
 
-.ob-stats span {
-    font-size: 12.5px;
+.ob-cols li {
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr);
+    gap: 6px;
+    margin: 0;
+    padding: 3px 0;
+    list-style: none;
+    font-size: 13.5px;
     color: var(--ffl-dim);
+}
+
+.ob-cols li i {
+    font-style: normal;
+    font-weight: 700;
+    color: var(--ffl-ok);
+}
+
+.ob-cols li u {
+    text-decoration: none;
+    font-weight: 700;
+    color: var(--ffl-tan-ink);
+}
+
+@media (max-width: 600px) {
+    .ob-cols {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }
 
 .ob-notice {
@@ -308,6 +330,12 @@
     margin: 8px 0 0;
     font-size: 12.5px;
     color: var(--ffl-dim);
+}
+
+.ob-field__error {
+    margin: 8px 0 0;
+    font-size: 12.5px;
+    color: var(--ffl-error);
 }
 
 /* "Other" as a chip of its own, the same size as the presets beside it. */

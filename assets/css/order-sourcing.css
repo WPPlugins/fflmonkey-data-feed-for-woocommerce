@@ -90,9 +90,8 @@
 .fflmonkey-sourcing .f-row .from { display: flex; gap: 10px; align-items: center; }
 .fflmonkey-sourcing .f-row .chev { width: 8px; height: 8px; margin-left: 6px; border-right: 2px solid #50575e; border-bottom: 2px solid #50575e; transform: rotate(-45deg); transition: transform .15s; }
 .fflmonkey-sourcing .f-row[aria-expanded="true"] .chev { transform: rotate(45deg); }
-.fflmonkey-sourcing .f-opts { margin: 0; padding: 4px 12px 10px 62px; border: 0; background: var(--wp-blue-soft); }
+.fflmonkey-sourcing .f-opts { margin: 0; padding: 10px 12px 10px 62px; border: 0; background: var(--wp-blue-soft); }
 .fflmonkey-sourcing .f-opts[hidden] { display: none; }
-.fflmonkey-sourcing .f-opts legend { padding: 6px 0; }
 .fflmonkey-sourcing .f-opt { display: grid; grid-template-columns: 18px 84px minmax(0, 1fr) 110px 120px; gap: 12px; align-items: center; padding: 8px 10px; border: 1px solid transparent; border-radius: 4px; background: #fff; cursor: pointer; }
 .fflmonkey-sourcing .f-opt + .f-opt { margin-top: 4px; }
 .fflmonkey-sourcing .f-opt:hover { border-color: var(--wp-blue); }

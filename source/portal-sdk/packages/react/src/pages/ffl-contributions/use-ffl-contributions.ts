@@ -25,6 +25,7 @@ import { useEffect, useMemo, useState } from 'react';
 
 import { t } from '../../i18n/index';
 import { explainFailure } from '../../lib/request-failure';
+import { usePageVisible } from '../../lib/use-page-visible';
 
 import { useGetFflContributionsQuery, type DocumentState } from './api';
 import { entryRow, FILTERS, filterCount, filterLabel, isUnsettled, uploadRow, type DocumentRow } from './dealer-documents-model';
@@ -139,20 +140,3 @@ function useSettled(value: string, delay: number): string {
     return settled;
 }
 
-/**
- * Whether the page is in view, kept up to date.
- *
- * @returns True unless the page is hidden.
- */
-function usePageVisible(): boolean {
-    const [isVisible, setIsVisible] = useState(() => document.visibilityState !== 'hidden');
-
-    useEffect(() => {
-        const onChange = () => setIsVisible(document.visibilityState !== 'hidden');
-        document.addEventListener('visibilitychange', onChange);
-
-        return () => document.removeEventListener('visibilitychange', onChange);
-    }, []);
-
-    return isVisible;
-}

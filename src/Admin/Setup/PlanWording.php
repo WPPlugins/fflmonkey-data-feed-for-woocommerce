@@ -235,7 +235,7 @@ final class PlanWording {
      *
      * @param int $trialDays The number of days the free trial lasts.
      *
-     * @return string "15-day free trial included".
+     * @return string "14-day free trial included".
      */
     public static function trialIncluded(int $trialDays): string {
 
@@ -248,7 +248,7 @@ final class PlanWording {
      *
      * @param int $trialDays The number of days the free trial lasts.
      *
-     * @return string "15-day free trial on the yearly plan".
+     * @return string "14-day free trial on the yearly plan".
      */
     public static function trialOnYearly(int $trialDays): string {
 

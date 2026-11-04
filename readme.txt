@@ -4,7 +4,7 @@ Tags: woocommerce, firearms, inventory, dropshipping, distributors
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 7.2
-Stable tag: 0.13.1
+Stable tag: 0.14.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,7 +20,7 @@ Automate WooCommerce firearm inventory, distributor product imports, pricing and
 
 When distributor inventory or costs change, Data Feed updates your WooCommerce catalog automatically. You control which products appear, how they are priced and which distributor wins when multiple distributors carry the same UPC.
 
-🎁 **New stores get a 15-day free trial on the yearly plan at [FFLMonkey.com](https://fflmonkey.com/). Plans start at $17.99/month.**
+🎁 **New stores get a 14-day free trial on the yearly plan at [FFLMonkey.com](https://fflmonkey.com/). Plans start at $17.99/month.**
 
 == 🎯 Why Gun Stores Choose FFL Monkey ==
 
@@ -82,7 +82,7 @@ Data Feed marks firearms that require delivery to an FFL and NFA products requir
 
 1. Install and activate WooCommerce and FFL Monkey Data Feed for WooCommerce.
 2. Open **FFLMonkey.com → Data Feed** in your WordPress dashboard.
-3. Create an account and select a subscription (new stores get a **15-day free trial** on the yearly plan).
+3. Create an account and select a subscription (new stores get a **14-day free trial** on the yearly plan).
 4. Select your supported distributors and configure your pricing and catalog rules.
 5. Let FFL Monkey import products and keep inventory and pricing updated automatically.
 
@@ -92,7 +92,7 @@ No manual CSV feed uploads, cron setup or copying license keys required.
 
 **$17.99/month or $179.99/year** (save $35.89 compared with monthly billing).
 
-* ⏱️ **15-day free trial** for new stores on the yearly plan
+* ⏱️ **14-day free trial** for new stores on the yearly plan
 * 🚚 Access to all supported distributors
 * ♾️ Unlimited pricing and product restriction rules
 * 🔄 Automatic inventory and price updates
@@ -119,7 +119,7 @@ Your distributors already have the products. **FFL Monkey helps put them in your
 
 = Do I need an FFL Monkey account? =
 
-Yes. Data Feed is the WordPress side of FFL Monkey, a subscription service that gathers your distributors' catalogs and prices them for your store. You create the account on the plugin's own page, and the first 15 days are free on the yearly plan. The plugin itself is free GPL software with nothing locked in it: the subscription pays for the catalog data.
+Yes. Data Feed is the WordPress side of FFL Monkey, a subscription service that gathers your distributors' catalogs and prices them for your store. You create the account on the plugin's own page, and the first 14 days are free on the yearly plan. The plugin itself is free GPL software with nothing locked in it: the subscription pays for the catalog data.
 
 = Do I need my own dealer accounts with the distributors? =
 
@@ -131,7 +131,7 @@ Yes. Hide products by distributor, category, brand, product type, UPC, SKU, stoc
 
 = How does pricing work? =
 
-Set a default margin, then add rules for the categories, brands, distributors or products that need a different markup: a percentage, a fixed dollar amount, or both. Round prices (for example to .99), and turn on the MAP floor to keep every price at or above MAP. When several distributors carry the same item, the cheapest after your rules wins.
+Set your markup, then add rules for the categories, brands, distributors or products that need a different markup: a percentage, a fixed dollar amount, or both. Round prices (for example to .99), and turn on the MAP floor to keep every price at or above MAP. When several distributors carry the same item, the cheapest after your rules wins.
 
 = Can I sell my own stock alongside? =
 
@@ -227,6 +227,11 @@ Icons (https://game-icons.net), by Lorc, Delapouite and contributors, licensed
 under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).
 
 == Changelog ==
+
+= 0.14.0 =
+* Your first import keeps moving when nobody is visiting your website and tries again after a failed read. An import your hosting keeps cutting off takes smaller steps, or says it cannot finish.
+* After setup you can see where your products went and what is left before you can sell, with a short tour. A product with no picture says why it is not on your website.
+* Your markup sits in its own box beside the pricing rules. Support says when to expect an answer and updates by itself, and a solved ticket stays solved until you reopen it.
 
 = 0.13.1 =
 * This page no longer offers a money-back guarantee; refunds follow the Terms of Sale. Nothing in the plugin changes.

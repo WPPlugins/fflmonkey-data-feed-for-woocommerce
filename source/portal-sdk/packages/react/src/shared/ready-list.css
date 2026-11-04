@@ -1,0 +1,43 @@
+/**
+ * FFL Monkey merchant screens (@fflmonkey/portal-sdk).
+ *
+ * The merchant's admin screens for Data Feed and FFL Checkout, compiled into
+ * the plugins and the backend.
+ *
+ * This program is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by the Free
+ * Software Foundation; either version 2 of the License, or (at your option)
+ * any later version.
+ *
+ * This program is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for
+ * more details.
+ *
+ * @author    FFL Monkey <support@fflmonkey.com>
+ * @copyright 2026 FFL Monkey
+ * @license   https://www.gnu.org/licenses/gpl-2.0.html GPL-2.0-or-later
+ * @link      https://fflmonkey.com
+ */
+
+/* What a store has and what is left, on Home and on empty Transfers. */
+.ready-list { margin: 0 0 16px; border: 1px solid var(--ffl-border-strong); background: #fff; }
+.ready-list__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--ffl-border); }
+.ready-list__head h4 { margin: 0; font-size: 15px; font-weight: 600; }
+.ready-list__head span { font-size: 12px; font-weight: 600; color: var(--ffl-tan-ink); }
+.ready-list__row { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 11px 16px; }
+.ready-list__row + .ready-list__row { border-top: 1px solid var(--ffl-border); }
+.ready-list__dot { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: 22px; height: 22px; border: 2px solid var(--ffl-border-strong); border-radius: 50%; font-size: 12px; font-weight: 700; }
+.ready-list__row.is-done .ready-list__dot { border-color: var(--ffl-ok); background: var(--ffl-ok); color: #fff; }
+.ready-list__row.is-running .ready-list__dot { border-color: var(--ffl-tan-ink); border-right-color: var(--ffl-tab); }
+.ready-list__row b { font-size: 14px; font-weight: 600; }
+.ready-list__row.is-done b { color: var(--ffl-dim); }
+.ready-list__row small { display: block; margin-top: 1px; font-size: 12.5px; color: var(--ffl-dim); }
+.ready-list__bar { max-width: 420px; height: 5px; margin-top: 6px; background: var(--ffl-tab); }
+.ready-list__bar span { display: block; height: 100%; background: var(--ffl-tan-ink); }
+.ready-list__note { margin: 4px 0 0; font-size: 12.5px; color: var(--ffl-warn-ink); }
+.ready-list__link { font-size: 13px; color: var(--ffl-tan-ink); text-decoration: underline; white-space: nowrap; }
+.ready-list__row .button { white-space: nowrap; }
+.ready-list__foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 16px; border-top: 1px solid var(--ffl-border); font-size: 12.5px; color: var(--ffl-dim); }
+.ready-list__foot button { padding: 0; border: 0; background: none; color: var(--ffl-tan-ink); font: inherit; font-size: 13px; text-decoration: underline; white-space: nowrap; cursor: pointer; }
+.ready-list__foot a { color: var(--ffl-tan-ink); text-decoration: underline; }

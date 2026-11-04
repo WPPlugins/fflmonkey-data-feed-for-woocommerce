@@ -27,6 +27,7 @@ import type { SupportThread } from '../api';
 import { useThread } from '../hooks/use-thread';
 import { clock, dayLabel, initials, senderName } from '../lib/format';
 import { lastMessage, type ThreadItem } from '../lib/thread-items';
+import { AuthorAvatar } from './author-avatar';
 import { Bubble } from './bubble';
 import { Viewer } from './viewer';
 import { t } from '../../../i18n/index';
@@ -52,6 +53,11 @@ export const Thread = forwardRef<HTMLDivElement, ThreadProps>(function Thread({ 
                 {thread.entries.map(item => (
                     <ThreadEntry key={item.key} item={item} contactName={contactName} onOpen={thread.openAttachment} onGrow={onGrow} />
                 ))}
+                {thread.isAwaitingFirstReply && (
+                    <p className="ffl-thread__promise" role="note">
+                        {t('We usually reply the same business day.')}
+                    </p>
+                )}
             </div>
             <Viewer items={thread.viewerItems} openIndex={thread.openIndex} onClose={thread.closeViewer} />
         </div>
@@ -95,9 +101,7 @@ function ThreadEntry({ item, contactName, onOpen, onGrow }: ThreadEntryProps) {
     return (
         <div className={item.mine ? 'ffl-group ffl-group--mine' : 'ffl-group ffl-group--theirs'}>
             <div className="ffl-group__lane">
-                <span className={item.mine ? 'ffl-av ffl-av--mine' : 'ffl-av ffl-av--theirs'} aria-hidden="true">
-                    {initials(item.name || (item.mine ? contactName : t('FFL Monkey')))}
-                </span>
+                <AuthorAvatar isMine={item.mine} letters={initials(item.name || (item.mine ? contactName : t('FFL Monkey')))} pictureUrl={last.author_avatar_url} />
                 <div className="ffl-group__stack">
                     {item.messages.map(message => (
                         <Bubble key={message.id} message={message} mine={item.mine} onOpen={onOpen} onGrow={onGrow} />

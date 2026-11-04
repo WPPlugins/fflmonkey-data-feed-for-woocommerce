@@ -117,11 +117,44 @@ final class SyncState {
      */
     public $lastError;
 
+    /**
+     * Whether the walk failed on a read that may well work next time: a network failure, a 5xx or a 429.
+     *
+     * @readonly
+     *
+     * @var bool
+     */
+    public $failedTransiently;
+
+    /**
+     * Products per page; each restart after a stall halves it, and it stays that size for the rest of the walk.
+     *
+     * @readonly
+     *
+     * @var int
+     */
+    public $pageSize;
+
+    /**
+     * How many times the check-in restarted the walk since its last finished page.
+     *
+     * @readonly
+     *
+     * @var int
+     */
+    public $restartsSincePage;
+
     public const IDLE     = 'idle';
     public const RUNNING  = 'running';
     public const PAUSED   = 'paused';
     public const COMPLETE = 'complete';
     public const FAILED   = 'failed';
+
+    /** Products per page: a page is a page of `WC_Product::save()` calls. */
+    public const FULL_PAGE = 50;
+
+    /** Restarts with no finished page before the walk counts as failed. */
+    public const MAX_RESTARTS = 3;
 
     /**
      * @param string $status One of the five statuses.
@@ -135,6 +168,9 @@ final class SyncState {
      * @param string|null $lastPageAt When the last page completed.
      * @param string|null $finishedAt When the walk completed or failed.
      * @param string|null $lastError Why the walk failed.
+     * @param bool $failedTransiently Whether that failure may well not repeat.
+     * @param int $pageSize Products per page.
+     * @param int $restartsSincePage Restarts since the last finished page.
      */
     private function __construct(
         string $status,
@@ -147,20 +183,26 @@ final class SyncState {
         ?string $startedAt,
         ?string $lastPageAt,
         ?string $finishedAt,
-        ?string $lastError
+        ?string $lastError,
+        bool $failedTransiently = false,
+        int $pageSize = self::FULL_PAGE,
+        int $restartsSincePage = 0
     ) {
 
-        $this->status         = $status;
-        $this->cursor         = $cursor;
-        $this->runId          = $runId;
-        $this->imported       = $imported;
-        $this->total          = $total;
-        $this->pagesDone      = $pagesDone;
-        $this->snapshotCursor = $snapshotCursor;
-        $this->startedAt      = $startedAt;
-        $this->lastPageAt     = $lastPageAt;
-        $this->finishedAt     = $finishedAt;
-        $this->lastError      = $lastError;
+        $this->status            = $status;
+        $this->cursor            = $cursor;
+        $this->runId             = $runId;
+        $this->imported          = $imported;
+        $this->total             = $total;
+        $this->pagesDone         = $pagesDone;
+        $this->snapshotCursor    = $snapshotCursor;
+        $this->startedAt         = $startedAt;
+        $this->lastPageAt        = $lastPageAt;
+        $this->finishedAt        = $finishedAt;
+        $this->lastError         = $lastError;
+        $this->failedTransiently = $failedTransiently;
+        $this->pageSize          = $pageSize;
+        $this->restartsSincePage = $restartsSincePage;
     }
 
     /**
@@ -193,7 +235,10 @@ final class SyncState {
             SyncStateFields::text($raw, 'started_at'),
             SyncStateFields::text($raw, 'last_page_at'),
             SyncStateFields::text($raw, 'finished_at'),
-            SyncStateFields::text($raw, 'last_error')
+            SyncStateFields::text($raw, 'last_error'),
+            ($raw['failed_transiently'] ?? false) === true,
+            SyncStateFields::pageSize($raw),
+            SyncStateFields::count($raw, 'restarts_since_page')
         );
     }
 
@@ -205,17 +250,20 @@ final class SyncState {
     public function toArray(): array {
 
         return [
-            'status'          => $this->status,
-            'cursor'          => $this->cursor,
-            'run_id'          => $this->runId,
-            'imported'        => $this->imported,
-            'total'           => $this->total,
-            'pages_done'      => $this->pagesDone,
-            'snapshot_cursor' => $this->snapshotCursor,
-            'started_at'      => $this->startedAt,
-            'last_page_at'    => $this->lastPageAt,
-            'finished_at'     => $this->finishedAt,
-            'last_error'      => $this->lastError,
+            'status'              => $this->status,
+            'cursor'              => $this->cursor,
+            'run_id'              => $this->runId,
+            'imported'            => $this->imported,
+            'total'               => $this->total,
+            'pages_done'          => $this->pagesDone,
+            'snapshot_cursor'     => $this->snapshotCursor,
+            'started_at'          => $this->startedAt,
+            'last_page_at'        => $this->lastPageAt,
+            'finished_at'         => $this->finishedAt,
+            'last_error'          => $this->lastError,
+            'failed_transiently'  => $this->failedTransiently,
+            'page_size'           => $this->pageSize,
+            'restarts_since_page' => $this->restartsSincePage,
         ];
     }
 
@@ -252,15 +300,17 @@ final class SyncState {
     ): self {
 
         return $this->with([
-            'cursor'          => max(0, $nextCursor),
-            'imported'        => $this->imported + max(0, $importedThisPage),
-            'total'           => max(0, $total),
-            'pages_done'      => $this->pagesDone + 1,
-            'snapshot_cursor' => $this->snapshotCursor ?? $snapshotCursor,
-            'started_at'      => $this->startedAt ?? $now,
-            'last_page_at'    => $now,
-            'finished_at'     => null,
-            'last_error'      => null,
+            'cursor'              => max(0, $nextCursor),
+            'imported'            => $this->imported + max(0, $importedThisPage),
+            'total'               => max(0, $total),
+            'pages_done'          => $this->pagesDone + 1,
+            'snapshot_cursor'     => $this->snapshotCursor ?? $snapshotCursor,
+            'started_at'          => $this->startedAt ?? $now,
+            'last_page_at'        => $now,
+            'finished_at'         => null,
+            'last_error'          => null,
+            'failed_transiently'  => false,
+            'restarts_since_page' => 0,
         ]);
     }
 
@@ -274,9 +324,10 @@ final class SyncState {
     public function complete(string $now): self {
 
         return $this->with([
-            'status'      => self::COMPLETE,
-            'finished_at' => $now,
-            'last_error'  => null,
+            'status'             => self::COMPLETE,
+            'finished_at'        => $now,
+            'last_error'         => null,
+            'failed_transiently' => false,
         ]);
     }
 
@@ -306,9 +357,34 @@ final class SyncState {
         }
 
         return $this->with([
-            'status'      => self::RUNNING,
-            'finished_at' => null,
-            'last_error'  => null,
+            'status'              => self::RUNNING,
+            'finished_at'         => null,
+            'last_error'          => null,
+            'failed_transiently'  => false,
+            'restarts_since_page' => 0,
+        ]);
+    }
+
+    /**
+     * Whether the check-in may restart this walk again, rather than call it failed.
+     *
+     * @return bool True while it has had fewer than the allowed restarts since its last finished page.
+     */
+    public function canRestartAfterStall(): bool {
+
+        return $this->restartsSincePage < self::MAX_RESTARTS;
+    }
+
+    /**
+     * The walk restarted after a stall, from its saved cursor, with half the products per page.
+     *
+     * @return self The state with the restart counted.
+     */
+    public function restartedAfterStall(): self {
+
+        return $this->with([
+            'page_size'           => max(1, intdiv($this->pageSize, 2)),
+            'restarts_since_page' => $this->restartsSincePage + 1,
         ]);
     }
 
@@ -317,16 +393,28 @@ final class SyncState {
      *
      * @param string $error What went wrong.
      * @param string $now The current time.
+     * @param bool $isTransient Whether the failure may well not repeat, so the check-in tries again.
      *
      * @return self The failed state.
      */
-    public function fail(string $error, string $now): self {
+    public function fail(string $error, string $now, bool $isTransient = false): self {
 
         return $this->with([
-            'status'      => self::FAILED,
-            'finished_at' => $now,
-            'last_error'  => $error,
+            'status'             => self::FAILED,
+            'finished_at'        => $now,
+            'last_error'         => $error,
+            'failed_transiently' => $isTransient,
         ]);
+    }
+
+    /**
+     * Whether the walk stopped on a failure the next check-in should simply try again.
+     *
+     * @return bool True for a failed walk whose failure may well not repeat.
+     */
+    public function canRetryByItself(): bool {
+
+        return $this->status === self::FAILED && $this->failedTransiently;
     }
 
     /**
@@ -347,6 +435,18 @@ final class SyncState {
     public function isRunning(): bool {
 
         return $this->status === self::RUNNING;
+    }
+
+    /**
+     * Whether a running walk still has this product ahead of it. Its pages go up in product id, starting past the saved cursor.
+     *
+     * @param int $productId The canonical product id.
+     *
+     * @return bool True when the walk is running and the id is past its cursor.
+     */
+    public function willReach(int $productId): bool {
+
+        return $this->isRunning() && $productId > $this->cursor;
     }
 
     /**
@@ -446,7 +546,10 @@ final class SyncState {
             $fields['started_at'],
             $fields['last_page_at'],
             $fields['finished_at'],
-            $fields['last_error']
+            $fields['last_error'],
+            $fields['failed_transiently'],
+            $fields['page_size'],
+            $fields['restarts_since_page']
         );
     }
 }

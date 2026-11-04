@@ -164,6 +164,7 @@ final class NativePortal {
                 'sales'       => wp_create_nonce(SalesBridge::AJAX_ACTION),
                 'catalogue'   => wp_create_nonce(CatalogueBridge::AJAX_ACTION),
                 'productEdit' => wp_create_nonce(ProductEditLink::AJAX_ACTION),
+                'readiness'   => wp_create_nonce(ReadinessBridge::AJAX_ACTION),
             ],
             'actions' => [
                 'token'       => self::AJAX_TOKEN,
@@ -171,6 +172,7 @@ final class NativePortal {
                 'sales'       => SalesBridge::AJAX_ACTION,
                 'catalogue'   => CatalogueBridge::AJAX_ACTION,
                 'productEdit' => ProductEditLink::AJAX_ACTION,
+                'readiness'   => ReadinessBridge::AJAX_ACTION,
             ],
             'facts'    => (new OfflineFallback())->facts($plugin->settings()),
             'can'      => BridgeActions::all(),

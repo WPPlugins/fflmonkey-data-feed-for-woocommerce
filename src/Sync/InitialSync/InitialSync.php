@@ -67,6 +67,13 @@ final class InitialSync {
     private $pageRun;
 
     /**
+     * @readonly
+     *
+     * @var WalkCompletion
+     */
+    private $completion;
+
+    /**
      * Wires the walk.
      *
      * @param BackendClient $client The catalog read API.
@@ -89,14 +96,15 @@ final class InitialSync {
 
         $ledger = $ledger ?? new WalkLedger();
 
-        $this->store   = $store;
-        $this->queue   = new PageQueue();
-        $this->pageRun = new PageRun(
+        $this->store      = $store;
+        $this->queue      = new PageQueue();
+        $this->completion = new WalkCompletion($store, $ledger, $replay, $connection);
+        $this->pageRun    = new PageRun(
             $client,
             $store,
             $ledger,
             new PageWriter($mapper, $writer),
-            new WalkCompletion($store, $ledger, $replay, $connection),
+            $this->completion,
             $this->queue,
             $connection
         );
@@ -147,7 +155,7 @@ final class InitialSync {
     }
 
     /**
-     * Restarts a running walk that has finished no page for too long and has no page waiting.
+     * Restarts a running walk that has finished no page for too long and has no page waiting, with smaller pages; one that has had its restarts fails, with a case filed.
      *
      * @param int $nowUnix The time, as a Unix timestamp.
      *
@@ -161,12 +169,24 @@ final class InitialSync {
             return false;
         }
 
-        $this->store->save($state->resume());
+        if (!$state->canRestartAfterStall()) {
+            $this->completion->failTruncated($state, sprintf(
+                'No page finished after %d restarts from cursor %d, the last with %d products a page. The website may be ending long requests.',
+                $state->restartsSincePage,
+                $state->cursor,
+                $state->pageSize
+            ), WalkClock::now());
+
+            return false;
+        }
+
+        $restarted = $this->store->save($state->restartedAfterStall());
         $this->queue->enqueueNext();
         PluginLog::write('warning', sprintf(
-            'Catalog walk had finished no page since %s; restarted it from cursor %d.',
+            'Catalog walk had finished no page since %s; restarted it from cursor %d with %d products a page.',
             $state->lastPageAt ?? $state->startedAt ?? 'its start',
-            $state->cursor
+            $state->cursor,
+            $restarted->pageSize
         ));
 
         return true;

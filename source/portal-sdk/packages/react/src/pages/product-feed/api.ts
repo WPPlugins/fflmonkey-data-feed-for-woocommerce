@@ -24,7 +24,7 @@ import { api } from '../../redux/api';
 import { pruneQueryParams } from './lib/query-params';
 
 /** Whose decision kept a product out of the merchant's shop. */
-export type HiddenReason = 'restricted' | 'no_offers' | 'no_price' | 'not_published';
+export type HiddenReason = 'restricted' | 'no_offers' | 'no_price' | 'not_published' | 'no_image';
 
 export type ProductFeedRow = {
     id: number;
@@ -250,6 +250,8 @@ export type StoreChangeReason =
     | 'distributor_feed'
     | 'distributor_listed'
     | 'distributor_dropped'
+    | 'picture_arrived'
+    | 'picture_lost'
     | 'updates_resumed'
     | 'other';
 

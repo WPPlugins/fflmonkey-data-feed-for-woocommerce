@@ -76,10 +76,16 @@ final class PageWriter {
 
         $written = 0;
 
-        foreach ($products as $payload) {
-            if ($this->writeOne($payload, $snapshot)) {
-                $written++;
+        $this->writer->primeImageLookups($products);
+
+        try {
+            foreach ($products as $payload) {
+                if ($this->writeOne($payload, $snapshot)) {
+                    $written++;
+                }
             }
+        } finally {
+            $this->writer->forgetImageLookups();
         }
 
         return $written;

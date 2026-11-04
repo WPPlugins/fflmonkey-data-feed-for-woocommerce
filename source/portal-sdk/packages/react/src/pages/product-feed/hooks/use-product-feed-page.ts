@@ -22,10 +22,15 @@
 
 import { useState } from 'react';
 
+import { useHost } from '../../../host/context';
+import { t } from '../../../i18n/index';
+import { platformWords } from '../../../lib/platform-words';
+import { useImportFigure } from '../../../lib/use-import-figure';
 import { useListPlace } from '../../../shared/use-list-place';
+import { useOwnWebsite } from '../../license/use-own-website';
 import type { ProductFeedFilters } from '../api';
 import { matchCountText, showProductsLabel } from '../lib/filters-drawer-model';
-import { emptyStateFor } from '../lib/product-feed-model';
+import { emptyStateFor, storeSentence } from '../lib/product-feed-model';
 import { useImagePreview } from './use-image-preview';
 import { useProductFeedData } from './use-product-feed-data';
 import { useProductFeedFilters } from './use-product-feed-filters';
@@ -34,7 +39,7 @@ import { useSearchInput } from './use-search-input';
 export type ProductFeedPage = ReturnType<typeof useProductFeedPage>;
 
 /**
- * Everything the product feed page shows and does: the list and its state, the filters,
+ * Everything the product feed page shows and does: the list and its state, how much of it is in the store, the filters,
  * the search box, the filters panel and the count it shows, the image preview, what an empty
  * table says, and the place the merchant left the list at for a product, restored on the way back.
  *
@@ -47,6 +52,9 @@ export function useProductFeedPage() {
     const data = useProductFeedData({ ...list.filters, sort: list.sortColumn, dir: list.sortDirection });
     const preview = useImagePreview();
     const listRef = useListPlace(data.rows.length > 0 || !data.isFetching);
+    const { figure, readiness } = useImportFigure();
+    const { platform } = useHost();
+    const isOwnWebsite = useOwnWebsite();
 
     const clearFilters = () => {
         search.reset();
@@ -56,6 +64,8 @@ export function useProductFeedPage() {
     return {
         ...list,
         ...data,
+        storeLine: figure && !isOwnWebsite ? storeSentence(figure) : null,
+        productsLink: readiness?.products_url && !isOwnWebsite ? { url: readiness.products_url, label: t(platformWords(platform).seeProducts) } : null,
         search,
         preview,
         listRef,

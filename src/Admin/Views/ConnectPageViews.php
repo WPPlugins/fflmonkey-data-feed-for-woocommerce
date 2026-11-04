@@ -71,7 +71,7 @@ final class ConnectPageViews {
     }
 
     /**
-     * The lockup, the product's name and the Support button.
+     * The lockup, the product's name, the tour's link, which the screens reveal once they can start it, and the Support button.
      *
      * @return void
      */
@@ -82,6 +82,7 @@ final class ConnectPageViews {
             <img class="ffl-lockup" src="<?php echo esc_url(plugins_url('assets/brand/fflmonkey-lockup-on-light.svg', PLUGIN_FILE)); ?>" alt="" width="177" height="36">
             <span class="ffl-sep" aria-hidden="true"></span>
             <span class="ffl-head-title"><?php echo esc_html__('Data Feed', 'fflmonkey-data-feed-for-woocommerce'); ?></span>
+            <a class="ffl-tour-link" href="<?php echo esc_url(add_query_arg('ffl_tour', '1', admin_url('admin.php?page=' . ConnectPage::SLUG))); ?>" data-fflmonkey-tour hidden><?php echo esc_html__('Take the tour', 'fflmonkey-data-feed-for-woocommerce'); ?></a>
             <?php echo SupportPage::button(); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside.?>
         </div>
         <?php

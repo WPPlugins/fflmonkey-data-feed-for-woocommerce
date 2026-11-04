@@ -28,23 +28,18 @@ type StorePricingExampleProps = {
 };
 
 /**
- * One price walked through the three settings, so a change reads as money.
+ * One price through the three settings, so a change reads as money.
  *
- * @param props The example price at each step.
+ * @param props The example's result.
  * @returns The example sentence.
  */
 export function StorePricingExample({ example }: StorePricingExampleProps) {
     return (
         <p className="pr-store-example" aria-live="polite">
-            {t('Example, a 9mm pistol: cost {amount}', { amount: usd(EXAMPLE_COST) })}
-            {example.isMarginKnown ? ` + ${example.percent}% = ${usd(example.marked)}` : t(', no margin')}
-            {example.isRounded && ` → ${t('rounded {amount}', { amount: usd(example.rounded) })}`}
-            {example.isRaised && <span className="pr-store-raised">{` → ${t('{amount} raised to MAP', { amount: usd(EXAMPLE_MAP) })}`}</span>}
-            {' · '}
-            <strong>
-                {t('sells at {amount}', { amount: usd(example.sells) })}
-                {example.isUnderMap ? ', ' + t('under its {amount} MAP', { amount: usd(EXAMPLE_MAP) }) : ''}
-            </strong>
+            {t('A product you pay {cost} for sells at', { cost: usd(EXAMPLE_COST) })}{' '}
+            <strong>{usd(example.sells)}</strong>
+            {example.isRaised && `, ${t('raised to its {amount} MAP', { amount: usd(EXAMPLE_MAP) })}`}
+            {example.isUnderMap && `, ${t('under its {amount} MAP', { amount: usd(EXAMPLE_MAP) })}`}.
         </p>
     );
 }

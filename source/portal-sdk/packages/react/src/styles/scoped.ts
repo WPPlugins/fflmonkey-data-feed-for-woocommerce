@@ -22,13 +22,17 @@
 
 import { useLayoutEffect, type RefObject } from 'react';
 
+import { declareFontsOnDocument } from './document-fonts';
+
 /**
  * Attach a stylesheet to wherever `ref` renders: the document, or the shadow
  * root of <ffl-portal>. Once per root and id, however many times it is asked.
  *
  * For a sheet only one screen needs (ag-grid's, about 250 KB, Inventory only),
  * so it is not carried by every other screen. A `<style>` rather than an
- * adopted sheet so it works the same in both places and in jsdom.
+ * adopted sheet so it works the same in both places and in jsdom. In a shadow
+ * root, the fonts the sheet declares are declared on the document as well
+ * (ag-grid's icon font).
  *
  * Checked after EVERY render, not once: a screen that renders a loading state
  * first has no element for `ref` on its first render, and a check that ran
@@ -51,5 +55,7 @@ export function useScopedStyles(ref: RefObject<Element | null>, id: string, css:
         style.setAttribute('data-ffl-style', id);
         style.textContent = css;
         container.appendChild(style);
+
+        if (root instanceof ShadowRoot) declareFontsOnDocument(style.sheet);
     });
 }

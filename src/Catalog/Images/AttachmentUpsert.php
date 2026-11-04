@@ -93,6 +93,12 @@ final class AttachmentUpsert {
             return $existing;
         }
 
-        return $this->creator->create($image, $postId, $altText, $contentSha);
+        $created = $this->creator->create($image, $postId, $altText, $contentSha);
+
+        if ($created !== null) {
+            $this->finder->remember($contentSha, $url, $created);
+        }
+
+        return $created;
     }
 }

@@ -23,7 +23,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { toast } from 'sonner';
 
-import { useConfirm } from '../../shared/confirm-dialog';
 import { useUnsavedChanges } from '../../shared/use-unsaved-changes';
 import { useDeleteSettingMutation, useGetSettingsQuery, useUpsertSettingMutation } from '../settings/api';
 import { useGetPricingRulesQuery } from './api';
@@ -35,7 +34,6 @@ import {
     roundingOf,
     ruleForEveryProduct,
     storedPricingOf,
-    storePricingFacts,
     walkExamplePrice,
     type StoredPricing,
     type StorePricingDraft,
@@ -46,30 +44,25 @@ import { t } from '../../i18n/index';
 type SavedPricing = Pick<StoredPricing, 'margin' | 'rounding' | 'floor'>;
 
 /**
- * The store-wide pricing card: the three settings as stored and in words, whether its modal is open, the merchant's draft of
- * them, and the save. Leaving the page asks first while the draft differs from what is saved.
+ * The Your markup box: the merchant's draft of the three settings, and the save. Leaving the page asks first while the draft
+ * differs from what is saved.
  *
- * @returns The draft, the margin box's ref, the Change button's and the modal body's refs, what the server holds, the example
- * walk, a rule that leaves the margin unused, and the handlers.
+ * @returns The draft, the margin box's ref, what the server holds, the example, a rule that leaves the margin unused, and the handlers.
  */
 export function useStorePricing() {
-    const { currentData } = useGetSettingsQuery();
+    const { currentData, isError } = useGetSettingsQuery();
     const rules = useGetPricingRulesQuery();
     const [upsertSetting] = useUpsertSettingMutation();
     const [deleteSetting] = useDeleteSettingMutation();
     const [isSaving, setIsSaving] = useState(false);
-    // The modal with the fields, opened by Change.
-    const [isOpen, setIsOpen] = useState(false);
-    const confirm = useConfirm();
-    const changeButton = useRef<HTMLButtonElement>(null);
-    const dialogBody = useRef<HTMLDivElement>(null);
-    const shouldRefocus = useRef(false);
 
     const stored = useMemo<StoredPricing>(() => storedPricingOf(currentData?.settings), [currentData?.settings]);
 
     const [draft, setDraft] = useState<StorePricingDraft>({ margin: '', choice: '', other: '', floor: true });
     // Read when Save is pressed: a number box reports text it cannot read as "", and fires no change when that stays "".
     const marginInput = useRef<HTMLInputElement>(null);
+    const saveButton = useRef<HTMLButtonElement>(null);
+    const boxTitle = useRef<HTMLHeadingElement>(null);
     const synced = useRef<StoredPricing | null>(null);
     // What the last save wrote, until the settings read again after it arrive: a move in between is not asked about.
     const [justSaved, setJustSaved] = useState<SavedPricing | null>(null);
@@ -82,22 +75,10 @@ export function useStorePricing() {
         setJustSaved(null);
     }, [stored]);
 
-    // The modal opens on its first control, and Change has the focus again once it closes.
-    useEffect(() => {
-        if (isOpen) {
-            dialogBody.current?.querySelector<HTMLElement>('button, input')?.focus();
-            return;
-        }
-
-        if (shouldRefocus.current) {
-            shouldRefocus.current = false;
-            changeButton.current?.focus();
-        }
-    }, [isOpen]);
-
     const rounding = roundingOf(draft);
 
-    const hasUnsavedChanges = hasUnsavedPricing(draft, justSaved ?? stored);
+    const saved = justSaved ?? stored;
+    const hasUnsavedChanges = hasUnsavedPricing(draft, saved);
 
     useUnsavedChanges(hasUnsavedChanges);
 
@@ -125,15 +106,15 @@ export function useStorePricing() {
     const persistChanges = async (): Promise<SavedPricing> => {
         const nextMargin = draft.margin.trim();
 
-        if (nextMargin !== stored.margin) {
+        if (nextMargin !== saved.margin) {
             await writeOrClear('default_margin', nextMargin);
         }
 
-        if (rounding !== stored.rounding) {
+        if (rounding !== saved.rounding) {
             await writeOrClear('price_rounding', rounding);
         }
 
-        if (draft.floor !== stored.floor) {
+        if (draft.floor !== saved.floor) {
             await upsertSetting({ key: 'enforce_map_floor', value: draft.floor }).unwrap();
         }
 
@@ -141,39 +122,7 @@ export function useStorePricing() {
     };
 
     /**
-     * Closes the modal.
-     */
-    const closeModal = () => {
-        shouldRefocus.current = true;
-        setIsOpen(false);
-    };
-
-    /**
-     * Closes the modal from Cancel, its cross or Escape: with changes not saved, asks first, and leaving drops them.
-     *
-     * @returns Once closed, or once the merchant chose to stay.
-     */
-    const close = async () => {
-        if (hasUnsavedChanges) {
-            const isLeaving = await confirm({
-                title: t('Leave without saving?'),
-                body: t('Your changes to store-wide pricing will be lost.'),
-                confirmLabel: t('Leave'),
-                cancelLabel: t('Stay'),
-                destructive: true,
-                tone: 'warn',
-            });
-
-            if (!isLeaving) return;
-
-            setDraft(current => followServer(current, null, stored));
-        }
-
-        closeModal();
-    };
-
-    /**
-     * Checks the draft, saves it, and closes the modal once it is saved; a refusal or a failure keeps it open with a toast.
+     * Checks the draft and saves it; a refusal or a failure keeps the draft, with a toast.
      *
      * @returns Once the save has finished or been refused.
      */
@@ -185,12 +134,16 @@ export function useStorePricing() {
             return;
         }
 
+        // Save turns itself off once saved, which would drop a keyboard user's focus out of the box.
+        const hadFocus = saveButton.current?.matches(':focus') === true;
+
         setIsSaving(true);
 
         try {
             setJustSaved(await persistChanges());
-            toast.success(t('Store-wide pricing saved.'));
-            closeModal();
+            toast.success(t('Your markup saved.'));
+
+            if (hadFocus) boxTitle.current?.focus();
         } catch (caught) {
             toast.error(failureMessage(caught, 'Save failed'));
         } finally {
@@ -199,16 +152,14 @@ export function useStorePricing() {
     };
 
     return {
+        isLoaded: currentData !== undefined,
+        hasFailedToLoad: isError && currentData === undefined,
         draft,
         marginInput,
+        saveButton,
+        boxTitle,
         stored,
-        facts: storePricingFacts(stored),
         hasUnsavedChanges,
-        isOpen,
-        changeButton,
-        dialogBody,
-        open: () => setIsOpen(true),
-        close,
         isSaving,
         example: walkExamplePrice(draft.margin, rounding, draft.floor),
         everyProductRule: ruleForEveryProduct(rules.currentData?.rules),

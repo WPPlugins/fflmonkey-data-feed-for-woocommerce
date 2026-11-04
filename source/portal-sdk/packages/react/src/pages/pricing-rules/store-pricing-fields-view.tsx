@@ -72,7 +72,7 @@ export function MarginField({ margin, marginInput, onPatch }: MarginFieldProps) 
                         inputMode="decimal"
                         value={margin}
                         onChange={event => onPatch({ margin: event.currentTarget.value })}
-                        aria-label={`${t('Default margin')} ${t('% over cost')}`}
+                        aria-label={`${t('Your markup')} ${t('% over cost')}`}
                     />
                     <span className="ob-custom__unit" aria-hidden="true">%</span>
                 </label>
@@ -127,7 +127,6 @@ export function RoundingField({ draft, onPatch }: RoundingFieldProps) {
                     />
                 )}
             </div>
-            <p className="ob-field__hint">{t('.99, .95 and .90 round a price up to that ending; .00 rounds to the nearest dollar.')}</p>
         </fieldset>
     );
 }
