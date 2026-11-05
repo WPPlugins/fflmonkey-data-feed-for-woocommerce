@@ -21,68 +21,54 @@
  */
 
 /*
- * The FFL Monkey box on a product's edit screen: tabs down the left, drawn like Product data's.
+ * FFL Monkey's tabs in Product data on a product's edit screen.
  */
 
-#fflmonkey-feed-product .inside {
-    margin: 0;
-    padding: 0;
-}
-
-.fflmonkey-product-box {
-    display: flex;
-}
-
-.fflmonkey-product-box__tabs {
-    flex: none;
-    width: 20%;
-    min-width: 150px;
-    margin: 0;
-    padding: 0 0 10px;
-    list-style: none;
-    background: #fafafa;
-    border-right: 1px solid #eee;
-    line-height: 1em;
-}
-
-.fflmonkey-product-box__tabs li {
-    display: block;
-    margin: 0;
-    padding: 0;
-    border-bottom: 1px solid #eee;
-}
-
-.fflmonkey-product-box__tabs a {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    margin: 0;
-    padding: 10px;
-    line-height: 20px;
-    text-decoration: none;
-    color: #2271b1;
-    box-shadow: none;
-}
-
-.fflmonkey-product-box__tabs a svg {
-    flex: none;
-    width: 14px;
-    height: 14px;
-}
-
-.fflmonkey-product-box__tabs li.active a {
-    color: #50575e;
-    background: #eee;
-}
-
-.fflmonkey-product-box__panels {
-    flex: 1;
-    min-width: 0;
+#woocommerce-product-data .panel.fflmonkey-product-box {
+    float: left;
+    box-sizing: border-box;
+    width: 80%;
     padding: 12px 14px 14px;
 }
 
-.fflmonkey-product-box__panel[hidden] {
-    display: none;
+/* The tabs' own icons, in place of the one WooCommerce gives a tab it does not know. */
+#woocommerce-product-data ul.wc-tabs li.fflmonkey_distributors_options a::before,
+#woocommerce-product-data ul.wc-tabs li.fflmonkey_details_options a::before,
+#woocommerce-product-data ul.wc-tabs li.fflmonkey_log_options a::before {
+    content: "";
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    vertical-align: -2px;
+    background-color: currentColor;
+    -webkit-mask: var(--fflmonkey-tab-icon) center / contain no-repeat;
+    mask: var(--fflmonkey-tab-icon) center / contain no-repeat;
+}
+
+#woocommerce-product-data ul.wc-tabs li.fflmonkey_distributors_options {
+    --fflmonkey-tab-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2'/%3E%3Cpath d='M15 18H9'/%3E%3Cpath d='M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14'/%3E%3Ccircle cx='17' cy='18' r='2'/%3E%3Ccircle cx='7' cy='18' r='2'/%3E%3C/svg%3E");
+}
+
+#woocommerce-product-data ul.wc-tabs li.fflmonkey_details_options {
+    --fflmonkey-tab-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h.01M3 12h.01M3 18h.01M8 6h13M8 12h13M8 18h13'/%3E%3C/svg%3E");
+}
+
+#woocommerce-product-data ul.wc-tabs li.fflmonkey_log_options {
+    --fflmonkey-tab-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 6v6l4 2'/%3E%3C/svg%3E");
+}
+
+.fflmonkey-product-sources__name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.fflmonkey-product-sources__logo {
+    flex: none;
+    width: 60px;
+    height: 28px;
+    object-fit: contain;
+    object-position: left center;
 }
 
 .fflmonkey-product-sources__table .num {
@@ -177,15 +163,18 @@ pre.fflmonkey-product-box__log {
 }
 
 @media screen and (max-width: 782px) {
-    .fflmonkey-product-box {
-        display: block;
+    #woocommerce-product-data .panel.fflmonkey-product-box {
+        float: none;
+        width: auto;
+        overflow: hidden;
     }
 
-    .fflmonkey-product-box__tabs {
-        width: auto;
-        padding: 0;
-        border-right: 0;
-        border-bottom: 1px solid #eee;
+    #woocommerce-product-data ul.wc-tabs li.fflmonkey_distributors_options a::before,
+    #woocommerce-product-data ul.wc-tabs li.fflmonkey_details_options a::before,
+    #woocommerce-product-data ul.wc-tabs li.fflmonkey_log_options a::before {
+        top: 13px;
+        left: 50%;
+        margin-left: -7px;
     }
 
     .fflmonkey-product-sources__table {

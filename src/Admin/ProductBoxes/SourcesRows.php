@@ -126,7 +126,7 @@ final class SourcesRows {
 
         $name = $offer['distributor_name'] ?? $offer['distributor_slug'] ?? '';
 
-        return self::row(
+        $row = self::row(
             is_string($name) ? $name : '',
             self::text($offer['distributor_sku'] ?? null),
             self::text($offer['cost_price'] ?? null),
@@ -137,6 +137,10 @@ final class SourcesRows {
             $isSource,
             false
         );
+
+        $row['logo_url'] = self::text($offer['logo_url'] ?? null);
+
+        return $row;
     }
 
     /**
@@ -184,6 +188,7 @@ final class SourcesRows {
             'is_own_stock' => $isOwnStock,
             'sells_at'     => '',
             'is_saved'     => false,
+            'logo_url'     => '',
         ];
     }
 

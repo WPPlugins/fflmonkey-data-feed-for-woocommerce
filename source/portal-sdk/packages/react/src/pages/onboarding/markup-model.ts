@@ -59,7 +59,11 @@ export const DEFAULT_PERCENT = '25';
 export const DEFAULT_ENDING: Ending = '0.99';
 
 /** The worked example: a pistol every gun shop sells, at a plausible dealer cost. */
-export const SAMPLE = { name: 'Glock 19 Gen5, 9mm', cost: 449 };
+export const SAMPLE = {
+    name: 'Glock 19 Gen6, 9mm',
+    cost: 449,
+    imageUrl: 'https://cdn.fflmonkey.com/ae/ae4d2718060224d92bcdda55847c5d09f489366fae2d8d10095d9c00dc19fad0_thumb.webp',
+};
 
 /**
  * Whether a markup can be saved: a number from 0 to 999.

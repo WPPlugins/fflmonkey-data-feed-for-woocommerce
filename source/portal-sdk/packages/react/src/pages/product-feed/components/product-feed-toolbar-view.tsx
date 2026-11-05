@@ -27,7 +27,7 @@ import { t } from '../../../i18n/index';
 
 type ProductFeedToolbarViewProps = {
     searchInput: string;
-    isFetching: boolean;
+    isSearching: boolean;
     isFiltersOpen: boolean;
     activeFilterCount: number;
     onSearchInputChange: (event: ChangeEvent<HTMLInputElement>) => void;
@@ -38,12 +38,12 @@ type ProductFeedToolbarViewProps = {
 /**
  * The toolbar above the table: the search box, busy while a search runs, and the Filters toggle with its badge.
  *
- * @param props The search box's value, the request's and the panel's state, the filter count, and the handlers.
+ * @param props The search box's value, whether a search is running, the panel's state, the filter count, and the handlers.
  * @returns The toolbar's markup.
  */
 export function ProductFeedToolbarView({
     searchInput,
-    isFetching,
+    isSearching,
     isFiltersOpen,
     activeFilterCount,
     onSearchInputChange,
@@ -60,7 +60,7 @@ export function ProductFeedToolbarView({
                     onChange={onSearchInputChange}
                 />
                 <button type="submit" className="button button-primary">
-                    {isFetching ? (
+                    {isSearching ? (
                         <>
                             <span className="pf-spinner" aria-hidden="true" />
                             {t('Searching…')}

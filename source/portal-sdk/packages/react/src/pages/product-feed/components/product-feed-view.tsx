@@ -69,7 +69,7 @@ export function ProductFeedView({ page }: { page: ProductFeedPage }) {
             <div id="product-feed-table" ref={page.listRef}>
                 <ProductFeedToolbarView
                     searchInput={page.search.searchInput}
-                    isFetching={page.isFetching}
+                    isSearching={page.isSearching}
                     isFiltersOpen={page.isFiltersOpen}
                     activeFilterCount={page.activeFilterCount}
                     onSearchInputChange={page.search.handleChange}

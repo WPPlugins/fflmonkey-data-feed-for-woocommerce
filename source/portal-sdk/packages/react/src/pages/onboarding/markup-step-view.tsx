@@ -125,16 +125,19 @@ export function MarkupStepView({
 
             {sample !== null && (
                 <div className="ob-sample" aria-live="polite">
-                    <span className="ob-sample__name">{t('For example, a {product}', { product: SAMPLE.name })}</span>
-                    <span className="ob-sample__figures">
-                        <span>
-                            {t('You pay')} <b>{usd(SAMPLE.cost)}</b>
+                    <img className="ob-sample__image" src={SAMPLE.imageUrl} alt="" width={84} height={84} />
+                    <div className="ob-sample__body">
+                        <span className="ob-sample__name">{t('For example, a {product}', { product: SAMPLE.name })}</span>
+                        <span className="ob-sample__figures">
+                            <span>
+                                {t('You pay')} <b>{usd(SAMPLE.cost)}</b>
+                            </span>
+                            <span aria-hidden="true">→</span>
+                            <span>
+                                {t('Your store sells it for')} <b className="ob-sample__price">{usd(sample)}</b>
+                            </span>
                         </span>
-                        <span aria-hidden="true">→</span>
-                        <span>
-                            {t('Your store sells it for')} <b className="ob-sample__price">{usd(sample)}</b>
-                        </span>
-                    </span>
+                    </div>
                 </div>
             )}
 

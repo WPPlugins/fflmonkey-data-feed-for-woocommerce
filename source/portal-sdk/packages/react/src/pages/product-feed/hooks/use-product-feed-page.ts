@@ -64,6 +64,7 @@ export function useProductFeedPage() {
     return {
         ...list,
         ...data,
+        isSearching: data.isFetching && Boolean(list.filters.search),
         storeLine: figure && !isOwnWebsite ? storeSentence(figure) : null,
         productsLink: readiness?.products_url && !isOwnWebsite ? { url: readiness.products_url, label: t(platformWords(platform).seeProducts) } : null,
         search,

@@ -80,7 +80,6 @@ class ComposerStaticInitb4d05b14ba0aaa068989aa3b74f5e3d6
         'Fflmonkey\\Feed\\Admin\\Orders\\Sourcing\\ShipmentRows' => __DIR__ . '/../..' . '/src/Admin/Orders/Sourcing/ShipmentRows.php',
         'Fflmonkey\\Feed\\Admin\\Orders\\Sourcing\\SourcingLines' => __DIR__ . '/../..' . '/src/Admin/Orders/Sourcing/SourcingLines.php',
         'Fflmonkey\\Feed\\Admin\\Orders\\Sourcing\\UsdAmount' => __DIR__ . '/../..' . '/src/Admin/Orders/Sourcing/UsdAmount.php',
-        'Fflmonkey\\Feed\\Admin\\ProductBoxes\\BoxOrder' => __DIR__ . '/../..' . '/src/Admin/ProductBoxes/BoxOrder.php',
         'Fflmonkey\\Feed\\Admin\\ProductBoxes\\DataFeedLink' => __DIR__ . '/../..' . '/src/Admin/ProductBoxes/DataFeedLink.php',
         'Fflmonkey\\Feed\\Admin\\ProductBoxes\\History\\CatalogLine' => __DIR__ . '/../..' . '/src/Admin/ProductBoxes/History/CatalogLine.php',
         'Fflmonkey\\Feed\\Admin\\ProductBoxes\\History\\CatalogWords' => __DIR__ . '/../..' . '/src/Admin/ProductBoxes/History/CatalogWords.php',

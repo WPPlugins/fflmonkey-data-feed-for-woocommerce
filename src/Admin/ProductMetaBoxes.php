@@ -30,7 +30,6 @@ namespace Fflmonkey\Feed\Admin;
 use WP_Post;
 use Fflmonkey\Feed\Support\Settings;
 use Fflmonkey\Feed\Support\PluginLog;
-use Fflmonkey\Feed\Admin\ProductBoxes\BoxOrder;
 use Fflmonkey\Feed\Admin\Views\ProductBoxViews;
 use Fflmonkey\Feed\Admin\ProductBoxes\SourcesAjax;
 use Fflmonkey\Feed\Admin\ProductBoxes\SourcesPanel;
@@ -43,13 +42,11 @@ use const Fflmonkey\Feed\VERSION;
 use const Fflmonkey\Feed\PLUGIN_FILE;
 
 /**
- * The FFL Monkey box on a synced product's edit screen, under Product data: Distributors, Details and Log.
+ * FFL Monkey's tabs in Product data on a synced product's edit screen: Distributors, details and log.
  */
 final class ProductMetaBoxes {
 
     public const SOURCE = PluginLog::SOURCE;
-
-    public const BOX_ID = 'fflmonkey-feed-product';
 
     private const HANDLE = 'fflmonkey-feed-product-box';
 
@@ -65,7 +62,7 @@ final class ProductMetaBoxes {
     private $settings;
 
     /**
-     * Wires the box.
+     * Wires the tabs.
      *
      * @param Settings $settings Whether, and how, the store can ask the backend for the distributors.
      */
@@ -75,58 +72,74 @@ final class ProductMetaBoxes {
     }
 
     /**
-     * Hooks the box, its place under Product data, its assets and its two admin-ajax actions into the product edit screen.
+     * Hooks the tabs, their panels, their assets and their two admin-ajax actions into the product edit screen.
      *
      * @return void
      */
     public function register(): void {
 
-        // After WooCommerce adds Product data (priority 30), so a box of the same priority follows it.
-        add_action('add_meta_boxes', [$this, 'addBox'], 40, 2);
-        add_filter('get_user_option_meta-box-order_product', [$this, 'placeUnderProductData']);
+        add_filter('woocommerce_product_data_tabs', [$this, 'addTabs']);
+        add_action('woocommerce_product_data_panels', [$this, 'renderPanels']);
         add_action('admin_enqueue_scripts', [$this, 'enqueue']);
         (new SourcesAjax($this->settings))->register();
         (new HistoryAjax($this->settings))->register();
     }
 
     /**
-     * Adds the box to a synced product, for a user who may manage the store. Untyped: the hook also fires for comments.
+     * Adds the tabs to a synced product's Product data, for a user who may manage the store.
      *
-     * @param mixed $postType The screen's post type, as WordPress passes it.
-     * @param mixed $post The object being edited.
+     * @param mixed $tabs The tabs WooCommerce is about to draw.
+     *
+     * @return mixed The tabs.
+     */
+    public function addTabs($tabs) {
+
+        $post = get_post();
+
+        if (!is_array($tabs) || !$post instanceof WP_Post || !self::isShown($post->ID)) {
+            return $tabs;
+        }
+
+        $tabs['fflmonkey_distributors'] = [
+            'label'    => __('Distributors', 'fflmonkey-data-feed-for-woocommerce'),
+            'target'   => 'fflmonkey-product-distributors',
+            'class'    => [],
+            'priority' => 71,
+        ];
+        $tabs['fflmonkey_details'] = [
+            'label'    => __('FFL Monkey details', 'fflmonkey-data-feed-for-woocommerce'),
+            'target'   => 'fflmonkey-product-details',
+            'class'    => [],
+            'priority' => 72,
+        ];
+        $tabs['fflmonkey_log'] = [
+            'label'    => __('FFL Monkey log', 'fflmonkey-data-feed-for-woocommerce'),
+            'target'   => 'fflmonkey-product-log',
+            'class'    => [],
+            'priority' => 73,
+        ];
+
+        return $tabs;
+    }
+
+    /**
+     * Prints the tabs' panels inside Product data, on a product that has the tabs.
      *
      * @return void
      */
-    public function addBox($postType, $post = null): void {
+    public function renderPanels(): void {
 
-        if ($postType !== 'product' || !$post instanceof WP_Post || !self::isShown($post->ID)) {
+        $post = get_post();
+
+        if (!$post instanceof WP_Post || !self::isShown($post->ID)) {
             return;
         }
 
-        add_meta_box(
-            self::BOX_ID,
-            __('FFL Monkey', 'fflmonkey-data-feed-for-woocommerce'),
-            [$this, 'render'],
-            'product',
-            'normal',
-            'high'
-        );
+        $this->render($post);
     }
 
     /**
-     * Puts the box under Product data in the order WooCommerce saves for each user, until the user moves it.
-     *
-     * @param mixed $order The saved order of the product screen's boxes.
-     *
-     * @return mixed The order.
-     */
-    public function placeUnderProductData($order) {
-
-        return BoxOrder::placeUnderProductData($order, self::BOX_ID);
-    }
-
-    /**
-     * Loads the box's stylesheet and script on the edit screen of a synced product.
+     * Loads the tabs' stylesheet and script on the edit screen of a synced product.
      *
      * @return void
      */
@@ -158,7 +171,7 @@ final class ProductMetaBoxes {
     }
 
     /**
-     * Prints the box, which never waits for the backend.
+     * Prints the panels, which never wait for the backend.
      *
      * @param WP_Post $post The product.
      *
@@ -168,7 +181,7 @@ final class ProductMetaBoxes {
 
         $canonicalId = (string) get_post_meta($post->ID, '_fflmonkey_canonical_id', true);
 
-        ProductBoxViews::box(
+        ProductBoxViews::panels(
             (new SourcesPanel($this->settings))->initial($post->ID, $canonicalId),
             SyncIdentity::rowsFor($post->ID),
             (new HistoryPanel($this->settings))->initial($post->ID, $canonicalId),
@@ -177,11 +190,11 @@ final class ProductMetaBoxes {
     }
 
     /**
-     * Whether the product gets the box: one of FFL Monkey's, for a user who may read supplier cost prices.
+     * Whether the product gets the tabs: one of FFL Monkey's, for a user who may read supplier cost prices.
      *
      * @param int $postId The product's post id.
      *
-     * @return bool True when the box is shown.
+     * @return bool True when the tabs are shown.
      */
     private static function isShown(int $postId): bool {
 

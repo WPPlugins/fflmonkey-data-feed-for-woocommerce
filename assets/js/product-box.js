@@ -21,7 +21,7 @@
  */
 
 /**
- * The FFL Monkey box on a product's edit screen: switches its tabs, and loads its Distributors tab and its log over admin-ajax.
+ * FFL Monkey's tabs on a product's edit screen: loads Distributors and the log over admin-ajax.
  */
 (function () {
     var settings = window.fflmonkeyFeedProductBox;
@@ -34,14 +34,6 @@
 
     document.addEventListener('click', function (event) {
         var target = event.target && event.target.closest ? event.target : null;
-        var tab = target ? target.closest('[data-fflmonkey-tab]') : null;
-
-        if (tab && tab.closest('[data-fflmonkey-product-box]')) {
-            event.preventDefault();
-            showTab(tab);
-
-            return;
-        }
 
         PANELS.forEach(function (panel) {
             var retry = target ? target.closest(panel.retry) : null;
@@ -65,31 +57,6 @@
     });
 
     loadPending();
-
-    /**
-     * Opens one tab's panel and closes the others in the same box.
-     *
-     * @param {HTMLElement} tab The tab's link.
-     * @returns {void}
-     */
-    function showTab(tab) {
-        var box = tab.closest('[data-fflmonkey-product-box]');
-        var name = tab.getAttribute('data-fflmonkey-tab');
-        var tabs = box.querySelectorAll('[data-fflmonkey-tab]');
-        var panels = box.querySelectorAll('[data-fflmonkey-panel]');
-        var index;
-
-        for (index = 0; index < tabs.length; index++) {
-            var isOpen = tabs[index] === tab;
-
-            tabs[index].setAttribute('aria-selected', isOpen ? 'true' : 'false');
-            tabs[index].parentNode.classList.toggle('active', isOpen);
-        }
-
-        for (index = 0; index < panels.length; index++) {
-            panels[index].hidden = panels[index].getAttribute('data-fflmonkey-panel') !== name;
-        }
-    }
 
     /**
      * Loads every panel still showing what the store had at page load.

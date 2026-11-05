@@ -12,7 +12,7 @@
     "isDynamicEntry": true
   },
   "../../node_modules/@fflmonkey/portal-sdk/packages/react/src/pages/inventory/page.tsx": {
-    "file": "chunks/page-aRGQ5Tk7.js",
+    "file": "chunks/page-yiLs3COy.js",
     "name": "page",
     "src": "../../node_modules/@fflmonkey/portal-sdk/packages/react/src/pages/inventory/page.tsx",
     "isDynamicEntry": true,
@@ -36,7 +36,7 @@
     ]
   },
   "portal.ts": {
-    "file": "portal-C8w_s8tM.js",
+    "file": "portal-B2A6VoS0.js",
     "name": "portal",
     "src": "portal.ts",
     "isEntry": true,

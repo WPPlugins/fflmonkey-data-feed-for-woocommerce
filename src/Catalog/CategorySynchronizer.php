@@ -136,7 +136,7 @@ final class CategorySynchronizer {
      *
      * @param list<string> $path Cumulative dot-namespaced slugs, root first.
      *
-     * @return list<int> Term ids for every level, root first; in `store` mode at most one.
+     * @return list<int> Term ids for every level, root first; in `store` mode the placement and its parents.
      */
     public function resolvePath(array $path): array {
 

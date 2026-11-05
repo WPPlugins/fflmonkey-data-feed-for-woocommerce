@@ -30,7 +30,6 @@ msgstr "Vende RSR Group, Lipsey's, Sports South, Davidson's, Chattanooga, Zander
 
 #. Author of the plugin
 #: fflmonkey-data-feed-for-woocommerce.php
-#: src/Admin/ProductMetaBoxes.php:108
 msgid "FFL Monkey"
 msgstr "FFL Monkey"
 
@@ -701,7 +700,7 @@ msgstr "Añádela a cualquier lista de IP permitidas que use tu alojamiento o tu
 #: src/Admin/Setup/UnreachableView.php:85
 #: src/Admin/Views/BoundaryViews.php:79
 #: src/Admin/Views/ProductHistoryViews.php:140
-#: src/Admin/Views/ProductSourcesViews.php:216
+#: src/Admin/Views/ProductSourcesViews.php:215
 #: src/Admin/Views/SourcingPlanViews.php:93
 msgid "Try again"
 msgstr "Intentar de nuevo"
@@ -1328,31 +1327,31 @@ msgstr "Retirar los productos sincronizados…"
 msgid "Every product this plugin imported is set to draft and the images it hosted for them are released. Products you created yourself are never touched. Nothing is permanently deleted, and reconnecting then re-syncing publishes them again. This runs in the background, and it does not cancel your subscription."
 msgstr "Todos los productos que importó este plugin pasan a borrador y se liberan las imágenes que alojaba para ellos. Los productos que creaste tú nunca se tocan. No se elimina nada de forma permanente, y al volver a conectar y sincronizar se publican de nuevo. Se ejecuta en segundo plano y no cancela tu suscripción."
 
-#: src/Admin/Views/ProductBoxViews.php:118
+#: src/Admin/Views/ProductBoxViews.php:97
 msgid "These fields are maintained by catalog sync. Editing them by hand will be overwritten the next time this product syncs."
 msgstr "La sincronización del catálogo mantiene estos campos. Lo que cambies a mano se sobrescribirá la próxima vez que este producto se sincronice."
 
 #. translators: 1: number of lines shown, 2: log source name
-#: src/Admin/Views/ProductBoxViews.php:142
+#: src/Admin/Views/ProductBoxViews.php:121
 #, php-format
 msgid "The last %1$d matching entries from the newest \"%2$s\" log files. Older history: WooCommerce → Status → Logs."
 msgstr "Las últimas %1$d entradas coincidentes de los archivos de registro \"%2$s\" más recientes. Historial anterior: WooCommerce → Estado → Registros."
 
-#: src/Admin/Views/ProductBoxViews.php:158
+#: src/Admin/Views/ProductBoxViews.php:137
 msgid "No recent log entries mention this product."
 msgstr "Ninguna entrada reciente del registro menciona este producto."
 
 #. translators: %s: log source name
-#: src/Admin/Views/ProductBoxViews.php:162
+#: src/Admin/Views/ProductBoxViews.php:141
 #, php-format
 msgid "Full history: WooCommerce → Status → Logs, source \"%s\". If logging is routed to the database, entries appear there rather than here."
 msgstr "Historial completo: WooCommerce → Estado → Registros, origen \"%s\". Si los registros se guardan en la base de datos, las entradas aparecen allí y no aquí."
 
-#: src/Admin/Views/ProductBoxViews.php:210
+#: src/Admin/Views/ProductBoxViews.php:189
 msgid "yes"
 msgstr "sí"
 
-#: src/Admin/Views/ProductBoxViews.php:216
+#: src/Admin/Views/ProductBoxViews.php:195
 msgid "no"
 msgstr "no"
 
@@ -1916,17 +1915,17 @@ msgstr "No está en tu tienda: ninguno de tus distribuidores lo tiene en existen
 msgid "You are not allowed to see what this product costs."
 msgstr "No tienes permiso para ver lo que cuesta este producto."
 
-#: src/Admin/ProductMetaBoxes.php:149
-#: src/Admin/Views/ProductSourcesViews.php:239
+#: src/Admin/ProductMetaBoxes.php:162
+#: src/Admin/Views/ProductSourcesViews.php:238
 msgid "FFL Monkey did not answer, so this is what the store saved."
 msgstr "FFL Monkey no respondió, así que esto es lo que guardó la tienda."
 
-#: src/Admin/ProductMetaBoxes.php:154
+#: src/Admin/ProductMetaBoxes.php:167
 #: src/Admin/Views/ProductHistoryViews.php:119
 msgid "Could not load the log. FFL Monkey did not answer."
 msgstr "No se pudo cargar el historial. FFL Monkey no respondió."
 
-#: src/Admin/ProductMetaBoxes.php:155
+#: src/Admin/ProductMetaBoxes.php:168
 msgid "Loading…"
 msgstr "Cargando…"
 
@@ -2305,19 +2304,11 @@ msgstr "Continuar"
 msgid "That sign-in could not start. Try again, or use your email."
 msgstr "Ese inicio de sesión no pudo empezar. Inténtalo de nuevo o usa tu correo electrónico."
 
-#: src/Admin/Views/ProductBoxViews.php:78
+#: src/Admin/ProductMetaBoxes.php:104
 msgid "Distributors"
 msgstr "Distribuidores"
 
-#: src/Admin/Views/ProductBoxViews.php:79
-msgid "Details"
-msgstr "Detalles"
-
-#: src/Admin/Views/ProductBoxViews.php:80
-msgid "Log"
-msgstr "Historial"
-
-#: src/Admin/Views/ProductBoxViews.php:98
+#: src/Admin/Views/ProductBoxViews.php:77
 msgid "This store's log"
 msgstr "Historial de esta tienda"
 
@@ -2379,27 +2370,23 @@ msgstr "Tus propias existencias"
 msgid "Sells at %s"
 msgstr "Se vende a %s"
 
-#: src/Admin/Views/ProductSourcesViews.php:136
-msgid "Your price comes from here"
-msgstr "Tu precio sale de aquí"
-
-#: src/Admin/Views/ProductSourcesViews.php:191
+#: src/Admin/Views/ProductSourcesViews.php:190
 msgid "Your price:"
 msgstr "Tu precio:"
 
-#: src/Admin/Views/ProductSourcesViews.php:193
+#: src/Admin/Views/ProductSourcesViews.php:192
 msgid "See it in Data Feed"
 msgstr "Verlo en Data Feed"
 
-#: src/Admin/Views/ProductSourcesViews.php:231
+#: src/Admin/Views/ProductSourcesViews.php:230
 msgid "This is what the store saved. Asking FFL Monkey which distributors carry it…"
 msgstr "Esto es lo que guardó la tienda. Preguntando a FFL Monkey qué distribuidores lo venden…"
 
-#: src/Admin/Views/ProductSourcesViews.php:235
+#: src/Admin/Views/ProductSourcesViews.php:234
 msgid "This is what the store saved. Connect Data Feed to see every distributor that carries it."
 msgstr "Esto es lo que guardó la tienda. Conecta Data Feed para ver todos los distribuidores que lo venden."
 
-#: src/Admin/Views/ProductSourcesViews.php:240
+#: src/Admin/Views/ProductSourcesViews.php:239
 msgid "The distributors cannot be listed while your Data Feed licence is not active, so this is what the store saved."
 msgstr "Los distribuidores no se pueden mostrar mientras tu licencia de Data Feed no esté activa, así que esto es lo que guardó la tienda."
 
@@ -2534,13 +2521,13 @@ msgstr "Cierra esta pestaña y contacta con soporte desde el botón Soporte de l
 
 #: src/Admin/Fallback/Tiles.php:137
 #: src/Admin/Orders/OrderLines.php:76
-#: src/Admin/Views/ProductBoxViews.php:221
-#: src/Admin/Views/ProductSourcesViews.php:156
+#: src/Admin/Views/ProductBoxViews.php:200
+#: src/Admin/Views/ProductSourcesViews.php:155
 msgid "Not known"
 msgstr "Desconocido"
 
-#: src/Admin/Views/ProductBoxViews.php:186
-#: src/Admin/Views/ProductSourcesViews.php:156
+#: src/Admin/Views/ProductBoxViews.php:165
+#: src/Admin/Views/ProductSourcesViews.php:155
 msgid "None"
 msgstr "Ninguno"
 
@@ -2952,3 +2939,11 @@ msgstr "No está en tu sitio web: aún no tiene foto. Se añade por sí solo cua
 #: src/Admin/ReadinessBridge.php:59
 msgid "You are not allowed to manage this website."
 msgstr "No tienes permiso para gestionar este sitio web."
+
+#: src/Admin/ProductMetaBoxes.php:110
+msgid "FFL Monkey details"
+msgstr "Detalles de FFL Monkey"
+
+#: src/Admin/ProductMetaBoxes.php:116
+msgid "FFL Monkey log"
+msgstr "Historial de FFL Monkey"

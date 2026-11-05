@@ -65,7 +65,6 @@ return array(
     'Fflmonkey\\Feed\\Admin\\Orders\\Sourcing\\ShipmentRows' => $baseDir . '/src/Admin/Orders/Sourcing/ShipmentRows.php',
     'Fflmonkey\\Feed\\Admin\\Orders\\Sourcing\\SourcingLines' => $baseDir . '/src/Admin/Orders/Sourcing/SourcingLines.php',
     'Fflmonkey\\Feed\\Admin\\Orders\\Sourcing\\UsdAmount' => $baseDir . '/src/Admin/Orders/Sourcing/UsdAmount.php',
-    'Fflmonkey\\Feed\\Admin\\ProductBoxes\\BoxOrder' => $baseDir . '/src/Admin/ProductBoxes/BoxOrder.php',
     'Fflmonkey\\Feed\\Admin\\ProductBoxes\\DataFeedLink' => $baseDir . '/src/Admin/ProductBoxes/DataFeedLink.php',
     'Fflmonkey\\Feed\\Admin\\ProductBoxes\\History\\CatalogLine' => $baseDir . '/src/Admin/ProductBoxes/History/CatalogLine.php',
     'Fflmonkey\\Feed\\Admin\\ProductBoxes\\History\\CatalogWords' => $baseDir . '/src/Admin/ProductBoxes/History/CatalogWords.php',

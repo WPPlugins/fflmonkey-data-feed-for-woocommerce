@@ -131,9 +131,11 @@ final class ProductSourcesViews {
             : sprintf(__('Sells at %s', 'fflmonkey-data-feed-for-woocommerce'), (string) $row['sells_at']);
 
         ?>
-        <?php if ($row['is_source']) : ?><b><?php echo esc_html($name); ?></b><?php else : ?><?php echo esc_html($name); ?><?php endif; ?>
+        <span class="fflmonkey-product-sources__name">
+            <?php if ((string) $row['logo_url'] !== '') : ?><img class="fflmonkey-product-sources__logo" src="<?php echo esc_url((string) $row['logo_url']); ?>" alt="" loading="lazy"><?php endif; ?>
+            <?php if ($row['is_source']) : ?><b><?php echo esc_html($name); ?></b><?php else : ?><span><?php echo esc_html($name); ?></span><?php endif; ?>
+        </span>
         <?php if ($sellsAt !== '') : ?><p class="description"><?php echo esc_html($sellsAt); ?></p><?php endif; ?>
-        <?php if ($row['is_source']) : ?><p class="description"><?php echo esc_html__('Your price comes from here', 'fflmonkey-data-feed-for-woocommerce'); ?></p><?php endif; ?>
         <?php
     }
 

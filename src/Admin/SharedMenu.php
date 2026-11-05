@@ -143,12 +143,12 @@ final class SharedMenu {
     }
 
     /**
-     * The sidebar icon: the brand's stripes, a URL rather than a data URI.
+     * The sidebar icon: the brand's badge at 40px, a URL rather than a data URI.
      *
      * @return string
      */
     private static function icon(): string {
 
-        return plugins_url('assets/brand/fflmonkey-stripes-blaze.svg', PLUGIN_FILE);
+        return plugins_url('assets/brand/fflmonkey-badge-40.png', PLUGIN_FILE);
     }
 }

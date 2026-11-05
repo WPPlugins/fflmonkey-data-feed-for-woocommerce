@@ -4,7 +4,7 @@ Tags: woocommerce, firearms, inventory, dropshipping, distributors
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 7.2
-Stable tag: 0.14.0
+Stable tag: 0.15.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -171,13 +171,13 @@ Yes. The plugin is GPLv2 or later and its full source is in the download. The ad
 
 == Screenshots ==
 
-1. Home: your sales of FFL Monkey products this month, the margin you keep, and anything that needs you.
+1. Home: your sales of FFL Monkey products by month, the margin you keep, and anything that needs you. The sales shown are samples.
 2. Product feed: every product your distributors carry, with its cost, MAP and your price.
 3. Distributors: connect each distributor with your own dealer account.
 4. Pricing rules: a margin for each department, brand or price range, from your cost, the MSRP or the MAP.
 5. Exclusions: switch whole departments on or off, or leave out a brand, a cost or a list of UPCs.
-6. Categories mapping: file each department under your store's own categories.
-7. An order's sourcing box: the cheapest way to buy the order with shipping, and every distributor that carries each item.
+6. Categories mapping: file each department under your website's own categories.
+7. An order's sourcing box: the cheapest way to buy the order with shipping, and the distributors with each item in stock. Sample order.
 8. A product's FFL Monkey box: the distributors that carry it, and where your price comes from.
 
 == External services ==
@@ -202,7 +202,7 @@ FFL Monkey also sends your store signed webhooks with catalog changes, at a REST
 
 **2. FFL Monkey in your browser: `https://backend.fflmonkey.com`**
 
-The plugin's page loads the setup screen's distributor logos and product photos from this host, an order's sourcing box loads the distributors' logos from it, and once the store is connected, the Data Feed screens load your account's data from it with a short-lived token. After you pay, Stripe returns that browser tab to a page on this host. Each of these sends this host your IP address and browser details. Nothing is embedded in a frame.
+The plugin's page loads the setup screen's distributor logos and product photos from this host, an order's sourcing box and a product's Distributors tab load the distributors' logos from it, and once the store is connected, the Data Feed screens load your account's data from it with a short-lived token. After you pay, Stripe returns that browser tab to a page on this host. Each of these sends this host your IP address and browser details. Nothing is embedded in a frame.
 
 **3. FFL Monkey image CDN: `https://cdn.fflmonkey.com`**
 
@@ -227,6 +227,11 @@ Icons (https://game-icons.net), by Lorc, Delapouite and contributors, licensed
 under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).
 
 == Changelog ==
+
+= 0.15.0 =
+* FFL Monkey's product tabs now sit in Product data beside General and Inventory, and the Distributors tab shows each distributor's logo.
+* When you map our categories onto your own, a product now goes under the category you chose and the categories above it.
+* The FFLMonkey.com menu shows the monkey. Skip sits beside Next in the tour, the markup example looks like a product card, and the Product feed button says Searching only during a search.
 
 = 0.14.0 =
 * Your first import keeps moving when nobody is visiting your website and tries again after a failed read. An import your hosting keeps cutting off takes smaller steps, or says it cannot finish.

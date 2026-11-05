@@ -58,7 +58,7 @@ final class StorePlacement {
      *
      * @param list<string> $path Cumulative dot-namespaced slugs, root first.
      *
-     * @return list<int> At most one term id; empty when nothing on the path has a placement that still exists.
+     * @return list<int> The placement and its parents, root first; empty when nothing on the path has a placement that still exists.
      */
     public function termIdsFor(array $path): array {
 
@@ -73,7 +73,7 @@ final class StorePlacement {
         }
 
         if ($placement['term_id'] !== null && get_term($placement['term_id'], CategorySynchronizer::TAXONOMY) instanceof WP_Term) {
-            return [$placement['term_id']];
+            return self::withParents($placement['term_id']);
         }
 
         if ($placement['slug'] === null) {
@@ -82,6 +82,20 @@ final class StorePlacement {
 
         $term = get_term_by('slug', $placement['slug'], CategorySynchronizer::TAXONOMY);
 
-        return $term instanceof WP_Term ? [(int) $term->term_id] : [];
+        return $term instanceof WP_Term ? self::withParents((int) $term->term_id) : [];
+    }
+
+    /**
+     * A term and the parents above it, which already exist, so filing under them creates nothing.
+     *
+     * @param int $termId The term.
+     *
+     * @return list<int> The term ids, root first.
+     */
+    private static function withParents(int $termId): array {
+
+        $parents = array_map('intval', get_ancestors($termId, CategorySynchronizer::TAXONOMY, 'taxonomy'));
+
+        return array_merge(array_reverse($parents), [$termId]);
     }
 }
