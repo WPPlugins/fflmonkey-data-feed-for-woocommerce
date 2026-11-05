@@ -4,7 +4,7 @@ Tags: woocommerce, firearms, inventory, dropshipping, distributors
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 7.2
-Stable tag: 0.15.0
+Stable tag: 0.15.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -227,6 +227,9 @@ Icons (https://game-icons.net), by Lorc, Delapouite and contributors, licensed
 under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).
 
 == Changelog ==
+
+= 0.15.1 =
+* "Out of stock everywhere" on the Exclusions page now turns on and off like your other exclusions, in place of Delete.
 
 = 0.15.0 =
 * FFL Monkey's product tabs now sit in Product data beside General and Inventory, and the Distributors tab shows each distributor's logo.

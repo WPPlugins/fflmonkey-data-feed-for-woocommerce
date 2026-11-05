@@ -22,7 +22,6 @@
 
 import { toast } from 'sonner';
 
-import { useConfirm } from '../../../shared/confirm-dialog';
 import { useGetSettingsQuery, useUpsertSettingMutation } from '../../settings/api';
 import { KEEP_OUT_OF_STOCK, keepsOutOfStock } from './out-of-stock-model';
 import { t } from '../../../i18n/index';
@@ -31,13 +30,12 @@ import { t } from '../../../i18n/index';
 export type KeepOutOfStock = ReturnType<typeof useKeepOutOfStock>;
 
 /**
- * The built-in "Out of stock everywhere" exclusion: there while the store leaves out the products nobody has in stock,
- * deleted when it keeps them, and put back from the line that says so.
+ * The built-in "Out of stock everywhere" exclusion: on while the store leaves out the products nobody has in stock,
+ * off while it keeps them.
  *
- * @returns Whether the backend knows the setting, whether the store keeps those products, whether it is saving, Delete and the way back.
+ * @returns Whether the backend knows the setting, whether the exclusion is on, whether it is saving, and its switch.
  */
 export function useKeepOutOfStock() {
-    const confirm = useConfirm();
     const { currentData } = useGetSettingsQuery();
     const [upsertSetting, { isLoading: isSaving }] = useUpsertSettingMutation();
     const keeps = keepsOutOfStock(currentData?.settings);
@@ -51,20 +49,9 @@ export function useKeepOutOfStock() {
         }
     };
 
-    const remove = async () => {
-        const isConfirmed = await confirm({
-            title: t('Delete “{name}”?', { name: t('Out of stock everywhere') }),
-            body: t('Products nobody has in stock will stay in your store, marked Out of stock.'),
-            confirmLabel: t('Delete'),
-            destructive: true,
-        });
+    const toggle = () => (keeps === true
+        ? save(false, t('Products nobody has in stock now leave your store until a distributor has some.'))
+        : save(true, t('Products nobody has in stock now stay in your store, marked Out of stock.')));
 
-        if (!isConfirmed) return;
-
-        await save(true, t('Products nobody has in stock now stay in your store, marked Out of stock.'));
-    };
-
-    const restore = () => save(false, t('Products nobody has in stock now leave your store until a distributor has some.'));
-
-    return { isAvailable: keeps !== null, isKept: keeps === true, isSaving, remove, restore };
+    return { isAvailable: keeps !== null, isOn: keeps !== true, isSaving, toggle };
 }

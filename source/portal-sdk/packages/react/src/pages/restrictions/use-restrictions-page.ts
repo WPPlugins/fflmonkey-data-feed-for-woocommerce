@@ -48,7 +48,7 @@ export type RestrictionRowData = {
 
 /**
  * The Exclusions tab: the department switches, the advanced exclusions in words with how many products each matches (the built-in
- * "Out of stock everywhere" first, until it is deleted), the modal the address opens, and the question before leaving either with
+ * "Out of stock everywhere" first), the modal the address opens, and the question before leaving either with
  * changes not saved.
  *
  * @param isCreating True on the address of a new exclusion.
@@ -76,7 +76,7 @@ export function useRestrictionsPage(isCreating: boolean) {
     useUnsavedChanges(departments.isDirty || isRuleDirty, pathname => !isRuleDirty && isExclusionsPath(pathname));
 
     const rows = (rules ?? []).map(rule => rowData(rule, options, counts?.counts[String(rule.id)], busyId, switching.busyId));
-    const hasOutOfStockRule = keepOutOfStock.isAvailable && !keepOutOfStock.isKept;
+    const hasOutOfStockRule = keepOutOfStock.isAvailable;
 
     return {
         counts,

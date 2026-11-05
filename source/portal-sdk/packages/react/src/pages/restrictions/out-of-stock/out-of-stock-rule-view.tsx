@@ -31,25 +31,32 @@ type OutOfStockRuleRowProps = {
 };
 
 /**
- * The built-in exclusion every store starts with, first in the Advanced exclusions table: what it leaves out, how many, and Delete.
+ * The built-in exclusion every store starts with, first in the Advanced exclusions table: what it leaves out, how many, and its switch.
  *
  * @param props The exclusion's state and its count.
  * @returns The table row.
  */
 export function OutOfStockRuleRow({ rule, count }: OutOfStockRuleRowProps) {
     return (
-        <tr>
+        <tr className={rule.isOn ? undefined : 'is-off'}>
             <td>
                 <span className="ex-title">{t('Out of stock everywhere')}</span>
+                {!rule.isOn && <span className="ex-tag">{t('Off')}</span>}
             </td>
             <td>{t('Stock is 0 at every distributor')}</td>
             <td className="ex-num-col">{count === undefined ? '…' : productCount(count)}</td>
-            <td className="ex-on-col" />
-            <td className="ex-actions-col">
-                <button type="button" className="button button-danger" disabled={rule.isSaving} onClick={() => void rule.remove()}>
-                    {rule.isSaving ? t('Deleting…') : t('Delete')}
-                </button>
+            <td className="ex-on-col">
+                <button
+                    type="button"
+                    role="switch"
+                    className="pr-switch"
+                    aria-checked={rule.isOn}
+                    aria-label={t('{name} on', { name: t('Out of stock everywhere') })}
+                    disabled={rule.isSaving}
+                    onClick={() => void rule.toggle()}
+                />
             </td>
+            <td className="ex-actions-col" />
         </tr>
     );
 }

@@ -26,7 +26,6 @@ import { DepartmentsBulkView } from './departments/departments-bulk-view';
 import { DepartmentsView } from './departments/departments-view';
 import { DepartmentsWaitView } from './departments/departments-wait-view';
 import { NoExclusionsView } from './no-exclusions-view';
-import { OutOfStockKeptView } from './out-of-stock/out-of-stock-kept-view';
 import { OutOfStockRuleRow } from './out-of-stock/out-of-stock-rule-view';
 import { NEW_RESTRICTION_PATH } from './paths';
 import { RestrictionsListSkeletonView } from './restrictions-list-skeleton-view';
@@ -120,8 +119,6 @@ export function Restrictions({ isCreating = false }: RestrictionsProps) {
                         onDelete={page.remove}
                     />
                 )}
-
-                {page.keepOutOfStock.isKept && <OutOfStockKeptView rule={page.keepOutOfStock} />}
 
                 {page.hasNoOwnRules && <NoExclusionsView />}
             </section>
