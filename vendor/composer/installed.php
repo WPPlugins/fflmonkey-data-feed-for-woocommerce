@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'fflmonkey/wordpress-data-feed',
-        'pretty_version' => 'v0.15.1',
-        'version' => '0.15.1.0',
-        'reference' => '884585071e2c8d41ad1f89301c6ef048aab83c5d',
+        'pretty_version' => 'v0.15.2',
+        'version' => '0.15.2.0',
+        'reference' => '812b532fe063d544d420f0dcd13d243e015416c4',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -11,9 +11,9 @@
     ),
     'versions' => array(
         'fflmonkey/wordpress-data-feed' => array(
-            'pretty_version' => 'v0.15.1',
-            'version' => '0.15.1.0',
-            'reference' => '884585071e2c8d41ad1f89301c6ef048aab83c5d',
+            'pretty_version' => 'v0.15.2',
+            'version' => '0.15.2.0',
+            'reference' => '812b532fe063d544d420f0dcd13d243e015416c4',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

@@ -4,11 +4,11 @@ Tags: woocommerce, firearms, inventory, dropshipping, distributors
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 7.2
-Stable tag: 0.15.1
+Stable tag: 0.15.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Automate WooCommerce firearm inventory, distributor product imports, pricing and stock updates. Connect RSR, Lipsey's, Sports South and more.
+Automate WooCommerce firearm inventory, distributor product imports, pricing and stock updates. Connect RSR, Sports South and more.
 
 == Description ==
 
@@ -37,7 +37,6 @@ When distributor inventory or costs change, Data Feed updates your WooCommerce c
 Connect supported distributors using **your own existing dealer accounts**:
 
 * **RSR Group WooCommerce integration**: firearms, ammunition, optics and shooting accessories.
-* **Lipsey's WooCommerce integration**: firearms, exclusive models and NFA-related products.
 * **Sports South WooCommerce integration**: firearms and shooting-sports inventory.
 * **Davidson's WooCommerce integration**: firearms and related merchandise.
 * **Chattanooga Shooting Supplies integration**: shooting-sports products.
@@ -177,8 +176,6 @@ Yes. The plugin is GPLv2 or later and its full source is in the download. The ad
 4. Pricing rules: a margin for each department, brand or price range, from your cost, the MSRP or the MAP.
 5. Exclusions: switch whole departments on or off, or leave out a brand, a cost or a list of UPCs.
 6. Categories mapping: file each department under your website's own categories.
-7. An order's sourcing box: the cheapest way to buy the order with shipping, and the distributors with each item in stock. Sample order.
-8. A product's FFL Monkey box: the distributors that carry it, and where your price comes from.
 
 == External services ==
 
@@ -227,6 +224,9 @@ Icons (https://game-icons.net), by Lorc, Delapouite and contributors, licensed
 under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).
 
 == Changelog ==
+
+= 0.15.2 =
+* The plugin's description and its listing here (banner and screenshots) were updated. Nothing in the plugin changes.
 
 = 0.15.1 =
 * "Out of stock everywhere" on the Exclusions page now turns on and off like your other exclusions, in place of Delete.

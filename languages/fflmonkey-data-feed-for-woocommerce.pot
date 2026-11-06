@@ -26,7 +26,7 @@ msgstr ""
 
 #. Description of the plugin
 #: fflmonkey-data-feed-for-woocommerce.php
-msgid "Sell RSR Group, Lipsey's, Sports South, Davidson's, Chattanooga, Zanders and more from your store, at your prices, with live stock and images, through your own dealer accounts."
+msgid "Sell RSR Group, Sports South, Davidson's, Chattanooga, Zanders and more from your store, at your prices, with live stock and images, through your own dealer accounts."
 msgstr ""
 
 #. Author of the plugin

@@ -117,7 +117,7 @@ final class StoreWords {
             /* translators: 1: the store's price, 2: a distributor's name, or "your own stock". */
             : sprintf(__('In your store at %1$s, from %2$s.', 'fflmonkey-data-feed-for-woocommerce'), $price, $source);
 
-        // A name that ends in a full stop ("Lipsey's Inc.") ends the sentence once.
+        // A name that ends in a full stop ("Davidson's Inc.") ends the sentence once.
         return (string) preg_replace('/\.\.$/', '.', $sentence);
     }
 
