@@ -45,7 +45,7 @@ final class StoreLine {
         $before = is_array($entry['previous'] ?? null) ? self::state($entry['previous']) : null;
 
         if (!$now['in_store']) {
-            return ['say' => 'store_out', 'was_in' => $before !== null && $before['in_store'], 'why_hidden' => self::text($entry['why_hidden'] ?? null)];
+            return ['say' => 'store_out', 'was_in' => $before !== null && $before['in_store'], 'why_hidden' => self::whyHidden($entry)];
         }
 
         if ($before === null || !$before['in_store']) {
@@ -65,6 +65,20 @@ final class StoreLine {
         }
 
         return ['say' => 'store_again', 'price' => $now['price']];
+    }
+
+    /**
+     * Why a product is out of the store: the backend's reason, or not_drop_shippable where the merchant's choice to sell only drop-ship took it out.
+     *
+     * @param array<string,mixed> $entry The store entry.
+     *
+     * @return string The reason, or '' where none was kept.
+     */
+    private static function whyHidden(array $entry): string {
+
+        $whyHidden = self::text($entry['why_hidden'] ?? null);
+
+        return $whyHidden === 'no_offers' && self::text($entry['reason'] ?? null) === 'drop_ship_only' ? 'not_drop_shippable' : $whyHidden;
     }
 
     /**

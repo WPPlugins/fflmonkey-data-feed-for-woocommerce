@@ -45,6 +45,8 @@ final class SettingWords {
         switch ($key) {
             case 'keep_out_of_stock':
                 return $value === true ? __('You chose to keep products nobody has in stock.', 'fflmonkey-data-feed-for-woocommerce') : __('You chose to take products nobody has in stock out of your store.', 'fflmonkey-data-feed-for-woocommerce');
+            case 'drop_ship_only':
+                return $value === true ? __('You chose to sell only what a distributor will drop-ship.', 'fflmonkey-data-feed-for-woocommerce') : __('You chose to sell products whether or not a distributor will drop-ship them.', 'fflmonkey-data-feed-for-woocommerce');
             case 'enforce_map_floor':
                 return $value === false ? __('You turned your MAP floor off.', 'fflmonkey-data-feed-for-woocommerce') : __('You turned your MAP floor on.', 'fflmonkey-data-feed-for-woocommerce');
             case 'default_margin':
@@ -72,6 +74,7 @@ final class SettingWords {
             'price_rounding'      => __('You changed your price rounding.', 'fflmonkey-data-feed-for-woocommerce'),
             'map_floor'           => __('You changed your MAP floor setting.', 'fflmonkey-data-feed-for-woocommerce'),
             'keep_out_of_stock'   => __('You changed whether products nobody has in stock stay in your store.', 'fflmonkey-data-feed-for-woocommerce'),
+            'drop_ship_only'      => __('You changed whether you sell only what a distributor will drop-ship.', 'fflmonkey-data-feed-for-woocommerce'),
             'settings'            => __('You changed your settings.', 'fflmonkey-data-feed-for-woocommerce'),
             'pricing_rules'       => __('You changed your pricing rules.', 'fflmonkey-data-feed-for-woocommerce'),
             'exclusions'          => __('You changed your exclusions.', 'fflmonkey-data-feed-for-woocommerce'),

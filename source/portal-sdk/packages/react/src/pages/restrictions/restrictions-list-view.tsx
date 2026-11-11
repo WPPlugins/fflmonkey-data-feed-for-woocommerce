@@ -30,7 +30,7 @@ import { t } from '../../i18n/index';
 
 type RestrictionsListProps = {
     rows: RestrictionRowData[];
-    /** A row drawn before the rules: the built-in "Out of stock everywhere". */
+    /** Rows drawn before the rules: the built-in "Out of stock everywhere" and "Not drop-shippable". */
     leadingRow?: ReactNode;
     onToggle: (rule: ProductRestriction) => void;
     onDelete: (rule: ProductRestriction) => void;

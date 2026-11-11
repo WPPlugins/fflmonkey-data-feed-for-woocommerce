@@ -181,6 +181,7 @@
 .ex-tag {
     display: inline-block;
     margin-left: 8px;
+    white-space: nowrap;
     padding: 0 6px;
     border: 1px solid var(--ffl-border-strong);
     background: var(--ffl-surface-raised);
@@ -190,8 +191,9 @@
     vertical-align: 1px;
 }
 
+/* Inline, so a row's Off or Older rule tag sits on the title's line. */
 .ex-title {
-    display: block;
+    display: inline;
     font-weight: 600;
     color: var(--ffl-text);
 }

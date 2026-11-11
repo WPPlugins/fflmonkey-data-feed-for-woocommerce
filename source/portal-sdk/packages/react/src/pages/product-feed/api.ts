@@ -241,6 +241,7 @@ export type StoreChangeReason =
     | 'price_rounding'
     | 'map_floor'
     | 'keep_out_of_stock'
+    | 'drop_ship_only'
     | 'settings'
     | 'pricing_rules'
     | 'exclusions'

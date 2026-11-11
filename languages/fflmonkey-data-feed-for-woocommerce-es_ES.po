@@ -700,7 +700,7 @@ msgstr "Añádela a cualquier lista de IP permitidas que use tu alojamiento o tu
 #: src/Admin/Setup/UnreachableView.php:85
 #: src/Admin/Views/BoundaryViews.php:79
 #: src/Admin/Views/ProductHistoryViews.php:140
-#: src/Admin/Views/ProductSourcesViews.php:215
+#: src/Admin/Views/ProductSourcesViews.php:218
 #: src/Admin/Views/SourcingPlanViews.php:93
 msgid "Try again"
 msgstr "Intentar de nuevo"
@@ -1680,104 +1680,104 @@ msgstr "Elegiste mantener los productos que nadie tiene en existencia."
 msgid "You chose to take products nobody has in stock out of your store."
 msgstr "Elegiste retirar de tu tienda los productos que nadie tiene en existencia."
 
-#: src/Admin/ProductBoxes/History/SettingWords.php:49
+#: src/Admin/ProductBoxes/History/SettingWords.php:51
 msgid "You turned your MAP floor off."
 msgstr "Desactivaste tu piso de MAP."
 
-#: src/Admin/ProductBoxes/History/SettingWords.php:49
+#: src/Admin/ProductBoxes/History/SettingWords.php:51
 msgid "You turned your MAP floor on."
 msgstr "Activaste tu piso de MAP."
 
 #. translators: %s: a percentage, without the % sign.
-#: src/Admin/ProductBoxes/History/SettingWords.php:52
+#: src/Admin/ProductBoxes/History/SettingWords.php:54
 #, php-format
 msgid "You changed your markup to %s%%."
 msgstr "Cambiaste tu recargo a %s%%."
 
 #. translators: %s: a percentage, without the % sign.
-#: src/Admin/ProductBoxes/History/SettingWords.php:52
+#: src/Admin/ProductBoxes/History/SettingWords.php:54
 msgid "You removed your markup."
 msgstr "Quitaste tu recargo."
 
 #. translators: %s: the rounding, such as "prices end in .99".
-#: src/Admin/ProductBoxes/History/SettingWords.php:55
+#: src/Admin/ProductBoxes/History/SettingWords.php:57
 #, php-format
 msgid "You changed your price rounding: %s."
 msgstr "Cambiaste tu redondeo de precios: %s."
 
-#: src/Admin/ProductBoxes/History/SettingWords.php:71
+#: src/Admin/ProductBoxes/History/SettingWords.php:73
 msgid "You changed your markup."
 msgstr "Cambiaste tu recargo."
 
-#: src/Admin/ProductBoxes/History/SettingWords.php:72
+#: src/Admin/ProductBoxes/History/SettingWords.php:74
 msgid "You changed your price rounding."
 msgstr "Cambiaste tu redondeo de precios."
 
-#: src/Admin/ProductBoxes/History/SettingWords.php:73
+#: src/Admin/ProductBoxes/History/SettingWords.php:75
 msgid "You changed your MAP floor setting."
 msgstr "Cambiaste tu ajuste del piso de MAP."
 
-#: src/Admin/ProductBoxes/History/SettingWords.php:74
+#: src/Admin/ProductBoxes/History/SettingWords.php:76
 msgid "You changed whether products nobody has in stock stay in your store."
 msgstr "Cambiaste si los productos que nadie tiene en existencia se quedan en tu tienda."
 
-#: src/Admin/ProductBoxes/History/SettingWords.php:75
+#: src/Admin/ProductBoxes/History/SettingWords.php:78
 msgid "You changed your settings."
 msgstr "Cambiaste tus ajustes."
 
-#: src/Admin/ProductBoxes/History/SettingWords.php:76
+#: src/Admin/ProductBoxes/History/SettingWords.php:79
 msgid "You changed your pricing rules."
 msgstr "Cambiaste tus reglas de precios."
 
-#: src/Admin/ProductBoxes/History/SettingWords.php:77
+#: src/Admin/ProductBoxes/History/SettingWords.php:80
 msgid "You changed your exclusions."
 msgstr "Cambiaste tus exclusiones."
 
-#: src/Admin/ProductBoxes/History/SettingWords.php:78
+#: src/Admin/ProductBoxes/History/SettingWords.php:81
 msgid "You changed your distributors."
 msgstr "Cambiaste tus distribuidores."
 
-#: src/Admin/ProductBoxes/History/SettingWords.php:79
+#: src/Admin/ProductBoxes/History/SettingWords.php:82
 msgid "Your licence was activated."
 msgstr "Se activó tu licencia."
 
-#: src/Admin/ProductBoxes/History/SettingWords.php:80
+#: src/Admin/ProductBoxes/History/SettingWords.php:83
 msgid "Your in-house inventory changed."
 msgstr "Cambió tu inventario propio."
 
-#: src/Admin/ProductBoxes/History/SettingWords.php:81
+#: src/Admin/ProductBoxes/History/SettingWords.php:84
 msgid "A distributor's cost or stock changed."
 msgstr "Cambió el costo o las existencias de un distribuidor."
 
-#: src/Admin/ProductBoxes/History/SettingWords.php:82
+#: src/Admin/ProductBoxes/History/SettingWords.php:85
 msgid "A distributor started carrying it."
 msgstr "Un distribuidor empezó a venderlo."
 
-#: src/Admin/ProductBoxes/History/SettingWords.php:83
+#: src/Admin/ProductBoxes/History/SettingWords.php:86
 msgid "A distributor stopped carrying it."
 msgstr "Un distribuidor dejó de venderlo."
 
-#: src/Admin/ProductBoxes/History/SettingWords.php:86
+#: src/Admin/ProductBoxes/History/SettingWords.php:89
 msgid "Your updates were resumed."
 msgstr "Se reanudaron tus actualizaciones."
 
 #. translators: %s: two digits of cents, such as "99".
-#: src/Admin/ProductBoxes/History/SettingWords.php:104
+#: src/Admin/ProductBoxes/History/SettingWords.php:107
 #, php-format
 msgid "prices end in .%s"
 msgstr "los precios terminan en .%s"
 
-#: src/Admin/ProductBoxes/History/SettingWords.php:106
+#: src/Admin/ProductBoxes/History/SettingWords.php:109
 msgid "rounded to the dollar"
 msgstr "redondeado al dólar"
 
 #. translators: %s: an amount in dollars, such as "$5".
-#: src/Admin/ProductBoxes/History/SettingWords.php:109
+#: src/Admin/ProductBoxes/History/SettingWords.php:112
 #, php-format
 msgid "rounded to the nearest %s"
 msgstr "redondeado al múltiplo de %s más cercano"
 
-#: src/Admin/ProductBoxes/History/SettingWords.php:111
+#: src/Admin/ProductBoxes/History/SettingWords.php:114
 msgid "no rounding"
 msgstr "sin redondeo"
 
@@ -1853,19 +1853,19 @@ msgstr "En tu tienda a %1$s, de %2$s."
 msgid "none of your distributors had it in stock"
 msgstr "ninguno de tus distribuidores lo tenía en existencia"
 
-#: src/Admin/ProductBoxes/History/StoreWords.php:135
+#: src/Admin/ProductBoxes/History/StoreWords.php:136
 msgid "your exclusions held it back"
 msgstr "tus exclusiones lo retuvieron"
 
-#: src/Admin/ProductBoxes/History/StoreWords.php:136
+#: src/Admin/ProductBoxes/History/StoreWords.php:137
 msgid "a distributor sent it with no price"
 msgstr "un distribuidor lo envió sin precio"
 
-#: src/Admin/ProductBoxes/History/StoreWords.php:137
+#: src/Admin/ProductBoxes/History/StoreWords.php:138
 msgid "it was retired from the catalog"
 msgstr "se retiró del catálogo"
 
-#: src/Admin/ProductBoxes/History/StoreWords.php:153
+#: src/Admin/ProductBoxes/History/StoreWords.php:154
 msgid "your own stock"
 msgstr "tus propias existencias"
 
@@ -1916,7 +1916,7 @@ msgid "You are not allowed to see what this product costs."
 msgstr "No tienes permiso para ver lo que cuesta este producto."
 
 #: src/Admin/ProductMetaBoxes.php:162
-#: src/Admin/Views/ProductSourcesViews.php:238
+#: src/Admin/Views/ProductSourcesViews.php:241
 msgid "FFL Monkey did not answer, so this is what the store saved."
 msgstr "FFL Monkey no respondió, así que esto es lo que guardó la tienda."
 
@@ -2370,23 +2370,23 @@ msgstr "Tus propias existencias"
 msgid "Sells at %s"
 msgstr "Se vende a %s"
 
-#: src/Admin/Views/ProductSourcesViews.php:190
+#: src/Admin/Views/ProductSourcesViews.php:193
 msgid "Your price:"
 msgstr "Tu precio:"
 
-#: src/Admin/Views/ProductSourcesViews.php:192
+#: src/Admin/Views/ProductSourcesViews.php:195
 msgid "See it in Data Feed"
 msgstr "Verlo en Data Feed"
 
-#: src/Admin/Views/ProductSourcesViews.php:230
+#: src/Admin/Views/ProductSourcesViews.php:233
 msgid "This is what the store saved. Asking FFL Monkey which distributors carry it…"
 msgstr "Esto es lo que guardó la tienda. Preguntando a FFL Monkey qué distribuidores lo venden…"
 
-#: src/Admin/Views/ProductSourcesViews.php:234
+#: src/Admin/Views/ProductSourcesViews.php:237
 msgid "This is what the store saved. Connect Data Feed to see every distributor that carries it."
 msgstr "Esto es lo que guardó la tienda. Conecta Data Feed para ver todos los distribuidores que lo venden."
 
-#: src/Admin/Views/ProductSourcesViews.php:239
+#: src/Admin/Views/ProductSourcesViews.php:242
 msgid "The distributors cannot be listed while your Data Feed licence is not active, so this is what the store saved."
 msgstr "Los distribuidores no se pueden mostrar mientras tu licencia de Data Feed no esté activa, así que esto es lo que guardó la tienda."
 
@@ -2522,12 +2522,12 @@ msgstr "Cierra esta pestaña y contacta con soporte desde el botón Soporte de l
 #: src/Admin/Fallback/Tiles.php:137
 #: src/Admin/Orders/OrderLines.php:76
 #: src/Admin/Views/ProductBoxViews.php:200
-#: src/Admin/Views/ProductSourcesViews.php:155
+#: src/Admin/Views/ProductSourcesViews.php:158
 msgid "Not known"
 msgstr "Desconocido"
 
 #: src/Admin/Views/ProductBoxViews.php:165
-#: src/Admin/Views/ProductSourcesViews.php:155
+#: src/Admin/Views/ProductSourcesViews.php:158
 msgid "None"
 msgstr "Ninguno"
 
@@ -2920,15 +2920,15 @@ msgid_plural "The %d free days are once per account, for a store new to FFL Monk
 msgstr[0] "El %d día gratis es una vez por cuenta, para una tienda nueva en FFL Monkey."
 msgstr[1] "Los %d días gratis son una vez por cuenta, para una tienda nueva en FFL Monkey."
 
-#: src/Admin/ProductBoxes/History/SettingWords.php:84
+#: src/Admin/ProductBoxes/History/SettingWords.php:87
 msgid "Its picture arrived."
 msgstr "Llegó su foto."
 
-#: src/Admin/ProductBoxes/History/SettingWords.php:85
+#: src/Admin/ProductBoxes/History/SettingWords.php:88
 msgid "It lost its picture."
 msgstr "Se quedó sin foto."
 
-#: src/Admin/ProductBoxes/History/StoreWords.php:138
+#: src/Admin/ProductBoxes/History/StoreWords.php:139
 msgid "it had no picture yet"
 msgstr "aún no tenía foto"
 
@@ -2947,3 +2947,19 @@ msgstr "Detalles de FFL Monkey"
 #: src/Admin/ProductMetaBoxes.php:116
 msgid "FFL Monkey log"
 msgstr "Historial de FFL Monkey"
+
+#: src/Admin/ProductBoxes/History/SettingWords.php:49
+msgid "You chose to sell only what a distributor will drop-ship."
+msgstr "Elegiste vender solo lo que un distribuidor envía directamente."
+
+#: src/Admin/ProductBoxes/History/SettingWords.php:49
+msgid "You chose to sell products whether or not a distributor will drop-ship them."
+msgstr "Elegiste vender los productos los envíe o no directamente un distribuidor."
+
+#: src/Admin/ProductBoxes/History/SettingWords.php:77
+msgid "You changed whether you sell only what a distributor will drop-ship."
+msgstr "Cambiaste si vendes solo lo que un distribuidor envía directamente."
+
+#: src/Admin/ProductBoxes/History/StoreWords.php:135
+msgid "no distributor will drop-ship it"
+msgstr "ningún distribuidor lo envía directamente"

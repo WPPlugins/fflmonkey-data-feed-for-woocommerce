@@ -27,6 +27,7 @@ import { DepartmentsView } from './departments/departments-view';
 import { DepartmentsWaitView } from './departments/departments-wait-view';
 import { NoExclusionsView } from './no-exclusions-view';
 import { OutOfStockRuleRow } from './out-of-stock/out-of-stock-rule-view';
+import { DropShipRuleRow } from './drop-ship/drop-ship-rule-view';
 import { NEW_RESTRICTION_PATH } from './paths';
 import { RestrictionsListSkeletonView } from './restrictions-list-skeleton-view';
 import { RestrictionsList } from './restrictions-list-view';
@@ -114,7 +115,12 @@ export function Restrictions({ isCreating = false }: RestrictionsProps) {
                 {page.hasTable && (
                     <RestrictionsList
                         rows={page.rows}
-                        leadingRow={page.hasOutOfStockRule && <OutOfStockRuleRow rule={page.keepOutOfStock} count={page.counts?.out_of_stock_total} />}
+                        leadingRow={(
+                            <>
+                                {page.hasOutOfStockRule && <OutOfStockRuleRow rule={page.keepOutOfStock} count={page.counts?.out_of_stock_total} />}
+                                {page.hasDropShipRule && <DropShipRuleRow rule={page.dropShipOnly} count={page.counts?.not_drop_shippable_total} />}
+                            </>
+                        )}
                         onToggle={page.toggle}
                         onDelete={page.remove}
                     />

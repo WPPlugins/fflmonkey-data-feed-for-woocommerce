@@ -41,6 +41,7 @@ const REASONS: Record<StoreChangeReason, string | null> = {
     price_rounding: msg('You changed your price rounding.'),
     map_floor: msg('You changed your MAP floor setting.'),
     keep_out_of_stock: msg('You changed whether products nobody has in stock stay in your store.'),
+    drop_ship_only: msg('You changed whether you sell only what a distributor will drop-ship.'),
     settings: msg('You changed your settings.'),
     pricing_rules: msg('You changed your pricing rules.'),
     exclusions: msg('You changed your exclusions.'),
@@ -56,8 +57,12 @@ const REASONS: Record<StoreChangeReason, string | null> = {
     other: null,
 };
 
-const WHY_HIDDEN: Record<HiddenReason, string> = {
+/** Why a product is out of the store as the log words it: the backend's reasons, and one the log reads off the cause. */
+type HiddenWords = HiddenReason | 'not_drop_shippable';
+
+const WHY_HIDDEN: Record<HiddenWords, string> = {
     no_offers: msg('none of your distributors had it in stock'),
+    not_drop_shippable: msg('no distributor will drop-ship it'),
     restricted: msg('your exclusions held it back'),
     no_price: msg('a distributor sent it with no price'),
     not_published: msg('it was retired from the catalog'),
@@ -153,6 +158,10 @@ function settingSentence(setting: HistorySetting): string | null {
             return setting.value === true
                 ? t('You chose to keep products nobody has in stock.')
                 : t('You chose to take products nobody has in stock out of your store.');
+        case 'drop_ship_only':
+            return setting.value === true
+                ? t('You chose to sell only what a distributor will drop-ship.')
+                : t('You chose to sell products whether or not a distributor will drop-ship them.');
         case 'enforce_map_floor':
             return setting.value === false ? t('You turned your MAP floor off.') : t('You turned your MAP floor on.');
         case 'default_margin':
@@ -175,7 +184,7 @@ function settingSentence(setting: HistorySetting): string | null {
 function whatOf(entry: HistoryEntry): string {
     switch (entry.kind) {
         case 'store':
-            return storeWhat(entry, entry.previous, entry.why_hidden ?? null);
+            return storeWhat(entry, entry.previous, hiddenWordsOf(entry.why_hidden ?? null, entry.reason));
         case 'distributor':
             return distributorWhat(entry.distributor.name, entry, entry.previous);
         case 'catalog_edit':
@@ -187,6 +196,18 @@ function whatOf(entry: HistoryEntry): string {
 }
 
 /**
+ * Why a store line's product is out of the store, in the log's words: no offers reads as "no distributor will
+ * drop-ship it" when the merchant's choice to sell only drop-ship took it out.
+ *
+ * @param whyHidden Why the backend says it is out of the store, where that was kept.
+ * @param reason Why the store's price was worked out again.
+ * @returns The words' key, or null when none was kept.
+ */
+export function hiddenWordsOf(whyHidden: HiddenReason | null, reason: StoreChangeReason): HiddenWords | null {
+    return whyHidden === 'no_offers' && reason === 'drop_ship_only' ? 'not_drop_shippable' : whyHidden;
+}
+
+/**
  * What changed in the store: in or out of it first, then the price, the source, the stock.
  *
  * @param now The state after the change.
@@ -194,7 +215,7 @@ function whatOf(entry: HistoryEntry): string {
  * @param whyHidden Why it is out of the store, where that was kept.
  * @returns The sentence.
  */
-export function storeWhat(now: StoreState, before: StoreState | null, whyHidden: HiddenReason | null = null): string {
+export function storeWhat(now: StoreState, before: StoreState | null, whyHidden: HiddenWords | null = null): string {
     const price = money(now.price);
     const source = sourceName(now.source);
 

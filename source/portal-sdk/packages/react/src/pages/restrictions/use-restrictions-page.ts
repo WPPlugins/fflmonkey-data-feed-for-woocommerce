@@ -27,6 +27,7 @@ import { useGetRestrictionCountsQuery, useGetRestrictionsQuery, type ProductRest
 import { countValue, describe, displayName, type ExclusionOptions, productCount } from './exclusion';
 import { useDepartments } from './departments/use-departments';
 import { useKeepOutOfStock } from './out-of-stock/use-keep-out-of-stock';
+import { useDropShipOnly } from './drop-ship/use-drop-ship-only';
 import { useDeleteExclusion } from './use-delete-exclusion';
 import { useToggleExclusion } from './use-toggle-exclusion';
 import { isExclusionsPath } from './paths';
@@ -63,6 +64,7 @@ export function useRestrictionsPage(isCreating: boolean) {
     const switching = useToggleExclusion();
     const departments = useDepartments();
     const keepOutOfStock = useKeepOutOfStock();
+    const dropShipOnly = useDropShipOnly();
 
     // The switches' own exclusion is shown as the switches, not as a rule, so the list waits until the switches say which it is.
     const rules = currentData && !departments.isLoading
@@ -77,11 +79,13 @@ export function useRestrictionsPage(isCreating: boolean) {
 
     const rows = (rules ?? []).map(rule => rowData(rule, options, counts?.counts[String(rule.id)], busyId, switching.busyId));
     const hasOutOfStockRule = keepOutOfStock.isAvailable;
+    const hasDropShipRule = dropShipOnly.isAvailable;
 
     return {
         counts,
         departments,
         keepOutOfStock,
+        dropShipOnly,
         isLoading: !isError && rules === undefined,
         isError,
         errorMessage: explainFailure(error, t('unknown error')),
@@ -90,8 +94,9 @@ export function useRestrictionsPage(isCreating: boolean) {
         /** Distributors are on but none of their products is here yet. */
         isWaitingForProducts: !departments.isLoading && !departments.isError && departments.departments.length === 0,
         hasCatalog: (counts?.catalog_total ?? 0) > 0,
-        hasTable: rules !== undefined && (rules.length > 0 || hasOutOfStockRule),
+        hasTable: rules !== undefined && (rules.length > 0 || hasOutOfStockRule || hasDropShipRule),
         hasOutOfStockRule,
+        hasDropShipRule,
         rows,
         remove,
         toggle: switching.toggle,

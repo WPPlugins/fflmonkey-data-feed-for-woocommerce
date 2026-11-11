@@ -131,11 +131,12 @@ final class StoreWords {
     private static function whyHidden(string $reason): string {
 
         $reasons = [
-            'no_offers'     => __('none of your distributors had it in stock', 'fflmonkey-data-feed-for-woocommerce'),
-            'restricted'    => __('your exclusions held it back', 'fflmonkey-data-feed-for-woocommerce'),
-            'no_price'      => __('a distributor sent it with no price', 'fflmonkey-data-feed-for-woocommerce'),
-            'not_published' => __('it was retired from the catalog', 'fflmonkey-data-feed-for-woocommerce'),
-            'no_image'      => __('it had no picture yet', 'fflmonkey-data-feed-for-woocommerce'),
+            'no_offers'          => __('none of your distributors had it in stock', 'fflmonkey-data-feed-for-woocommerce'),
+            'not_drop_shippable' => __('no distributor will drop-ship it', 'fflmonkey-data-feed-for-woocommerce'),
+            'restricted'         => __('your exclusions held it back', 'fflmonkey-data-feed-for-woocommerce'),
+            'no_price'           => __('a distributor sent it with no price', 'fflmonkey-data-feed-for-woocommerce'),
+            'not_published'      => __('it was retired from the catalog', 'fflmonkey-data-feed-for-woocommerce'),
+            'no_image'           => __('it had no picture yet', 'fflmonkey-data-feed-for-woocommerce'),
         ];
 
         return $reasons[$reason] ?? '';

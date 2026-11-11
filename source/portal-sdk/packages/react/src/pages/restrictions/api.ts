@@ -135,6 +135,8 @@ export type RestrictionCounts = {
     catalog_total: number;
     /** Products nobody has in stock: the "Out of stock everywhere" tile's count. Absent from a backend older than the field. */
     out_of_stock_total?: number;
+    /** Products a distributor has in stock that none will drop-ship: the "Not drop-shippable" row's count. Absent from a backend older than the field. */
+    not_drop_shippable_total?: number;
     /** Products each exclusion matches, by id. */
     counts: Record<string, number>;
 };
