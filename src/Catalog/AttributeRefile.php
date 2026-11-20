@@ -29,6 +29,7 @@ namespace Fflmonkey\Feed\Catalog;
 
 use Fflmonkey\Feed\Support\Settings;
 use Fflmonkey\Feed\Catalog\Attributes\FilterList;
+use Fflmonkey\Feed\Catalog\Attributes\AttributeLayout;
 use Fflmonkey\Feed\Catalog\Attributes\FilterListStore;
 use Fflmonkey\Feed\Catalog\Attributes\GlobalAttributes;
 use Fflmonkey\Feed\Catalog\Attributes\AttributeRefileBatch;
@@ -186,7 +187,7 @@ final class AttributeRefile {
     }
 
     /**
-     * Acts on the version a heartbeat brought: reads the list when it moved, keeps it, and starts the pass, under the pass's lock.
+     * Acts on the version a heartbeat brought, the plugin's layout folded in: reads the list when it moved, keeps it, and starts the pass, under the pass's lock.
      *
      * @param mixed $version The version.
      *
@@ -196,6 +197,7 @@ final class AttributeRefile {
      */
     public function onHeartbeat($version): string {
 
+        $version   = AttributeLayout::fold($version);
         $licenseId = $this->settings->licenseId();
         $applied   = $this->state->appliedVersion($licenseId);
         $decision  = self::decide($applied, $version);
@@ -211,7 +213,7 @@ final class AttributeRefile {
             }) ?? 'busy';
         }
 
-        $list = $this->client->fetchFilterAttributes();
+        $list = AttributeLayout::foldList($this->client->fetchFilterAttributes());
 
         return $this->guard->locked(function () use ($licenseId, $applied, $list): string {
 

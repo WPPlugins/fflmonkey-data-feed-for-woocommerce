@@ -35,6 +35,7 @@ namespace Fflmonkey\Feed\Catalog\FastLane;
 
 use Fflmonkey\Feed\Sync\Supersession;
 use Fflmonkey\Feed\Catalog\ProductLocator;
+use Fflmonkey\Feed\Catalog\Attributes\InStoreAttribute;
 
 /**
  * What the store holds for a batch of canonical products, read once per event in two queries.
@@ -54,6 +55,9 @@ final class CurrentState {
         '_fflmonkey_source',
         Supersession::META_LAST_EVENT_ID,
     ];
+
+    /** Meta read only to tell whether a product moves into or out of In store: written with the filing, never here. */
+    public const FILING_META = [InStoreAttribute::META];
 
     /** Meta read only to tell whether a product has lost its photos: never rewritten here. */
     public const PHOTO_META = ['_thumbnail_id', '_fflmonkey_primary_image_url'];
@@ -114,7 +118,7 @@ final class CurrentState {
         global $wpdb;
 
         $idPlaceholders   = implode(',', array_fill(0, count($postIds), '%d'));
-        $metaKeys         = array_merge(self::MANAGED_META, self::PHOTO_META);
+        $metaKeys         = array_merge(self::MANAGED_META, self::PHOTO_META, self::FILING_META);
         $metaPlaceholders = implode(',', array_fill(0, count($metaKeys), '%s'));
 
         $rows = $wpdb->get_results(

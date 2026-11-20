@@ -111,6 +111,20 @@ final class ProjectionRowReader {
     }
 
     /**
+     * The units the shop holds in its own inventory, whoever sets the price.
+     *
+     * @param array<string,mixed> $row The row, or a catalog product.
+     *
+     * @return int|null The count, or null when the row does not state it as an integer.
+     */
+    public static function inHouseStock(array $row): ?int {
+
+        $count = $row['in_house_stock'] ?? null;
+
+        return is_int($count) ? $count : null;
+    }
+
+    /**
      * Whether the product is sellable on this store; only a literal false hides it.
      *
      * @param array<string,mixed> $row The row.

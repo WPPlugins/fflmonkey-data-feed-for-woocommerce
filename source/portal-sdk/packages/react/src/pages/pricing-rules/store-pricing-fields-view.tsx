@@ -21,112 +21,150 @@
  */
 
 import type { Ref } from 'react';
+import Select from 'react-select';
 
-import { PRESETS } from '../onboarding/markup-model';
-import { OTHER_ROUNDING, ROUNDING_CHOICES, type StorePricingDraft } from './store-pricing-model';
+import { OTHER_MARGIN, OTHER_ROUNDING, type PricingChoice } from './store-pricing-model';
 import { t } from '../../i18n/index';
 
 type MarginFieldProps = {
     margin: string;
+    choices: PricingChoice[];
+    /** The choice the picker shows: a preset's value, or Other. */
+    chosen: string;
     marginInput: Ref<HTMLInputElement>;
-    onPatch: (patch: Partial<StorePricingDraft>) => void;
+    onChoose: (choice: string) => void;
+    onType: (margin: string) => void;
 };
 
 type RoundingFieldProps = {
-    draft: StorePricingDraft;
-    onPatch: (patch: Partial<StorePricingDraft>) => void;
+    choices: PricingChoice[];
+    chosen: string;
+    other: string;
+    onChoose: (choice: string) => void;
+    onType: (other: string) => void;
+};
+
+type MapFloorFieldProps = {
+    isOn: boolean;
+    /** The store never chose, so the switch shows the default. */
+    isDefault: boolean;
+    onToggle: () => void;
+};
+
+type ChoicePickerProps = {
+    inputId: string;
+    choices: PricingChoice[];
+    chosen: string;
+    onChoose: (choice: string) => void;
 };
 
 /**
- * The default margin as the setup asks it: preset buttons and an Other box that always holds the number.
+ * The markup as a picker of the setup's presets and Other, which shows a box for the number.
  *
- * @param props The margin as typed, the box's ref, and the change handler.
+ * @param props The margin as typed, the choices, the one shown, the box's ref, and the handlers.
  * @returns The margin field.
  */
-export function MarginField({ margin, marginInput, onPatch }: MarginFieldProps) {
-    const isPreset = PRESETS.some(preset => String(preset) === margin);
-
+export function MarginField({ margin, choices, chosen, marginInput, onChoose, onType }: MarginFieldProps) {
     return (
-        <fieldset className="ob-field">
-            <legend className="ob-field__label">{t('Markup on your cost')}</legend>
-            <div className="ob-presets">
-                {PRESETS.map(preset => (
-                    <button
-                        key={preset}
-                        type="button"
-                        className={`ob-preset${String(preset) === margin ? ' is-on' : ''}`}
-                        aria-pressed={String(preset) === margin}
-                        onClick={() => onPatch({ margin: String(preset) })}
-                    >
-                        {preset}%
-                    </button>
-                ))}
-                <label className={`ob-custom${margin !== '' && !isPreset ? ' is-on' : ''}`}>
-                    <span className="ob-custom__label">{t('Other')}</span>
-                    <input
-                        id="default-margin-input"
-                        ref={marginInput}
-                        type="number"
-                        min="0"
-                        step="0.01"
-                        inputMode="decimal"
-                        value={margin}
-                        onChange={event => onPatch({ margin: event.currentTarget.value })}
-                        aria-label={`${t('Your markup')} ${t('% over cost')}`}
-                    />
-                    <span className="ob-custom__unit" aria-hidden="true">%</span>
-                </label>
+        <div className="pr-store-field">
+            <label className="pr-store-label" htmlFor="default-margin-select">{t('Markup on your cost')}</label>
+            <div className="pr-store-choice">
+                <ChoicePicker inputId="default-margin-select" choices={choices} chosen={chosen} onChoose={onChoose} />
+                {chosen === OTHER_MARGIN && (
+                    <>
+                        <input
+                            id="default-margin-input"
+                            ref={marginInput}
+                            type="number"
+                            className="input pr-store-number"
+                            min="0"
+                            step="0.01"
+                            inputMode="decimal"
+                            value={margin}
+                            onChange={event => onType(event.currentTarget.value)}
+                            aria-label={`${t('Your markup')} ${t('% over cost')}`}
+                        />
+                        <span className="pr-store-unit" aria-hidden="true">%</span>
+                    </>
+                )}
             </div>
-        </fieldset>
+        </div>
     );
 }
 
 /**
- * The price ending as the setup asks it: one button per ending, then Other with its box.
+ * The price ending as a picker of the named endings and Other, which shows a box for any other rounding.
  *
- * @param props The draft and the change handler.
+ * @param props The choices, the one chosen, the Other box's text, and the handlers.
  * @returns The rounding field.
  */
-export function RoundingField({ draft, onPatch }: RoundingFieldProps) {
+export function RoundingField({ choices, chosen, other, onChoose, onType }: RoundingFieldProps) {
     return (
-        <fieldset className="ob-field">
-            <legend className="ob-field__label">{t('Price ending')}</legend>
-            <div className="ob-presets">
-                {ROUNDING_CHOICES.map(choice => (
-                    <label key={choice.value || 'none'} className={`ob-preset ob-ending${draft.choice === choice.value ? ' is-on' : ''}`}>
-                        <input
-                            type="radio"
-                            name="price-rounding"
-                            value={choice.value}
-                            checked={draft.choice === choice.value}
-                            onChange={() => onPatch({ choice: choice.value })}
-                            aria-label={t(choice.label)}
-                        />
-                        {choice.short ?? t(choice.label)}
-                    </label>
-                ))}
-                <label className={`ob-preset ob-ending${draft.choice === OTHER_ROUNDING ? ' is-on' : ''}`}>
-                    <input
-                        type="radio"
-                        name="price-rounding"
-                        value={OTHER_ROUNDING}
-                        checked={draft.choice === OTHER_ROUNDING}
-                        onChange={() => onPatch({ choice: OTHER_ROUNDING })}
-                    />
-                    {t('Other')}
-                </label>
-                {draft.choice === OTHER_ROUNDING && (
+        <div className="pr-store-field">
+            <label className="pr-store-label" htmlFor="price-rounding-select">{t('Price ending')}</label>
+            <div className="pr-store-choice">
+                <ChoicePicker inputId="price-rounding-select" choices={choices} chosen={chosen} onChoose={onChoose} />
+                {chosen === OTHER_ROUNDING && (
                     <input
                         type="text"
                         inputMode="decimal"
                         className="input pr-store-other"
                         aria-label={t('Other rounding: an ending under 1, or a step of 1 or more')}
                         placeholder={t('0.49 or 10')}
-                        value={draft.other}
-                        onChange={event => onPatch({ other: event.currentTarget.value })}
+                        value={other}
+                        onChange={event => onType(event.currentTarget.value)}
                     />
                 )}
             </div>
-        </fieldset>
+        </div>
+    );
+}
+
+/**
+ * Never below MAP as a switch, its description under its name.
+ *
+ * @param props Whether the floor is on, whether that is the default, and the toggle.
+ * @returns The MAP floor field.
+ */
+export function MapFloorField({ isOn, isDefault, onToggle }: MapFloorFieldProps) {
+    return (
+        <div className="pr-store-switch">
+            <button
+                id="map-floor-switch"
+                type="button"
+                role="switch"
+                className="pr-switch"
+                aria-checked={isOn}
+                aria-describedby="map-floor-description"
+                onClick={onToggle}
+            />
+            <span className="pr-store-switch-text">
+                <label htmlFor="map-floor-switch">
+                    {t('Never below MAP')}
+                    {isDefault && <small> {t('(default)')}</small>}
+                </label>
+                <span id="map-floor-description">{t('A price that would land under the distributor’s minimum advertised price is raised to it.')}</span>
+            </span>
+        </div>
+    );
+}
+
+/**
+ * One of the box's pickers, drawn as the screens' other pickers are: no search box.
+ *
+ * @param props The id its label names, the choices, the one chosen, and the handler.
+ * @returns The picker.
+ */
+function ChoicePicker({ inputId, choices, chosen, onChoose }: ChoicePickerProps) {
+    return (
+        <Select<PricingChoice, false>
+            inputId={inputId}
+            className="ts-rs pr-store-select"
+            classNamePrefix="ts-rs"
+            isSearchable={false}
+            options={choices}
+            value={choices.find(choice => choice.value === chosen) ?? null}
+            onChange={choice => choice && onChoose(choice.value)}
+        />
     );
 }

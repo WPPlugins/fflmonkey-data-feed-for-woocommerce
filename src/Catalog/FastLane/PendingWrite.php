@@ -28,6 +28,7 @@ declare(strict_types=1);
 namespace Fflmonkey\Feed\Catalog\FastLane;
 
 use Fflmonkey\Feed\Catalog\PriceProjection;
+use Fflmonkey\Feed\Catalog\Attributes\InStoreAttribute;
 
 /**
  * One product the fast lane is about to write: the projection, and what the store holds now.
@@ -120,6 +121,37 @@ final class PendingWrite {
     public function stockStatusChanges(): bool {
 
         return $this->state->metaValue('_stock_status') !== $this->projection->stockStatus();
+    }
+
+    /**
+     * Whether the product moves into or out of In store.
+     *
+     * @return bool False when the event does not state the count.
+     */
+    public function inStoreChanges(): bool {
+
+        return self::filingDisagrees($this->projection, $this->state);
+    }
+
+    /**
+     * Whether the count a projection states and the count the product's In store filing was written from, absent as 0, fall on either side of zero.
+     *
+     * @param PriceProjection $projection What the backend says the product is now.
+     * @param ProductState $state What the store holds.
+     *
+     * @return bool False when the projection does not state the count.
+     */
+    public static function filingDisagrees(PriceProjection $projection, ProductState $state): bool {
+
+        $next = $projection->inHouseStock;
+
+        if ($next === null) {
+            return false;
+        }
+
+        $filed = (int) ($state->metaValue(InStoreAttribute::META) ?? '0');
+
+        return InStoreAttribute::isInStore($filed) !== InStoreAttribute::isInStore($next);
     }
 
     /**

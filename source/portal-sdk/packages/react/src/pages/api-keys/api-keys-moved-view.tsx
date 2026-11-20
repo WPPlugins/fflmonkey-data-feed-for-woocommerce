@@ -23,14 +23,15 @@
 import { ExternalLink } from 'lucide-react';
 
 import { t } from '../../i18n/index';
+import type { AccountSignInLink } from '../settings/use-account-sign-in-link';
 
 /**
  * Where the API keys tab was: one sentence, and one button into the account in a new tab.
  *
- * @param props The account's address for this store's keys.
+ * @param props The account's page for this store's keys: its address and the click that opens it signed in.
  * @returns The screen.
  */
-export function ApiKeysMovedView({ accountUrl }: { accountUrl: string }) {
+export function ApiKeysMovedView({ accountLink }: { accountLink: AccountSignInLink }) {
     return (
         <div className="content-wrapper">
             <div className="content-header">
@@ -38,7 +39,7 @@ export function ApiKeysMovedView({ accountUrl }: { accountUrl: string }) {
             </div>
             <p className="content-description">{t('API keys are managed in your FFL Monkey account.')}</p>
             <p>
-                <a className="button button-primary" href={accountUrl} target="_blank" rel="noopener noreferrer">
+                <a className="button button-primary" href={accountLink.href} target="_blank" rel="noopener noreferrer" onClick={accountLink.openSignedIn}>
                     {t('Open API keys')}
                     <ExternalLink size={13} aria-hidden="true" style={{ marginLeft: 6, verticalAlign: '-2px' }} />
                 </a>

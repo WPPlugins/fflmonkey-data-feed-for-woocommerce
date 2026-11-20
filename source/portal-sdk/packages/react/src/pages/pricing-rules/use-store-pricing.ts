@@ -31,13 +31,18 @@ import {
     draftProblem,
     followServer,
     hasUnsavedPricing,
+    marginChoices,
+    OTHER_MARGIN,
+    roundingChoices,
     roundingOf,
     ruleForEveryProduct,
+    shownMarginChoice,
     storedPricingOf,
-    walkExamplePrice,
+    withRoundingChoice,
     type StoredPricing,
     type StorePricingDraft,
 } from './store-pricing-model';
+import { pricePreview } from './store-pricing-preview';
 import { t } from '../../i18n/index';
 
 /** The three settings as a save wrote them. */
@@ -47,7 +52,7 @@ type SavedPricing = Pick<StoredPricing, 'margin' | 'rounding' | 'floor'>;
  * The Your markup box: the merchant's draft of the three settings, and the save. Leaving the page asks first while the draft
  * differs from what is saved.
  *
- * @returns The draft, the margin box's ref, what the server holds, the example, a rule that leaves the margin unused, and the handlers.
+ * @returns The draft, the pickers' choices, the margin box's ref, the preview, a rule that leaves the margin unused, and the handlers.
  */
 export function useStorePricing() {
     const { currentData, isError } = useGetSettingsQuery();
@@ -59,6 +64,8 @@ export function useStorePricing() {
     const stored = useMemo<StoredPricing>(() => storedPricingOf(currentData?.settings), [currentData?.settings]);
 
     const [draft, setDraft] = useState<StorePricingDraft>({ margin: '', choice: '', other: '', floor: true });
+    // Whether the markup picker shows Other: shown, never saved.
+    const [isMarginOtherPicked, setIsMarginOtherPicked] = useState(false);
     // Read when Save is pressed: a number box reports text it cannot read as "", and fires no change when that stays "".
     const marginInput = useRef<HTMLInputElement>(null);
     const saveButton = useRef<HTMLButtonElement>(null);
@@ -81,6 +88,34 @@ export function useStorePricing() {
     const hasUnsavedChanges = hasUnsavedPricing(draft, saved);
 
     useUnsavedChanges(hasUnsavedChanges);
+
+    /**
+     * Changes some of the draft's fields.
+     *
+     * @param patch The fields to change.
+     */
+    const patchDraft = (patch: Partial<StorePricingDraft>) => setDraft(current => ({ ...current, ...patch }));
+
+    /**
+     * Takes a choice from the Markup on your cost picker: a preset sets the margin, Other opens its box on the margin there is.
+     *
+     * @param choice The preset's value, or Other.
+     */
+    const chooseMargin = (choice: string) => {
+        setIsMarginOtherPicked(choice === OTHER_MARGIN);
+
+        if (choice !== OTHER_MARGIN) patchDraft({ margin: choice });
+    };
+
+    /**
+     * Takes what is typed in the Other box, which keeps Other chosen while it holds a preset's number.
+     *
+     * @param margin The margin as typed.
+     */
+    const typeMargin = (margin: string) => {
+        setIsMarginOtherPicked(true);
+        patchDraft({ margin });
+    };
 
     /**
      * Writes a text setting, or deletes it when the value is empty, because unset is its default.
@@ -155,15 +190,22 @@ export function useStorePricing() {
         isLoaded: currentData !== undefined,
         hasFailedToLoad: isError && currentData === undefined,
         draft,
+        marginChoices: marginChoices(),
+        marginChoice: shownMarginChoice(draft.margin, isMarginOtherPicked),
+        roundingChoices: roundingChoices(),
         marginInput,
         saveButton,
         boxTitle,
-        stored,
+        isFloorDefault: !stored.floorChosen && draft.floor === stored.floor,
         hasUnsavedChanges,
         isSaving,
-        example: walkExamplePrice(draft.margin, rounding, draft.floor),
+        preview: pricePreview(draft),
         everyProductRule: ruleForEveryProduct(rules.currentData?.rules),
-        patchDraft: (patch: Partial<StorePricingDraft>) => setDraft(current => ({ ...current, ...patch })),
+        chooseMargin,
+        typeMargin,
+        chooseRounding: (choice: string) => setDraft(current => withRoundingChoice(current, choice)),
+        typeOtherRounding: (other: string) => patchDraft({ other }),
+        toggleFloor: () => setDraft(current => ({ ...current, floor: !current.floor })),
         save,
     };
 }

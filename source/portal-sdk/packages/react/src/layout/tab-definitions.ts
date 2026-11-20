@@ -42,7 +42,6 @@ const FFL_CHECKOUT_TABS: readonly TabDefinition[] = [
     { to: '/ffl-checkout/transfers', label: msg('Transfers') },
     { to: '/ffl-checkout/contributions', label: msg('Dealer licences') },
     { to: '/ffl-checkout/settings', label: msg('Subscription') },
-    { to: '/ffl-checkout/widget-keys', label: msg('Widget keys') },
 ];
 
 /**

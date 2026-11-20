@@ -74,19 +74,30 @@ final class PriceProjection {
     public $isVisible;
 
     /**
+     * The units the shop holds itself, whoever wins; null when the row does not say.
+     *
+     * @readonly
+     *
+     * @var int|null
+     */
+    public $inHouseStock;
+
+    /**
      * @param int $productId The canonical id.
      * @param string|null $price The shelf price, or null.
      * @param int $stock The units at the winning source.
      * @param string|null $sourcedFrom The winning source, or null.
      * @param bool $isVisible Whether the product is sellable on this store.
+     * @param int|null $inHouseStock The units the shop holds itself, or null when unknown.
      */
-    private function __construct(int $productId, ?string $price, int $stock, ?string $sourcedFrom, bool $isVisible) {
+    private function __construct(int $productId, ?string $price, int $stock, ?string $sourcedFrom, bool $isVisible, ?int $inHouseStock) {
 
-        $this->productId   = $productId;
-        $this->price       = $price;
-        $this->stock       = $stock;
-        $this->sourcedFrom = $sourcedFrom;
-        $this->isVisible   = $isVisible;
+        $this->productId    = $productId;
+        $this->price        = $price;
+        $this->stock        = $stock;
+        $this->sourcedFrom  = $sourcedFrom;
+        $this->isVisible    = $isVisible;
+        $this->inHouseStock = $inHouseStock;
     }
 
     /**
@@ -105,7 +116,8 @@ final class PriceProjection {
             ProjectionRowReader::price($row),
             ProjectionRowReader::stock($row),
             ProjectionRowReader::sourcedFrom($row),
-            ProjectionRowReader::isVisible($row)
+            ProjectionRowReader::isVisible($row),
+            ProjectionRowReader::inHouseStock($row)
         );
     }
 
@@ -170,7 +182,7 @@ final class PriceProjection {
     }
 
     /**
-     * The WooCommerce and plugin meta this projection implies; `_sale_price` is always cleared.
+     * The WooCommerce and plugin meta this projection implies; `_sale_price` is always cleared. The shop's own count is the filing's to write, never this.
      *
      * @return array<string,string> Meta values by key.
      */

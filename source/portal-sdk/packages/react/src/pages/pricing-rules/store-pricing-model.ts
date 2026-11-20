@@ -21,22 +21,29 @@
  */
 
 import { applyRounding, roundingRule } from '../../lib/price-rounding';
+import { PRESETS } from '../onboarding/markup-model';
 import type { LicenseSettingRow } from '../settings/api';
 import type { PricingRule } from './api';
 import { msg, t } from '../../i18n/index';
 
-/** The price endings offered as buttons: `label` names each for a screen reader, `short` is what its button shows. */
+/** The price endings the Price ending picker offers, each by its full name. */
 export const ROUNDING_CHOICES = [
-    { value: '0.99', label: msg('End in .99'), short: '.99' },
-    { value: '0.95', label: msg('End in .95'), short: '.95' },
-    { value: '0.90', label: msg('End in .90'), short: '.90' },
-    { value: '1', label: msg('Nearest $1'), short: '.00' },
-    { value: '5', label: msg('Nearest $5'), short: '$5' },
-    { value: '', label: msg("Don't round"), short: null },
+    { value: '0.99', label: msg('End in .99') },
+    { value: '0.95', label: msg('End in .95') },
+    { value: '0.90', label: msg('End in .90') },
+    { value: '1', label: msg('Nearest $1') },
+    { value: '5', label: msg('Nearest $5') },
+    { value: '', label: msg("Don't round") },
 ] as const;
 
-/** The radio for a rounding value none of the named choices covers. */
+/** The choice for a rounding value none of the named choices covers. */
 export const OTHER_ROUNDING = 'other';
+
+/** The choice for a markup none of the presets names. */
+export const OTHER_MARGIN = 'other';
+
+/** One choice in a picker of the Your markup box. */
+export type PricingChoice = { value: string; label: string };
 
 /** One round price a merchant can follow, taken through the three settings. */
 export const EXAMPLE_COST = 500;
@@ -75,15 +82,48 @@ export type StoredPricing = { margin: string; rounding: string; floor: boolean; 
 /** What the card shows. Rounding is a choice plus the Other box. */
 export type StorePricingDraft = { margin: string; choice: string; other: string; floor: boolean };
 
-/** What the example sells at, and how the MAP floor bore on it. */
+/** The example after the markup and after the rounding, what it sells at, and how the MAP floor bore on it. */
 export type ExamplePrice = {
+    marked: number;
+    rounded: number;
     sells: number;
     isRaised: boolean;
     isUnderMap: boolean;
 };
 
 /**
- * The radio and the Other box for a stored rounding value.
+ * The Markup on your cost picker's choices: the setup's presets, then Other.
+ *
+ * @returns The choices, in order.
+ */
+export function marginChoices(): PricingChoice[] {
+    return [...PRESETS.map(preset => ({ value: String(preset), label: `${preset}%` })), { value: OTHER_MARGIN, label: t('Other') }];
+}
+
+/**
+ * The Price ending picker's choices: each named ending, then Other.
+ *
+ * @returns The choices, in order.
+ */
+export function roundingChoices(): PricingChoice[] {
+    return [...ROUNDING_CHOICES.map(choice => ({ value: choice.value, label: t(choice.label) })), { value: OTHER_ROUNDING, label: t('Other') }];
+}
+
+/**
+ * The choice the Markup on your cost picker shows.
+ *
+ * @param margin The margin as typed.
+ * @param isOtherPicked Whether the merchant picked Other, or typed in its box, since a preset was last chosen.
+ * @returns The preset the margin is, or Other.
+ */
+export function shownMarginChoice(margin: string, isOtherPicked: boolean): string {
+    const isPreset = PRESETS.some(preset => String(preset) === margin);
+
+    return isOtherPicked || !isPreset ? OTHER_MARGIN : margin;
+}
+
+/**
+ * The choice and the Other box for a stored rounding value.
  *
  * @param rounding The stored value, empty for none.
  * @returns A named choice with an empty box, or Other with the value in the box.
@@ -102,6 +142,19 @@ export function roundingFields(rounding: string): Pick<StorePricingDraft, 'choic
  */
 export function roundingOf(draft: StorePricingDraft): string {
     return draft.choice === OTHER_ROUNDING ? draft.other.trim() : draft.choice;
+}
+
+/**
+ * The draft with a price ending chosen. Other opens its box on the rounding there is, so choosing it alone changes nothing.
+ *
+ * @param draft The box's draft.
+ * @param choice The named ending chosen, or Other.
+ * @returns The next draft.
+ */
+export function withRoundingChoice(draft: StorePricingDraft, choice: string): StorePricingDraft {
+    if (choice !== OTHER_ROUNDING || draft.choice === OTHER_ROUNDING) return { ...draft, choice };
+
+    return { ...draft, choice, other: roundingOf(draft) };
 }
 
 /**
@@ -173,7 +226,7 @@ export function draftProblem(draft: StorePricingDraft, isMarginUnreadable: boole
  * @param margin The margin as typed.
  * @param rounding The rounding value the draft stands for.
  * @param floor Whether the MAP floor is on.
- * @returns What it sells at, and how the MAP floor bore on it.
+ * @returns The amount after the markup and after the rounding, what it sells at, and how the MAP floor bore on it.
  */
 export function walkExamplePrice(margin: string, rounding: string, floor: boolean): ExamplePrice {
     const percent = Number.parseFloat(margin);
@@ -182,6 +235,8 @@ export function walkExamplePrice(margin: string, rounding: string, floor: boolea
     const isRaised = floor && rounded < EXAMPLE_MAP;
 
     return {
+        marked,
+        rounded,
         sells: isRaised ? EXAMPLE_MAP : rounded,
         isRaised,
         isUnderMap: !floor && rounded < EXAMPLE_MAP,

@@ -133,4 +133,14 @@ final class LicenseState {
 
         return ($this->current()['state'] ?? null) === self::STATE_CANCELED;
     }
+
+    /**
+     * Whether the licence is recorded as suspended or canceled.
+     *
+     * @return bool True while the licence is suspended or canceled, false while active or pending.
+     */
+    public function isStopped(): bool {
+
+        return in_array($this->current()['state'] ?? null, [self::STATE_SUSPENDED, self::STATE_CANCELED], true);
+    }
 }

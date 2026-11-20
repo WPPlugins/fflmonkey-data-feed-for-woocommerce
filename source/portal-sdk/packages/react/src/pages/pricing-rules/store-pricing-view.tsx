@@ -25,21 +25,31 @@ import { Link } from 'react-router-dom';
 
 import type { PricingRule } from './api';
 import { StorePricingExample } from './store-pricing-example';
-import { MarginField, RoundingField } from './store-pricing-fields-view';
-import type { ExamplePrice, StoredPricing, StorePricingDraft } from './store-pricing-model';
+import { MapFloorField, MarginField, RoundingField } from './store-pricing-fields-view';
+import type { PricingChoice, StorePricingDraft } from './store-pricing-model';
+import type { PricePreview } from './store-pricing-preview';
 import { t, tNodes } from '../../i18n/index';
 
 type StorePricingBodyProps = {
     draft: StorePricingDraft;
+    marginChoices: PricingChoice[];
+    /** The choice the markup picker shows: a preset's value, or Other. */
+    marginChoice: string;
+    roundingChoices: PricingChoice[];
     marginInput: Ref<HTMLInputElement>;
     saveButton: Ref<HTMLButtonElement>;
-    stored: StoredPricing;
+    /** The store never chose a MAP floor, and the draft still shows the default. */
+    isFloorDefault: boolean;
     /** The draft differs from what is saved, so there is something to save. */
     hasUnsavedChanges: boolean;
     isSaving: boolean;
-    example: ExamplePrice;
+    preview: PricePreview;
     everyProductRule: PricingRule | null;
-    onPatch: (patch: Partial<StorePricingDraft>) => void;
+    onChooseMargin: (choice: string) => void;
+    onTypeMargin: (margin: string) => void;
+    onChooseRounding: (choice: string) => void;
+    onTypeOtherRounding: (other: string) => void;
+    onToggleFloor: () => void;
     onSave: () => void;
 };
 
@@ -70,28 +80,42 @@ export function StorePricingView({ isLoaded, hasFailedToLoad, boxTitle, ...body 
 }
 
 /**
- * The box's fields: the margin presets, the price endings, the MAP floor, the example and Save.
+ * The box's fields: the markup and price ending pickers, the MAP floor switch, the preview and Save.
  *
- * @param props The draft, what the server holds, whether the draft differs from it, the example, a rule that leaves the margin unused, the refs, and
- * the handlers.
+ * @param props The draft, the pickers' choices, whether the draft differs from what is saved, the preview, a rule that leaves the margin unused, the
+ * refs, and the handlers.
  * @returns The fields.
  */
 function StorePricingBody({
     draft,
+    marginChoices,
+    marginChoice,
+    roundingChoices,
     marginInput,
     saveButton,
-    stored,
+    isFloorDefault,
     hasUnsavedChanges,
     isSaving,
-    example,
+    preview,
     everyProductRule,
-    onPatch,
+    onChooseMargin,
+    onTypeMargin,
+    onChooseRounding,
+    onTypeOtherRounding,
+    onToggleFloor,
     onSave,
 }: StorePricingBodyProps) {
     return (
         <div className="pr-store-body">
             <div>
-                <MarginField margin={draft.margin} marginInput={marginInput} onPatch={onPatch} />
+                <MarginField
+                    margin={draft.margin}
+                    choices={marginChoices}
+                    chosen={marginChoice}
+                    marginInput={marginInput}
+                    onChoose={onChooseMargin}
+                    onType={onTypeMargin}
+                />
                 {draft.margin.trim() === '' && (
                     <p className="pr-note is-warning">
                         {t('With no markup, products no rule names are published at your wholesale cost.')}
@@ -100,24 +124,17 @@ function StorePricingBody({
                 {everyProductRule && <EveryProductRuleNote rule={everyProductRule} />}
             </div>
 
-            <RoundingField draft={draft} onPatch={onPatch} />
+            <RoundingField
+                choices={roundingChoices}
+                chosen={draft.choice}
+                other={draft.other}
+                onChoose={onChooseRounding}
+                onType={onTypeOtherRounding}
+            />
 
-            <label className="pr-store-check">
-                <input type="checkbox" checked={draft.floor} onChange={event => onPatch({ floor: event.currentTarget.checked })} />
-                <span>
-                    <strong>
-                        {t('Never below MAP')}
-                        {!stored.floorChosen && draft.floor === stored.floor && <small> {t('(default)')}</small>}
-                    </strong>
-                    <span>{t('A price that would land under the distributor’s minimum advertised price is raised to it.')}</span>
-                </span>
-            </label>
+            <MapFloorField isOn={draft.floor} isDefault={isFloorDefault} onToggle={onToggleFloor} />
 
-            <StorePricingExample example={example} />
-
-            <Link className="pr-store-products" to="/data-feed/product-feed?pricing_rules=default">
-                {t('See the products it prices')}
-            </Link>
+            <StorePricingExample preview={preview} />
 
             <div>
                 <button ref={saveButton} type="button" className="button button-primary" onClick={onSave} disabled={!hasUnsavedChanges || isSaving}>

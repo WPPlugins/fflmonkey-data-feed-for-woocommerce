@@ -22,16 +22,21 @@
 
 import { useHost } from '../../host/context';
 import { useGetLicenseQuery } from '../license/api';
+import { useOwnWebsite } from '../license/use-own-website';
+import { useAccountSignInLink, type AccountSignInLink } from '../settings/use-account-sign-in-link';
 import { accountApiKeysUrl } from './account-api-keys';
 
 /**
- * The account's API keys address for the licence these screens are open for; the shell has loaded it, so a cache read.
+ * The account's API keys page for the licence these screens are open for, opened signed in; the shell has loaded the
+ * licence, so a cache read.
  *
- * @returns The address.
+ * @returns The page's plain address and the click that opens it signed in.
  */
-export function useAccountApiKeysUrl(): string {
+export function useAccountApiKeysLink(): AccountSignInLink {
     const { apiBase } = useHost();
     const license = useGetLicenseQuery();
+    const isOwnWebsite = useOwnWebsite();
+    const href = accountApiKeysUrl(apiBase, license.currentData?.license.id);
 
-    return accountApiKeysUrl(apiBase, license.currentData?.license.id);
+    return useAccountSignInLink(apiBase, isOwnWebsite, { destination: 'api_keys', href });
 }

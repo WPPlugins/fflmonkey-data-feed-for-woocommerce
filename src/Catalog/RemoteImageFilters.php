@@ -27,6 +27,7 @@ declare(strict_types=1);
 
 namespace Fflmonkey\Feed\Catalog;
 
+use Fflmonkey\Feed\Support\LicenseState;
 use Fflmonkey\Feed\Catalog\Images\PointerMeta;
 use Fflmonkey\Feed\Catalog\Images\AttachmentId;
 use Fflmonkey\Feed\Catalog\Images\RequestedWidth;
@@ -36,7 +37,8 @@ use Fflmonkey\Feed\Catalog\Images\AttachmentRenditions;
 use Fflmonkey\Feed\Catalog\Images\ResponsiveAttributes;
 
 /**
- * Resolves CDN pointer attachments at render time, serving the rendition that fits the requested size.
+ * Resolves CDN pointer attachments at render time, serving the rendition that fits the requested size, and none
+ * while the licence is suspended or canceled.
  */
 final class RemoteImageFilters {
 
@@ -69,18 +71,28 @@ final class RemoteImageFilters {
     private $responsive;
 
     /**
-     * Wires the memo, the size reader, the picker and the srcset builder.
+     * @readonly
+     *
+     * @var LicenseState
      */
-    public function __construct() {
+    private $licenseState;
+
+    /**
+     * Wires the memo, the size reader, the picker, the srcset builder and the licence state.
+     *
+     * @param LicenseState|null $licenseState The store's recorded licence state, or the stored one.
+     */
+    public function __construct(?LicenseState $licenseState = null) {
 
         $this->renditions     = new AttachmentRenditions(new PointerMeta(), new RecordedRenditions());
         $this->requestedWidth = new RequestedWidth();
         $this->picker         = new RenditionPicker();
         $this->responsive     = new ResponsiveAttributes($this->requestedWidth, $this->picker);
+        $this->licenseState   = $licenseState ?? new LicenseState();
     }
 
     /**
-     * Hooks the four places WordPress resolves an attachment to a URL.
+     * Hooks the places WordPress resolves an attachment to a URL.
      *
      * @return void
      */
@@ -93,6 +105,9 @@ final class RemoteImageFilters {
         // Core builds no srcset for a src outside the uploads directory, so the img attributes carry ours.
         add_filter('wp_get_attachment_image_attributes', [$this, 'imageAttributes'], 10, 3);
         add_filter('wp_calculate_image_srcset', [$this, 'suppressLocalSrcset'], 10, 5);
+
+        // The last word on every image source: none for a CDN pointer while the licence is suspended or canceled.
+        add_filter('wp_get_attachment_image_src', [$this, 'withheldSource'], 10, 2);
     }
 
     /**
@@ -114,7 +129,7 @@ final class RemoteImageFilters {
 
         $renditions = $this->renditions->largestFirst($attachmentId);
 
-        if ($renditions === []) {
+        if ($renditions === [] || $this->isWithheld()) {
             return $downsize;
         }
 
@@ -127,12 +142,13 @@ final class RemoteImageFilters {
     }
 
     /**
-     * Answers `wp_get_attachment_url` with the canonical CDN URL, or leaves a normal attachment's URL alone.
+     * Answers `wp_get_attachment_url` with the canonical CDN URL, false while the licence is suspended or canceled,
+     * or leaves a normal attachment's URL alone.
      *
      * @param mixed $url The URL core built, normally a string.
      * @param mixed $attachmentId The attachment id, int or numeric string.
      *
-     * @return mixed The CDN URL, or the incoming value.
+     * @return mixed The CDN URL, false for a CDN pointer while the licence is suspended or canceled, or the incoming value.
      */
     public function attachmentUrl($url, $attachmentId) {
 
@@ -144,7 +160,30 @@ final class RemoteImageFilters {
 
         $remote = $this->renditions->canonicalUrl($attachmentId);
 
-        return $remote === false ? $url : $remote;
+        if ($remote === false) {
+            return $url;
+        }
+
+        return $this->isWithheld() ? false : $remote;
+    }
+
+    /**
+     * Answers `wp_get_attachment_image_src` with no image for a CDN pointer while the licence is suspended or canceled.
+     *
+     * @param mixed $image The source core resolved: [url, width, height, is_intermediate], or false.
+     * @param mixed $attachmentId The attachment id, or whatever the caller passed.
+     *
+     * @return mixed False for a CDN pointer while the licence is suspended or canceled, the incoming source otherwise.
+     */
+    public function withheldSource($image, $attachmentId) {
+
+        $attachmentId = AttachmentId::fromValue($attachmentId);
+
+        if ($attachmentId <= 0 || !$this->isWithheld()) {
+            return $image;
+        }
+
+        return $this->renditions->largestFirst($attachmentId) === [] ? $image : false;
     }
 
     /**
@@ -193,5 +232,15 @@ final class RemoteImageFilters {
         }
 
         return $this->renditions->largestFirst($attachmentId) === [] ? $sources : [];
+    }
+
+    /**
+     * Whether the CDN images are withheld: the licence is recorded suspended or canceled.
+     *
+     * @return bool True while the licence is suspended or canceled.
+     */
+    private function isWithheld(): bool {
+
+        return $this->licenseState->isStopped();
     }
 }

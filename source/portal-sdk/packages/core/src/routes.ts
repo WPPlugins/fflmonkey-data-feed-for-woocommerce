@@ -36,7 +36,6 @@ const ROUTES: Record<string, string> = {
     'ffl-checkout.transfers': '/ffl-checkout/transfers',
     'ffl-checkout.settings': '/ffl-checkout/settings',
     'ffl-checkout.contributions': '/ffl-checkout/contributions',
-    'ffl-checkout.widget-keys': '/ffl-checkout/widget-keys',
     'ffl-checkout.api-keys': '/ffl-checkout/api-keys',
     'ffl-checkout.support': '/ffl-checkout/support',
 };

@@ -464,7 +464,7 @@ tr:hover .pr-drag-handle {
 }
 
 /* ── Your markup: a box beside the rules, like WordPress's Publish box. On a narrow screen it comes
- * first, above the rules. Its fields use onboarding.css's ob-* classes. ── */
+ * first, above the rules. ── */
 
 .pr-with-side {
     display: grid;
@@ -518,122 +518,130 @@ tr:hover .pr-drag-handle {
     padding: 14px;
 }
 
-.pr-store-body .ob-field {
-    margin: 0;
-}
-
-.pr-store-body .ob-field__label {
-    margin-bottom: 6px;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0;
-    text-transform: none;
-    color: var(--ffl-text);
-}
-
-.pr-store-body .ob-presets {
-    gap: 4px;
-}
-
-.pr-store-body .ob-preset {
-    min-width: 44px;
-    min-height: 34px;
-    height: 34px;
-    padding: 0 6px;
-    font-size: 13px;
-    font-weight: 400;
-}
-
-.pr-store-body .ob-preset.is-on {
-    font-weight: 600;
-}
-
-.pr-store-body .ob-ending {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.pr-store-body .ob-ending input {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: 0;
-    opacity: 0;
-}
-
-.pr-store-body .ob-ending:has(input:focus-visible) {
-    outline: 2px solid var(--ffl-tan);
-    outline-offset: 2px;
-}
-
-.pr-store-body .ob-custom {
-    min-height: 34px;
-    height: 34px;
-    font-size: 13px;
-}
-
-.pr-store-body .ob-custom input {
-    font-size: 13px;
-    font-weight: 400;
-}
-
-.pr-store-body .ob-custom__unit {
-    font-size: 13px;
-    font-weight: 400;
-}
-
 .pr-store-body .pr-note {
     margin: 8px 0 0;
 }
 
-.pr-store-body .pr-store-other {
-    width: 120px;
-    min-height: 44px;
+.pr-store-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ffl-text);
 }
 
-.pr-store-check {
+.pr-store-choice {
     display: flex;
-    gap: 8px;
+    align-items: center;
+    gap: 6px;
+}
+
+.pr-store-select {
+    flex: 0 0 160px;
+    min-width: 0;
+}
+
+.pr-store-body .pr-store-number,
+.pr-store-body .pr-store-other {
+    height: 32px;
+    min-height: 32px;
+    font-size: 13px;
+}
+
+.pr-store-body .pr-store-number {
+    width: 82px;
+}
+
+.pr-store-body .pr-store-other {
+    width: 90px;
+}
+
+.pr-store-unit {
+    font-size: 13px;
+    color: var(--ffl-text);
+}
+
+.pr-store-switch {
+    display: flex;
+    gap: 10px;
     align-items: flex-start;
-    cursor: pointer;
 }
 
-.pr-store-check input {
-    margin-top: 3px;
+.pr-store-switch .pr-switch {
+    flex-shrink: 0;
+    margin-top: 1px;
 }
 
-.pr-store-check > span {
+.pr-store-switch-text {
     display: grid;
     gap: 2px;
     font-size: 12px;
     color: var(--ffl-dim);
 }
 
-.pr-store-check strong {
+.pr-store-switch-text label {
     font-size: 13px;
+    font-weight: 600;
     color: var(--ffl-text);
+    cursor: pointer;
 }
 
-.pr-store-check small {
+.pr-store-switch-text small {
     font-size: 12px;
     font-weight: 400;
     color: var(--ffl-dim);
 }
 
-.pr-store-example {
-    margin: 0;
+.pr-store-preview {
+    padding: 12px 14px;
+    border: 1px solid var(--ffl-border-strong);
+    background: var(--ffl-surface-raised);
     font-size: 13px;
-    color: var(--ffl-dim);
     font-variant-numeric: tabular-nums;
 }
 
-.pr-store-example strong {
+.pr-store-preview-title {
+    margin: 0 0 4px;
+    font-size: 11.5px;
+    color: var(--ffl-dim);
+}
+
+.pr-store-preview dl {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    row-gap: 4px;
+    margin: 0;
+}
+
+.pr-store-preview dt {
+    color: var(--ffl-dim);
+}
+
+.pr-store-preview dd {
+    margin: 0;
+    text-align: right;
     color: var(--ffl-text);
 }
 
-.pr-store-products {
-    font-size: 13px;
-    color: var(--ffl-tan-ink);
+.pr-store-preview .is-total {
+    margin-top: 2px;
+    padding-top: 6px;
+    border-top: 1px solid var(--ffl-border-strong);
+    color: var(--ffl-text);
+}
+
+.pr-store-preview dt.is-total {
+    font-weight: 600;
+}
+
+.pr-store-preview dd.is-total strong {
+    font-size: 15px;
+    font-weight: 650;
+}
+
+.pr-store-preview-note {
+    margin: 6px 0 0;
+    font-size: 12px;
+    color: var(--ffl-dim);
 }
 

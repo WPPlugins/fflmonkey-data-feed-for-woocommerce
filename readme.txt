@@ -4,7 +4,7 @@ Tags: woocommerce, firearms, inventory, dropshipping, distributors
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 7.2
-Stable tag: 0.16.0
+Stable tag: 0.17.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -227,6 +227,12 @@ Icons (https://game-icons.net), by Lorc, Delapouite and contributors, licensed
 under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).
 
 == Changelog ==
+
+= 0.17.0 =
+* Buyers can filter to the products you hold in your own inventory: they are filed under "Availability: In store", even when a distributor's offer sets your website's price. Add WooCommerce's "Filter by attribute" block or widget for Availability to your shop page to show it.
+* Our product photographs stop showing while your licence is suspended or after it is canceled, and come back as soon as it is active again. Your own photographs are not touched.
+* Your markup is one box beside the pricing rules, with a preview of the price.
+* The links to your API keys open your account already signed in.
 
 = 0.16.0 =
 * Exclusions has a "Not drop-shippable" switch, off until you turn it on. On, a product is on your website only while a distributor marks it drop-shippable or you have it in stock yourself. A product it takes out says so in its history.

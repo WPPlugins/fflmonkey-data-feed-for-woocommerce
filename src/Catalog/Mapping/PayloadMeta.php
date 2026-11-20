@@ -28,6 +28,8 @@ declare(strict_types=1);
 namespace Fflmonkey\Feed\Catalog\Mapping;
 
 use Fflmonkey\Feed\Catalog\InvalidPayloadException;
+use Fflmonkey\Feed\Catalog\Attributes\InStoreAttribute;
+use Fflmonkey\Feed\Catalog\FastLane\ProjectionRowReader;
 
 /**
  * Reads the `_fflmonkey_*` post meta block out of a catalog payload; every value is a string.
@@ -56,7 +58,7 @@ final class PayloadMeta {
     }
 
     /**
-     * The meta block: identity, price, stock, source, supplier figures and compliance flags, then any provenance.
+     * The meta block: identity, price, stock, source, supplier figures and compliance flags, then the shop's own count when stated, then any provenance.
      *
      * @param array<string,mixed> $payload One product entry from the catalog read API.
      * @param int $canonicalId The canonical product id already read.
@@ -83,6 +85,12 @@ final class PayloadMeta {
             '_fflmonkey_requires_sot'  => $this->yesNo($payload['requires_sot'] ?? null),
             '_fflmonkey_is_ammunition' => $this->yesNo($payload['is_ammunition'] ?? null),
         ];
+
+        $inHouseStock = ProjectionRowReader::inHouseStock($payload);
+
+        if ($inHouseStock !== null) {
+            $meta[InStoreAttribute::META] = (string) $inHouseStock;
+        }
 
         return array_merge($meta, $this->provenance($payload));
     }

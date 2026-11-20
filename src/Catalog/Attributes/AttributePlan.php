@@ -33,7 +33,7 @@ namespace Fflmonkey\Feed\Catalog\Attributes;
 final class AttributePlan {
 
     /**
-     * Marks each attribute global or local, in the mapped order; a global one takes the filter's name.
+     * Marks each attribute global or local, in the mapped order; a global one takes the filter's name, and Availability is always global.
      *
      * @param list<array{name: string, slug: string, options: list<string>}> $attributes The mapped attributes.
      * @param FilterList $filters The storefront filters.
@@ -45,7 +45,7 @@ final class AttributePlan {
         $planned = [];
 
         foreach ($attributes as $attribute) {
-            $name = $filters->name($attribute['slug']);
+            $name = InStoreAttribute::isIt($attribute) ? InStoreAttribute::NAME : $filters->name($attribute['slug']);
 
             $planned[] = [
                 'name'     => $name ?? $attribute['name'],

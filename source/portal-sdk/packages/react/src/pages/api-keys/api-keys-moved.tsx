@@ -21,20 +21,15 @@
  */
 
 import { ApiKeysMovedView } from './api-keys-moved-view';
-import { useAccountApiKeysUrl } from './use-account-api-keys-url';
+import { useAccountApiKeysLink } from './use-account-api-keys-link';
 
 /**
  * /data-feed/api-keys and /ffl-checkout/api-keys, and their `/new` pages: API keys are managed in the FFL Monkey account.
  *
- * The tabs are gone from both products; their addresses are not. A route id is never removed (`data-feed.api-keys`
- * and `ffl-checkout.api-keys` in routes.ts), because a bookmark, a link in an email and an older copy of these
- * screens outlive the tab. Each address opens this, with a button into the account's create page for this store, in
- * a new tab so the store's admin stays open. Nothing here calls the portal's API keys endpoints.
- *
- * @returns The screen.
+ * @returns The screen, with a button into the account's create page for this store, opened signed in.
  */
 export function ApiKeysMoved() {
-    const accountUrl = useAccountApiKeysUrl();
+    const accountLink = useAccountApiKeysLink();
 
-    return <ApiKeysMovedView accountUrl={accountUrl} />;
+    return <ApiKeysMovedView accountLink={accountLink} />;
 }

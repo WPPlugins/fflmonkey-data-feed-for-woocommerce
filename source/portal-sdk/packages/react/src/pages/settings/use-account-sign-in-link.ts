@@ -26,31 +26,49 @@ import { toast } from 'sonner';
 import { t } from '../../i18n/index';
 import { explainFailure, failureCode } from '../../lib/request-failure';
 
-import { useRequestAccountSignInLinkMutation } from './billing-api';
+import { useRequestAccountSignInLinkMutation, type AccountSignInDestination } from './billing-api';
 
 /** The account page the link opens. */
 export const ACCOUNT_BILLING_PATH = '/dashboard/billing';
+
+/** An account page a link lands on: the page asked of the server, and its plain address. */
+export type AccountPage = {
+    destination: AccountSignInDestination;
+    /** Where the tab goes when it is not signed in for. */
+    href: string;
+};
 
 /** The refusals that leave the tab on the account's sign-in page, which asks for the sign-in itself. */
 const SIGN_IN_PAGE_REFUSALS: ReadonlySet<string> = new Set(['no_account_user', 'operator_cannot_sign_in']);
 
 export type AccountSignInLink = {
-    /** The account's billing page: where the link goes when it is not signed in for. */
+    /** The account page's plain address: where the link goes when it is not signed in for. */
     href: string;
     /** Opens the account in a new tab, signed in; a click with a modifier key is left to the browser. */
     openSignedIn: (event: MouseEvent<HTMLAnchorElement>) => void;
 };
 
 /**
- * "Invoices and other licences": opens the account signed in, through a single-use link the server mints.
+ * The account's billing page, which "Invoices and other licences" opens.
+ *
+ * @param apiBase The backend's address.
+ * @returns The page.
+ */
+export function accountBillingPage(apiBase: string): AccountPage {
+    return { destination: 'billing', href: `${apiBase}${ACCOUNT_BILLING_PATH}` };
+}
+
+/**
+ * Opens an account page signed in, through a single-use link the server mints; billing unless the caller names another.
  *
  * @param apiBase The backend's address.
  * @param isOwnWebsite Whether the screens run inside the account itself, where the person is signed in already.
+ * @param page The account page to land on, and its plain address.
  * @returns The link's address and its click handler.
  */
-export function useAccountSignInLink(apiBase: string, isOwnWebsite: boolean): AccountSignInLink {
+export function useAccountSignInLink(apiBase: string, isOwnWebsite: boolean, page: AccountPage = accountBillingPage(apiBase)): AccountSignInLink {
     const [requestSignInLink] = useRequestAccountSignInLinkMutation();
-    const href = `${apiBase}${ACCOUNT_BILLING_PATH}`;
+    const { destination, href } = page;
 
     const openSignedIn = (event: MouseEvent<HTMLAnchorElement>) => {
         if (isOwnWebsite || isModifiedClick(event)) return;
@@ -59,7 +77,7 @@ export function useAccountSignInLink(apiBase: string, isOwnWebsite: boolean): Ac
         if (tab === null) return;
 
         event.preventDefault();
-        void requestSignInLink()
+        void requestSignInLink({ destination })
             .unwrap()
             .then(answer => sendTab(tab, onBackend(answer.url, apiBase)))
             .catch((failure: unknown) => {

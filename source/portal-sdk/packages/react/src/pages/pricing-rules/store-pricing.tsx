@@ -37,15 +37,22 @@ export function StorePricingSection() {
             isLoaded={storePricing.isLoaded}
             hasFailedToLoad={storePricing.hasFailedToLoad}
             draft={storePricing.draft}
+            marginChoices={storePricing.marginChoices}
+            marginChoice={storePricing.marginChoice}
+            roundingChoices={storePricing.roundingChoices}
             marginInput={storePricing.marginInput}
             saveButton={storePricing.saveButton}
             boxTitle={storePricing.boxTitle}
-            stored={storePricing.stored}
+            isFloorDefault={storePricing.isFloorDefault}
             hasUnsavedChanges={storePricing.hasUnsavedChanges}
             isSaving={storePricing.isSaving}
-            example={storePricing.example}
+            preview={storePricing.preview}
             everyProductRule={storePricing.everyProductRule}
-            onPatch={storePricing.patchDraft}
+            onChooseMargin={storePricing.chooseMargin}
+            onTypeMargin={storePricing.typeMargin}
+            onChooseRounding={storePricing.chooseRounding}
+            onTypeOtherRounding={storePricing.typeOtherRounding}
+            onToggleFloor={storePricing.toggleFloor}
             onSave={storePricing.save}
         />
     );

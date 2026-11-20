@@ -32,8 +32,8 @@ use Fflmonkey\Feed\Support\LicenseState;
 use Fflmonkey\Feed\Sync\LicenseEventMark;
 
 /**
- * Takes the reply's word for an active licence (clears a recorded licence state and skips the licence events it is newer than)
- * and for a canceled one (records it, which begins the cancellation teardown).
+ * Takes the reply's word for an active licence (clears a recorded licence state and skips the licence events it is newer than),
+ * a suspended one (records it) and a canceled one (records it, which begins the cancellation teardown).
  */
 final class LicenseStatusCheck {
 
@@ -64,7 +64,7 @@ final class LicenseStatusCheck {
     }
 
     /**
-     * Acts on the reply's licence status. A status other than active or canceled changes nothing.
+     * Acts on the reply's licence status. A status other than active, suspended or canceled changes nothing.
      *
      * @param HeartbeatReply $reply The backend's answer.
      *
@@ -74,6 +74,12 @@ final class LicenseStatusCheck {
 
         if ($reply->licenseStatus() === LicenseState::STATE_CANCELED) {
             $this->recordCanceled();
+
+            return false;
+        }
+
+        if ($reply->licenseStatus() === LicenseState::STATE_SUSPENDED) {
+            $this->recordSuspended();
 
             return false;
         }
@@ -93,6 +99,22 @@ final class LicenseStatusCheck {
         PluginLog::write('info', 'FFL Monkey reports the licence active: the recorded licence state was cleared.');
 
         return true;
+    }
+
+    /**
+     * Records a suspended licence once, which the store may not have learned from a pull.
+     *
+     * @return void
+     */
+    private function recordSuspended(): void {
+
+        if ($this->state->isStopped()) {
+            return;
+        }
+
+        $this->state->record(LicenseState::STATE_SUSPENDED, 'license_suspended', 'heartbeat');
+
+        PluginLog::write('info', 'FFL Monkey reports the licence suspended: updates and product photographs stop until it is active again.');
     }
 
     /**

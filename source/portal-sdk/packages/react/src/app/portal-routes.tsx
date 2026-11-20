@@ -39,7 +39,6 @@ import { Settings } from '../pages/settings/page';
 import { WidgetSettings } from '../pages/settings/widget-settings-page';
 import { Support } from '../pages/support/page';
 import { SupportInAccount } from '../pages/support/support-in-account';
-import { WidgetKeys } from '../pages/widget-keys/page';
 import { IndexScreen } from './index-screen';
 import { ProductFallback } from './product-fallback';
 import { ShellFor } from './shell-for';
@@ -88,7 +87,6 @@ export function PortalRoutes({ platform, hasTabs }: PortalRoutesProps) {
                 <Route path="ffl-checkout/settings" element={<WidgetSettings />} />
                 <Route path="ffl-checkout/transfers" element={<FflTransfers />} />
                 <Route path="ffl-checkout/contributions" element={<FflContributions />} />
-                <Route path="ffl-checkout/widget-keys" element={<WidgetKeys />} />
                 <Route path="ffl-checkout/api-keys" element={<ApiKeysMoved />} />
                 <Route path="ffl-checkout/api-keys/new" element={<ApiKeysMoved />} />
                 <Route path="ffl-checkout/support/:code?" element={support} />

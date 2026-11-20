@@ -242,7 +242,7 @@ final class MerchantPriceEventHandler {
     }
 
     /**
-     * Counts the stale, hands off the unknown, records the ledger row, then drops the body.
+     * Counts the stale, hands off the unknown, queues the photos and the In store filing, records the ledger row, then drops the body.
      *
      * @param Event $event The event.
      * @param list<array<string,mixed>> $rows The event's `products[]` entries.
@@ -261,6 +261,7 @@ final class MerchantPriceEventHandler {
         }
 
         PhotoRestore::enqueue($result->withoutPhotos);
+        InStoreRefile::enqueue($result->inStoreChanged);
 
         // The ledger row before the body: a crash between the two leaves an event that retries, never one recorded without its effect.
         $this->processed->record($event, LedgerStatus::of($result));

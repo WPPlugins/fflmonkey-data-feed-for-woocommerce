@@ -66,7 +66,8 @@ export function applyRounding(price: number, value: unknown): number {
     if (rule === null) return price;
 
     if (rule < 1) {
-        const candidate = Math.floor(price) + rule;
+        const ending = Math.floor(rule * 100 + 1e-6) / 100;
+        const candidate = Math.floor(price) + ending;
 
         return roundToCents(candidate < price - 1e-9 ? candidate + 1 : candidate);
     }

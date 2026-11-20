@@ -111,6 +111,18 @@ final class FilterList {
     }
 
     /**
+     * The same filters under another version.
+     *
+     * @param string $version The version.
+     *
+     * @return self The list.
+     */
+    public function withVersion(string $version): self {
+
+        return new self($version, $this->names);
+    }
+
+    /**
      * The shape kept in the option.
      *
      * @return array{version: string, filters: list<array{slug: string, name: string}>} The list.

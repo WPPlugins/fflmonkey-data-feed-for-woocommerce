@@ -45,7 +45,7 @@ type DetailIdentityViewProps = {
 
 /**
  * The photographs: the one selected, large, as a button that opens it full size, and a thumbnail of each that
- * selects it.
+ * selects it when pointed at, focused or pressed.
  *
  * @param props The product, its photographs, the selected one, and the callbacks that select one and open it.
  * @returns The photographs' markup.
@@ -82,6 +82,8 @@ export function DetailPhotosView({ product, images, selectedIndex, onSelectImage
                                     className={'pf-detail-thumb' + (image === shown ? ' is-current' : '')}
                                     aria-pressed={image === shown}
                                     onClick={() => onSelectImage(position)}
+                                    onMouseEnter={() => onSelectImage(position)}
+                                    onFocus={() => onSelectImage(position)}
                                     aria-label={t('Show photo {number}', { number: position + 1 })}
                                 >
                                     <img src={image.thumb_url} alt="" />

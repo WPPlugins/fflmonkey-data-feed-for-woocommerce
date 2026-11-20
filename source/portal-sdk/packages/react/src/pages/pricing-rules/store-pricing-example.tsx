@@ -20,26 +20,36 @@
  * @link      https://fflmonkey.com
  */
 
-import { EXAMPLE_COST, EXAMPLE_MAP, usd, type ExamplePrice } from './store-pricing-model';
+import { Fragment } from 'react';
+
+import type { PricePreview } from './store-pricing-preview';
 import { t } from '../../i18n/index';
 
 type StorePricingExampleProps = {
-    example: ExamplePrice;
+    preview: PricePreview;
 };
 
 /**
- * One price through the three settings, so a change reads as money.
+ * The preview card: one price through the three settings, step by step, so a change reads as money.
  *
- * @param props The example's result.
- * @returns The example sentence.
+ * @param props How the example's price is made.
+ * @returns The card.
  */
-export function StorePricingExample({ example }: StorePricingExampleProps) {
+export function StorePricingExample({ preview }: StorePricingExampleProps) {
     return (
-        <p className="pr-store-example" aria-live="polite">
-            {t('A product you pay {cost} for sells at', { cost: usd(EXAMPLE_COST) })}{' '}
-            <strong>{usd(example.sells)}</strong>
-            {example.isRaised && `, ${t('raised to its {amount} MAP', { amount: usd(EXAMPLE_MAP) })}`}
-            {example.isUnderMap && `, ${t('under its {amount} MAP', { amount: usd(EXAMPLE_MAP) })}`}.
-        </p>
+        <div className="pr-store-preview">
+            <p className="pr-store-preview-title">{t('Preview')}</p>
+            <dl>
+                {preview.lines.map(line => (
+                    <Fragment key={line.kind}>
+                        <dt>{line.label}</dt>
+                        <dd>{line.amount}</dd>
+                    </Fragment>
+                ))}
+                <dt className="is-total">{t('It sells at')}</dt>
+                <dd className="is-total" aria-live="polite" aria-atomic="true"><strong>{preview.sells}</strong></dd>
+            </dl>
+            <p className="pr-store-preview-note">{preview.note}</p>
+        </div>
     );
 }

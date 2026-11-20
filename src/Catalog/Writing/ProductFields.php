@@ -29,9 +29,12 @@ namespace Fflmonkey\Feed\Catalog\Writing;
 
 use WC_Product;
 use WC_Data_Exception;
+use WC_Product_Attribute;
 use Fflmonkey\Feed\Support\PluginLog;
 use Fflmonkey\Feed\Catalog\MappedProduct;
 use Fflmonkey\Feed\Catalog\Attributes\AttributeWriter;
+use Fflmonkey\Feed\Catalog\Attributes\InStoreAttribute;
+use Fflmonkey\Feed\Catalog\Attributes\AttributeListComparison;
 
 /**
  * Copies a MappedProduct's fields onto a WC_Product.
@@ -198,6 +201,73 @@ final class ProductFields {
     public function applyAttributeList(WC_Product $product, array $attributes): void {
 
         $product->set_attributes($this->attributes->attributes($attributes));
+    }
+
+    /**
+     * Replaces the attributes only when the product would store different ones.
+     *
+     * @param WC_Product $product The product to write onto.
+     * @param list<array{name: string, slug: string, options: list<string>}> $attributes The mapped attributes.
+     *
+     * @return bool True when they were replaced.
+     */
+    public function replaceAttributes(WC_Product $product, array $attributes): bool {
+
+        $next = $this->attributes->attributes($attributes);
+
+        if (AttributeListComparison::same(self::dataOf($product->get_attributes()), self::dataOf($next))) {
+            return false;
+        }
+
+        $product->set_attributes($next);
+
+        return true;
+    }
+
+    /**
+     * Records the shop's own count the In store filing is written from: always when the product is saved anyway, else only when the count stored is on the other side of zero.
+     *
+     * @param WC_Product $product The product to write onto.
+     * @param int|null $inHouseStock The count the catalog states, or null when it does not.
+     * @param bool $isSavedAnyway Whether the product is saved anyway.
+     *
+     * @return bool True when it was recorded.
+     */
+    public function recordInHouseStock(WC_Product $product, ?int $inHouseStock, bool $isSavedAnyway): bool {
+
+        if ($inHouseStock === null) {
+            return false;
+        }
+
+        $stored = (int) $product->get_meta(InStoreAttribute::META);
+
+        if (!$isSavedAnyway && InStoreAttribute::isInStore($stored) === InStoreAttribute::isInStore($inHouseStock)) {
+            return false;
+        }
+
+        $product->update_meta_data(InStoreAttribute::META, (string) $inHouseStock);
+
+        return true;
+    }
+
+    /**
+     * The attributes' data, as WooCommerce stores it.
+     *
+     * @param array<mixed> $attributes The product's attributes.
+     *
+     * @return list<array<string, mixed>> Each attribute's data.
+     */
+    private static function dataOf(array $attributes): array {
+
+        $data = [];
+
+        foreach ($attributes as $attribute) {
+            if ($attribute instanceof WC_Product_Attribute) {
+                $data[] = $attribute->get_data();
+            }
+        }
+
+        return $data;
     }
 
     /**

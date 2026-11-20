@@ -23,6 +23,7 @@
 import type { CellEditRequestEvent, CellEditingStoppedEvent, ColDef } from 'ag-grid-community';
 import type { Ref } from 'react';
 
+import type { AccountSignInLink } from '../settings/use-account-sign-in-link';
 import type { InventoryPayload, MerchantInventoryItem } from './api';
 import { CsvResultModalView } from './csv-result-modal-view';
 import { EmptyInventoryView } from './empty-inventory-view';
@@ -56,8 +57,8 @@ type InventoryViewProps = {
     csvImport: CsvImport;
     csvExport: CsvExport;
     newRows: DraftRows;
-    /** The FFL Monkey account's page for making this store an API key. */
-    apiKeysUrl: string;
+    /** The FFL Monkey account's page for making this store an API key, opened signed in. */
+    apiKeysLink: AccountSignInLink;
     /** The UPC being typed in each new row, before it is entered. */
     typedUpcs: TypedUpcs;
     onCellChange: (event: CellEditRequestEvent<MerchantInventoryItem>) => void | Promise<void>;
@@ -85,7 +86,7 @@ export function InventoryFailedView({ message }: { message: string }) {
 /**
  * The loaded page: the header, the empty state or the grid with its new row, and the dialogs.
  *
- * @param props The inventory, the grid's box and columns, FastBound, the CSV transfers, the new row, the account's API keys address, the UPCs being typed, the cell save and end of an edit, and the ticked rows.
+ * @param props The inventory, the grid's box and columns, FastBound, the CSV transfers, the new row, the account's API keys link, the UPCs being typed, the cell save and end of an edit, and the ticked rows.
  * @returns The page.
  */
 export function InventoryView({
@@ -102,7 +103,7 @@ export function InventoryView({
     csvImport,
     csvExport,
     newRows,
-    apiKeysUrl,
+    apiKeysLink,
     typedUpcs,
     onCellChange,
     onEditingStopped,
@@ -136,7 +137,7 @@ export function InventoryView({
                     </div>
                     <EmptyInventoryView
                         isImporting={csvImport.isImporting}
-                        apiKeysUrl={apiKeysUrl}
+                        apiKeysLink={apiKeysLink}
                         onAdd={newRows.start}
                         onImport={csvImport.pick}
                         onConnectFastBound={isFastBoundOfferable ? fastBoundDialog.openConnection : undefined}

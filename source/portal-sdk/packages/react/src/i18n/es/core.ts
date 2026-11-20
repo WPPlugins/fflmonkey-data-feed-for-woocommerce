@@ -27,4 +27,10 @@ export const CORE: Catalog = {
     "Request failed with status {status}": "La solicitud falló con el estado {status}",
     "The store did not answer.": "La tienda no respondió.",
     "The FFL Monkey service could not be reached.": "No se pudo conectar con el servicio de FFL Monkey.",
+    "active": "activa",
+    "Delete": "Eliminar",
+    "Edit": "Editar",
+    "Save changes": "Guardar cambios",
+    "Save failed": "No se pudo guardar",
+    "Saving…": "Guardando…",
 };

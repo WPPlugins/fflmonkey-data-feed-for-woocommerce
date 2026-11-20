@@ -25,26 +25,24 @@ import { useId } from 'react';
 
 import { CSV_COLUMNS } from './inventory-model';
 import { t } from '../../i18n/index';
+import type { AccountSignInLink } from '../settings/use-account-sign-in-link';
 
 type EmptyInventoryViewProps = {
     isImporting: boolean;
-    /** The FFL Monkey account's page for making this store an API key. */
-    apiKeysUrl: string;
+    /** The FFL Monkey account's page for making this store an API key, opened signed in. */
+    apiKeysLink: AccountSignInLink;
     onAdd: () => void;
     onImport: () => void;
     onConnectFastBound?: () => void;
 };
 
 /**
- * In the grid's place while the store has no rows: the ways in, and the link to the account's API keys.
+ * In the grid's place while the store has no rows: the ways in, and the link to the account's API keys in a new tab.
  *
- * API keys are managed in the FFL Monkey account only, so the API link opens it in a new tab and the store's admin
- * stays open behind it.
- *
- * @param props Whether an import is out, the account's API keys address, and what each offer does; `onConnectFastBound` absent hides its button.
+ * @param props Whether an import is out, the account's API keys link, and what each offer does; `onConnectFastBound` absent hides its button.
  * @returns The empty state.
  */
-export function EmptyInventoryView({ isImporting, apiKeysUrl, onAdd, onImport, onConnectFastBound }: EmptyInventoryViewProps) {
+export function EmptyInventoryView({ isImporting, apiKeysLink, onAdd, onImport, onConnectFastBound }: EmptyInventoryViewProps) {
     const titleId = useId();
 
     return (
@@ -82,9 +80,10 @@ export function EmptyInventoryView({ isImporting, apiKeysUrl, onAdd, onImport, o
             </p>
             <p style={{ margin: '20px 0 0', fontSize: 13 }}>
                 <a
-                    href={apiKeysUrl}
+                    href={apiKeysLink.href}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={apiKeysLink.openSignedIn}
                     style={{ color: 'var(--ffl-tan-ink)', textDecoration: 'underline' }}
                 >
                     {t('Connect your own system with the API')}

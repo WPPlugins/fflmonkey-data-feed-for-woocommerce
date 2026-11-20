@@ -35,6 +35,8 @@ use Fflmonkey\Feed\Catalog\Mapping\PayloadScalar;
 use Fflmonkey\Feed\Catalog\Mapping\PayloadIdentity;
 use Fflmonkey\Feed\Catalog\Mapping\PayloadAttributes;
 use Fflmonkey\Feed\Catalog\Mapping\PayloadCategories;
+use Fflmonkey\Feed\Catalog\Attributes\InStoreAttribute;
+use Fflmonkey\Feed\Catalog\FastLane\ProjectionRowReader;
 use Fflmonkey\Feed\Catalog\Mapping\PayloadImageVariants;
 
 /**
@@ -125,7 +127,7 @@ final class ProductMapper {
             $this->money->dimension($payload, 'length'),
             $this->money->dimension($payload, 'width'),
             $this->money->dimension($payload, 'height'),
-            $this->attributes->read($payload['attributes'] ?? []),
+            InStoreAttribute::apply($this->attributes->read($payload['attributes'] ?? []), ProjectionRowReader::inHouseStock($payload)),
             $this->categories->path($payload),
             $this->images->read($payload['images'] ?? []),
             $this->meta->read($payload, $canonicalId, $upc, $price, $stock)

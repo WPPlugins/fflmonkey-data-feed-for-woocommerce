@@ -260,7 +260,13 @@
     color: var(--ffl-text);
 }
 
-.inv-discard:focus-visible {
+/* Discard's cell is never framed: the link wears the focus mark, whether it or its cell has the keyboard's focus. */
+.ag-theme-quartz.inv-grid .ag-row .ag-cell.ag-cell-focus:has(.inv-discard) {
+    border-color: transparent;
+}
+
+.inv-discard:focus-visible,
+.ag-theme-quartz.inv-grid .ag-cell-focus:focus-visible .inv-discard {
     outline: 2px solid var(--ffl-tan);
     outline-offset: 2px;
 }

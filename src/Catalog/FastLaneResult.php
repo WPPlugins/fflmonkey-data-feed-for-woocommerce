@@ -28,7 +28,7 @@ declare(strict_types=1);
 namespace Fflmonkey\Feed\Catalog;
 
 /**
- * What a fast-lane batch did, per canonical product id: applied, stale, unknown or malformed; and which of the applied lost their photos.
+ * What a fast-lane batch did, per canonical product id: applied, stale, unknown or malformed; which of the applied lost their photos, and which moved into or out of In store.
  */
 final class FastLaneResult {
 
@@ -46,6 +46,9 @@ final class FastLaneResult {
 
     /** @var list<int> Also in applied, but the post has lost its photos: they are restored apart. */
     public $withoutPhotos = [];
+
+    /** @var list<int> Also in applied or stale, and the shop's own stock and the product's In store filing disagree: the filing is written apart. */
+    public $inStoreChanged = [];
 
     /**
      * How many products the batch decided on.
@@ -72,13 +75,14 @@ final class FastLaneResult {
         $this->unknown   = array_merge($this->unknown, $other->unknown);
         $this->malformed = array_merge($this->malformed, $other->malformed);
 
-        $this->withoutPhotos = array_merge($this->withoutPhotos, $other->withoutPhotos);
+        $this->withoutPhotos  = array_merge($this->withoutPhotos, $other->withoutPhotos);
+        $this->inStoreChanged = array_merge($this->inStoreChanged, $other->inStoreChanged);
     }
 
     /**
      * The counts as one line for the log.
      *
-     * @return string "N applied, N stale, N unknown, N malformed", and how many lost their photos when any did.
+     * @return string "N applied, N stale, N unknown, N malformed", how many lost their photos when any did, and how many moved into or out of In store when any did.
      */
     public function summary(): string {
 
@@ -90,6 +94,10 @@ final class FastLaneResult {
             count($this->malformed)
         );
 
-        return $this->withoutPhotos === [] ? $summary : sprintf('%s, %d without photos', $summary, count($this->withoutPhotos));
+        if ($this->withoutPhotos !== []) {
+            $summary = sprintf('%s, %d without photos', $summary, count($this->withoutPhotos));
+        }
+
+        return $this->inStoreChanged === [] ? $summary : sprintf('%s, %d in store changed', $summary, count($this->inStoreChanged));
     }
 }

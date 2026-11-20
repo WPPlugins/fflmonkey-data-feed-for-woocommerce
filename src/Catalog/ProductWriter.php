@@ -177,15 +177,16 @@ final class ProductWriter {
     }
 
     /**
-     * Writes an existing product's attributes again, under the filter list kept now, and saves it.
+     * Writes an existing product's attributes again, under the filter list kept now, with the shop's own count they were filed from, and saves it when either changed.
      *
      * @param int $postId The product's post id.
      * @param int $canonicalId The canonical id the post carried when it was paged.
      * @param list<array{name: string, slug: string, options: list<string>}> $attributes The mapped attributes.
+     * @param int|null $inHouseStock The shop's own count the catalog states, or null when it does not.
      *
-     * @return bool True when the product was saved; false when the post is gone, trashed or now carries another id.
+     * @return bool True when the product was saved; false when the post is gone, trashed, now carries another id, or already has these attributes and that count.
      */
-    public function rewriteAttributes(int $postId, int $canonicalId, array $attributes): bool {
+    public function rewriteAttributes(int $postId, int $canonicalId, array $attributes, ?int $inHouseStock = null): bool {
 
         $lock = $this->lock->acquire($canonicalId);
 
@@ -200,7 +201,13 @@ final class ProductWriter {
                 return false;
             }
 
-            $this->fields->applyAttributeList($product, $attributes);
+            $isFilingChanged = $this->fields->replaceAttributes($product, $attributes);
+            $isCountRecorded = $this->fields->recordInHouseStock($product, $inHouseStock, $isFilingChanged);
+
+            if (!$isFilingChanged && !$isCountRecorded) {
+                return false;
+            }
+
             $this->save($product);
 
             return true;

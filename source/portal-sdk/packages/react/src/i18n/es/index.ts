@@ -27,7 +27,6 @@ import { CORE } from './core';
 import { FRAME } from './frame';
 import { SHELL } from './shell';
 import { API_KEYS } from './api-keys';
-import { WIDGET_KEYS } from './widget-keys';
 import { CATEGORY_MAPPINGS } from './category-mappings';
 import { DISTRIBUTORS } from './distributors';
 import { ONBOARDING } from './onboarding';
@@ -48,7 +47,6 @@ export const ES_AREAS: Readonly<Record<string, Catalog>> = {
     'frame': FRAME,
     'shell': SHELL,
     'api-keys': API_KEYS,
-    'widget-keys': WIDGET_KEYS,
     'category-mappings': CATEGORY_MAPPINGS,
     'distributors': DISTRIBUTORS,
     'onboarding': ONBOARDING,

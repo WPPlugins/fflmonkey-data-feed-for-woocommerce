@@ -27,6 +27,12 @@ declare(strict_types=1);
 
 namespace Fflmonkey\Feed\Sync;
 
+// Table names are $wpdb's own; what is interpolated is placeholders, every value goes through prepare(); the marks are read past the object cache on purpose.
+// phpcs:disable WordPress.DB.DirectDatabaseQuery
+// phpcs:disable WordPress.DB.PreparedSQL
+// phpcs:disable WordPress.DB.PreparedSQLPlaceholders
+// phpcs:disable PluginCheck.Security.DirectDB
+
 use Fflmonkey\Feed\Events\Event;
 use Fflmonkey\Feed\Support\Cursor;
 use Fflmonkey\Feed\Support\Settings;
@@ -98,6 +104,40 @@ final class Supersession {
         $value = get_post_meta($postId, self::META_LAST_EVENT_ID, true);
 
         return is_string($value) && $value !== '' ? $value : null;
+    }
+
+    /**
+     * Each post's mark, read from the table rather than the object cache.
+     *
+     * @param list<int> $postIds The posts.
+     *
+     * @return array<int, string> The mark by post id; a post without one is absent.
+     */
+    public function marksFor(array $postIds): array {
+
+        global $wpdb;
+
+        if ($postIds === []) {
+            return [];
+        }
+
+        $placeholders = implode(',', array_fill(0, count($postIds), '%d'));
+
+        $rows = $wpdb->get_results(
+            $wpdb->prepare(
+                "SELECT post_id, meta_value FROM {$wpdb->postmeta} WHERE meta_key = %s AND post_id IN ({$placeholders})",
+                array_merge([self::META_LAST_EVENT_ID], array_map('intval', $postIds))
+            ),
+            ARRAY_A
+        );
+
+        $marks = [];
+
+        foreach (is_array($rows) ? $rows : [] as $row) {
+            $marks[(int) $row['post_id']] = (string) $row['meta_value'];
+        }
+
+        return $marks;
     }
 
     /**

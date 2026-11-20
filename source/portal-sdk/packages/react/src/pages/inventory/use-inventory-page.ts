@@ -26,7 +26,7 @@ import type { CellEditRequestEvent, CellEditingStoppedEvent } from 'ag-grid-comm
 import { useMemo, useRef } from 'react';
 
 import { useScopedStyles } from '../../styles/scoped';
-import { useAccountApiKeysUrl } from '../api-keys/use-account-api-keys-url';
+import { useAccountApiKeysLink } from '../api-keys/use-account-api-keys-link';
 import { useGetInventoryQuery, useUpsertInventoryItemMutation, type MerchantInventoryItem } from './api';
 import { addedFirst, draftKeyOf } from './draft-row-model';
 import { loadFailureMessage, managedFastBoundRows } from './inventory-model';
@@ -78,7 +78,7 @@ export function useInventoryPage() {
         if (event.rowPinned === 'top') typedUpcs.forget(draftKeyOf(event.data));
         newRows.editingStopped(event);
     };
-    const apiKeysUrl = useAccountApiKeysUrl();
+    const apiKeysLink = useAccountApiKeysLink();
 
     return {
         /** The page's box, from the skeleton on, where the grid's sheet attaches before the grid starts. */
@@ -104,7 +104,8 @@ export function useInventoryPage() {
         saveCell,
         /** A cell stopped editing: a new row's typed UPC gives way to what was entered. */
         editingStopped,
-        apiKeysUrl,
+        /** The account's page for making this store an API key, opened signed in. */
+        apiKeysLink,
         /** The rows ticked in the first column, deleted together. */
         selection,
     };

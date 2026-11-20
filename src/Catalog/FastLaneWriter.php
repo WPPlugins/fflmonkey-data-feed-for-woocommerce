@@ -194,6 +194,10 @@ final class FastLaneWriter {
             if ($this->isStale($cursor, $state->metaValue(Supersession::META_LAST_EVENT_ID))) {
                 $result->stale[] = $projection->productId;
 
+                if (PendingWrite::filingDisagrees($projection, $state)) {
+                    $result->inStoreChanged[] = $projection->productId;
+                }
+
                 continue;
             }
 
@@ -277,6 +281,10 @@ final class FastLaneWriter {
             $this->stockHooks->fire($write);
 
             $result->applied[] = $write->projection->productId;
+
+            if ($write->inStoreChanges()) {
+                $result->inStoreChanged[] = $write->projection->productId;
+            }
         }
     }
 }

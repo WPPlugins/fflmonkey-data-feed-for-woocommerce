@@ -35,6 +35,7 @@ use Fflmonkey\Feed\Support\Settings;
 use Fflmonkey\Feed\Sync\PhotoRestore;
 use Fflmonkey\Feed\Sync\Supersession;
 use Fflmonkey\Feed\Connect\Connection;
+use Fflmonkey\Feed\Sync\InStoreRefile;
 use Fflmonkey\Feed\Boot\StorefrontHooks;
 use Fflmonkey\Feed\Http\InboxController;
 use Fflmonkey\Feed\Support\LicenseState;
@@ -301,6 +302,22 @@ final class Plugin {
             new ProductMapper(),
             new ProductLocator(),
             new ProductImages()
+        );
+    }
+
+    /**
+     * Files products under or out of In store after the shop's own stock crossed zero.
+     *
+     * @return InStoreRefile
+     */
+    public function inStoreRefile(): InStoreRefile {
+
+        return new InStoreRefile(
+            $this->backendClient(),
+            new ProductMapper(),
+            new ProductLocator(),
+            $this->productWriter(),
+            $this->supersession()
         );
     }
 

@@ -30,6 +30,7 @@ namespace Fflmonkey\Feed\Boot;
 use Fflmonkey\Feed\Plugin;
 use Fflmonkey\Feed\Sync\Queue;
 use Fflmonkey\Feed\Sync\PhotoRestore;
+use Fflmonkey\Feed\Sync\InStoreRefile;
 use Fflmonkey\Feed\Cli\ReconcileCommand;
 use Fflmonkey\Feed\Support\LicenseState;
 use Fflmonkey\Feed\Sync\BackgroundChain;
@@ -148,6 +149,19 @@ final class SyncHooks {
             static function ($productIds, $attempt = 1) use ($plugin): void {
 
                 $plugin->photoRestore()->handle(
+                    is_array($productIds) ? array_map('intval', $productIds) : [],
+                    is_numeric($attempt) ? (int) $attempt : 1
+                );
+            },
+            10,
+            2
+        );
+
+        add_action(
+            InStoreRefile::HOOK,
+            static function ($productIds, $attempt = 1) use ($plugin): void {
+
+                $plugin->inStoreRefile()->handle(
                     is_array($productIds) ? array_map('intval', $productIds) : [],
                     is_numeric($attempt) ? (int) $attempt : 1
                 );

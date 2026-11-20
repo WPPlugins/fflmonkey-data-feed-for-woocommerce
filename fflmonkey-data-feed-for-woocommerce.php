@@ -4,7 +4,7 @@
  * Plugin Name:       FFL Monkey Data Feed for WooCommerce
  * Plugin URI:        https://fflmonkey.com/products/data-feed
  * Description:       Sell RSR Group, Lipsey's, Sports South, Davidson's, Chattanooga, Zanders and more from your store, at your prices, with live stock and images, through your own dealer accounts.
- * Version:           0.16.0
+ * Version:           0.17.0
  * Requires at least: 6.8
  * Requires PHP:      7.2
  * Requires Plugins:  woocommerce
@@ -35,7 +35,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-const VERSION     = '0.16.0';
+const VERSION     = '0.17.0';
 const PLUGIN_FILE = __FILE__;
 
 /**

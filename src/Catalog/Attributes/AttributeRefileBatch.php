@@ -35,6 +35,7 @@ use Fflmonkey\Feed\Catalog\ProductWriter;
 use Fflmonkey\Feed\Catalog\BackendException;
 use Fflmonkey\Feed\Catalog\InvalidPayloadException;
 use Fflmonkey\Feed\Catalog\Refile\ImportedProductsPage;
+use Fflmonkey\Feed\Catalog\FastLane\ProjectionRowReader;
 
 /**
  * One bounded batch of the attribute re-file: the next page of imported products, fetched and their attributes written again.
@@ -248,31 +249,31 @@ final class AttributeRefileBatch {
             return null;
         }
 
-        $attributes = $this->attributesById($products);
-        $rewritten  = 0;
+        $filings   = $this->filingsById($products);
+        $rewritten = 0;
 
         foreach ($page as $postId => $canonicalId) {
             // Absent from the response: left as it is. No answer is not "no attributes".
-            if (!isset($attributes[$canonicalId])) {
+            if (!isset($filings[$canonicalId])) {
                 continue;
             }
 
-            $rewritten += $this->writer->rewriteAttributes($postId, $canonicalId, $attributes[$canonicalId]) ? 1 : 0;
+            $rewritten += $this->writer->rewriteAttributes($postId, $canonicalId, $filings[$canonicalId]['attributes'], $filings[$canonicalId]['inHouseStock']) ? 1 : 0;
         }
 
         return $rewritten;
     }
 
     /**
-     * Each readable product's mapped attributes, by canonical id.
+     * Each readable product's mapped attributes and the shop's own count they are filed from, by canonical id.
      *
      * @param list<array<string, mixed>> $products The raw payloads.
      *
-     * @return array<int, list<array{name: string, slug: string, options: list<string>}>> Attributes by canonical id.
+     * @return array<int, array{attributes: list<array{name: string, slug: string, options: list<string>}>, inHouseStock: int|null}> By canonical id.
      */
-    private function attributesById(array $products): array {
+    private function filingsById(array $products): array {
 
-        $attributes = [];
+        $filings = [];
 
         foreach ($products as $payload) {
             try {
@@ -281,10 +282,10 @@ final class AttributeRefileBatch {
                 continue;
             }
 
-            $attributes[$mapped->canonicalId] = $mapped->attributes;
+            $filings[$mapped->canonicalId] = ['attributes' => $mapped->attributes, 'inHouseStock' => ProjectionRowReader::inHouseStock($payload)];
         }
 
-        return $attributes;
+        return $filings;
     }
 
     /**

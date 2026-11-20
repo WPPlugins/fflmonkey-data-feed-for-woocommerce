@@ -115,6 +115,12 @@ export type PortalKeepResult = {
     reason: 'kept' | 'still_ending' | 'not_ending';
 };
 
+/** The account page a sign-in link lands on: the billing page, or the page making this store an API key. */
+export type AccountSignInDestination = 'billing' | 'api_keys';
+
+/** What `/account/sign-in-link` is asked: the page the link lands on. */
+export type AccountSignInLinkRequest = { destination: AccountSignInDestination };
+
 /** What `/account/sign-in-link` answers: a single-use address that signs the merchant in to the account, and when it lapses. */
 export type AccountSignInLinkResponse = { url: string; expires_at: string };
 
@@ -153,8 +159,8 @@ const billingApi = api.injectEndpoints({
             invalidatesTags: [{ type: 'Billing' as const, id: 'SELF' }, { type: 'License' as const, id: 'CURRENT' }],
         }),
 
-        requestAccountSignInLink: build.mutation<AccountSignInLinkResponse, void>({
-            query: () => ({ url: '/account/sign-in-link', method: 'POST' }),
+        requestAccountSignInLink: build.mutation<AccountSignInLinkResponse, AccountSignInLinkRequest>({
+            query: ({ destination }) => ({ url: '/account/sign-in-link', method: 'POST', data: { destination } }),
         }),
     }),
 });

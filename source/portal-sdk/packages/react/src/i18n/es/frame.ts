@@ -34,7 +34,6 @@ export const FRAME: Catalog = {
     "Settings": "Ajustes",
     "Dealer licences": "Licencias FFL",
     "Subscription": "Suscripción",
-    "Widget keys": "Claves del widget",
     "Loading…": "Cargando…",
     "These screens could not load": "Estas pantallas no se pudieron cargar",
     "Reload the page to try again. If it keeps happening, contact FFL Monkey support.": "Vuelve a cargar la página para intentarlo de nuevo. Si sigue pasando, contacta con el soporte de FFL Monkey.",

@@ -55,7 +55,7 @@ export function Inventory() {
             csvImport={page.csvImport}
             csvExport={page.csvExport}
             newRows={page.newRows}
-            apiKeysUrl={page.apiKeysUrl}
+            apiKeysLink={page.apiKeysLink}
             typedUpcs={page.typedUpcs}
             onCellChange={page.saveCell}
             onEditingStopped={page.editingStopped}
