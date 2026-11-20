@@ -4,7 +4,7 @@ Tags: woocommerce, firearms, inventory, dropshipping, distributors
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 7.2
-Stable tag: 0.17.0
+Stable tag: 0.18.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -194,6 +194,7 @@ Supplies the catalog: products, prices, stock, categories and image addresses.
 * *Order compliance,* for a connected store, when a shop manager opens an order that holds catalog products: the catalog IDs of those products and the US state the order ships to, to ask which of them that state's law restricts. The answer is kept for 15 minutes. No names, street addresses or contact details.
 * *Problem reports,* for a connected store: when the plugin can't reach FFL Monkey or an import fails, your site address, licence key, plugin and WordPress versions, and the error. At most once an hour for each kind of problem.
 * *Subscribing again,* for a connected store whose licence has stopped (a failed payment, an ended trial or free period, a cancelled subscription): when you open the plugin's page, the licence ID and API token, to ask whether a subscription restores it; when you choose a plan, that plan, to open Stripe's checkout.
+* *Photograph lock,* for a connected website whose licence was stopped and is active again: the licence ID and API token and the sealed key the plugin made when it locked the addresses of FFL Monkey's photographs in your database, so FFL Monkey can open it and the plugin can restore them. Nothing about your products, orders or customers.
 * *Deactivation,* for a connected store: when you deactivate the plugin, your site address, the licence key and the plugin version, so FFL Monkey holds your product updates until the plugin is switched back on. Activating the plugin sends nothing.
 * *Disconnecting,* for a connected store: when you disconnect the store or start a reconnect, the same three things, so FFL Monkey holds your product updates until the store connects again.
 * *Support tickets:* what you write and any files you attach, from your browser, with the name and email of the WordPress user who sends it, your site's address, and your plugin, WordPress, WooCommerce and PHP versions. Never your licence key or any password. While you are in wp-admin, your server also asks whether a reply is waiting for you, at most once a minute, with the store's licence ID and API token.
@@ -227,6 +228,9 @@ Icons (https://game-icons.net), by Lorc, Delapouite and contributors, licensed
 under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).
 
 == Changelog ==
+
+= 0.18.0 =
+* While your licence is stopped, the addresses of FFL Monkey's photographs in your database are locked, and they unlock by themselves once it is active again. Your own photographs are never touched.
 
 = 0.17.0 =
 * Buyers can filter to the products you hold in your own inventory: they are filed under "Availability: In store", even when a distributor's offer sets your website's price. Add WooCommerce's "Filter by attribute" block or widget for Availability to your shop page to show it.

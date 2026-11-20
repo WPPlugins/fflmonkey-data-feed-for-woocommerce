@@ -55,6 +55,7 @@ use Fflmonkey\Feed\Sync\ProductEventHandler;
 use Fflmonkey\Feed\Sync\Catchup\ReplayEvents;
 use Fflmonkey\Feed\Connect\DeactivationNotice;
 use Fflmonkey\Feed\Sync\RecoverOrphanedEvents;
+use Fflmonkey\Feed\Catalog\ImageLock\SafetyNet;
 use Fflmonkey\Feed\Sync\InitialSync\WalkLedger;
 use Fflmonkey\Feed\Catalog\CancellationTeardown;
 use Fflmonkey\Feed\Catalog\CategoryNameResolver;
@@ -66,6 +67,7 @@ use Fflmonkey\Feed\Catalog\Writing\ProductImages;
 use Fflmonkey\Feed\Sync\MerchantPriceEventHandler;
 use Fflmonkey\Feed\Sync\InitialSync\Reconciliation;
 use Fflmonkey\Feed\Sync\InitialSync\SyncStateStore;
+use Fflmonkey\Feed\Catalog\ImageLock\ImageLockRunner;
 use Fflmonkey\Feed\Sync\InitialSync\IdReconciliation;
 
 /**
@@ -365,6 +367,20 @@ final class Plugin {
     public function cancellationTeardown(): CancellationTeardown {
 
         return new CancellationTeardown();
+    }
+
+    /**
+     * The image lock: locks our photographs' addresses while the licence is stopped, and unlocks them once it is active.
+     *
+     * @return ImageLockRunner
+     */
+    public function imageLockRunner(): ImageLockRunner {
+
+        return new ImageLockRunner(
+            $this->backendClient(),
+            new SafetyNet($this->backendClient(), new ProductMapper(), new ProductLocator(), new ProductImages()),
+            $this->settings()
+        );
     }
 
     /**

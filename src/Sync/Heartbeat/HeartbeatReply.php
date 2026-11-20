@@ -50,6 +50,16 @@ final class HeartbeatReply {
     }
 
     /**
+     * The licence's image lock public key.
+     *
+     * @return mixed The answer's `image_lock`, null when the backend sent none.
+     */
+    public function imageLock() {
+
+        return $this->response['image_lock'] ?? null;
+    }
+
+    /**
      * How many events the backend holds past this store's cursor.
      *
      * @return int Zero when the reply omitted it.

@@ -29,6 +29,7 @@ namespace Fflmonkey\Feed\Catalog\Writing;
 
 use Fflmonkey\Feed\Catalog\MappedProduct;
 use Fflmonkey\Feed\Catalog\RemoteImageAttachments;
+use Fflmonkey\Feed\Catalog\ImageLock\ImageLockGate;
 
 /**
  * Points a product at its CDN images and lets go of the attachments a replaced photograph leaves behind.
@@ -87,6 +88,10 @@ final class ProductImages {
         }
 
         if (!apply_filters('fflmonkey_feed_attach_images', true, $mapped)) {
+            return;
+        }
+
+        if ((new ImageLockGate())->defers($mapped->canonicalId)) {
             return;
         }
 

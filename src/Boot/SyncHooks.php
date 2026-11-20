@@ -29,6 +29,7 @@ namespace Fflmonkey\Feed\Boot;
 
 use Fflmonkey\Feed\Plugin;
 use Fflmonkey\Feed\Sync\Queue;
+use Fflmonkey\Feed\Cli\ImagesCommand;
 use Fflmonkey\Feed\Sync\PhotoRestore;
 use Fflmonkey\Feed\Sync\InStoreRefile;
 use Fflmonkey\Feed\Cli\ReconcileCommand;
@@ -41,6 +42,7 @@ use Fflmonkey\Feed\Sync\Heartbeat\Heartbeat;
 use Fflmonkey\Feed\Catalog\CancellationTeardown;
 use Fflmonkey\Feed\Sync\InitialSync\InitialSync;
 use Fflmonkey\Feed\Catalog\StoreCategoryReporter;
+use Fflmonkey\Feed\Catalog\ImageLock\ImageLockQueue;
 use Fflmonkey\Feed\Catalog\Attributes\FilterListStore;
 use Fflmonkey\Feed\Catalog\Attributes\GlobalAttributes;
 
@@ -96,6 +98,12 @@ final class SyncHooks {
         add_action(Heartbeat::HOOK, static function () use ($plugin): void {
 
             $plugin->heartbeat()->send();
+            $plugin->imageLockRunner()->nudge();
+        });
+
+        add_action(ImageLockQueue::HOOK, static function () use ($plugin): void {
+
+            $plugin->imageLockRunner()->run(20);
         });
 
         Heartbeat::schedule();
@@ -107,6 +115,7 @@ final class SyncHooks {
 
         // CLI only, and not scheduled: it is the one operation that can un-list a merchant's products.
         ReconcileCommand::register();
+        ImagesCommand::register();
     }
 
     /**
@@ -207,6 +216,8 @@ final class SyncHooks {
         );
 
         add_action(LicenseState::ACTION_CHANGED, static function ($state, $previous = null) use ($plugin): void {
+
+            $plugin->imageLockRunner()->nudge();
 
             if ($state === LicenseState::STATE_CANCELED) {
                 $plugin->cancellationTeardown()->beginIfCanceled();

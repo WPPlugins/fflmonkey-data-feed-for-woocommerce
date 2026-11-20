@@ -52,6 +52,8 @@ final class BackendClient {
     /** Short: it runs inline after a claim, while the merchant waits for the screens. */
     private const STORE_CATEGORIES_TIMEOUT_SECONDS = 10;
 
+    private const UNSEAL_TIMEOUT_SECONDS = 15;
+
     private const NOT_CONFIGURED = 'Backend connection is not configured.';
 
     /**
@@ -260,6 +262,29 @@ final class BackendClient {
         $url = $this->url->build('/store-categories');
 
         return $this->decoder->decode($this->request->put($url, $payload, self::STORE_CATEGORIES_TIMEOUT_SECONDS), $url);
+    }
+
+    /**
+     * Asks the backend to open the image lock's sealed key, answering its status and body as they came.
+     *
+     * @param string $keyId The key pair it was sealed to.
+     * @param string $sealed The sealed box, base64.
+     *
+     * @return array{status:int,body:string} The HTTP status, 0 when there was no answer, and the body.
+     */
+    public function unsealImageLock(string $keyId, string $sealed): array {
+
+        if (!$this->settings->canCallBackend()) {
+            return ['status' => 0, 'body' => ''];
+        }
+
+        $response = $this->request->post($this->url->build('/image-lock/unseal'), ['key_id' => $keyId, 'sealed' => $sealed], self::UNSEAL_TIMEOUT_SECONDS);
+
+        if (is_wp_error($response)) {
+            return ['status' => 0, 'body' => ''];
+        }
+
+        return ['status' => (int) wp_remote_retrieve_response_code($response), 'body' => (string) wp_remote_retrieve_body($response)];
     }
 
     /**

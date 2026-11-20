@@ -33,12 +33,13 @@ use Fflmonkey\Feed\Catalog\Images\AttachmentId;
 use Fflmonkey\Feed\Catalog\Images\RequestedWidth;
 use Fflmonkey\Feed\Catalog\Images\RenditionPicker;
 use Fflmonkey\Feed\Catalog\Images\RecordedRenditions;
+use Fflmonkey\Feed\Catalog\ImageLock\LockedAttachments;
 use Fflmonkey\Feed\Catalog\Images\AttachmentRenditions;
 use Fflmonkey\Feed\Catalog\Images\ResponsiveAttributes;
 
 /**
  * Resolves CDN pointer attachments at render time, serving the rendition that fits the requested size, and none
- * while the licence is suspended or canceled.
+ * while the licence is suspended or canceled or the attachment is locked.
  */
 final class RemoteImageFilters {
 
@@ -158,6 +159,10 @@ final class RemoteImageFilters {
             return $url;
         }
 
+        if (LockedAttachments::isLocked($attachmentId)) {
+            return false;
+        }
+
         $remote = $this->renditions->canonicalUrl($attachmentId);
 
         if ($remote === false) {
@@ -179,7 +184,15 @@ final class RemoteImageFilters {
 
         $attachmentId = AttachmentId::fromValue($attachmentId);
 
-        if ($attachmentId <= 0 || !$this->isWithheld()) {
+        if ($attachmentId <= 0) {
+            return $image;
+        }
+
+        if (LockedAttachments::isLocked($attachmentId)) {
+            return false;
+        }
+
+        if (!$this->isWithheld()) {
             return $image;
         }
 

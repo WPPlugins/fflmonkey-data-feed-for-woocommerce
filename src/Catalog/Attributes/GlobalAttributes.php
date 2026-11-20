@@ -233,6 +233,7 @@ final class GlobalAttributes {
 
         foreach (wc_get_attribute_taxonomies() as $attribute) {
             if ((int) $attribute->attribute_id === $resolved['id']) {
+                // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound, WordPress.WP.GlobalVariablesOverride.Prohibited -- WooCommerce's own attribute registry, refreshed for the taxonomy just registered.
                 $wc_product_attributes[$resolved['taxonomy']] = $attribute;
 
                 return;

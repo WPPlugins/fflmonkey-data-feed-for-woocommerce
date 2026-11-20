@@ -27,6 +27,8 @@ declare(strict_types=1);
 
 namespace Fflmonkey\Feed\Catalog\Images;
 
+use Fflmonkey\Feed\Catalog\ImageLock\AttachmentLock;
+
 /**
  * The post meta that makes a file-less attachment point at the CDN.
  */
@@ -72,11 +74,11 @@ final class PointerMeta {
      *
      * @param int $attachmentId The attachment's post id.
      *
-     * @return bool True for a CDN pointer.
+     * @return bool True for a CDN pointer, locked or not.
      */
     public function isPointer(int $attachmentId): bool {
 
-        return get_post_meta($attachmentId, self::SOURCE_URL, true) !== '';
+        return get_post_meta($attachmentId, self::SOURCE_URL, true) !== '' || get_post_meta($attachmentId, AttachmentLock::BUNDLE_META, true) !== '';
     }
 
     /**

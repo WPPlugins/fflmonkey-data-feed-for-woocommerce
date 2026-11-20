@@ -35,6 +35,7 @@ use Fflmonkey\Feed\Support\ErrorReference;
 use Fflmonkey\Feed\Catalog\AttributeRefile;
 use Fflmonkey\Feed\Catalog\BackendException;
 use Fflmonkey\Feed\Sync\Catchup\ReplayEvents;
+use Fflmonkey\Feed\Catalog\ImageLock\LockKeys;
 use Fflmonkey\Feed\Sync\InitialSync\SyncState;
 use Fflmonkey\Feed\Sync\RecoverOrphanedEvents;
 use Fflmonkey\Feed\Sync\InitialSync\InitialSync;
@@ -264,6 +265,7 @@ final class Heartbeat {
      */
     private function actOn(HeartbeatReply $reply, array $result, SyncState $state, string $cursor): array {
 
+        (new LockKeys())->remember($reply->imageLock());
         $licenseCleared = $this->licenseStatusCheck->run($reply);
 
         if ($licenseCleared) {
