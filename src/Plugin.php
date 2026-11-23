@@ -52,6 +52,7 @@ use Fflmonkey\Feed\Sync\Heartbeat\Heartbeat;
 use Fflmonkey\Feed\Sync\LicenseEventHandler;
 use Fflmonkey\Feed\Sync\LicenseReactivation;
 use Fflmonkey\Feed\Sync\ProductEventHandler;
+use Fflmonkey\Feed\Admin\Updates\UpdateOffer;
 use Fflmonkey\Feed\Sync\Catchup\ReplayEvents;
 use Fflmonkey\Feed\Connect\DeactivationNotice;
 use Fflmonkey\Feed\Sync\RecoverOrphanedEvents;
@@ -150,6 +151,7 @@ final class Plugin {
         $storefront->registerRestRoutes();
 
         (new SyncHooks($this))->register();
+        UpdateOffer::register();
 
         if (is_admin()) {
             $admin->registerScreens();

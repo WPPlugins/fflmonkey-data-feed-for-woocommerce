@@ -1,0 +1,70 @@
+/**
+ * Data Feed by FFL Monkey.
+ *
+ * Fills a WooCommerce store with its distributors' catalogs at the shop's own
+ * prices and keeps price, stock and availability current.
+ *
+ * This program is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by the Free
+ * Software Foundation; either version 2 of the License, or (at your option)
+ * any later version.
+ *
+ * This program is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for
+ * more details.
+ *
+ * @author    FFL Monkey <support@fflmonkey.com>
+ * @copyright 2026 FFL Monkey
+ * @license   https://www.gnu.org/licenses/gpl-2.0.html GPL-2.0-or-later
+ * @link      https://fflmonkey.com
+ */
+
+/* The plugin's update dialogs, in the merchant screens' confirm dialog look. */
+
+.ffl-dialog-scope {
+    --ffl-bg: #faf8f4; --ffl-surface-raised: #f4f1eb; --ffl-border: #e6e1d8; --ffl-border-strong: #d8d1c4;
+    --ffl-tan: #b58858; --ffl-tan-ink: #966b3d; --ffl-tan-ink-hover: #8a6234; --ffl-tan-tint: #f6efe6;
+    --ffl-warn: #a87a1f; --ffl-warn-tint: #fbf5e6; --ffl-text: #1a1815; --ffl-dim: #6a6661;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+    color: var(--ffl-text);
+}
+
+.confirm-dialog { padding: 0; border: 0; border-radius: 14px; box-shadow: 0 18px 48px rgba(26, 24, 21, .22); width: min(500px, calc(100vw - 32px)); position: fixed; inset: 0; margin: auto; height: fit-content; max-height: calc(100vh - 32px); overflow: auto; color: var(--ffl-text); }
+.confirm-dialog::backdrop { background: rgba(26, 24, 21, .44); }
+.confirm-dialog-inner { position: relative; }
+.confirm-dialog-close { position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--ffl-dim); cursor: pointer; }
+.confirm-dialog-close:hover, .confirm-dialog-close:focus-visible { background: var(--ffl-surface-raised); }
+.confirm-dialog-close svg { width: 18px; height: 18px; }
+.confirm-dialog-top { display: flex; gap: 16px; padding: 24px 56px 22px 24px; }
+.confirm-dialog-text { flex: 1; min-width: 0; }
+.confirm-dialog-title { margin: 0 0 6px; font-size: 17px; font-weight: 600; line-height: 1.35; color: var(--ffl-text); }
+.confirm-dialog-body { margin: 0; font-size: 14px; line-height: 1.55; color: var(--ffl-dim); }
+.confirm-dialog-lines { display: grid; gap: 8px; }
+.confirm-dialog-lines p { margin: 0; }
+.confirm-dialog-lines a { color: var(--ffl-tan-ink); }
+.confirm-dialog-actions { display: flex; justify-content: flex-end; gap: 10px; padding: 14px 24px; background: var(--ffl-bg); border-top: 1px solid var(--ffl-border); }
+
+.confirm-dialog .button, .confirm-dialog .button-primary { display: inline-block; min-height: 36px; margin: 0; padding: 0 16px; border: 1px solid; border-radius: 8px; font: inherit; font-size: 13px; line-height: 34px; white-space: nowrap; text-decoration: none; cursor: pointer; box-sizing: border-box; }
+.confirm-dialog .button { background: #fff; border-color: var(--ffl-border-strong); color: var(--ffl-text); }
+.confirm-dialog .button:hover { background: var(--ffl-surface-raised); border-color: var(--ffl-dim); }
+.confirm-dialog .button-primary { background: var(--ffl-tan-ink); border-color: var(--ffl-tan-ink); color: #fff; }
+.confirm-dialog .button-primary:hover { background: var(--ffl-tan-ink-hover); border-color: var(--ffl-tan-ink-hover); }
+.confirm-dialog .button-primary:focus-visible, .confirm-dialog .button:focus-visible { outline: 2px solid var(--ffl-tan); outline-offset: 2px; }
+
+/* The ticked box, in the plugin's tan. */
+.confirm-dialog-check { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0 0; font-size: 14px; line-height: 1.45; color: var(--ffl-text); cursor: pointer; }
+.confirm-dialog-check input[type="checkbox"] { -webkit-appearance: auto; appearance: auto; flex: none; width: 16px; height: 16px; margin: 2px 0 0; border: 0; box-shadow: none; accent-color: var(--ffl-tan-ink); }
+.confirm-dialog-check strong { font-weight: 600; }
+.confirm-dialog-check small { display: block; margin-top: 2px; font-size: 13px; color: var(--ffl-dim); }
+
+/* The dialog sits in WordPress's own page, whose button states would otherwise win. */
+.wp-core-ui .confirm-dialog .button, .wp-core-ui .confirm-dialog .button-primary { min-height: 36px; padding: 0 16px; border-radius: 8px; font-size: 13px; line-height: 34px; box-shadow: none; }
+.wp-core-ui .confirm-dialog .button, .wp-core-ui .confirm-dialog .button:focus, .wp-core-ui .confirm-dialog .button:active { background: #fff; border-color: var(--ffl-border-strong); color: var(--ffl-text); box-shadow: none; }
+.wp-core-ui .confirm-dialog .button:hover { background: var(--ffl-surface-raised); border-color: var(--ffl-dim); color: var(--ffl-text); }
+.wp-core-ui .confirm-dialog .button-primary, .wp-core-ui .confirm-dialog .button-primary:focus, .wp-core-ui .confirm-dialog .button-primary:active { background: var(--ffl-tan-ink); border-color: var(--ffl-tan-ink); color: #fff; box-shadow: none; }
+.wp-core-ui .confirm-dialog .button-primary:hover { background: var(--ffl-tan-ink-hover); border-color: var(--ffl-tan-ink-hover); color: #fff; }
+.wp-core-ui .confirm-dialog .button:focus-visible, .wp-core-ui .confirm-dialog .button-primary:focus-visible { outline: 2px solid var(--ffl-tan); outline-offset: 2px; }
+
+/* The FFL Monkey mark in place of the tone icon. */
+.confirm-dialog-monkey { flex: none; width: 42px; height: 42px; object-fit: contain; }

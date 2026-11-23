@@ -29,6 +29,7 @@ namespace Fflmonkey\Feed\Admin;
 
 use Fflmonkey\Feed\Plugin;
 use Fflmonkey\Feed\Admin\Views\VersionViews;
+use Fflmonkey\Feed\Admin\Updates\UpdateDialogs;
 use Fflmonkey\Feed\Admin\Views\ConnectPageViews;
 use Fflmonkey\Feed\Admin\Connection\ActionHandler;
 use Fflmonkey\Feed\Admin\Subscribe\SubscribeScreen;
@@ -82,6 +83,7 @@ final class ConnectPage {
         add_action('wp_ajax_' . self::ACTION_KEY, [$this, 'handleAjax']);
         add_action('admin_enqueue_scripts', [$this, 'enqueue']);
         (new NativePortal())->register();
+        (new UpdateDialogs())->register();
         SupportPage::register(Plugin::instance()->settings());
     }
 
@@ -129,8 +131,9 @@ final class ConnectPage {
         ConnectPageViews::open($this->requestedNotice());
 
         $latestVersion = null;
+        $isTab         = (new SubscribeScreen())->renderTab();
 
-        if (!(new SubscribeScreen())->renderTab()) {
+        if (!$isTab) {
             $portal = Plugin::instance()->connection()->portal();
             $this->renderFace($portal);
             $latestVersion = isset($portal['latest_version']) ? (string) $portal['latest_version'] : null;
@@ -138,6 +141,10 @@ final class ConnectPage {
 
         VersionViews::foot(VersionStatus::describe(VERSION, $latestVersion));
         ConnectPageViews::close();
+
+        if (!$isTab) {
+            (new UpdateDialogs())->render();
+        }
     }
 
     /**

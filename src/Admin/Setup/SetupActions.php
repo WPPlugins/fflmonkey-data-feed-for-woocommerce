@@ -117,6 +117,8 @@ final class SetupActions {
                 return self::goToPlan($request->licenseId());
             case 'checkout':
                 return $this->checkout->open($request);
+            case Door::STEP:
+                return (new Door())->enter($request);
         }
 
         return ConnectView::page();

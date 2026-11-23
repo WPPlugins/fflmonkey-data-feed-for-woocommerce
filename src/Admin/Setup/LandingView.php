@@ -60,11 +60,11 @@ final class LandingView {
         ?>
             <em><?php
             /* translators: The door's headline, the part in the accent colour. */
-            esc_html_e('for your store', 'fflmonkey-data-feed-for-woocommerce');
+            esc_html_e('for your website', 'fflmonkey-data-feed-for-woocommerce');
         ?></em>
         </h1>
         <p class="door__lead"><?php esc_html_e('Connect your distributor accounts. Data Feed imports their products at your prices and keeps price and stock current.', 'fflmonkey-data-feed-for-woocommerce'); ?></p>
-        <?php self::ways(); ?>
+        <?php self::ways(!empty($screen['asks_auto_updates'])); ?>
         <p class="door__terms"><?php SetupIcons::render('shield', 'door__terms-icon'); ?><span><?php echo esc_html(self::terms($trialDays, (int) $screen['guarantee_days'])); ?></span></p>
     </section>
 
@@ -74,20 +74,42 @@ final class LandingView {
     }
 
     /**
-     * The two ways in: create an account, or sign in.
+     * The two ways in, create an account or sign in, posted with the automatic updates box when it is asked.
+     *
+     * @param bool $asksAutoUpdates Whether to show the automatic updates box.
      *
      * @return void
      */
-    private static function ways(): void {
+    private static function ways(bool $asksAutoUpdates): void {
 
         ?>
-        <div class="door__ways">
-            <a class="button button-primary door__start" href="<?php echo esc_url(ConnectView::page([SetupScreen::PARAM => 'register'])); ?>">
-                <span><?php esc_html_e('Create an account', 'fflmonkey-data-feed-for-woocommerce'); ?></span>
-                <?php SetupIcons::render('arrow', 'door__arrow'); ?>
-            </a>
-            <a class="button door__signin" href="<?php echo esc_url(ConnectView::page([SetupScreen::PARAM => 'login'])); ?>"><?php esc_html_e('I already have an account', 'fflmonkey-data-feed-for-woocommerce'); ?></a>
-        </div>
+        <form method="post" action="<?php echo esc_url(ConnectView::postUrl()); ?>">
+            <?php ConnectView::fields(Door::STEP); ?>
+            <div class="door__ways">
+                <button type="submit" class="button button-primary door__start" name="<?php echo esc_attr(Door::WAY_FIELD); ?>" value="register">
+                    <span><?php esc_html_e('Create an account', 'fflmonkey-data-feed-for-woocommerce'); ?></span>
+                    <?php SetupIcons::render('arrow', 'door__arrow'); ?>
+                </button>
+                <button type="submit" class="button door__signin" name="<?php echo esc_attr(Door::WAY_FIELD); ?>" value="login"><?php esc_html_e('I already have an account', 'fflmonkey-data-feed-for-woocommerce'); ?></button>
+            </div>
+            <?php
+            if ($asksAutoUpdates) {
+                self::autoUpdates();
+            }
+        ?>
+        </form>
+        <?php
+    }
+
+    /**
+     * The automatic updates box, ticked.
+     *
+     * @return void
+     */
+    private static function autoUpdates(): void {
+
+        ?>
+            <label class="check door__updates"><input type="checkbox" name="<?php echo esc_attr(Door::AUTO_UPDATES_FIELD); ?>" value="1" checked><span><strong><?php esc_html_e('Keep Data Feed up to date automatically', 'fflmonkey-data-feed-for-woocommerce'); ?></strong> <?php esc_html_e('(recommended)', 'fflmonkey-data-feed-for-woocommerce'); ?><span class="door__updates-help"><?php esc_html_e('New releases install by themselves. You can turn this off on the Plugins page.', 'fflmonkey-data-feed-for-woocommerce'); ?></span></span></label>
         <?php
     }
 
@@ -129,7 +151,7 @@ final class LandingView {
 
         if ($trialDays > 0) {
             /* translators: %d: the number of days the free trial lasts. */
-            $parts[] = sprintf(_n('New stores get a %d-day free trial on the yearly plan', 'New stores get a %d-day free trial on the yearly plan', $trialDays, 'fflmonkey-data-feed-for-woocommerce'), $trialDays);
+            $parts[] = sprintf(_n('New websites get a %d-day free trial on the yearly plan', 'New websites get a %d-day free trial on the yearly plan', $trialDays, 'fflmonkey-data-feed-for-woocommerce'), $trialDays);
         }
 
         if ($guaranteeDays > 0) {

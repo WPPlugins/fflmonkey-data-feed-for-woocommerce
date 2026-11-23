@@ -668,6 +668,10 @@
 #wpbody-content .ffl-connect .door__signin { border-color: #c9ab86; }
 #wpbody-content .ffl-connect .door__terms { display: flex; align-items: center; gap: 8px; margin: 18px 0 0; font-size: 13px; color: var(--dim); }
 #wpbody-content .ffl-connect .door__terms-icon { width: 17px; height: 17px; flex-shrink: 0; color: var(--tan-ink); }
+#wpbody-content .ffl-connect .door__updates { display: flex; gap: 10px; align-items: flex-start; max-width: 540px; margin: 22px 0 0; font-size: 14px; font-weight: 400; line-height: 1.45; letter-spacing: 0; text-transform: none; cursor: pointer; }
+#wpbody-content .ffl-connect .door__updates strong { font-weight: 600; }
+#wpbody-content .ffl-connect .door__updates input[type="checkbox"] { margin: 2px 0 0; flex-shrink: 0; }
+#wpbody-content .ffl-connect .door__updates-help { display: block; margin-top: 2px; font-size: 13px; color: var(--dim); }
 
 #wpbody-content .ffl-connect .door__strip { display: flex; align-items: center; gap: 16px 28px; padding: 16px 64px 18px; border-top: 1px solid var(--border); background: rgba(255, 255, 255, .72); }
 #wpbody-content .ffl-connect .door__strip-label {

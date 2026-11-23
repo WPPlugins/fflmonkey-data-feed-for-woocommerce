@@ -4,7 +4,7 @@ Tags: woocommerce, firearms, inventory, dropshipping, distributors
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 7.2
-Stable tag: 0.18.0
+Stable tag: 0.19.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -228,6 +228,11 @@ Icons (https://game-icons.net), by Lorc, Delapouite and contributors, licensed
 under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).
 
 == Changelog ==
+
+= 0.19.0 =
+* The connect screen has a box, ticked, to keep Data Feed up to date automatically. A website that updates from an older release is asked once, on the Data Feed page. Untick it to leave WordPress's setting as it is; you can change it any time on the Plugins page.
+* Once a new release has been available for a day and is still not installed, the Data Feed page says so, with WordPress's own Update now.
+* The connect screen says "website" where it said "store".
 
 = 0.18.0 =
 * While your licence is stopped, the addresses of FFL Monkey's photographs in your database are locked, and they unlock by themselves once it is active again. Your own photographs are never touched.

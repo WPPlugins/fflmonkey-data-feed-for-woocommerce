@@ -80,6 +80,8 @@ final class SetupRequest {
             'email'                 => isset($_POST['email']) ? sanitize_email(wp_unslash($_POST['email'])) : '',
             'password'              => $password,
             'password_confirmation' => $passwordConfirmation,
+            'way'                   => isset($_POST[Door::WAY_FIELD]) ? sanitize_key(wp_unslash($_POST[Door::WAY_FIELD])) : '',
+            'auto_updates'          => isset($_POST[Door::AUTO_UPDATES_FIELD]) ? sanitize_key(wp_unslash($_POST[Door::AUTO_UPDATES_FIELD])) : '',
         ]);
     }
 
@@ -231,6 +233,26 @@ final class SetupRequest {
     public function passwordConfirmation(): string {
 
         return $this->fields['password_confirmation'];
+    }
+
+    /**
+     * The way in the door's form chose.
+     *
+     * @return string `register`, `login` or what else was posted, '' when there is none.
+     */
+    public function way(): string {
+
+        return $this->fields['way'];
+    }
+
+    /**
+     * Whether the door's automatic updates box was ticked.
+     *
+     * @return bool True when `auto_updates` came as `1`.
+     */
+    public function wantsAutoUpdates(): bool {
+
+        return $this->fields['auto_updates'] === '1';
     }
 
     /**

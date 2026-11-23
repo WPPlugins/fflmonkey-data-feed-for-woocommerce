@@ -27,6 +27,8 @@ declare(strict_types=1);
 
 namespace Fflmonkey\Feed\Admin;
 
+use Fflmonkey\Feed\Admin\Updates\UpdateDialogs;
+
 use const Fflmonkey\Feed\PLUGIN_FILE;
 
 /**
@@ -46,7 +48,7 @@ final class ConnectPageAssets {
     private const CONFIRM_SCRIPT  = 'assets/js/confirm-submit.js';
 
     /**
-     * Enqueues the page's stylesheet, body class and scripts when the hook is this page's.
+     * Enqueues the page's stylesheet, body class, scripts and update dialog when the hook is this page's.
      *
      * @param string $hook The admin page hook WordPress is loading.
      *
@@ -59,6 +61,7 @@ final class ConnectPageAssets {
         }
 
         $this->enqueueScripts();
+        (new UpdateDialogs())->enqueue();
 
         if (!$this->enqueueStylesheet()) {
             ConnectSetup::enqueue();

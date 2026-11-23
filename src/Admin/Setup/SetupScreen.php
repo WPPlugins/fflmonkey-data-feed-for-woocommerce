@@ -32,6 +32,7 @@ use Fflmonkey\Feed\Connect\SetupApi;
 use Fflmonkey\Feed\Connect\LandingFacts;
 use Fflmonkey\Feed\Connect\SetupSession;
 use Fflmonkey\Feed\Support\ErrorReference;
+use Fflmonkey\Feed\Admin\Updates\AutoUpdatePrompt;
 
 /**
  * Which connect screen to draw for a store that is not connected, and the values it is drawn from.
@@ -150,7 +151,10 @@ final class SetupScreen {
             return;
         }
 
-        LandingView::landing(array_merge($values, $facts, ['wall' => ConnectView::wallRows($facts['wall'])]));
+        LandingView::landing(array_merge($values, $facts, [
+            'wall'              => ConnectView::wallRows($facts['wall']),
+            'asks_auto_updates' => (new AutoUpdatePrompt())->isDue(),
+        ]));
     }
 
     /**
