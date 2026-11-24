@@ -4,7 +4,7 @@ Tags: woocommerce, firearms, inventory, dropshipping, distributors
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 7.2
-Stable tag: 0.19.0
+Stable tag: 0.20.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -189,17 +189,18 @@ Data Feed is the client for FFL Monkey's service, so it talks to FFL Monkey's se
 Supplies the catalog: products, prices, stock, categories and image addresses.
 
 * *When:* when you open the plugin's page; when you sign in, create an account and go through setup; on the hourly check; when the plugin fetches products it has been told have changed; a minute after you change your product categories; when a shop manager opens an order that holds catalog products; when a shop manager opens one of FFL Monkey's products for editing, to list the distributors that carry it and its log; and when you deactivate the plugin or disconnect the store, if the store is connected.
-* *What is sent:* at sign-in, your email and password; at sign-up, your name, email and password; your site's address and name, and an identifier for this installation. During setup, the licence and plan you choose. Once connected, the licence key and API token, the plugin and WordPress versions, on the hourly check how far the first import got and how many of the plugin's products are published, the IDs of the products being fetched or reported on, and your product categories (ID, name, slug, parent, product count, and which is the default) so you can map ours into them.
+* *What is sent:* at sign-in, your email and password; at sign-up, your name, email and password; your site's address and name, and an identifier for this installation. During setup, the licence and plan you choose. Once connected, the licence key and API token, the plugin and WordPress versions, the versions of the FFL Monkey add-on plugins installed (such as Inventory Sync for FastBound), on the hourly check how far the first import got and how many of the plugin's products are published, the IDs of the products being fetched or reported on, and your product categories (ID, name, slug, parent, product count, and which is the default) so you can map ours into them.
 * *Order sourcing,* for a connected store, when a shop manager opens an order that holds catalog products: the catalog IDs and quantities of those lines, whether each goes to a dealer, to the buyer or to your store, and the US state of the dealer, of the shipping address and of your store; when the shop manager picks another distributor for a line, which distributor. No names, street addresses or contact details.
 * *Order compliance,* for a connected store, when a shop manager opens an order that holds catalog products: the catalog IDs of those products and the US state the order ships to, to ask which of them that state's law restricts. The answer is kept for 15 minutes. No names, street addresses or contact details.
 * *Problem reports,* for a connected store: when the plugin can't reach FFL Monkey or an import fails, your site address, licence key, plugin and WordPress versions, and the error. At most once an hour for each kind of problem.
+* *Website health,* for a connected website, unless you turn it off, so FFL Monkey can see why a website stops updating: on the hourly check, a short summary (how many of the plugin's background tasks wait, how late the oldest is and how many failed in the last day, how many errors and fatal errors the plugin wrote in the last day, whether WP-Cron is turned off, and what the website's own `wp-cron.php` answered at the last full check); and, when FFL Monkey asks through the signed endpoint described below, at most once a minute, a full report: the plugin, PHP, WordPress, WooCommerce and Action Scheduler versions, PHP's memory and time limits, whether an object cache and multisite are in use, when WP-Cron and the background tasks last ran, how many scheduled tasks are overdue (counts only, never other plugins' task names), whether the website reaches its own `wp-cron.php` and REST API, the plugin's last 10 failed background tasks, and its last 20 warnings and errors and last 5 fatal errors. Every line is scrubbed on your server before it is kept and again before it is sent: secrets, passwords, tokens, email addresses, phone numbers, IP addresses, order numbers, the queries of web addresses and the server's file paths are taken out. No customer, order or personal data is sent. To turn it off, untick "Share website health with FFL Monkey" on Data Feed's Settings tab, or add `define( 'FFLMONKEY_FEED_SHARE_HEALTH', false );` to wp-config.php.
 * *Subscribing again,* for a connected store whose licence has stopped (a failed payment, an ended trial or free period, a cancelled subscription): when you open the plugin's page, the licence ID and API token, to ask whether a subscription restores it; when you choose a plan, that plan, to open Stripe's checkout.
 * *Photograph lock,* for a connected website whose licence was stopped and is active again: the licence ID and API token and the sealed key the plugin made when it locked the addresses of FFL Monkey's photographs in your database, so FFL Monkey can open it and the plugin can restore them. Nothing about your products, orders or customers.
 * *Deactivation,* for a connected store: when you deactivate the plugin, your site address, the licence key and the plugin version, so FFL Monkey holds your product updates until the plugin is switched back on. Activating the plugin sends nothing.
 * *Disconnecting,* for a connected store: when you disconnect the store or start a reconnect, the same three things, so FFL Monkey holds your product updates until the store connects again.
 * *Support tickets:* what you write and any files you attach, from your browser, with the name and email of the WordPress user who sends it, your site's address, and your plugin, WordPress, WooCommerce and PHP versions. Never your licence key or any password. While you are in wp-admin, your server also asks whether a reply is waiting for you, at most once a minute, with the store's licence ID and API token.
 
-FFL Monkey also sends your store signed webhooks with catalog changes, at a REST endpoint the plugin registers. Each one is verified against a shared secret before it is applied.
+FFL Monkey also sends your store signed webhooks with catalog changes, at a REST endpoint the plugin registers. Each one is verified against a shared secret before it is applied. The plugin also registers a second endpoint, signed the same way, through which FFL Monkey can ask it to hide the products it imported when your licence stops, or to put them back when it is active again. The answer says only how many products it has hidden or put back and how many are left. A third endpoint, signed the same way, answers FFL Monkey's request for the full health report described above, and refuses it while sharing the website's health is turned off. To build the report, the plugin requests your website's own `wp-cron.php`, in a way that runs no scheduled task, and its REST API.
 
 **2. FFL Monkey in your browser: `https://backend.fflmonkey.com`**
 
@@ -228,6 +229,11 @@ Icons (https://game-icons.net), by Lorc, Delapouite and contributors, licensed
 under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).
 
 == Changelog ==
+
+= 0.20.0 =
+* When your subscription stops (unpaid on day 3, or canceled), every product Data Feed imported is hidden from your website at once, and paying again puts exactly those back on sale. Your own products are never touched.
+* With the FFL Monkey Inventory Sync for FastBound add-on installed, the Data Feed page has a FastBound tab.
+* Data Feed shares a scrubbed health report with FFL Monkey, so we can tell you when your website stops updating. No customer, order or personal data is sent. Turn it off on the Settings tab.
 
 = 0.19.0 =
 * The connect screen has a box, ticked, to keep Data Feed up to date automatically. A website that updates from an older release is asked once, on the Data Feed page. Untick it to leave WordPress's setting as it is; you can change it any time on the Plugins page.

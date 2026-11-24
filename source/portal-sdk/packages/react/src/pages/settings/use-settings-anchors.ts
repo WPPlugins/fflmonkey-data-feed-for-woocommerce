@@ -26,9 +26,10 @@ import { useLocation } from 'react-router-dom';
 import { partFromSearch, type SettingsPart } from './settings-anchor-model';
 
 /**
- * One element per part of Settings, and the part the address names scrolled into view once it has rendered.
+ * One element per part of Settings, and the part the address names scrolled into view once it has rendered. The
+ * FastBound add-on's part loads on its own, so it scrolls itself into view once it has (FastBoundBilling).
  *
- * @returns The ref to put on each part.
+ * @returns The ref to put on each part, and whether the address names FastBound's.
  */
 export function useSettingsAnchors() {
     const { search } = useLocation();
@@ -38,12 +39,12 @@ export function useSettingsAnchors() {
     const connection = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
-        if (part === null) return;
+        if (part === null || part === 'fastbound') return;
 
-        const anchors: Record<SettingsPart, typeof plan> = { plan, store, connection };
+        const anchors: Record<Exclude<SettingsPart, 'fastbound'>, typeof plan> = { plan, store, connection };
 
         anchors[part].current?.scrollIntoView({ block: 'start' });
     }, [part]);
 
-    return { plan, store, connection };
+    return { plan, store, connection, isFastBoundLanding: part === 'fastbound' };
 }

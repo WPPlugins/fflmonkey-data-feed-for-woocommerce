@@ -65,6 +65,7 @@ import departments from '../pages/restrictions/departments/departments.css?inlin
 import ruleModal from '../pages/restrictions/rule-modal/rule-modal.css?inline';
 import settings from '../pages/settings/settings.css?inline';
 import account from '../pages/settings/account.css?inline';
+import fastBoundBilling from '../pages/settings/fastbound-billing.css?inline';
 import actionsMenu from '../shared/actions-menu.css?inline';
 import support from '../pages/support/support.css?inline';
 import supportReactions from '../pages/support/reactions.css?inline';
@@ -103,6 +104,7 @@ export const PORTAL_CSS: string = [
     ruleModal,
     settings,
     account,
+    fastBoundBilling,
     actionsMenu,
     support,
     supportReactions,

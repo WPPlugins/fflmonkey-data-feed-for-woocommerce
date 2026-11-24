@@ -29,11 +29,13 @@ namespace Fflmonkey\Feed\Sync;
 
 use WC_Product;
 use Fflmonkey\Feed\Support\PluginLog;
+use Fflmonkey\Feed\Support\LicenseState;
 use Fflmonkey\Feed\Catalog\BackendClient;
 use Fflmonkey\Feed\Catalog\MappedProduct;
 use Fflmonkey\Feed\Catalog\ProductMapper;
 use Fflmonkey\Feed\Catalog\ProductLocator;
 use Fflmonkey\Feed\Catalog\BackendException;
+use Fflmonkey\Feed\Catalog\Visibility\HiddenMark;
 use Fflmonkey\Feed\Catalog\Writing\ProductImages;
 use Fflmonkey\Feed\Catalog\InvalidPayloadException;
 use Fflmonkey\Feed\Catalog\Teardown\CatalogueRemoval;
@@ -299,7 +301,7 @@ final class PhotoRestore {
     }
 
     /**
-     * Puts on sale a product the fast lane kept drafted until its photos were back.
+     * Puts on sale a product the fast lane kept drafted until its photos were back; while the licence is stopped, marks it for the restore instead.
      *
      * @param int $postId The product's post id.
      *
@@ -308,6 +310,13 @@ final class PhotoRestore {
     private function publishIfDrafted(int $postId): void {
 
         if (get_post_status($postId) !== 'draft') {
+            return;
+        }
+
+        if ((new LicenseState())->isStopped()) {
+            wp_remove_object_terms($postId, ['exclude-from-catalog', 'exclude-from-search'], 'product_visibility');
+            add_post_meta($postId, HiddenMark::META, gmdate('c'), true);
+
             return;
         }
 

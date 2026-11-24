@@ -28,6 +28,7 @@ declare(strict_types=1);
 namespace Fflmonkey\Feed\Connect;
 
 use Fflmonkey\Feed\Support\Settings;
+use Fflmonkey\Feed\Addons\AddonHooks;
 use Fflmonkey\Feed\Support\PluginLog;
 
 use const Fflmonkey\Feed\VERSION;
@@ -68,24 +69,34 @@ final class TokenExchange {
     private $failureReport;
 
     /**
+     * @readonly
+     *
+     * @var TokenLicenseState
+     */
+    private $licenseState;
+
+    /**
      * Exchanges this store's licence key for a portal token.
      *
      * @param Settings $settings Where the licence key is read from.
      * @param BackendPost $backendPost How the backend is asked.
      * @param StoredCredentials $credentials What a refusal clears or notes.
      * @param FailureReport $failureReport Who is told when the backend could not be reached.
+     * @param TokenLicenseState|null $licenseState Where a stopped or active licence is recorded, or the stored state.
      */
     public function __construct(
         Settings $settings,
         BackendPost $backendPost,
         StoredCredentials $credentials,
-        FailureReport $failureReport
+        FailureReport $failureReport,
+        ?TokenLicenseState $licenseState = null
     ) {
 
         $this->settings      = $settings;
         $this->backendPost   = $backendPost;
         $this->credentials   = $credentials;
         $this->failureReport = $failureReport;
+        $this->licenseState  = $licenseState ?? new TokenLicenseState();
     }
 
     /**
@@ -101,12 +112,7 @@ final class TokenExchange {
             return ['outcome' => 'not_connected'];
         }
 
-        $response = $this->backendPost->post('/plugin/token', [
-            'license_key'    => $licenseKey,
-            'domain'         => admin_url(),
-            'platform'       => 'woocommerce',
-            'plugin_version' => VERSION,
-        ]);
+        $response = $this->backendPost->post('/plugin/token', TokenBody::build($licenseKey, admin_url(), VERSION, AddonHooks::versions()));
 
         if ($response['ok']) {
             return $this->connected($response['body']);
@@ -128,7 +134,7 @@ final class TokenExchange {
     }
 
     /**
-     * A 2xx answer: connected when it carries a portal URL or a portal token.
+     * A 2xx answer: connected when it carries a portal URL or a portal token; an active licence clears a recorded stop.
      *
      * @param array<string, mixed> $body The decoded answer.
      *
@@ -152,6 +158,7 @@ final class TokenExchange {
 
         if ($license !== null) {
             $this->credentials->rememberLicense($license);
+            $this->licenseState->granted($license);
         }
 
         return self::withoutNulls([
@@ -166,7 +173,7 @@ final class TokenExchange {
     }
 
     /**
-     * A refusal: noted in the licence facts so the local controls can say so offline.
+     * A refusal: noted in the licence facts so the local controls can say so offline, and a stopped licence recorded.
      *
      * @param string $reason The backend's `error` code, one of the refusals.
      * @param array<string, mixed> $body The decoded refusal.
@@ -178,6 +185,7 @@ final class TokenExchange {
 
         $status = $reason === 'license_suspended' ? (string) ($body['status'] ?? 'suspended') : $reason;
         $this->credentials->rememberLicense(['status' => $status]);
+        $this->licenseState->refused($reason, $body);
 
         return self::withoutNulls([
             'outcome'      => 'blocked',

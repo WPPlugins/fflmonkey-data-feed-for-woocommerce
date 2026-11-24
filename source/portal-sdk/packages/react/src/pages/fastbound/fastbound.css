@@ -1,0 +1,400 @@
+/**
+ * FFL Monkey merchant screens (@fflmonkey/portal-sdk).
+ *
+ * The merchant's admin screens for Data Feed and FFL Checkout, compiled into
+ * the plugins and the backend.
+ *
+ * This program is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by the Free
+ * Software Foundation; either version 2 of the License, or (at your option)
+ * any later version.
+ *
+ * This program is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for
+ * more details.
+ *
+ * @author    FFL Monkey <support@fflmonkey.com>
+ * @copyright 2026 FFL Monkey
+ * @license   https://www.gnu.org/licenses/gpl-2.0.html GPL-2.0-or-later
+ * @link      https://fflmonkey.com
+ */
+
+/*
+ * The FastBound page's own rules, loaded only into <ffl-fastbound>'s shadow
+ * root (fastbound-styles.ts). The plan card and its plan switch are the
+ * account dashboard's Get started card, value for value; the rest arranges
+ * pieces the screens already style.
+ */
+
+/* ── The plan card ── */
+.gs-card {
+    display: grid;
+    width: 100%;
+    max-width: 940px;
+    overflow: hidden;
+    border: 1px solid oklch(0.92 0.005 89);
+    border-radius: 10px;
+    background: #fff;
+    text-align: left;
+    box-shadow: 0 8px 24px rgba(26, 24, 21, .05);
+}
+
+@media (min-width: 768px) {
+    .gs-card {
+        grid-template-columns: minmax(0, 1fr) 280px;
+    }
+}
+
+.gs-card__product {
+    display: block;
+    padding: 16px 20px;
+    border-bottom: 1px solid oklch(0.92 0.005 89);
+    background: #f4f1eb;
+}
+
+@media (min-width: 768px) {
+    .gs-card__product {
+        border-right: 1px solid oklch(0.92 0.005 89);
+        border-bottom: 0;
+    }
+}
+
+.gs-card__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: #966b3d;
+}
+
+.gs-card__eyebrow img {
+    width: 26px;
+    height: 26px;
+    border: 1px solid oklch(0.92 0.005 89);
+    border-radius: 4px;
+}
+
+.gs-card__title {
+    display: block;
+    margin-top: 10px;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+    color: #1a1815;
+}
+
+.gs-card__lead {
+    display: block;
+    margin-top: 6px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: oklch(0.5 0.015 70);
+}
+
+.gs-card__included {
+    display: grid;
+    gap: 6px 16px;
+    margin-top: 12px;
+}
+
+@media (min-width: 640px) {
+    .gs-card__included {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.gs-card__line {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.375;
+    color: #1a1815;
+}
+
+.gs-card__check {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    margin-top: 1px;
+    border-radius: 9999px;
+    background: #efe4d5;
+    color: #966b3d;
+}
+
+.gs-card__check svg {
+    width: 12px;
+    height: 12px;
+}
+
+.gs-card__pay {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 16px 20px;
+}
+
+.gs-card__price {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+}
+
+.gs-card__amount {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.33;
+    letter-spacing: -0.025em;
+    font-variant-numeric: tabular-nums;
+    color: #1a1815;
+}
+
+.gs-card__unit {
+    font-size: 13px;
+    color: oklch(0.5 0.015 70);
+}
+
+.gs-card__go {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 44px;
+    margin-top: 14px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 6px;
+    background: #966b3d;
+    color: #fff;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.gs-card__go:hover {
+    background: #8a6234;
+}
+
+.gs-card__go:focus-visible {
+    outline: 2px solid oklch(0.55 0.075 60);
+    outline-offset: 2px;
+}
+
+.gs-card__fine {
+    margin: 8px 0 0;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: oklch(0.5 0.015 70);
+}
+
+/* ── Monthly or yearly ── */
+.gs-switch {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: 4px;
+    margin-top: 12px;
+    padding: 4px;
+    border-radius: 9px;
+    background: #efe9df;
+}
+
+.gs-switch__segment {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0 8px;
+    min-height: 42px;
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: oklch(0.5 0.015 70);
+    cursor: pointer;
+}
+
+.gs-switch__segment:hover {
+    color: #1a1815;
+}
+
+.gs-switch__segment:has(:focus-visible) {
+    outline: 3px solid rgba(181, 136, 88, .45);
+    outline-offset: 2px;
+}
+
+.gs-switch__segment.is-chosen {
+    background: #fff;
+    color: #1a1815;
+    box-shadow: 0 1px 3px rgba(26, 24, 21, .12);
+}
+
+.gs-switch__saving {
+    white-space: nowrap;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #8a6234;
+}
+
+.gs-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* A connection kept under the plan card: one line, close to the card. */
+.fb-kept {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin: 16px 0 0;
+    font-size: 13px;
+    color: var(--ffl-dim);
+}
+
+/* ── The introduction before subscribing: How it works beside What you need, then the questions as settings rows ── */
+.fb-intro {
+    max-width: 940px;
+    margin-top: 12px;
+}
+
+.fb-intro-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 32px;
+}
+
+@media (max-width: 900px) {
+    .fb-intro-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.fb-steps {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: fb-step;
+}
+
+.fb-steps li {
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr);
+    gap: 6px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ffl-dim);
+    counter-increment: fb-step;
+}
+
+.fb-steps li::before {
+    content: counter(fb-step) ".";
+    font-weight: 600;
+    color: var(--ffl-text);
+}
+
+.fb-steps b {
+    display: block;
+    font-weight: 600;
+    color: var(--ffl-text);
+}
+
+.fb-needs {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0 0 0 18px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ffl-dim);
+}
+
+.fb-questions th {
+    width: 260px;
+}
+
+/* ── The connection ── */
+
+/* The plan's quiet line at the top of the subscribed tab. */
+.fb-plan-line {
+    margin: 0 0 18px;
+}
+
+/* Settings rows with their buttons at the row's end. */
+.form-table td.fb-row-actions {
+    width: 1%;
+    white-space: nowrap;
+    text-align: right;
+}
+
+.fb-row-actions > * + * {
+    margin-left: 6px;
+}
+
+.form-table .description {
+    margin-top: 4px;
+}
+
+/* What is listed: two tables side by side, each row with its switch. */
+.fb-lists {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+    margin: 0 0 16px;
+}
+
+.fb-lists .table th:last-child,
+.fb-lists .table td:last-child {
+    width: 72px;
+}
+
+@media (max-width: 900px) {
+    .fb-lists {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.fb-used {
+    margin: 0 0 16px;
+}
+
+/* The steps' buttons and Save, on one line, with the link at the end. */
+.fb-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.fb-actions .fb-push {
+    margin-left: auto;
+    font-size: 13px;
+}
+
+.fb-actions svg {
+    width: 12px;
+    height: 12px;
+    margin-left: 4px;
+    vertical-align: -1px;
+}

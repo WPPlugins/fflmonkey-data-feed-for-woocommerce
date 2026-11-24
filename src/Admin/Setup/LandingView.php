@@ -28,7 +28,7 @@ declare(strict_types=1);
 namespace Fflmonkey\Feed\Admin\Setup;
 
 /**
- * The door: one headline over the product wall, the way in, the terms, and the distributors' logos.
+ * The door: one headline over the product wall, the way in, the terms, what connecting shares, and the distributors' logos.
  */
 final class LandingView {
 
@@ -66,6 +66,7 @@ final class LandingView {
         <p class="door__lead"><?php esc_html_e('Connect your distributor accounts. Data Feed imports their products at your prices and keeps price and stock current.', 'fflmonkey-data-feed-for-woocommerce'); ?></p>
         <?php self::ways(!empty($screen['asks_auto_updates'])); ?>
         <p class="door__terms"><?php SetupIcons::render('shield', 'door__terms-icon'); ?><span><?php echo esc_html(self::terms($trialDays, (int) $screen['guarantee_days'])); ?></span></p>
+        <p class="door__health"><?php esc_html_e('Connecting also shares Data Feed\'s health with FFL Monkey: whether its scheduled tasks run, and its errors. Never customer, order or personal data. You can turn it off in Settings.', 'fflmonkey-data-feed-for-woocommerce'); ?></p>
     </section>
 
     <?php self::strip((array) $screen['distributors']); ?>

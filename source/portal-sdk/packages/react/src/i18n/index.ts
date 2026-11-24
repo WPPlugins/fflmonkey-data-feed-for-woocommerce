@@ -22,5 +22,5 @@
 
 /* The screens' words: `t()` for a phrase, `tn()` for a counted one, `tx()` for one whose translation depends on what it describes, `msg()` to mark one kept in a constant, `tNodes()` for one with elements. */
 export { currentLanguage, dateLocale, msg, t, tn, tx } from '../../../core/src/index';
-export { applyLanguage, loadLanguage } from './load';
+export { addCatalogPart, applyLanguage, loadLanguage } from './load';
 export { tNodes } from './rich';

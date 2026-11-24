@@ -97,13 +97,14 @@ final class ProductImages {
 
         $attachments = $this->attachmentStore();
 
-        // Read before set_post_thumbnail() replaces it.
+        // Read before the featured image is replaced.
         $previous = $this->attachedIds($postId);
 
         $result = $attachments->attach($mapped, $postId);
 
         if ($result['featured'] !== null) {
-            set_post_thumbnail($postId, $result['featured']);
+            // Not set_post_thumbnail(): it deletes a featured image that renders nothing, as ours do while withheld.
+            update_post_meta($postId, '_thumbnail_id', $result['featured']);
         }
 
         update_post_meta($postId, '_product_image_gallery', implode(',', $result['gallery']));

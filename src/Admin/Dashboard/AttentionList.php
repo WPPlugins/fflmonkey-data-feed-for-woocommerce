@@ -40,10 +40,11 @@ final class AttentionList {
      *
      * @param mixed $lastHeartbeat The stored heartbeat, or anything else when none was recorded.
      * @param int $now The time, as a Unix timestamp.
+     * @param string|null $stop `suspended` or `canceled` while the licence is stopped, else null.
      *
      * @return list<array<string, mixed>> The items, the store's own first.
      */
-    public static function fromHeartbeat($lastHeartbeat, int $now): array {
+    public static function fromHeartbeat($lastHeartbeat, int $now, ?string $stop = null): array {
 
         $actions = is_array($lastHeartbeat) && isset($lastHeartbeat['actions']) && is_array($lastHeartbeat['actions'])
             ? array_values($lastHeartbeat['actions'])
@@ -56,7 +57,27 @@ final class AttentionList {
             ]);
         }
 
+        if ($stop !== null) {
+            array_unshift($actions, ['severity' => 'critical', 'title' => self::stoppedTitle($stop)]);
+        }
+
         return $actions;
+    }
+
+    /**
+     * What the stopped licence means for the products.
+     *
+     * @param string $stop `suspended` or `canceled`.
+     *
+     * @return string The line.
+     */
+    private static function stoppedTitle(string $stop): string {
+
+        if ($stop === 'canceled') {
+            return __('Your subscription is canceled, so your FFL Monkey products are hidden', 'fflmonkey-data-feed-for-woocommerce');
+        }
+
+        return __('Your FFL Monkey products are hidden until your subscription is paid', 'fflmonkey-data-feed-for-woocommerce');
     }
 
     /**

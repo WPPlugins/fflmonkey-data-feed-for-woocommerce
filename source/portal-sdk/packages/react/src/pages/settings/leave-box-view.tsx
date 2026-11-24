@@ -24,6 +24,7 @@ import type { ReactNode } from 'react';
 
 import { t } from '../../i18n/index';
 
+import { AccountRowView } from './account-row-view';
 import { cancelRowText, endedRowText, type PlanRowKind } from './leave-box-model';
 import type { SubscriptionState } from './use-subscription';
 
@@ -33,7 +34,7 @@ type LeaveBoxViewProps = {
     /** The plan's row, if any. */
     planRow: ReactNode;
     /** The row the page or its host adds: Disconnect, or Change connection. */
-    children: ReactNode;
+    children?: ReactNode;
 };
 
 /**
@@ -70,27 +71,27 @@ export function PlanRowView({ state, kind }: PlanRowViewProps) {
 
     if (kind === 'ended') {
         return (
-            <div className="account-row">
-                <div>
-                    <p className="account-row__title">{t('Subscription cancelled')}</p>
-                    <p className="account-row__text">{endedRowText(state.subscription)}</p>
-                </div>
-                <button type="button" className="button button-primary" disabled={state.isKeeping} onClick={() => void state.keepSubscription()}>
-                    {state.isKeeping ? t('Keeping…') : t('Keep my subscription')}
-                </button>
-            </div>
+            <AccountRowView
+                title={t('Subscription cancelled')}
+                text={endedRowText(state.subscription)}
+                action={
+                    <button type="button" className="button button-primary" disabled={state.isKeeping} onClick={() => void state.keepSubscription()}>
+                        {state.isKeeping ? t('Keeping…') : t('Keep my subscription')}
+                    </button>
+                }
+            />
         );
     }
 
     return (
-        <div className="account-row">
-            <div>
-                <p className="account-row__title">{t('Cancel subscription')}</p>
-                <p className="account-row__text">{cancelRowText(state.subscription, state.consequence)}</p>
-            </div>
-            <button type="button" className="button button-danger" disabled={state.isCancelling} onClick={() => void state.cancelSubscription()}>
-                {state.isCancelling ? t('Cancelling…') : t('Cancel subscription')}
-            </button>
-        </div>
+        <AccountRowView
+            title={t('Cancel subscription')}
+            text={cancelRowText(state.subscription, state.consequence)}
+            action={
+                <button type="button" className="button button-danger" disabled={state.isCancelling} onClick={() => void state.cancelSubscription()}>
+                    {state.isCancelling ? t('Cancelling…') : t('Cancel subscription')}
+                </button>
+            }
+        />
     );
 }

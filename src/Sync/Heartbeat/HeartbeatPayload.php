@@ -28,6 +28,7 @@ declare(strict_types=1);
 namespace Fflmonkey\Feed\Sync\Heartbeat;
 
 use Fflmonkey\Feed\Support\Settings;
+use Fflmonkey\Feed\Health\HeartbeatHealth;
 use Fflmonkey\Feed\Sync\InitialSync\SyncState;
 
 /**
@@ -43,17 +44,26 @@ final class HeartbeatPayload {
     private $settings;
 
     /**
-     * Reads the store's settings.
+     * @readonly
+     *
+     * @var HeartbeatHealth
+     */
+    private $health;
+
+    /**
+     * Reads the store's settings and its health.
      *
      * @param Settings $settings The plugin's settings.
+     * @param HeartbeatHealth|null $health The health summary, or the website's own.
      */
-    public function __construct(Settings $settings) {
+    public function __construct(Settings $settings, ?HeartbeatHealth $health = null) {
 
         $this->settings = $settings;
+        $this->health   = $health ?? new HeartbeatHealth($settings);
     }
 
     /**
-     * The request body: versions, the cursor, the fast lane, the published products, and the walk's progress once one exists.
+     * The request body: versions, the cursor, the fast lane, the published products, the walk's progress once one exists, and the health summary while it is shared.
      *
      * @param SyncState $state The walk's state.
      * @param string $cursor The highest cursor this store applied.
@@ -81,6 +91,12 @@ final class HeartbeatPayload {
             $payload['sync_status']   = $state->status;
             $payload['sync_imported'] = $state->imported;
             $payload['sync_total']    = $state->total;
+        }
+
+        $health = $this->health->summary(time());
+
+        if ($health !== null) {
+            $payload['health'] = $health;
         }
 
         return $payload;

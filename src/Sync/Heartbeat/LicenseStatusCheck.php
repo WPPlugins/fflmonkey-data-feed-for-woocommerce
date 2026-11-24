@@ -114,7 +114,7 @@ final class LicenseStatusCheck {
 
         $this->state->record(LicenseState::STATE_SUSPENDED, 'license_suspended', 'heartbeat');
 
-        PluginLog::write('info', 'FFL Monkey reports the licence suspended: updates and product photographs stop until it is active again.');
+        PluginLog::write('info', 'FFL Monkey reports the licence suspended: updates stop, and FFL Monkey\'s products and photographs are hidden until it is active again.');
     }
 
     /**
@@ -130,6 +130,6 @@ final class LicenseStatusCheck {
 
         $this->state->record(LicenseState::STATE_CANCELED, 'license_canceled', 'heartbeat');
 
-        PluginLog::write('info', 'FFL Monkey reports the licence canceled: the cancellation teardown begins.');
+        PluginLog::write('info', 'FFL Monkey reports the licence canceled: FFL Monkey\'s products are hidden, then the cancellation teardown begins.');
     }
 }

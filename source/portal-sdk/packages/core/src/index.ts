@@ -22,10 +22,13 @@
 
 /* `@fflmonkey/portal-sdk/core`: the `PortalHost` interface, the route vocabulary and the transport. No React, no DOM beyond `fetch`. */
 export type {
+    HealthSharing,
+    HealthSharingState,
     NewStoreCategory,
     NoticeKind,
     OrderPlace,
     Platform,
+    PortalExtraTab,
     PortalHost,
     PortalToken,
     SalesDepartment,

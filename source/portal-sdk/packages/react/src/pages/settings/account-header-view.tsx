@@ -24,8 +24,10 @@ import { t } from '../../i18n/index';
 
 import { headerCallout, headerFacts, headerStatus, productName } from './account-header-model';
 import { offersPlans } from './free-access-model';
+import { InvoicesLinkView } from './invoices-link-view';
 import { NewTabHint } from './new-tab-hint-view';
 import { PlanChoiceView } from './plan-choice-view';
+import { PlanHeaderView } from './plan-header-view';
 import type { SubscriptionReady } from './use-subscription';
 
 type AccountHeaderViewProps = {
@@ -43,44 +45,23 @@ type AccountHeaderViewProps = {
  */
 export function AccountHeaderView({ state, isStoreShown }: AccountHeaderViewProps) {
     const { subscription, plans, arePlansConfigured, consequence, note, isConnected } = state;
-    const status = headerStatus(subscription);
-    const facts = headerFacts(subscription, isConnected && !isStoreShown);
-    const callout = headerCallout(subscription, consequence);
     const isSubscribable = offersPlans(subscription, plans.length);
 
     return (
-        <div className="account-plan">
-            <div className="account-head">
-                <div>
-                    <p className="account-kicker">{t('Subscription')}</p>
-                    <div className="account-title">
-                        <h4>{productName(subscription.product)}</h4>
-                        <span className={`account-pill account-pill--${status.tone}`}><span>{status.label}</span></span>
-                    </div>
-                </div>
-                <div className="account-head__actions">
-                    <HeaderActionsView state={state} isSubscribable={isSubscribable} />
-                </div>
-            </div>
-
-            {facts.length > 0 && (
-                <dl className="account-facts">
-                    {facts.map(fact => (
-                        <div key={fact.label}><dt>{fact.label}</dt><dd>{fact.value}</dd></div>
-                    ))}
-                </dl>
-            )}
-
+        <PlanHeaderView
+            name={productName(subscription.product)}
+            status={headerStatus(subscription)}
+            actions={<HeaderActionsView state={state} isSubscribable={isSubscribable} />}
+            facts={headerFacts(subscription, isConnected && !isStoreShown)}
+            callout={headerCallout(subscription, consequence)}
+            note={note && <p className="account-note" role="status">{note}</p>}
+        >
             {!arePlansConfigured && (
                 <p className="account-note account-note--lead">{t('Licences are free during the beta: there is no plan to subscribe to yet.')}</p>
             )}
 
             {isSubscribable && <PlanChoiceView {...state} />}
-
-            {callout !== null && <p className="account-callout">{callout}</p>}
-
-            {note && <p className="account-note" role="status">{note}</p>}
-        </div>
+        </PlanHeaderView>
     );
 }
 
@@ -103,10 +84,7 @@ function HeaderActionsView({ state, isSubscribable }: { state: SubscriptionReady
                     </button>
                 </form>
             )}
-            <a className="button button-secondary" href={accountLink.href} target="_blank" rel="noopener noreferrer" onClick={accountLink.openSignedIn}>
-                {t('Invoices and other licences ↗')}
-                <NewTabHint />
-            </a>
+            <InvoicesLinkView link={accountLink} />
         </>
     );
 }

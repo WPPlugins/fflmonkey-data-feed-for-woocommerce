@@ -22,12 +22,27 @@
 
 import { activateLanguage, languageOf, type Catalog } from '../../../core/src/index';
 
-/** The languages the screens speak besides English, each fetched only when a merchant reads it. */
-const CATALOGS: Readonly<Record<string, () => Promise<Catalog>>> = {
-    es: () => import('./es/index').then(module => module.ES),
+/** The languages the screens speak besides English, each fetched only when a merchant reads it, in one part or more. */
+const CATALOGS: Record<string, Array<() => Promise<Catalog>>> = {
+    es: [() => import('./es/index').then(module => module.ES)],
 };
 
 const loaded: Record<string, Catalog> = {};
+
+/**
+ * Adds a part to a language's words, fetched with the rest, for screens another entry carries; a part added twice counts once.
+ *
+ * @param language The language, such as `es`.
+ * @param part Fetches the part's catalog.
+ */
+export function addCatalogPart(language: string, part: () => Promise<Catalog>): void {
+    const parts = CATALOGS[language] ?? [];
+
+    if (parts.includes(part)) return;
+
+    CATALOGS[language] = [...parts, part];
+    delete loaded[language];
+}
 
 /**
  * Makes a locale's language active when it needs no fetching: English, one the screens do not speak, or one already fetched.
@@ -63,7 +78,8 @@ export async function loadLanguage(locale: string | undefined): Promise<void> {
     const language = languageOf(locale);
 
     try {
-        loaded[language] = await CATALOGS[language]();
+        const parts = await Promise.all(CATALOGS[language].map(part => part()));
+        loaded[language] = Object.assign({}, ...parts);
         activateLanguage(locale, loaded[language]);
     } catch {
         activateLanguage(undefined, {});

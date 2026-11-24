@@ -39,6 +39,7 @@ final class Settings {
     public const OPTION_API_TOKEN       = 'fflmonkey_feed_api_token';
     public const OPTION_SKIPPED_STALE   = 'fflmonkey_feed_skipped_stale_count';
     public const OPTION_FAST_LANE       = 'fflmonkey_feed_fast_lane';
+    public const OPTION_SHARE_HEALTH    = 'fflmonkey_feed_share_health';
 
     /** The licence key: the durable credential the handshake leaves behind, from which the rest is re-obtainable. */
     public const OPTION_LICENSE_KEY = 'fflmonkey_feed_license_key';
@@ -215,6 +216,52 @@ final class Settings {
         }
 
         return !in_array(strtolower((string) $option), ['no', 'off', '0', 'false'], true);
+    }
+
+    /**
+     * Whether the website's health is shared with FFL Monkey. On unless `FFLMONKEY_FEED_SHARE_HEALTH` or the option turns it off; no option means on.
+     *
+     * @return bool
+     */
+    public function sharesHealth(): bool {
+
+        if (defined('FFLMONKEY_FEED_SHARE_HEALTH')) {
+            return self::isSwitchedOn(constant('FFLMONKEY_FEED_SHARE_HEALTH'));
+        }
+
+        $option = get_option(self::OPTION_SHARE_HEALTH, null);
+
+        return $option === null || self::isSwitchedOn($option);
+    }
+
+    /**
+     * Whether `FFLMONKEY_FEED_SHARE_HEALTH` sets the website health switch, so the option is not read and cannot change it.
+     *
+     * @return bool
+     */
+    public function healthSharingIsPinned(): bool {
+
+        return defined('FFLMONKEY_FEED_SHARE_HEALTH');
+    }
+
+    /**
+     * Whether a switch's value means on: `false`, `0`, `no`, `off` and an empty value mean off.
+     *
+     * @param mixed $value The constant's or the option's value.
+     *
+     * @return bool
+     */
+    private static function isSwitchedOn($value): bool {
+
+        if (is_bool($value)) {
+            return $value;
+        }
+
+        if (!is_scalar($value)) {
+            return false;
+        }
+
+        return !in_array(strtolower(trim((string) $value)), ['', '0', 'no', 'off', 'false'], true);
     }
 
     /**

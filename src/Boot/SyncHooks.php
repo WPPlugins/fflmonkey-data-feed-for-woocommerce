@@ -44,7 +44,9 @@ use Fflmonkey\Feed\Sync\InitialSync\InitialSync;
 use Fflmonkey\Feed\Catalog\StoreCategoryReporter;
 use Fflmonkey\Feed\Catalog\ImageLock\ImageLockQueue;
 use Fflmonkey\Feed\Catalog\Attributes\FilterListStore;
+use Fflmonkey\Feed\Catalog\Visibility\VisibilityQueue;
 use Fflmonkey\Feed\Catalog\Attributes\GlobalAttributes;
+use Fflmonkey\Feed\Catalog\Visibility\VisibilityRunner;
 
 /**
  * The background work: the walk, the heartbeat, the queued events, the licence lifecycle and the categories.
@@ -99,6 +101,7 @@ final class SyncHooks {
 
             $plugin->heartbeat()->send();
             $plugin->imageLockRunner()->nudge();
+            $plugin->catalogVisibility()->nudge();
         });
 
         add_action(ImageLockQueue::HOOK, static function () use ($plugin): void {
@@ -194,7 +197,7 @@ final class SyncHooks {
     }
 
     /**
-     * Licence events, both directions of the entitlement transition, and the cancellation teardown's batches.
+     * Licence events, both directions of the entitlement transition, the cancellation teardown's batches and the catalog visibility's runs.
      *
      * @return void
      */
@@ -218,6 +221,7 @@ final class SyncHooks {
         add_action(LicenseState::ACTION_CHANGED, static function ($state, $previous = null) use ($plugin): void {
 
             $plugin->imageLockRunner()->nudge();
+            $plugin->catalogVisibility()->onLicenceChange(is_string($state) ? $state : '', is_string($previous) ? $previous : null);
 
             if ($state === LicenseState::STATE_CANCELED) {
                 $plugin->cancellationTeardown()->beginIfCanceled();
@@ -233,6 +237,11 @@ final class SyncHooks {
         add_action(CancellationTeardown::HOOK, static function () use ($plugin): void {
 
             $plugin->cancellationTeardown()->runBatch();
+        });
+
+        add_action(VisibilityQueue::HOOK, static function () use ($plugin): void {
+
+            $plugin->catalogVisibility()->run(VisibilityRunner::SCHEDULER_SECONDS);
         });
     }
 

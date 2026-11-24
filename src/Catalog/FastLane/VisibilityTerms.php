@@ -33,7 +33,7 @@ namespace Fflmonkey\Feed\Catalog\FastLane;
 final class VisibilityTerms {
 
     /**
-     * Adds and removes only the terms a real transition changes; `featured` and `rated-N` are left alone.
+     * Adds and removes only the terms a real transition changes, a draft marked for the restore counting as going on sale; `featured` and `rated-N` are left alone.
      *
      * @param PendingWrite $write The product.
      *
@@ -55,7 +55,7 @@ final class VisibilityTerms {
             }
         }
 
-        if ($write->postStatusChanges()) {
+        if ($write->postStatusChanges() || $write->addsHiddenMark()) {
             if ($projection->isVisible) {
                 $remove[] = 'exclude-from-catalog';
                 $remove[] = 'exclude-from-search';

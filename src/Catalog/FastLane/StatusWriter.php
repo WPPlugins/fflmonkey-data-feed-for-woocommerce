@@ -34,7 +34,8 @@ namespace Fflmonkey\Feed\Catalog\FastLane;
 // phpcs:disable PluginCheck.Security.DirectDB
 
 /**
- * Publishes or drafts a batch per `is_visible`, one statement per direction. Never trashes, and only moves publish <-> draft.
+ * Publishes or drafts a batch per `is_visible`, one statement per direction. Never trashes, and only moves publish <-> draft,
+ * each statement guarded by the status it moves from.
  */
 final class StatusWriter {
 
@@ -62,14 +63,17 @@ final class StatusWriter {
             $wpdb->query($wpdb->prepare(
                 "UPDATE {$wpdb->posts}
                     SET post_status = %s, post_modified = %s, post_modified_gmt = %s
-                  WHERE ID IN ({$placeholders})",
-                array_merge([$status, $now, $nowGmt], $postIds)
+                  WHERE ID IN ({$placeholders})
+                    AND post_status = %s",
+                array_merge([$status, $now, $nowGmt], $postIds, [$status === 'draft' ? 'publish' : 'draft'])
             ));
         }
     }
 
     /**
      * Which posts go to publish and which to draft. Pending, private and trashed posts are left where the merchant put them.
+     * A hidden row is drafted if the post is on sale when the statement runs, even when it was read as a draft: something
+     * may have published it since.
      *
      * @param list<PendingWrite> $pending The batch.
      *
@@ -83,11 +87,7 @@ final class StatusWriter {
             $want = $write->targetPostStatus();
             $have = $write->state->postStatus;
 
-            if ($want === $have) {
-                continue;
-            }
-
-            if ($want === 'draft' && $have === 'publish') {
+            if (($want === 'draft' && $have === 'publish') || $write->draftsIfOnSale()) {
                 $transitions['draft'][] = $write->postId();
             } elseif ($want === 'publish' && $have === 'draft') {
                 $transitions['publish'][] = $write->postId();

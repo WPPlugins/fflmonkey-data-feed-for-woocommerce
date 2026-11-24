@@ -23,6 +23,8 @@
 import { t } from '../../i18n/index';
 
 import { ChangeConnection } from './change-connection';
+import { FastBoundBilling } from './fastbound-billing';
+import { HealthSharing } from './health-sharing';
 import { LeaveBoxView, PlanRowView } from './leave-box-view';
 import { StoreCard } from './store-card';
 import { SubscriptionView } from './subscription-view';
@@ -31,7 +33,8 @@ import type { useStoreSettings } from './use-store-settings';
 type SettingsPageViewProps = ReturnType<typeof useStoreSettings>;
 
 /**
- * Settings on one page: the plan under the title, then This store, then cancelling and the connection in one box.
+ * Settings on one page: the plan under the title, the FastBound add-on's while the website has one, then This store
+ * with the website health box under it where the host has one, then cancelling and the connection in one box.
  *
  * @param props The parts' anchors, the plan's state, the connection's door, and the box's title and plan row.
  * @returns The page; each part loads on its own.
@@ -45,8 +48,10 @@ export function SettingsPageView({ anchors, subscription, door, planRow, heading
                 </div>
                 <SubscriptionView state={subscription} isStoreShown />
             </div>
+            <FastBoundBilling isLanding={anchors.isFastBoundLanding} />
             <div ref={anchors.store} className="account-part">
                 <StoreCard />
+                <HealthSharing />
             </div>
             <div ref={anchors.connection} className="account-part">
                 <LeaveBoxView heading={heading} planRow={<PlanRowView state={subscription} kind={planRow} />}>

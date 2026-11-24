@@ -20,19 +20,9 @@
  * @link      https://fflmonkey.com
  */
 
-import { Provider as ReduxProvider } from 'react-redux';
-import { Toaster } from 'sonner';
-
 import type { PortalHost } from '../../core/src/index';
+import { PortalFrame } from './app/portal-frame';
 import { PortalRoutes } from './app/portal-routes';
-import { Router } from './app/router';
-import { TabSyncBridge } from './app/tab-sync-bridge';
-import { UnauthorizedBridge } from './app/unauthorized-bridge';
-import { SessionStateProvider } from './auth/SessionState';
-import { HostProvider } from './host/context';
-import { configurePortalTransport } from './lib/axios';
-import { store } from './redux/store';
-import { ConfirmProvider } from './shared/confirm-dialog';
 
 export { IndexScreen } from './app/index-screen';
 export { landingFor } from './app/landing';
@@ -47,24 +37,11 @@ type PortalAppProps = {
     chrome?: 'tabs' | 'none';
 };
 
-/** The merchant's screens for one licence, in whichever host runs them. The transport is configured before any child can fire a query. */
+/** The merchant's screens for one licence, in whichever host runs them. */
 export function PortalApp({ host, router = 'memory', chrome = 'tabs' }: PortalAppProps) {
-    configurePortalTransport(host);
-
     return (
-        <HostProvider host={host}>
-            <ReduxProvider store={store}>
-                <SessionStateProvider>
-                    <ConfirmProvider>
-                        <UnauthorizedBridge />
-                        <Toaster position="top-right" closeButton offset={{ top: 'calc(var(--wp-admin--admin-bar--height, 0px) + 16px)', right: '16px' }} />
-                        <Router mode={router}>
-                            <TabSyncBridge />
-                            <PortalRoutes platform={host.platform} hasTabs={chrome !== 'none'} />
-                        </Router>
-                    </ConfirmProvider>
-                </SessionStateProvider>
-            </ReduxProvider>
-        </HostProvider>
+        <PortalFrame host={host} router={router}>
+            <PortalRoutes platform={host.platform} hasTabs={chrome !== 'none'} extraTabs={host.extraTabs} />
+        </PortalFrame>
     );
 }

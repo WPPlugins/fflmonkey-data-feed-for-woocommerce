@@ -34,14 +34,15 @@ namespace Fflmonkey\Feed\Catalog\Teardown;
 // phpcs:disable PluginCheck.Security.DirectDB
 
 use Fflmonkey\Feed\Catalog\ProductLocator;
+use Fflmonkey\Feed\Catalog\Visibility\HiddenMark;
 
 /**
- * The next page of plugin-owned products that are not drafts yet, lowest post id first.
+ * The next page of plugin-owned products that are not drafts yet, or that the licence's stop hid, lowest post id first.
  */
 final class TeardownPage {
 
     /**
-     * Reads the page. Drafting moves a row out of it, so a batch that drafts shrinks the next one.
+     * Reads the page. Drafting a row and taking its hidden mark moves it out, so a batch that drafts shrinks the next one.
      *
      * @param int $limit Products per page.
      *
@@ -57,10 +58,13 @@ final class TeardownPage {
                FROM {$wpdb->posts} p
                JOIN {$wpdb->postmeta} m ON m.post_id = p.ID AND m.meta_key = %s
               WHERE p.post_type = 'product'
-                AND p.post_status NOT IN ('draft', 'trash')
+                AND (p.post_status NOT IN ('draft', 'trash')
+                     OR (p.post_status = 'draft'
+                         AND EXISTS (SELECT 1 FROM {$wpdb->postmeta} h WHERE h.post_id = p.ID AND h.meta_key = %s)))
               ORDER BY p.ID
               LIMIT %d",
             ProductLocator::META_CANONICAL_ID,
+            HiddenMark::META,
             $limit
         ));
 

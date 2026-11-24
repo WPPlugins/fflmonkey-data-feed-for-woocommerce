@@ -39,6 +39,7 @@ use Fflmonkey\Feed\Admin\ProductEditLink;
 use Fflmonkey\Feed\Admin\ReadinessBridge;
 use Fflmonkey\Feed\Admin\ProductMetaBoxes;
 use Fflmonkey\Feed\Admin\SchedulerNotices;
+use Fflmonkey\Feed\Admin\HealthSharingBridge;
 use Fflmonkey\Feed\Admin\OrderFulfillmentBox;
 use Fflmonkey\Feed\Admin\OrderComplianceNotice;
 
@@ -121,5 +122,15 @@ final class AdminHooks {
     public function registerProductLinks(): void {
 
         (new ProductEditLink())->register();
+    }
+
+    /**
+     * Registers the bridge Settings turns the website health report on or off through.
+     *
+     * @return void
+     */
+    public function registerSettings(): void {
+
+        (new HealthSharingBridge())->register();
     }
 }

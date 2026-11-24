@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: FFL Monkey Data Feed for WooCommerce 0.18.0\n"
+"Project-Id-Version: FFL Monkey Data Feed for WooCommerce 0.19.0\n"
 "Report-Msgid-Bugs-To: support@fflmonkey.com\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-20T19:15:19+00:00\n"
+"POT-Creation-Date: 2026-11-24T14:51:21+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: fflmonkey-data-feed-for-woocommerce\n"
@@ -73,7 +73,7 @@ msgid "You are not allowed to change this store's catalogue."
 msgstr ""
 
 #: src/Admin/CatalogueBridge.php:88
-#: src/Admin/NativePortal.php:188
+#: src/Admin/NativePortal.php:198
 msgid "Your store could not make that change. Reload the page and try again."
 msgstr ""
 
@@ -263,51 +263,63 @@ msgstr ""
 msgid "Reference: %s"
 msgstr ""
 
-#: src/Admin/Dashboard/AttentionList.php:55
+#: src/Admin/Dashboard/AttentionList.php:56
 msgid "Your site's scheduled tasks stopped"
 msgstr ""
 
-#: src/Admin/DashboardWidget.php:75
+#: src/Admin/Dashboard/AttentionList.php:77
+msgid "Your subscription is canceled, so your FFL Monkey products are hidden"
+msgstr ""
+
+#: src/Admin/Dashboard/AttentionList.php:80
+msgid "Your FFL Monkey products are hidden until your subscription is paid"
+msgstr ""
+
+#: src/Admin/DashboardWidget.php:76
 msgid "FFLMonkey Data Feed"
 msgstr ""
 
-#: src/Admin/DashboardWidget.php:106
+#: src/Admin/DashboardWidget.php:107
 msgid "Connect your store to start importing products."
 msgstr ""
 
-#: src/Admin/DashboardWidget.php:107
+#: src/Admin/DashboardWidget.php:108
 msgid "Connect your store"
 msgstr ""
 
-#: src/Admin/DashboardWidget.php:118
+#: src/Admin/DashboardWidget.php:119
 msgid "Connected. Choose your distributors and set your markup, and products start arriving."
 msgstr ""
 
-#: src/Admin/DashboardWidget.php:119
+#: src/Admin/DashboardWidget.php:120
 msgid "Continue setup"
 msgstr ""
 
-#: src/Admin/DashboardWidget.php:163
+#: src/Admin/DashboardWidget.php:165
 msgid "Fix these"
 msgstr ""
 
-#: src/Admin/DashboardWidget.php:163
+#: src/Admin/DashboardWidget.php:165
 msgid "Open FFLMonkey"
 msgstr ""
 
-#: src/Admin/DashboardWidget.php:180
+#: src/Admin/DashboardWidget.php:195
 msgid "products in your store"
 msgstr ""
 
-#: src/Admin/DashboardWidget.php:183
+#: src/Admin/DashboardWidget.php:198
 msgid "products updated, last 24 hours"
 msgstr ""
 
-#: src/Admin/DashboardWidget.php:186
+#: src/Admin/DashboardWidget.php:201
 msgid "updates applied today"
 msgstr ""
 
-#: src/Admin/DashboardWidget.php:187
+#: src/Admin/DashboardWidget.php:204
+msgid "drafted, including the hidden ones"
+msgstr ""
+
+#: src/Admin/DashboardWidget.php:204
 msgid "out of stock, drafted"
 msgstr ""
 
@@ -435,6 +447,23 @@ msgstr ""
 msgid "Waiting to apply"
 msgstr ""
 
+#: src/Admin/HealthSharingBridge.php:106
+msgid "This page has expired. Reload it and try again."
+msgstr ""
+
+#: src/Admin/HealthSharingBridge.php:108
+#: src/Admin/ReadinessBridge.php:59
+msgid "You are not allowed to manage this website."
+msgstr ""
+
+#: src/Admin/HealthSharingBridge.php:110
+msgid "This website's wp-config.php sets whether its health is shared, so it cannot be changed here."
+msgstr ""
+
+#: src/Admin/HealthSharingBridge.php:112
+msgid "Website health sharing can only be turned on or off."
+msgstr ""
+
 #: src/Admin/LicenseNotices.php:129
 msgid "FFL Monkey: this licence is not activated yet."
 msgstr ""
@@ -448,7 +477,7 @@ msgid "FFL Monkey: this licence is suspended. Catalog sync is paused."
 msgstr ""
 
 #: src/Admin/LicenseNotices.php:136
-msgid "Products remain exactly as last synced; nothing has been removed. This is usually a billing issue: once the subscription is settled, sync resumes on its own."
+msgid "FFL Monkey's products are hidden from your website until the subscription is paid. Your own products are untouched. This is usually a billing issue: once the subscription is settled, they come back and sync resumes on its own."
 msgstr ""
 
 #: src/Admin/LicenseNotices.php:151
@@ -460,31 +489,31 @@ msgid "Catalog products have been set to draft and catalog images removed. Your 
 msgstr ""
 
 #: src/Admin/LicenseNotices.php:154
-msgid "Catalog sync has stopped and catalog products are being set to draft. Your own products and media are untouched. Re-subscribing restores the catalog automatically."
+msgid "Catalog sync has stopped and catalog products are hidden from your website while their images are removed. Your own products and media are untouched. Re-subscribing restores the catalog automatically."
 msgstr ""
 
-#: src/Admin/NativePortal.php:118
+#: src/Admin/NativePortal.php:120
 msgid "This copy of the plugin was installed without its built files, so its screens cannot load. Install the plugin from its release zip."
 msgstr ""
 
-#: src/Admin/NativePortal.php:124
+#: src/Admin/NativePortal.php:126
 msgid "FFL Monkey did not sign this page in. Reload it; if it keeps happening, contact support from the Support button above."
 msgstr ""
 
-#: src/Admin/NativePortal.php:185
-#: src/Admin/NativePortal.php:212
+#: src/Admin/NativePortal.php:195
+#: src/Admin/NativePortal.php:222
 msgid "This store could not be signed in again. Reload the page."
 msgstr ""
 
-#: src/Admin/NativePortal.php:186
+#: src/Admin/NativePortal.php:196
 msgid "The store did not answer. Reload this page and try again."
 msgstr ""
 
-#: src/Admin/NativePortal.php:187
+#: src/Admin/NativePortal.php:197
 msgid "The sales report could not be built."
 msgstr ""
 
-#: src/Admin/NativePortal.php:203
+#: src/Admin/NativePortal.php:213
 msgid "You are not allowed to manage this store."
 msgstr ""
 
@@ -1299,10 +1328,6 @@ msgstr ""
 msgid "Loading…"
 msgstr ""
 
-#: src/Admin/ReadinessBridge.php:59
-msgid "You are not allowed to manage this website."
-msgstr ""
-
 #: src/Admin/SalesBridge.php:63
 msgid "You are not allowed to see sales."
 msgstr ""
@@ -1383,7 +1408,7 @@ msgid "New to FFL Monkey?"
 msgstr ""
 
 #: src/Admin/Setup/AccountViews.php:49
-#: src/Admin/Setup/LandingView.php:90
+#: src/Admin/Setup/LandingView.php:91
 msgid "Create an account"
 msgstr ""
 
@@ -1567,35 +1592,39 @@ msgstr ""
 msgid "Connect your distributor accounts. Data Feed imports their products at your prices and keeps price and stock current."
 msgstr ""
 
-#: src/Admin/Setup/LandingView.php:93
+#: src/Admin/Setup/LandingView.php:69
+msgid "Connecting also shares Data Feed's health with FFL Monkey: whether its scheduled tasks run, and its errors. Never customer, order or personal data. You can turn it off in Settings."
+msgstr ""
+
+#: src/Admin/Setup/LandingView.php:94
 msgid "I already have an account"
 msgstr ""
 
-#: src/Admin/Setup/LandingView.php:112
+#: src/Admin/Setup/LandingView.php:113
 #: src/Admin/Views/UpdateDialogViews.php:55
 msgid "Keep Data Feed up to date automatically"
 msgstr ""
 
-#: src/Admin/Setup/LandingView.php:112
+#: src/Admin/Setup/LandingView.php:113
 #: src/Admin/Views/UpdateDialogViews.php:55
 msgid "(recommended)"
 msgstr ""
 
-#: src/Admin/Setup/LandingView.php:112
+#: src/Admin/Setup/LandingView.php:113
 #: src/Admin/Views/UpdateDialogViews.php:55
 msgid "New releases install by themselves. You can turn this off on the Plugins page."
 msgstr ""
 
-#: src/Admin/Setup/LandingView.php:128
+#: src/Admin/Setup/LandingView.php:129
 msgid "Imports from"
 msgstr ""
 
-#: src/Admin/Setup/LandingView.php:135
+#: src/Admin/Setup/LandingView.php:136
 msgid "Questions?"
 msgstr ""
 
 #. translators: %d: the number of days the free trial lasts.
-#: src/Admin/Setup/LandingView.php:154
+#: src/Admin/Setup/LandingView.php:155
 #, php-format
 msgid "New websites get a %d-day free trial on the yearly plan"
 msgid_plural "New websites get a %d-day free trial on the yearly plan"
@@ -1603,7 +1632,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: the number of days the money-back guarantee lasts.
-#: src/Admin/Setup/LandingView.php:159
+#: src/Admin/Setup/LandingView.php:160
 #: src/Admin/Setup/PlanGuaranteeView.php:63
 #, php-format
 msgid "%d-day money-back guarantee"
@@ -1611,7 +1640,7 @@ msgid_plural "%d-day money-back guarantee"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/Setup/LandingView.php:162
+#: src/Admin/Setup/LandingView.php:163
 msgid "Cancel any time"
 msgstr ""
 
@@ -3031,7 +3060,7 @@ msgstr ""
 msgid "The server response was incomplete. Nothing was saved."
 msgstr ""
 
-#: src/Connect/TokenExchange.php:146
+#: src/Connect/TokenExchange.php:152
 msgid "The server did not return a sign-in token for the screens."
 msgstr ""
 

@@ -33,10 +33,11 @@ namespace Fflmonkey\Feed\Catalog\Teardown;
 
 use WC_Product;
 use Fflmonkey\Feed\Support\PluginLog;
+use Fflmonkey\Feed\Catalog\Visibility\HiddenMark;
 use Fflmonkey\Feed\Catalog\RemoteImageAttachments;
 
 /**
- * Drafts one plugin-owned product and releases its CDN attachment rows. Nothing is trashed.
+ * Drafts one plugin-owned product, takes the stop's hidden mark away and releases its CDN attachment rows. Nothing is trashed.
  */
 final class ProductDrafter {
 
@@ -62,7 +63,7 @@ final class ProductDrafter {
      *
      * @param int $postId The product's post id.
      *
-     * @return bool True when the row is a draft now, read back rather than assumed.
+     * @return bool True when the row is a draft with no hidden mark now, read back rather than assumed.
      */
     public function draft(int $postId): bool {
 
@@ -83,9 +84,11 @@ final class ProductDrafter {
         $product->set_status('draft');
         $product->save();
 
+        delete_post_meta($postId, HiddenMark::META);
+
         $this->attachments->forget($attachmentIds);
 
-        return get_post_status($postId) === 'draft';
+        return self::isDraftedForGood($postId);
     }
 
     /**
@@ -106,12 +109,13 @@ final class ProductDrafter {
 
         // Straight to wp_posts: the WooCommerce save path is what just failed, and save_post hooks call wc_get_product() too.
         $wpdb->update($wpdb->posts, ['post_status' => 'draft'], ['ID' => $postId], ['%s'], ['%d']);
+        delete_post_meta($postId, HiddenMark::META);
 
         clean_post_cache($postId);
 
         $this->attachments->forget($attachmentIds);
 
-        $isDrafted = get_post_status($postId) === 'draft';
+        $isDrafted = self::isDraftedForGood($postId);
 
         if ($isDrafted) {
             PluginLog::write('warning', sprintf(
@@ -123,6 +127,18 @@ final class ProductDrafter {
         }
 
         return $isDrafted;
+    }
+
+    /**
+     * Whether the row is a draft and no longer carries the stop's hidden mark, so it has left the teardown's page.
+     *
+     * @param int $postId The row's post id.
+     *
+     * @return bool True when it is.
+     */
+    private static function isDraftedForGood(int $postId): bool {
+
+        return get_post_status($postId) === 'draft' && !metadata_exists('post', $postId, HiddenMark::META);
     }
 
     /**

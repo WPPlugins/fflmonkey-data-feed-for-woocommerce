@@ -20,105 +20,24 @@
  * @link      https://fflmonkey.com
  */
 
-import createCache, { type EmotionCache } from '@emotion/cache';
-import { CacheProvider } from '@emotion/react';
-import { StrictMode } from 'react';
-import { createRoot, type Root } from 'react-dom/client';
-
-import { currentLanguage, type PortalHost } from '../../core/src/index';
+import type { PortalHost } from '../../core/src/index';
 import { PortalApp } from '../../react/src/App';
-import { applyLanguage, loadLanguage } from '../../react/src/i18n/index';
-import { adoptStylesheet, stylesheetFor } from './stylesheet';
-import { keepSelectTapsInside } from './select-taps';
+import { ScreensElement, type Chrome } from './screens-element';
 
 /** `<ffl-portal>`: the merchant's screens in a shadow root inside a platform's own admin. Renders as soon as `portalHost` is set; `chrome="none"` shows one screen with no tab bar. */
-export class FflPortalElement extends HTMLElement {
-    static observedAttributes = ['chrome'];
-
+export class FflPortalElement extends ScreensElement {
     /** The `<slot>` names the screens render, so a host moves into the element only markup one of them shows. */
     static readonly slots: readonly string[] = ['store', 'leave', 'tab-end'];
 
-    #portalHost: PortalHost | null = null;
-    #root: Root | null = null;
-    #mountPoint: HTMLDivElement | null = null;
-    #emotionCache: EmotionCache | null = null;
-
-    /** The host the screens run in, assignable before or after the element is connected. */
-    get portalHost(): PortalHost | null {
-        return this.#portalHost;
-    }
-
-    set portalHost(host: PortalHost | null) {
-        this.#portalHost = host;
-
-        if (this.isConnected) this.#render();
-    }
-
-    connectedCallback(): void {
-        this.#render();
-    }
-
-    attributeChangedCallback(): void {
-        if (this.isConnected) this.#render();
-    }
-
-    /** Unmounts on the next microtask, so an element moved in the DOM keeps its app. */
-    disconnectedCallback(): void {
-        queueMicrotask(() => {
-            if (this.isConnected) return;
-
-            this.#root?.unmount();
-            this.#root = null;
-        });
-    }
-
-    /** Renders the screens into the shadow root in the host's language, fetching that language first when it has to. */
-    #render(): void {
-        const host = this.#portalHost;
-
-        if (!host) return;
-
-        if (!applyLanguage(host.locale)) {
-            void loadLanguage(host.locale).then(() => {
-                if (this.#portalHost === host && this.isConnected) this.#render();
-            });
-
-            return;
-        }
-
-        const shadowRoot = this.shadowRoot ?? this.attachShadow({ mode: 'open' });
-        const mountPoint = this.#mountPoint ?? this.#prepare(shadowRoot, host.platform);
-
-        mountPoint.lang = currentLanguage();
-        this.#root ??= createRoot(mountPoint);
-        this.#root.render(
-            <StrictMode>
-                <CacheProvider value={this.#emotionCache as EmotionCache}>
-                    <PortalApp host={host} router="memory" chrome={this.getAttribute('chrome') === 'none' ? 'none' : 'tabs'} />
-                </CacheProvider>
-            </StrictMode>,
-        );
-    }
-
     /**
-     * Once: the stylesheet, the mount point and the emotion cache, all inside the shadow root.
+     * Every screen, under the tab bar or with none.
      *
-     * @param shadowRoot The element's shadow root.
-     * @param platform The host's platform, which picks the stylesheet.
-     * @returns The mount point the React root renders into.
+     * @param host The host the screens run in.
+     * @param chrome `none` for one screen under a host page's own tabs.
+     * @returns The app.
      */
-    #prepare(shadowRoot: ShadowRoot, platform: PortalHost['platform']): HTMLDivElement {
-        adoptStylesheet(shadowRoot, stylesheetFor(platform));
-        keepSelectTapsInside(shadowRoot);
-
-        const mountPoint = document.createElement('div');
-        mountPoint.className = 'ffl-portal-root';
-        shadowRoot.appendChild(mountPoint);
-
-        this.#mountPoint = mountPoint;
-        this.#emotionCache = createCache({ key: 'ffl', container: shadowRoot, prepend: true });
-
-        return mountPoint;
+    protected screens(host: PortalHost, chrome: Chrome) {
+        return <PortalApp host={host} router="memory" chrome={chrome} />;
     }
 }
 

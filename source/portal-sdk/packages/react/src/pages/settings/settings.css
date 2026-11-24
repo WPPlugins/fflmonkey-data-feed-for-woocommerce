@@ -613,6 +613,19 @@
     color: var(--ffl-text);
 }
 
+/* The website health box under This store: the leaving step's checkbox, then what is shared. */
+.sp-share {
+    margin-top: 18px;
+}
+
+.sp-share__text {
+    max-width: 600px;
+    margin: 2px 0 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ffl-dim);
+}
+
 /* ── This store: its facts, its verdict and the import's line, under the section's head (account.css) ── */
 
 /* The store's state beside its one Pause or Resume: running in green, paused in amber. */

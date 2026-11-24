@@ -133,7 +133,7 @@ final class LicenseNotices {
 
         return [
             __('FFL Monkey: this licence is suspended. Catalog sync is paused.', 'fflmonkey-data-feed-for-woocommerce'),
-            __('Products remain exactly as last synced; nothing has been removed. This is usually a billing issue: once the subscription is settled, sync resumes on its own.', 'fflmonkey-data-feed-for-woocommerce'),
+            __('FFL Monkey\'s products are hidden from your website until the subscription is paid. Your own products are untouched. This is usually a billing issue: once the subscription is settled, they come back and sync resumes on its own.', 'fflmonkey-data-feed-for-woocommerce'),
         ];
     }
 
@@ -151,7 +151,7 @@ final class LicenseNotices {
             __('FFL Monkey: this licence has been canceled.', 'fflmonkey-data-feed-for-woocommerce'),
             $isDone
                 ? __('Catalog products have been set to draft and catalog images removed. Your own products and media are untouched. Re-subscribing restores the catalog automatically.', 'fflmonkey-data-feed-for-woocommerce')
-                : __('Catalog sync has stopped and catalog products are being set to draft. Your own products and media are untouched. Re-subscribing restores the catalog automatically.', 'fflmonkey-data-feed-for-woocommerce'),
+                : __('Catalog sync has stopped and catalog products are hidden from your website while their images are removed. Your own products and media are untouched. Re-subscribing restores the catalog automatically.', 'fflmonkey-data-feed-for-woocommerce'),
         ];
     }
 }

@@ -29,6 +29,7 @@ namespace Fflmonkey\Feed\Admin;
 
 use Fflmonkey\Feed\Plugin;
 use Fflmonkey\Feed\Reports\SalesReport;
+use Fflmonkey\Feed\Support\LicenseState;
 use Fflmonkey\Feed\Admin\Dashboard\NoteLink;
 use Fflmonkey\Feed\Sync\Heartbeat\Heartbeat;
 use Fflmonkey\Feed\Admin\Dashboard\Sparkline;
@@ -137,7 +138,8 @@ final class DashboardWidget {
     private function renderConnected(array $counts, string $home): void {
 
         $lastHeartbeat = get_option(Heartbeat::OPTION_LAST, null);
-        $items         = AttentionList::fromHeartbeat($lastHeartbeat, time());
+        $stop          = $this->stop();
+        $items         = AttentionList::fromHeartbeat($lastHeartbeat, time(), $stop);
         $problems      = AttentionSeverity::problems($items);
         $activity      = DailyActivity::lastDays(self::ACTIVITY_DAYS);
         $sales         = function_exists('wc_get_orders') ? SalesReport::lastDays(self::SALES_DAYS) : null;
@@ -150,7 +152,7 @@ final class DashboardWidget {
             DashboardWidgetViews::syncingNormally();
         }
 
-        DashboardWidgetViews::numbers($this->numbers($counts, $activity['today'], UpdatedLately::fromHeartbeat($lastHeartbeat)));
+        DashboardWidgetViews::numbers($this->numbers($counts, $activity['today'], UpdatedLately::fromHeartbeat($lastHeartbeat), $stop !== null));
         DashboardWidgetViews::sparkline(Sparkline::paths($activity['daily']));
 
         if ($sales !== null) {
@@ -167,15 +169,28 @@ final class DashboardWidget {
     }
 
     /**
+     * The stopped state the licence is in.
+     *
+     * @return string|null `suspended` or `canceled`, or null while it is not stopped.
+     */
+    private function stop(): ?string {
+
+        $licenseState = new LicenseState();
+
+        return $licenseState->isStopped() ? (string) ($licenseState->current()['state'] ?? '') : null;
+    }
+
+    /**
      * The numbers: the store's products, the products updated in 24 hours when the backend said, today's updates, the drafts.
      *
      * @param array{published: int, draft: int} $counts The product counts.
      * @param int $updatesToday Updates applied today.
      * @param int|null $updatedLately Products the backend says changed in 24 hours, or null when it did not say.
+     * @param bool $isStopped Whether the licence is stopped, so the drafts include the hidden products.
      *
      * @return list<array{value: string, label: string}> Each number, formatted, with its label.
      */
-    private function numbers(array $counts, int $updatesToday, ?int $updatedLately): array {
+    private function numbers(array $counts, int $updatesToday, ?int $updatedLately, bool $isStopped): array {
 
         $numbers = [['value' => number_format_i18n($counts['published']), 'label' => __('products in your store', 'fflmonkey-data-feed-for-woocommerce')]];
 
@@ -184,7 +199,10 @@ final class DashboardWidget {
         }
 
         $numbers[] = ['value' => number_format_i18n($updatesToday), 'label' => __('updates applied today', 'fflmonkey-data-feed-for-woocommerce')];
-        $numbers[] = ['value' => number_format_i18n($counts['draft']), 'label' => __('out of stock, drafted', 'fflmonkey-data-feed-for-woocommerce')];
+        $numbers[] = [
+            'value' => number_format_i18n($counts['draft']),
+            'label' => $isStopped ? __('drafted, including the hidden ones', 'fflmonkey-data-feed-for-woocommerce') : __('out of stock, drafted', 'fflmonkey-data-feed-for-woocommerce'),
+        ];
 
         return $numbers;
     }

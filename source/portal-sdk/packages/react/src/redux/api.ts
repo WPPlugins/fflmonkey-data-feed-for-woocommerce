@@ -33,7 +33,6 @@ const TAG_TYPES = [
     'Distributor',
     'DistributorAccount',
     'Inventory',
-    'FastBound',
     'Logs',
     'WidgetKey',
     'FflContribution',

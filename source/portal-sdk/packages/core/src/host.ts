@@ -72,6 +72,8 @@ export interface PortalHost {
         listen(onRoute: (route: string, query?: string) => void): () => void;
         /** A real URL for a route and its query, so a link opened in a new tab lands correctly. Null when the host has none. */
         href(route: string, query?: string): string | null;
+        /** Opens another screen around this one without loading the page: offered to an extra tab's element (`extraTabs`) only. */
+        open?(route: string, query?: string): void;
     };
 
     /** The store's own facts and actions, answered locally. Absent when the host has no store. */
@@ -100,6 +102,9 @@ export interface PortalHost {
         read(): Promise<StoreReadiness>;
     };
 
+    /** Whether the website shares its health report with FFL Monkey, and the switch that changes it. Absent where the host has no such switch: Settings then shows none. */
+    healthSharing?: HealthSharing;
+
     /** What the tour needs from the page around the screens. Absent where the host has none of it: the tour then keeps to the screens' own tabs and draws its own link. */
     tour?: StoreTour;
 
@@ -125,7 +130,25 @@ export interface PortalHost {
 
     /** Who is writing and what the store runs, sent with a ticket opened on the Support screen. */
     support?: SupportFacts;
+
+    /** Tabs another bundle supplies, each drawn in the screens' tab bar and showing that bundle's element when open. Absent for none. */
+    extraTabs?: readonly PortalExtraTab[];
 }
+
+/**
+ * A tab whose screen is another bundle's custom element, which the screens show by its tag alone, never importing it:
+ * the element gets this host, opened on the tab's route, and `chrome="none"`.
+ */
+export type PortalExtraTab = {
+    /** The tab's route id from `routes.ts`, one with no screen of its own, such as `data-feed.fastbound`. */
+    id: string;
+    /** The tab's label, in the merchant's language. */
+    label: string;
+    /** The element's tag, such as `ffl-fastbound`, defined by the bundle that supplies it. */
+    element: string;
+    /** The route id of the tab it follows; absent, or not a tab the licence shows, the tab goes last. */
+    after?: string;
+};
 
 /** What a new support ticket carries about its writer and the store. Never a secret. */
 export type SupportFacts = {
@@ -264,6 +287,22 @@ export type StoreReadiness = {
     has_firearm_orders?: boolean;
     /** The store's own front page, to try the checkout from. */
     shop_url?: string;
+};
+
+/** Whether the website shares its health report with FFL Monkey. */
+export type HealthSharingState = {
+    /** Whether the report is shared. */
+    isOn: boolean;
+    /** Whether the website's own configuration file sets it, so the screens cannot change it. */
+    isPinned: boolean;
+};
+
+/** The website's switch for sharing its health report, kept by the host. */
+export type HealthSharing = {
+    /** The state as the page was given it, or as the last save answered. */
+    state(): HealthSharingState;
+    /** Turns sharing on or off. Resolves to the state the store answered; rejects when it refused or did not answer. */
+    save(isOn: boolean): Promise<HealthSharingState>;
 };
 
 /** The page around the screens, as the tour reads it. */

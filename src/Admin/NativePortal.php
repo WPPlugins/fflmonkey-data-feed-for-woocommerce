@@ -28,9 +28,11 @@ declare(strict_types=1);
 namespace Fflmonkey\Feed\Admin;
 
 use Fflmonkey\Feed\Plugin;
+use Fflmonkey\Feed\Addons\AddonHooks;
 use Fflmonkey\Feed\Support\PluginLog;
 use Fflmonkey\Feed\Support\ErrorReference;
 use Fflmonkey\Feed\Admin\Views\NoticeViews;
+use Fflmonkey\Feed\Admin\Updates\UpdateDialogs;
 use Fflmonkey\Feed\Admin\Views\NativePortalViews;
 use Fflmonkey\Feed\Admin\Connection\BridgeActions;
 
@@ -130,6 +132,10 @@ final class NativePortal {
         // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- the file name is hashed; a `?ver=` would run the bundle twice.
         wp_enqueue_script(self::SCRIPT_HANDLE, plugins_url($script, PLUGIN_FILE), [], null, true);
 
+        if (!isset($page['page'])) {
+            AddonHooks::announce($route, (new UpdateDialogs())->due());
+        }
+
         NativePortalViews::mount(
             !isset($page['page']),
             self::MOUNT_ID,
@@ -138,7 +144,7 @@ final class NativePortal {
     }
 
     /**
-     * Everything the screens need from this page: the API, the token, this page's own calls and its messages.
+     * Everything the screens need from this page: the API, the token, this page's own calls, the website health switch, its messages, and on Data Feed's page the add-ons' tabs.
      *
      * @param array<string, mixed> $portal Connection::portal(), connected.
      * @param string $route The screen to open, from `ffl_tab`.
@@ -159,29 +165,33 @@ final class NativePortal {
             ],
             'ajax'   => admin_url('admin-ajax.php'),
             'nonces' => [
-                'token'       => wp_create_nonce(self::AJAX_TOKEN),
-                'connection'  => wp_create_nonce(ConnectPage::ACTION_KEY),
-                'sales'       => wp_create_nonce(SalesBridge::AJAX_ACTION),
-                'catalogue'   => wp_create_nonce(CatalogueBridge::AJAX_ACTION),
-                'productEdit' => wp_create_nonce(ProductEditLink::AJAX_ACTION),
-                'readiness'   => wp_create_nonce(ReadinessBridge::AJAX_ACTION),
+                'token'         => wp_create_nonce(self::AJAX_TOKEN),
+                'connection'    => wp_create_nonce(ConnectPage::ACTION_KEY),
+                'sales'         => wp_create_nonce(SalesBridge::AJAX_ACTION),
+                'catalogue'     => wp_create_nonce(CatalogueBridge::AJAX_ACTION),
+                'productEdit'   => wp_create_nonce(ProductEditLink::AJAX_ACTION),
+                'readiness'     => wp_create_nonce(ReadinessBridge::AJAX_ACTION),
+                'healthSharing' => wp_create_nonce(HealthSharingBridge::AJAX_ACTION),
             ],
             'actions' => [
-                'token'       => self::AJAX_TOKEN,
-                'connection'  => ConnectPage::ACTION_KEY,
-                'sales'       => SalesBridge::AJAX_ACTION,
-                'catalogue'   => CatalogueBridge::AJAX_ACTION,
-                'productEdit' => ProductEditLink::AJAX_ACTION,
-                'readiness'   => ReadinessBridge::AJAX_ACTION,
+                'token'         => self::AJAX_TOKEN,
+                'connection'    => ConnectPage::ACTION_KEY,
+                'sales'         => SalesBridge::AJAX_ACTION,
+                'catalogue'     => CatalogueBridge::AJAX_ACTION,
+                'productEdit'   => ProductEditLink::AJAX_ACTION,
+                'readiness'     => ReadinessBridge::AJAX_ACTION,
+                'healthSharing' => HealthSharingBridge::AJAX_ACTION,
             ],
-            'facts'    => (new OfflineFallback())->facts($plugin->settings()),
-            'can'      => BridgeActions::all(),
-            'route'    => $route,
-            'page'     => $page['page'] ?? admin_url('admin.php?page=' . ConnectPage::SLUG),
-            'chrome'   => $page['chrome'] ?? 'tabs',
-            'support'  => $page['support'] ?? null,
-            'locale'   => determine_locale(),
-            'messages' => [
+            'facts'         => (new OfflineFallback())->facts($plugin->settings()),
+            'healthSharing' => HealthSharingBridge::state($plugin->settings()),
+            'can'           => BridgeActions::all(),
+            'route'         => $route,
+            'page'          => $page['page'] ?? admin_url('admin.php?page=' . ConnectPage::SLUG),
+            'chrome'        => $page['chrome'] ?? 'tabs',
+            'support'       => $page['support'] ?? null,
+            'extraTabs'     => isset($page['page']) ? [] : AddonHooks::extraTabs(),
+            'locale'        => determine_locale(),
+            'messages'      => [
                 'signInAgain'     => __('This store could not be signed in again. Reload the page.', 'fflmonkey-data-feed-for-woocommerce'),
                 'noAnswer'        => __('The store did not answer. Reload this page and try again.', 'fflmonkey-data-feed-for-woocommerce'),
                 'salesFailed'     => __('The sales report could not be built.', 'fflmonkey-data-feed-for-woocommerce'),

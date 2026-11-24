@@ -29,12 +29,9 @@ import { useScopedStyles } from '../../styles/scoped';
 import { useAccountApiKeysLink } from '../api-keys/use-account-api-keys-link';
 import { useGetInventoryQuery, useUpsertInventoryItemMutation, type MerchantInventoryItem } from './api';
 import { addedFirst, draftKeyOf } from './draft-row-model';
-import { loadFailureMessage, managedFastBoundRows } from './inventory-model';
-import { OFFER_FASTBOUND } from './offer-fastbound';
+import { loadFailureMessage } from './inventory-model';
 import { useCsvExport } from './use-csv-export';
 import { useCsvImport } from './use-csv-import';
-import { useFastBound } from './use-fast-bound';
-import { useFastBoundOpener } from './use-fast-bound-opener';
 import { useAddedRows } from './use-added-rows';
 import { useDraftRows } from './use-draft-rows';
 import { useGridLocaleText } from './use-grid-locale-text';
@@ -44,8 +41,8 @@ import { useRowSelection } from './use-row-selection';
 import { useTypedUpcs } from './use-typed-upcs';
 
 /**
- * The In-house inventory page's state: the rows and the new rows above them, the grid's sheet and columns, FastBound, the CSV
- * transfers, and where API keys are made.
+ * The In-house inventory page's state: the rows and the new rows above them, the grid's sheet and columns, the CSV transfers,
+ * and where API keys are made.
  *
  * @returns Everything the page's views render and call.
  */
@@ -55,9 +52,7 @@ export function useInventoryPage() {
     useScopedStyles(pageBox, 'ag-grid', `${agGridCss}\n${agThemeCss}`);
 
     const { currentData, isFetching, isError, error } = useGetInventoryQuery({ perPage: 100 });
-    const fastBound = useFastBound({ skip: !OFFER_FASTBOUND || !currentData });
     const [upsert] = useUpsertInventoryItemMutation();
-    const fastBoundDialog = useFastBoundOpener();
     const csvImport = useCsvImport();
     const csvExport = useCsvExport();
     const addedRows = useAddedRows();
@@ -90,10 +85,6 @@ export function useInventoryPage() {
         isLoading: isFetching && !currentData,
         isError,
         loadFailure: loadFailureMessage(error),
-        fastBound,
-        fastBoundDialog,
-        isFastBoundOfferable: fastBound.data !== undefined && fastBound.connection === null,
-        managedFastBoundRows: currentData ? managedFastBoundRows(currentData) : null,
         csvImport,
         csvExport,
         newRows,

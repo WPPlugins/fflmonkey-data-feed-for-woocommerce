@@ -64,18 +64,6 @@ export function inventoryCount(total: number, shown: number): string {
 }
 
 /**
- * How many rows FastBound keeps, counted only when the page holds every row of the store.
- *
- * @param data The inventory page as loaded.
- * @returns The count, or null when the page holds one page of many.
- */
-export function managedFastBoundRows(data: { items: MerchantInventoryItem[]; meta: { total: number } }): number | null {
-    if (data.items.length < data.meta.total) return null;
-
-    return data.items.filter(item => item.source === 'fastbound').length;
-}
-
-/**
  * The PUT body for a row with one cell changed; the loaded row itself is left as it is.
  *
  * @param row The row as loaded.

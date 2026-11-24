@@ -33,16 +33,15 @@ type EmptyInventoryViewProps = {
     apiKeysLink: AccountSignInLink;
     onAdd: () => void;
     onImport: () => void;
-    onConnectFastBound?: () => void;
 };
 
 /**
  * In the grid's place while the store has no rows: the ways in, and the link to the account's API keys in a new tab.
  *
- * @param props Whether an import is out, the account's API keys link, and what each offer does; `onConnectFastBound` absent hides its button.
+ * @param props Whether an import is out, the account's API keys link, and what each offer does.
  * @returns The empty state.
  */
-export function EmptyInventoryView({ isImporting, apiKeysLink, onAdd, onImport, onConnectFastBound }: EmptyInventoryViewProps) {
+export function EmptyInventoryView({ isImporting, apiKeysLink, onAdd, onImport }: EmptyInventoryViewProps) {
     const titleId = useId();
 
     return (
@@ -69,11 +68,6 @@ export function EmptyInventoryView({ isImporting, apiKeysLink, onAdd, onImport, 
                 <button type="button" className="button" onClick={onImport} disabled={isImporting}>
                     {isImporting ? t('Importing…') : t('Import CSV')}
                 </button>
-                {onConnectFastBound && (
-                    <button type="button" className="button" onClick={onConnectFastBound}>
-                        {t('Connect FastBound')}
-                    </button>
-                )}
             </div>
             <p className="description" style={{ margin: '10px 0 0' }}>
                 {t('CSV columns:')} <code>{CSV_COLUMNS}</code>

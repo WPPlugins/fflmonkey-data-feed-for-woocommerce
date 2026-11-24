@@ -21,4 +21,4 @@
  */
 
 /** The package's version, sent on every request as `X-FFL-Portal-Client`. A test holds it equal to package.json's. */
-export const PORTAL_SDK_VERSION = '0.19.1';
+export const PORTAL_SDK_VERSION = '0.20.0';

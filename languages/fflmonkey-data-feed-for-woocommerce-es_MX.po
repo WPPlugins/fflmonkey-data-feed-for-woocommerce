@@ -221,51 +221,51 @@ msgstr "No se pudo conectar con el servidor. Revisa tu conexión e inténtalo de
 msgid "Something went wrong creating the account. Please try again."
 msgstr "Algo salió mal al crear la cuenta. Inténtalo de nuevo."
 
-#: src/Admin/Dashboard/AttentionList.php:55
+#: src/Admin/Dashboard/AttentionList.php:56
 msgid "Your site's scheduled tasks stopped"
 msgstr "Las tareas programadas de tu sitio se detuvieron"
 
-#: src/Admin/DashboardWidget.php:75
+#: src/Admin/DashboardWidget.php:76
 msgid "FFLMonkey Data Feed"
 msgstr "FFLMonkey Data Feed"
 
-#: src/Admin/DashboardWidget.php:106
+#: src/Admin/DashboardWidget.php:107
 msgid "Connect your store to start importing products."
 msgstr "Conecta tu tienda para empezar a importar productos."
 
-#: src/Admin/DashboardWidget.php:107
+#: src/Admin/DashboardWidget.php:108
 msgid "Connect your store"
 msgstr "Conecta tu tienda"
 
-#: src/Admin/DashboardWidget.php:118
+#: src/Admin/DashboardWidget.php:119
 msgid "Connected. Choose your distributors and set your markup, and products start arriving."
 msgstr "Conectada. Elige tus distribuidores y fija tu recargo, y los productos empezarán a llegar."
 
-#: src/Admin/DashboardWidget.php:119
+#: src/Admin/DashboardWidget.php:120
 msgid "Continue setup"
 msgstr "Continuar la configuración"
 
-#: src/Admin/DashboardWidget.php:180
+#: src/Admin/DashboardWidget.php:195
 msgid "products in your store"
 msgstr "productos en tu tienda"
 
-#: src/Admin/DashboardWidget.php:183
+#: src/Admin/DashboardWidget.php:198
 msgid "products updated, last 24 hours"
 msgstr "productos actualizados, últimas 24 horas"
 
-#: src/Admin/DashboardWidget.php:186
+#: src/Admin/DashboardWidget.php:201
 msgid "updates applied today"
 msgstr "actualizaciones aplicadas hoy"
 
-#: src/Admin/DashboardWidget.php:187
+#: src/Admin/DashboardWidget.php:204
 msgid "out of stock, drafted"
 msgstr "sin existencias, en borrador"
 
-#: src/Admin/DashboardWidget.php:163
+#: src/Admin/DashboardWidget.php:165
 msgid "Fix these"
 msgstr "Resolver"
 
-#: src/Admin/DashboardWidget.php:163
+#: src/Admin/DashboardWidget.php:165
 msgid "Open FFLMonkey"
 msgstr "Abrir FFLMonkey"
 
@@ -376,10 +376,6 @@ msgstr "FFL Monkey: esta licencia se ha cancelado."
 msgid "Catalog products have been set to draft and catalog images removed. Your own products and media are untouched. Re-subscribing restores the catalog automatically."
 msgstr "Los productos del catálogo pasaron a borrador y se retiraron sus imágenes. Tus propios productos y medios siguen intactos. Al volver a suscribirte, el catálogo se restaura automáticamente."
 
-#: src/Admin/LicenseNotices.php:154
-msgid "Catalog sync has stopped and catalog products are being set to draft. Your own products and media are untouched. Re-subscribing restores the catalog automatically."
-msgstr "La sincronización del catálogo se detuvo y sus productos están pasando a borrador. Tus propios productos y medios siguen intactos. Al volver a suscribirte, el catálogo se restaura automáticamente."
-
 #: src/Admin/LicenseNotices.php:129
 msgid "FFL Monkey: this licence is not activated yet."
 msgstr "FFL Monkey: esta licencia todavía no está activada."
@@ -392,32 +388,28 @@ msgstr "La sincronización del catálogo espera a que la licencia termine de act
 msgid "FFL Monkey: this licence is suspended. Catalog sync is paused."
 msgstr "FFL Monkey: esta licencia está suspendida y la sincronización del catálogo está en pausa."
 
-#: src/Admin/LicenseNotices.php:136
-msgid "Products remain exactly as last synced; nothing has been removed. This is usually a billing issue: once the subscription is settled, sync resumes on its own."
-msgstr "Los productos siguen exactamente como en la última sincronización; no se ha eliminado nada. Suele ser un problema de facturación: en cuanto se regulariza la suscripción, la sincronización se reanuda sola."
-
-#: src/Admin/NativePortal.php:118
+#: src/Admin/NativePortal.php:120
 msgid "This copy of the plugin was installed without its built files, so its screens cannot load. Install the plugin from its release zip."
 msgstr "Esta copia del plugin se instaló sin sus archivos compilados, así que sus pantallas no pueden cargarse. Instala el plugin desde su zip de publicación."
 
-#: src/Admin/NativePortal.php:124
+#: src/Admin/NativePortal.php:126
 msgid "FFL Monkey did not sign this page in. Reload it; if it keeps happening, contact support from the Support button above."
 msgstr "FFL Monkey no pudo iniciar la sesión de esta página. Vuelve a cargarla; si sigue pasando, contacta con soporte desde el botón Soporte de arriba."
 
-#: src/Admin/NativePortal.php:185
-#: src/Admin/NativePortal.php:212
+#: src/Admin/NativePortal.php:195
+#: src/Admin/NativePortal.php:222
 msgid "This store could not be signed in again. Reload the page."
 msgstr "No se pudo volver a iniciar la sesión de esta tienda. Vuelve a cargar la página."
 
-#: src/Admin/NativePortal.php:186
+#: src/Admin/NativePortal.php:196
 msgid "The store did not answer. Reload this page and try again."
 msgstr "La tienda no respondió. Vuelve a cargar esta página e inténtalo de nuevo."
 
-#: src/Admin/NativePortal.php:187
+#: src/Admin/NativePortal.php:197
 msgid "The sales report could not be built."
 msgstr "No se pudo generar el informe de ventas."
 
-#: src/Admin/NativePortal.php:203
+#: src/Admin/NativePortal.php:213
 msgid "You are not allowed to manage this store."
 msgstr "No tienes permiso para gestionar esta tienda."
 
@@ -509,7 +501,7 @@ msgid "You are not allowed to change this store's catalogue."
 msgstr "No tienes permiso para cambiar el catálogo de esta tienda."
 
 #: src/Admin/CatalogueBridge.php:88
-#: src/Admin/NativePortal.php:188
+#: src/Admin/NativePortal.php:198
 msgid "Your store could not make that change. Reload the page and try again."
 msgstr "Tu tienda no pudo hacer ese cambio. Recarga la página e inténtalo de nuevo."
 
@@ -568,11 +560,11 @@ msgid "WordPress runs these tasks by calling its own address when someone visits
 msgstr "WordPress ejecuta estas tareas llamando a su propia dirección cuando alguien visita el sitio, y esa llamada no llega. La causa habitual es un plugin de seguridad, un cortafuegos o una protección con contraseña en el sitio. Una tarea cron del servidor que solicite %s cada 5 minutos lo soluciona, y Herramientas &rarr; Salud del sitio muestra el mismo problema."
 
 #: src/Admin/Setup/AccountViews.php:49
-#: src/Admin/Setup/LandingView.php:90
+#: src/Admin/Setup/LandingView.php:91
 msgid "Create an account"
 msgstr "Crear una cuenta"
 
-#: src/Admin/Setup/LandingView.php:93
+#: src/Admin/Setup/LandingView.php:94
 msgid "I already have an account"
 msgstr "Ya tengo una cuenta"
 
@@ -838,7 +830,7 @@ msgid "Monthly"
 msgstr "Mensual"
 
 #. translators: %d: the number of days the money-back guarantee lasts.
-#: src/Admin/Setup/LandingView.php:159
+#: src/Admin/Setup/LandingView.php:160
 #: src/Admin/Setup/PlanGuaranteeView.php:63
 #, php-format
 msgid "%d-day money-back guarantee"
@@ -1417,7 +1409,7 @@ msgstr "No se proporcionó ningún código de activación."
 msgid "The server response was incomplete. Nothing was saved."
 msgstr "La respuesta del servidor estaba incompleta. No se guardó nada."
 
-#: src/Connect/TokenExchange.php:146
+#: src/Connect/TokenExchange.php:152
 msgid "The server did not return a sign-in token for the screens."
 msgstr "El servidor no devolvió un token de inicio de sesión para las pantallas."
 
@@ -2002,15 +1994,15 @@ msgstr "Inventario de distribuidores en vivo"
 msgid "Connect your distributor accounts. Data Feed imports their products at your prices and keeps price and stock current."
 msgstr "Conecta tus cuentas de distribuidor. Data Feed importa sus productos a tus precios y mantiene al día el precio y las existencias."
 
-#: src/Admin/Setup/LandingView.php:128
+#: src/Admin/Setup/LandingView.php:129
 msgid "Imports from"
 msgstr "Importa de"
 
-#: src/Admin/Setup/LandingView.php:135
+#: src/Admin/Setup/LandingView.php:136
 msgid "Questions?"
 msgstr "¿Preguntas?"
 
-#: src/Admin/Setup/LandingView.php:162
+#: src/Admin/Setup/LandingView.php:163
 msgid "Cancel any time"
 msgstr "Cancela cuando quieras"
 
@@ -2926,6 +2918,7 @@ msgstr "aún no tenía foto"
 msgid "Not on your website: it has no picture yet. It is added by itself when one arrives."
 msgstr "No está en tu sitio web: aún no tiene foto. Se añade por sí solo cuando llegue una."
 
+#: src/Admin/HealthSharingBridge.php:108
 #: src/Admin/ReadinessBridge.php:59
 msgid "You are not allowed to manage this website."
 msgstr "No tienes permiso para gestionar este sitio web."
@@ -2960,24 +2953,24 @@ msgid "for your website"
 msgstr "para tu sitio web"
 
 #. translators: %d: the number of days the free trial lasts.
-#: src/Admin/Setup/LandingView.php:154
+#: src/Admin/Setup/LandingView.php:155
 #, php-format
 msgid "New websites get a %d-day free trial on the yearly plan"
 msgid_plural "New websites get a %d-day free trial on the yearly plan"
 msgstr[0] "Los sitios web nuevos tienen una prueba gratuita de %d día en el plan anual"
 msgstr[1] "Los sitios web nuevos tienen una prueba gratuita de %d días en el plan anual"
 
-#: src/Admin/Setup/LandingView.php:112
+#: src/Admin/Setup/LandingView.php:113
 #: src/Admin/Views/UpdateDialogViews.php:55
 msgid "Keep Data Feed up to date automatically"
 msgstr "Mantener Data Feed actualizado automáticamente"
 
-#: src/Admin/Setup/LandingView.php:112
+#: src/Admin/Setup/LandingView.php:113
 #: src/Admin/Views/UpdateDialogViews.php:55
 msgid "(recommended)"
 msgstr "(recomendado)"
 
-#: src/Admin/Setup/LandingView.php:112
+#: src/Admin/Setup/LandingView.php:113
 #: src/Admin/Views/UpdateDialogViews.php:55
 msgid "New releases install by themselves. You can turn this off on the Plugins page."
 msgstr "Las nuevas versiones se instalan solas. Puedes desactivarlo en la página Plugins."
@@ -3037,3 +3030,39 @@ msgid "It has been available for %1$d day, but WordPress has not installed it by
 msgid_plural "It has been available for %1$d days, but WordPress has not installed it by itself: you still have %2$s. Update now to keep your website on the latest fixes."
 msgstr[0] "Está disponible desde hace %1$d día, pero WordPress no la ha instalado por sí solo: sigues con la versión %2$s. Actualiza ahora para que tu sitio web tenga las últimas correcciones."
 msgstr[1] "Está disponible desde hace %1$d días, pero WordPress no la ha instalado por sí solo: sigues con la versión %2$s. Actualiza ahora para que tu sitio web tenga las últimas correcciones."
+
+#: src/Admin/Dashboard/AttentionList.php:77
+msgid "Your subscription is canceled, so your FFL Monkey products are hidden"
+msgstr "Tu suscripción está cancelada, así que tus productos de FFL Monkey están ocultos"
+
+#: src/Admin/Dashboard/AttentionList.php:80
+msgid "Your FFL Monkey products are hidden until your subscription is paid"
+msgstr "Tus productos de FFL Monkey están ocultos hasta que se pague tu suscripción"
+
+#: src/Admin/DashboardWidget.php:204
+msgid "drafted, including the hidden ones"
+msgstr "en borrador, incluidos los ocultos"
+
+#: src/Admin/LicenseNotices.php:136
+msgid "FFL Monkey's products are hidden from your website until the subscription is paid. Your own products are untouched. This is usually a billing issue: once the subscription is settled, they come back and sync resumes on its own."
+msgstr "Los productos de FFL Monkey están ocultos en tu sitio web hasta que se pague la suscripción. Tus propios productos siguen intactos. Suele ser un problema de facturación: en cuanto se regulariza la suscripción, vuelven y la sincronización se reanuda sola."
+
+#: src/Admin/LicenseNotices.php:154
+msgid "Catalog sync has stopped and catalog products are hidden from your website while their images are removed. Your own products and media are untouched. Re-subscribing restores the catalog automatically."
+msgstr "La sincronización del catálogo se detuvo y sus productos están ocultos en tu sitio web mientras se retiran sus imágenes. Tus propios productos y medios siguen intactos. Al volver a suscribirte, el catálogo se restaura automáticamente."
+
+#: src/Admin/Setup/LandingView.php:69
+msgid "Connecting also shares Data Feed's health with FFL Monkey: whether its scheduled tasks run, and its errors. Never customer, order or personal data. You can turn it off in Settings."
+msgstr "Al conectar, Data Feed también comparte su estado con FFL Monkey: si sus tareas programadas se ejecutan y sus errores. Nunca datos de clientes, pedidos ni datos personales. Puedes desactivarlo en Ajustes."
+
+#: src/Admin/HealthSharingBridge.php:106
+msgid "This page has expired. Reload it and try again."
+msgstr "Esta página ha caducado. Vuelve a cargarla e inténtalo de nuevo."
+
+#: src/Admin/HealthSharingBridge.php:110
+msgid "This website's wp-config.php sets whether its health is shared, so it cannot be changed here."
+msgstr "El archivo wp-config.php de este sitio web define si se comparte su estado, así que no puede cambiarse aquí."
+
+#: src/Admin/HealthSharingBridge.php:112
+msgid "Website health sharing can only be turned on or off."
+msgstr "Compartir el estado del sitio web solo puede activarse o desactivarse."

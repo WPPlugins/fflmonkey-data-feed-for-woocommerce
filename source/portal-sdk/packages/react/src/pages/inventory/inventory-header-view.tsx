@@ -22,20 +22,15 @@
 
 import type { ChangeEvent, Ref } from 'react';
 
-import { FastBoundButton } from './fastbound-button-view';
-import type { FastBoundState } from './use-fast-bound';
 import { t, tn } from '../../i18n/index';
 
 type InventoryHeaderViewProps = {
     fileInputRef: Ref<HTMLInputElement>;
     isImporting: boolean;
     isExporting: boolean;
-    fastBound: FastBoundState;
-    fastBoundButtonRef: Ref<HTMLButtonElement>;
     onCsvSelected: (event: ChangeEvent<HTMLInputElement>) => void;
     onPickCsv: () => void;
     onExportCsv: () => void;
-    onOpenFastBound: () => void;
     /** How many rows are ticked in the grid. */
     selectedCount: number;
     isDeletingSelected: boolean;
@@ -43,21 +38,18 @@ type InventoryHeaderViewProps = {
 };
 
 /**
- * The page header: the title, the hidden CSV picker, Delete for the ticked rows, and Import, Export and FastBound.
+ * The page header: the title, the hidden CSV picker, Delete for the ticked rows, and Import and Export.
  *
- * @param props The picker's ref, what is in flight, the connection, how many rows are ticked, and what each button does.
+ * @param props The picker's ref, what is in flight, how many rows are ticked, and what each button does.
  * @returns The header.
  */
 export function InventoryHeaderView({
     fileInputRef,
     isImporting,
     isExporting,
-    fastBound,
-    fastBoundButtonRef,
     onCsvSelected,
     onPickCsv,
     onExportCsv,
-    onOpenFastBound,
     selectedCount,
     isDeletingSelected,
     onDeleteSelected,
@@ -89,7 +81,6 @@ export function InventoryHeaderView({
                 <button type="button" className="button" onClick={onExportCsv} disabled={isExporting}>
                     {isExporting ? t('Exporting…') : t('Export CSV')}
                 </button>
-                <FastBoundButton ref={fastBoundButtonRef} fastBound={fastBound} onOpen={onOpenFastBound} />
             </div>
         </div>
     );

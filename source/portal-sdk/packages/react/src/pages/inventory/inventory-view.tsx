@@ -27,16 +27,12 @@ import type { AccountSignInLink } from '../settings/use-account-sign-in-link';
 import type { InventoryPayload, MerchantInventoryItem } from './api';
 import { CsvResultModalView } from './csv-result-modal-view';
 import { EmptyInventoryView } from './empty-inventory-view';
-import { FastBoundDialog } from './fastbound-dialog';
-import { FastBoundStatus } from './fastbound-status';
 import { InventoryGridView } from './inventory-grid-view';
 import { InventoryHeaderView } from './inventory-header-view';
 import { inventoryCount } from './inventory-model';
 import type { TypedUpcs } from './typed-upc';
 import type { CsvExport } from './use-csv-export';
 import type { CsvImport } from './use-csv-import';
-import type { FastBoundState } from './use-fast-bound';
-import type { FastBoundOpener } from './use-fast-bound-opener';
 import type { DraftRows } from './use-draft-rows';
 import type { RowSelection } from './use-row-selection';
 
@@ -50,10 +46,6 @@ type InventoryViewProps = {
     columns: ColDef<MerchantInventoryItem>[];
     /** The words the grid draws itself, in the screens' language. */
     localeText: Record<string, string>;
-    fastBound: FastBoundState;
-    fastBoundDialog: FastBoundOpener;
-    isFastBoundOfferable: boolean;
-    managedFastBoundRows: number | null;
     csvImport: CsvImport;
     csvExport: CsvExport;
     newRows: DraftRows;
@@ -86,7 +78,7 @@ export function InventoryFailedView({ message }: { message: string }) {
 /**
  * The loaded page: the header, the empty state or the grid with its new row, and the dialogs.
  *
- * @param props The inventory, the grid's box and columns, FastBound, the CSV transfers, the new row, the account's API keys link, the UPCs being typed, the cell save and end of an edit, and the ticked rows.
+ * @param props The inventory, the grid's box and columns, the CSV transfers, the new row, the account's API keys link, the UPCs being typed, the cell save and end of an edit, and the ticked rows.
  * @returns The page.
  */
 export function InventoryView({
@@ -96,10 +88,6 @@ export function InventoryView({
     gridBox,
     columns,
     localeText,
-    fastBound,
-    fastBoundDialog,
-    isFastBoundOfferable,
-    managedFastBoundRows,
     csvImport,
     csvExport,
     newRows,
@@ -115,42 +103,25 @@ export function InventoryView({
                 fileInputRef={csvImport.fileInputRef}
                 isImporting={csvImport.isImporting}
                 isExporting={csvExport.isExporting}
-                fastBound={fastBound}
-                fastBoundButtonRef={fastBoundDialog.buttonRef}
                 onCsvSelected={csvImport.onFileSelected}
                 onPickCsv={csvImport.pick}
                 onExportCsv={csvExport.exportCsv}
-                onOpenFastBound={fastBoundDialog.openConnection}
                 selectedCount={selection.count}
                 isDeletingSelected={selection.isDeleting}
                 onDeleteSelected={() => void selection.deleteSelected()}
             />
 
             {data.meta.total === 0 && !newRows.isStarted ? (
-                <>
-                    <div style={{ marginTop: 16 }}>
-                        <FastBoundStatus
-                            fastBound={fastBound}
-                            onManage={fastBoundDialog.openConnection}
-                            onUpdateCredentials={fastBoundDialog.openCredentials}
-                        />
-                    </div>
+                <div style={{ marginTop: 16 }}>
                     <EmptyInventoryView
                         isImporting={csvImport.isImporting}
                         apiKeysLink={apiKeysLink}
                         onAdd={newRows.start}
                         onImport={csvImport.pick}
-                        onConnectFastBound={isFastBoundOfferable ? fastBoundDialog.openConnection : undefined}
                     />
-                </>
+                </div>
             ) : (
                 <>
-                    <FastBoundStatus
-                        fastBound={fastBound}
-                        onManage={fastBoundDialog.openConnection}
-                        onUpdateCredentials={fastBoundDialog.openCredentials}
-                    />
-
                     <InventoryGridView
                         gridBox={gridBox}
                         rows={rows}
@@ -167,15 +138,6 @@ export function InventoryView({
                     />
                     <p className="inv-count">{inventoryCount(data.meta.total, data.items.length)}</p>
                 </>
-            )}
-
-            {fastBoundDialog.face && (
-                <FastBoundDialog
-                    fastBound={fastBound}
-                    start={fastBoundDialog.face}
-                    managedItems={managedFastBoundRows}
-                    onClose={fastBoundDialog.close}
-                />
             )}
 
             {csvImport.result && (

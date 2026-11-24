@@ -73,7 +73,7 @@ final class StorefrontHooks {
     }
 
     /**
-     * Registers the inbox and the connect proof under `fflmonkey/v1`.
+     * Registers the inbox, the connect proof, the catalog visibility call and the website health call under `fflmonkey/v1`.
      *
      * @return void
      */
@@ -85,6 +85,8 @@ final class StorefrontHooks {
 
             $plugin->inboxController()->registerRoutes();
             (new ConnectProofController())->registerRoutes();
+            $plugin->catalogVisibilityController()->registerRoutes();
+            $plugin->healthController()->registerRoutes();
         });
     }
 

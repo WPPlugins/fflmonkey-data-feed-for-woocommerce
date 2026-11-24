@@ -28,6 +28,8 @@ const ROUTES: Record<string, string> = {
     'data-feed.pricing-rules': '/data-feed/pricing-rules',
     'data-feed.restrictions': '/data-feed/restrictions',
     'data-feed.in-house-inventory': '/data-feed/in-house-inventory',
+    // FastBound, an add-on of Data Feed: a tab only where the host supplies it (`PortalHost.extraTabs`).
+    'data-feed.fastbound': '/data-feed/fastbound',
     // The API keys ids have no tab; each opens a screen that points to the FFL Monkey account, where keys are managed.
     'data-feed.api-keys': '/data-feed/api-keys',
     'data-feed.category-mappings': '/data-feed/category-mappings',

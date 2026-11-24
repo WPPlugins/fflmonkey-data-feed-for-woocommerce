@@ -35,11 +35,13 @@ use Fflmonkey\Feed\Catalog\Teardown\TeardownQueue;
 use Fflmonkey\Feed\Catalog\Teardown\ProductDrafter;
 use Fflmonkey\Feed\Catalog\Teardown\CatalogueRemoval;
 use Fflmonkey\Feed\Catalog\Teardown\TeardownProgress;
+use Fflmonkey\Feed\Catalog\Visibility\VisibilityRunner;
 use Fflmonkey\Feed\Catalog\Teardown\TeardownAuthorisation;
 
 /**
  * Takes the catalog off the storefront when the licence is canceled or the merchant asks: every plugin-owned product
- * is drafted and its CDN attachment rows removed, in Action Scheduler batches. Nothing is trashed; a re-sync puts it back.
+ * is drafted and its CDN attachment rows removed, in Action Scheduler batches, after the catalog visibility has hidden
+ * them. Nothing is trashed; a re-sync puts it back.
  */
 final class CancellationTeardown {
 
@@ -52,6 +54,9 @@ final class CancellationTeardown {
 
     public const OPTION_PROGRESS  = TeardownProgress::OPTION;
     public const OPTION_REQUESTED = TeardownAuthorisation::OPTION_REQUESTED;
+
+    /** Seconds a canceled licence's batch waits while the hide is still to finish. */
+    private const HIDE_WAIT_SECONDS = 60;
 
     /**
      * @readonly
@@ -82,6 +87,13 @@ final class CancellationTeardown {
     private $batch;
 
     /**
+     * @readonly
+     *
+     * @var VisibilityRunner
+     */
+    private $visibility;
+
+    /**
      * Wires the teardown.
      *
      * @param LicenseState|null $state The store's last-known licence entitlement, or the stored one.
@@ -89,7 +101,10 @@ final class CancellationTeardown {
      */
     public function __construct(?LicenseState $state = null, ?RemoteImageAttachments $attachments = null) {
 
-        $this->authorisation = new TeardownAuthorisation($state ?? new LicenseState());
+        $state = $state ?? new LicenseState();
+
+        $this->visibility    = new VisibilityRunner($state);
+        $this->authorisation = new TeardownAuthorisation($state);
         $this->progress      = new TeardownProgress();
         $this->queue         = new TeardownQueue();
         $this->batch         = new TeardownBatch(
@@ -156,6 +171,13 @@ final class CancellationTeardown {
         // A licence paid for again mid-run stops the next batch; the re-sync reactivation starts puts the drafts back.
         if (!$this->authorisation->allowsBatch()) {
             PluginLog::write('info', 'Teardown batch skipped: licence is no longer canceled.');
+
+            return;
+        }
+
+        if (!$this->authorisation->isRequested() && $this->visibility->isHiding()) {
+            $this->visibility->nudge();
+            $this->queue->queueBatchAt(time() + self::HIDE_WAIT_SECONDS);
 
             return;
         }

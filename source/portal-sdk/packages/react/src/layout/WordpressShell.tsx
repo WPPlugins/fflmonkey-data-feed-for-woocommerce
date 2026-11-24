@@ -42,7 +42,7 @@ type WordpressShellProps = {
     hasTabs?: boolean;
 };
 
-/** The shell around every screen: the acting-as banner, the sync warning, the nav tabs, the open screen and the tour; or the expired, loading (the open screen's skeleton where it has one) or failed state in their place, the expired, failed and switched-off ones with the host's slots under them. */
+/** The shell around every screen: the acting-as banner, the sync warning, the nav tabs, the open screen in its panel (an extra tab's element draws its own) and the tour; or the expired, loading (the open screen's skeleton where it has one) or failed state in their place, the expired, failed and switched-off ones with the host's slots under them. */
 export function WordpressShell({ hasTabs = true }: WordpressShellProps) {
     const { view, platform } = useWordpressShell();
     const tour = useTour(view, hasTabs);
@@ -80,7 +80,7 @@ export function WordpressShell({ hasTabs = true }: WordpressShellProps) {
         );
     }
 
-    const { license, viewer, switchedOff, isSettingUp, isOwnWebsite, hasSyncWarning } = view;
+    const { license, viewer, switchedOff, isSettingUp, isOwnWebsite, hasSyncWarning, extraTabs, isElementTab } = view;
     const isSyncWarningShown = hasTabs && !isSettingUp && hasSyncWarning;
     const context: ShellContext = { license, viewer, isSyncWarningShown };
 
@@ -92,18 +92,24 @@ export function WordpressShell({ hasTabs = true }: WordpressShellProps) {
 
             {isSyncWarningShown && <SyncWarning licenseStatus={license.status} />}
 
-            {hasTabs && !isSettingUp && <Tabs product={license.product} isOwnWebsite={isOwnWebsite} onStartTour={tour.startFromTabs} />}
+            {hasTabs && !isSettingUp && (
+                <Tabs product={license.product} isOwnWebsite={isOwnWebsite} onStartTour={tour.startFromTabs} extraTabs={extraTabs} />
+            )}
 
-            <div className={hasTabs && isSettingUp ? 'tab-content tab-content--untabbed' : 'tab-content'}>
-                {switchedOff === null ? (
-                    <Outlet context={context} />
-                ) : (
-                    <>
-                        <ScreenSwitchedOff reason={switchedOff} platform={platform} isOwnWebsite={isOwnWebsite} />
-                        <HostSlots />
-                    </>
-                )}
-            </div>
+            {isElementTab && switchedOff === null ? (
+                <Outlet context={context} />
+            ) : (
+                <div className={hasTabs && isSettingUp ? 'tab-content tab-content--untabbed' : 'tab-content'}>
+                    {switchedOff === null ? (
+                        <Outlet context={context} />
+                    ) : (
+                        <>
+                            <ScreenSwitchedOff reason={switchedOff} platform={platform} isOwnWebsite={isOwnWebsite} />
+                            <HostSlots />
+                        </>
+                    )}
+                </div>
+            )}
 
             <TourView tour={tour} />
         </div>

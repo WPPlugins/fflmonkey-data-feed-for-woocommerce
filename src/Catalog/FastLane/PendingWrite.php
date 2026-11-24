@@ -28,6 +28,7 @@ declare(strict_types=1);
 namespace Fflmonkey\Feed\Catalog\FastLane;
 
 use Fflmonkey\Feed\Catalog\PriceProjection;
+use Fflmonkey\Feed\Catalog\Visibility\HiddenMark;
 use Fflmonkey\Feed\Catalog\Attributes\InStoreAttribute;
 
 /**
@@ -64,23 +65,32 @@ final class PendingWrite {
     private $keepsStatus;
 
     /**
+     * @readonly
+     *
+     * @var bool
+     */
+    private $isHeldByStop;
+
+    /**
      * Pairs a projection with the product's current state.
      *
      * @param PriceProjection $projection What the backend says the product is now.
      * @param ProductState $state What the store holds.
      * @param bool $staysDrafted Whether a draft must stay one until its photos are restored.
      * @param bool $keepsStatus Whether the post keeps the status it has, because the merchant removed the catalogue: a draft stays off sale, and one they put back stays up, out of stock while hidden.
+     * @param bool $isHeldByStop Whether the licence is stopped: nothing goes on sale, and a draft that would is marked for the restore.
      */
-    public function __construct(PriceProjection $projection, ProductState $state, bool $staysDrafted = false, bool $keepsStatus = false) {
+    public function __construct(PriceProjection $projection, ProductState $state, bool $staysDrafted = false, bool $keepsStatus = false, bool $isHeldByStop = false) {
 
         $this->projection   = $projection;
         $this->state        = $state;
         $this->staysDrafted = $staysDrafted;
         $this->keepsStatus  = $keepsStatus;
+        $this->isHeldByStop = $isHeldByStop;
     }
 
     /**
-     * The status this write moves the post to: a post the removal holds keeps its own, and a draft held back stays one.
+     * The status this write moves the post to: a post the removal holds keeps its own, a draft held back stays one, and nothing goes on sale while the licence is stopped.
      *
      * @return string `publish` or `draft`.
      */
@@ -90,7 +100,52 @@ final class PendingWrite {
             return $this->state->postStatus;
         }
 
-        return $this->staysDrafted && $this->state->postStatus === 'draft' ? 'draft' : $this->projection->postStatus();
+        $wanted = $this->wantedPostStatus();
+
+        if ($this->isHeldByStop && $wanted === 'publish') {
+            return $this->state->postStatus;
+        }
+
+        return $wanted;
+    }
+
+    /**
+     * Whether this write marks the product as hidden by the stop: a draft the event would put on sale while the licence is stopped.
+     *
+     * @return bool True when it does.
+     */
+    public function addsHiddenMark(): bool {
+
+        return $this->isHeldByStop
+            && !$this->keepsStatus
+            && $this->state->postType === 'product'
+            && $this->state->postStatus === 'draft'
+            && $this->wantedPostStatus() === 'publish'
+            && !$this->state->hasMeta(HiddenMark::META);
+    }
+
+    /**
+     * Whether this write takes the hidden mark away: the event hides the product, or puts it on sale itself.
+     *
+     * @return bool True when it does. Every hidden row does, marked or not when it was read, in case a hide marked it since.
+     */
+    public function dropsHiddenMark(): bool {
+
+        if (!$this->projection->isVisible) {
+            return true;
+        }
+
+        return $this->state->hasMeta(HiddenMark::META) && $this->targetPostStatus() === 'publish';
+    }
+
+    /**
+     * Whether this write drafts the post if it is on sale now, whatever was read: a hidden row the merchant's removal does not hold.
+     *
+     * @return bool True when it does.
+     */
+    public function draftsIfOnSale(): bool {
+
+        return !$this->keepsStatus && !$this->projection->isVisible;
     }
 
     /**
@@ -162,5 +217,15 @@ final class PendingWrite {
     public function postStatusChanges(): bool {
 
         return $this->state->postStatus !== $this->targetPostStatus();
+    }
+
+    /**
+     * The status the event alone asks for: the projection's, except that a draft waiting for its photos stays one.
+     *
+     * @return string `publish` or `draft`.
+     */
+    private function wantedPostStatus(): string {
+
+        return $this->staysDrafted && $this->state->postStatus === 'draft' ? 'draft' : $this->projection->postStatus();
     }
 }

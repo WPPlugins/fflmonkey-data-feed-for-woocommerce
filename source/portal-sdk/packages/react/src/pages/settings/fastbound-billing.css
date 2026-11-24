@@ -1,0 +1,50 @@
+/**
+ * FFL Monkey merchant screens (@fflmonkey/portal-sdk).
+ *
+ * The merchant's admin screens for Data Feed and FFL Checkout, compiled into
+ * the plugins and the backend.
+ *
+ * This program is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by the Free
+ * Software Foundation; either version 2 of the License, or (at your option)
+ * any later version.
+ *
+ * This program is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for
+ * more details.
+ *
+ * @author    FFL Monkey <support@fflmonkey.com>
+ * @copyright 2026 FFL Monkey
+ * @license   https://www.gnu.org/licenses/gpl-2.0.html GPL-2.0-or-later
+ * @link      https://fflmonkey.com
+ */
+
+/* FastBound's part of Settings: its Cancel or Keep row under its facts, in the Cancel box's frame. */
+.fb-settings-rows {
+    margin-top: 18px;
+}
+
+/* Arriving from "Manage in Settings": the part is scrolled to and lit for a moment, then fades. */
+.fb-settings-part.is-landed {
+    animation: fb-landed 2.6s ease-out;
+}
+
+@keyframes fb-landed {
+    0%, 45% {
+        background: var(--ffl-tan-tint);
+        box-shadow: 0 0 0 14px var(--ffl-tan-tint);
+    }
+
+    100% {
+        background: transparent;
+        box-shadow: 0 0 0 14px transparent;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fb-settings-part.is-landed {
+        animation: none;
+        box-shadow: 0 0 0 2px var(--ffl-tan);
+    }
+}

@@ -22,23 +22,37 @@
 
 import { useLocation } from 'react-router-dom';
 
-import type { PortalHost } from '../../../core/src/index';
+import type { PortalExtraTab, PortalHost } from '../../../core/src/index';
 import { useIndexScreen, type IndexView } from '../app/use-index-screen';
 import { useSessionState } from '../auth/SessionState';
 import { useHost } from '../host/context';
 import { routeIdForPath } from '../lib/tab-sync';
 import { useGetLicenseQuery, type PortalBootstrap, type PortalLicense, type PortalViewer } from '../pages/license/api';
 import { isOwnWebsite } from '../pages/license/own-website';
+import { extraTabFor, extraTabsFor } from './extra-tabs';
 import { licenseLoadFailure } from './license-load-failure';
 import { loadingScreenFor, type LoadingScreen } from './loading-screen';
 import { switchedOffReason } from './switched-off-reason';
+import { tabsFor } from './tab-definitions';
 
 /** What the shell draws, decided in this order. */
 export type ShellView =
     | { kind: 'expired' }
     | { kind: 'loading'; screen: LoadingScreen | null }
     | { kind: 'failed'; message: string }
-    | { kind: 'ready'; license: PortalLicense; viewer: PortalViewer; switchedOff: string | null; isSettingUp: boolean; isOwnWebsite: boolean; hasSyncWarning: boolean };
+    | {
+          kind: 'ready';
+          license: PortalLicense;
+          viewer: PortalViewer;
+          switchedOff: string | null;
+          isSettingUp: boolean;
+          isOwnWebsite: boolean;
+          hasSyncWarning: boolean;
+          /** The host's extra tabs this licence shows. */
+          extraTabs: PortalExtraTab[];
+          /** Whether the open screen is an extra tab's element, which draws its own panel. */
+          isElementTab: boolean;
+      };
 
 /** The licence bootstrap query, as far as the shell reads it. */
 type LicenseQuery = { currentData: PortalBootstrap | undefined; isLoading: boolean; isError: boolean; error: unknown };
@@ -52,11 +66,12 @@ export function useWordpressShell(): { view: ShellView; platform: PortalHost['pl
     const { status: sessionStatus } = useSessionState();
     const { currentData, isLoading, isError, error } = useGetLicenseQuery();
     const { pathname } = useLocation();
-    const { platform, navigation } = useHost();
+    const { platform, navigation, extraTabs } = useHost();
     const indexView = useIndexScreen();
     const loadingScreen = loadingScreenFor(pathname, navigation.initial());
+    const query = { currentData, isLoading, isError, error };
 
-    return { view: shellView(sessionStatus === 'expired', { currentData, isLoading, isError, error }, pathname, indexView, platform, loadingScreen), platform };
+    return { view: shellView(sessionStatus === 'expired', query, pathname, indexView, { platform, extraTabs }, loadingScreen), platform };
 }
 
 /**
@@ -100,7 +115,7 @@ function hasSyncWarning(license: PortalLicense, pathname: string, isWebsite: boo
  * @param query The licence bootstrap query.
  * @param pathname The router's location, for the open screen's route id.
  * @param indexView What the index draws.
- * @param platform The host's platform.
+ * @param host The host's platform and its extra tabs.
  * @param loadingScreen The screen drawn in grey while the licence loads, or null.
  * @returns The view.
  */
@@ -109,7 +124,7 @@ function shellView(
     query: LicenseQuery,
     pathname: string,
     indexView: IndexView,
-    platform: PortalHost['platform'],
+    host: Pick<PortalHost, 'platform' | 'extraTabs'>,
     loadingScreen: LoadingScreen | null,
 ): ShellView {
     if (isSessionExpired) return { kind: 'expired' };
@@ -117,15 +132,19 @@ function shellView(
     if (query.isError || !query.currentData) return { kind: 'failed', message: licenseLoadFailure(query.error) };
 
     const { license, viewer } = query.currentData;
-    const isWebsite = isOwnWebsite(platform, license.platform);
+    const isWebsite = isOwnWebsite(host.platform, license.platform);
+    const extraTabs = extraTabsFor(host.extraTabs, license.product, tabsFor(license.product, isWebsite));
+    const route = routeIdForPath(pathname);
 
     return {
         kind: 'ready',
         license,
         viewer,
-        switchedOff: switchedOffReason(license.screens, routeIdForPath(pathname)),
+        switchedOff: switchedOffReason(license.screens, route),
         isSettingUp: isSettingUp(pathname, indexView, viewer),
         isOwnWebsite: isWebsite,
         hasSyncWarning: hasSyncWarning(license, pathname, isWebsite),
+        extraTabs,
+        isElementTab: extraTabFor(extraTabs, route) !== null,
     };
 }

@@ -20,8 +20,8 @@
  * @link      https://fflmonkey.com
  */
 
-/** The three parts of Settings, top to bottom: the plan, the store, the connection. */
-export type SettingsPart = 'plan' | 'store' | 'connection';
+/** The parts of Settings, top to bottom: the plan, the FastBound add-on's, the store, the connection. */
+export type SettingsPart = 'plan' | 'fastbound' | 'store' | 'connection';
 
 /** The address's query parameter that names a part of Settings. */
 export const SECTION_PARAM = 'section';
@@ -29,6 +29,7 @@ export const SECTION_PARAM = 'section';
 /** The part each section name opens at, including the names the page's earlier sections had. */
 const PART_FOR_SECTION: Readonly<Record<string, SettingsPart>> = {
     plan: 'plan',
+    fastbound: 'fastbound',
     updates: 'store',
     products: 'store',
     store: 'store',

@@ -27,8 +27,11 @@ declare(strict_types=1);
 
 namespace Fflmonkey\Feed\Support;
 
+use Fflmonkey\Feed\Health\RecentProblems;
+
 /**
- * The plugin's lines in WooCommerce's log, under its own source; every warning and error line starts with its reference.
+ * The plugin's lines in WooCommerce's log, under its own source; every warning and error line starts with its reference,
+ * and is kept scrubbed among the recent problems.
  */
 final class PluginLog {
 
@@ -38,7 +41,7 @@ final class PluginLog {
     private const REFERENCED_LEVELS = ['warning', 'error'];
 
     /**
-     * Writes one line, when WooCommerce's logger is there.
+     * Writes one line, when WooCommerce's logger is there, and keeps a warning or an error among the recent problems.
      *
      * @param string $level `info`, `warning` or `error`.
      * @param string $message The line.
@@ -57,6 +60,8 @@ final class PluginLog {
         if (function_exists('wc_get_logger')) {
             wc_get_logger()->log($level, $line, ['source' => self::SOURCE]);
         }
+
+        RecentProblems::remember($level, $reference, $message, time());
 
         return $reference;
     }

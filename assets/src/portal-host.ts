@@ -40,8 +40,8 @@ export type PortalConfig = {
     apiBase: string;
     token: { token: string; expires_at: number };
     ajax: string;
-    nonces: { token: string; connection: string; sales: string; catalogue?: string; productEdit?: string; readiness?: string };
-    actions: { token: string; connection: string; sales: string; catalogue?: string; productEdit?: string; readiness?: string };
+    nonces: { token: string; connection: string; sales: string; catalogue?: string; productEdit?: string; readiness?: string; healthSharing?: string };
+    actions: { token: string; connection: string; sales: string; catalogue?: string; productEdit?: string; readiness?: string; healthSharing?: string };
     facts: StoreFacts;
     can: string[];
     route: string;
@@ -54,7 +54,23 @@ export type PortalConfig = {
     messages?: Partial<Record<HostMessage, string>>;
     /** The language WordPress shows this admin in, such as `es_MX`. */
     locale?: string;
+    /** The tabs add-on plugins give the screens on this page (AddonHooks::extraTabs). */
+    extraTabs?: ExtraTab[];
+    /** Whether the website shares its health, and whether wp-config.php sets it (HealthSharingBridge::state). */
+    healthSharing?: HealthSharingAnswer;
 };
+
+/** A tab whose screen is another plugin's element, as portal-sdk's `PortalExtraTab`. */
+export type ExtraTab = { id: string; label: string; element: string; after?: string };
+
+/** The website health switch's state, as portal-sdk's `HealthSharingState`. */
+export type HealthSharingState = { isOn: boolean; isPinned: boolean };
+
+/** The website health switch, as portal-sdk's `HealthSharing`. */
+export type HealthSharing = { state(): HealthSharingState; save(isOn: boolean): Promise<HealthSharingState> };
+
+/** The state as HealthSharingBridge prints and answers it. */
+type HealthSharingAnswer = { is_on: boolean; is_pinned: boolean };
 
 type HostMessage = 'signInAgain' | 'noAnswer' | 'salesFailed' | 'catalogueFailed';
 
@@ -336,6 +352,38 @@ function readiness(config: PortalConfig): PortalHost['readiness'] {
     };
 }
 
+/** The website health switch, through HealthSharingBridge's `fflmonkey_feed_health_sharing`; absent when the page was not given its nonce or its state. */
+function healthSharing(config: PortalConfig): HealthSharing | undefined {
+    const action = config.actions.healthSharing;
+    const nonce = config.nonces.healthSharing;
+    const printed = config.healthSharing;
+
+    if (!action || !nonce || !printed) return undefined;
+
+    const stateOf = (answer: HealthSharingAnswer): HealthSharingState => ({ isOn: answer.is_on === true, isPinned: answer.is_pinned === true });
+    let current = stateOf(printed);
+
+    return {
+        state: () => current,
+        save: async (isOn: boolean): Promise<HealthSharingState> => {
+            let answer: { status: number; body: AjaxAnswer<HealthSharingAnswer & { message?: string }> | null };
+            try {
+                answer = await ajax<HealthSharingAnswer & { message?: string }>(config, action, nonce, { share: isOn ? 'yes' : 'no' });
+            } catch {
+                throw new HostUnavailableError();
+            }
+
+            if (!answer.body?.success || !answer.body.data) {
+                throw new Error(answer.body?.data?.message ?? message(config, 'noAnswer'));
+            }
+
+            current = stateOf(answer.body.data);
+
+            return current;
+        },
+    };
+}
+
 /** The parameter a link from elsewhere opens this page with, to start the tour. */
 const TOUR_PARAM = 'ffl_tour';
 
@@ -357,9 +405,10 @@ function tour(hostWindow: Window): NonNullable<PortalHost['tour']> {
     };
 }
 
-/** The host for this page: the token, the route in the address, the connection panel, the sales report, the store's own catalogue, where its products open, what it has to sell with and the tour. */
+/** The host for this page: the token, the route in the address, the connection panel, the sales report, the store's own catalogue, where its products open, what it has to sell with, the website health switch, the tour and the add-ons' tabs. */
 export function createWordPressHost(config: PortalConfig, hostWindow: Window = window, now: () => number = () => Math.floor(Date.now() / 1000)): PortalHost {
-    const host: PortalHost = {
+    // PortalHost has `extraTabs` and `healthSharing` from portal-sdk 0.20.0.
+    const host: PortalHost & { extraTabs?: readonly ExtraTab[]; healthSharing?: HealthSharing } = {
         platform: 'woocommerce',
         locale: config.locale,
         apiBase: config.apiBase,
@@ -374,8 +423,10 @@ export function createWordPressHost(config: PortalConfig, hostWindow: Window = w
         categories: categories(config),
         products: products(config),
         readiness: readiness(config),
+        healthSharing: healthSharing(config),
         tour: tour(hostWindow),
         support: config.support ?? undefined,
+        extraTabs: config.extraTabs?.length ? config.extraTabs : undefined,
     };
 
     return host;

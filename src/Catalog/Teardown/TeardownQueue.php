@@ -63,4 +63,16 @@ final class TeardownQueue {
 
         as_enqueue_async_action(CancellationTeardown::HOOK, [], CancellationTeardown::GROUP);
     }
+
+    /**
+     * Queues the next batch to run at a time.
+     *
+     * @param int $timestamp When, as a Unix timestamp.
+     *
+     * @return void
+     */
+    public function queueBatchAt(int $timestamp): void {
+
+        as_schedule_single_action($timestamp, CancellationTeardown::HOOK, [], CancellationTeardown::GROUP);
+    }
 }

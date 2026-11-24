@@ -35,6 +35,7 @@ use Fflmonkey\Feed\Support\Settings;
 use Fflmonkey\Feed\Sync\PhotoRestore;
 use Fflmonkey\Feed\Sync\Supersession;
 use Fflmonkey\Feed\Connect\Connection;
+use Fflmonkey\Feed\Health\HealthHooks;
 use Fflmonkey\Feed\Sync\InStoreRefile;
 use Fflmonkey\Feed\Boot\StorefrontHooks;
 use Fflmonkey\Feed\Http\InboxController;
@@ -43,6 +44,7 @@ use Fflmonkey\Feed\Sync\MissingProducts;
 use Fflmonkey\Feed\Catalog\BackendClient;
 use Fflmonkey\Feed\Catalog\ProductMapper;
 use Fflmonkey\Feed\Catalog\ProductWriter;
+use Fflmonkey\Feed\Http\HealthController;
 use Fflmonkey\Feed\Catalog\CategoryRefile;
 use Fflmonkey\Feed\Catalog\FastLaneWriter;
 use Fflmonkey\Feed\Catalog\ProductLocator;
@@ -68,8 +70,10 @@ use Fflmonkey\Feed\Catalog\Writing\ProductImages;
 use Fflmonkey\Feed\Sync\MerchantPriceEventHandler;
 use Fflmonkey\Feed\Sync\InitialSync\Reconciliation;
 use Fflmonkey\Feed\Sync\InitialSync\SyncStateStore;
+use Fflmonkey\Feed\Http\CatalogVisibilityController;
 use Fflmonkey\Feed\Catalog\ImageLock\ImageLockRunner;
 use Fflmonkey\Feed\Sync\InitialSync\IdReconciliation;
+use Fflmonkey\Feed\Catalog\Visibility\VisibilityRunner;
 
 /**
  * The composition root: the plugin's object graph, wired by hand, and its boot.
@@ -146,6 +150,7 @@ final class Plugin {
         $storefront = new StorefrontHooks($this);
 
         Schema::maybeUpgrade();
+        HealthHooks::register();
 
         $storefront->registerProductHooks();
         $storefront->registerRestRoutes();
@@ -164,6 +169,7 @@ final class Plugin {
             $admin->registerSales();
             $admin->registerCatalogue();
             $admin->registerProductLinks();
+            $admin->registerSettings();
         }
     }
 
@@ -383,6 +389,36 @@ final class Plugin {
             new SafetyNet($this->backendClient(), new ProductMapper(), new ProductLocator(), new ProductImages()),
             $this->settings()
         );
+    }
+
+    /**
+     * The catalog visibility: hides the plugin's products while the licence is stopped, and puts them back once it is active.
+     *
+     * @return VisibilityRunner
+     */
+    public function catalogVisibility(): VisibilityRunner {
+
+        return new VisibilityRunner();
+    }
+
+    /**
+     * The signed call that hides or restores the catalog inline, for FFL Monkey to call until it answers done.
+     *
+     * @return CatalogVisibilityController
+     */
+    public function catalogVisibilityController(): CatalogVisibilityController {
+
+        return new CatalogVisibilityController($this->settings(), $this->catalogVisibility());
+    }
+
+    /**
+     * The signed call that answers this website's health report.
+     *
+     * @return HealthController
+     */
+    public function healthController(): HealthController {
+
+        return new HealthController($this->settings());
     }
 
     /**

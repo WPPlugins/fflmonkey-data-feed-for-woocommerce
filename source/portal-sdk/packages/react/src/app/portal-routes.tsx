@@ -23,7 +23,9 @@
 import { lazy, Suspense } from 'react';
 import { Route, Routes } from 'react-router-dom';
 
-import type { PortalHost } from '../../../core/src/index';
+import type { PortalExtraTab, PortalHost } from '../../../core/src/index';
+import { ElementTab } from '../layout/element-tab';
+import { pathForRouteId } from '../lib/tab-sync';
 import { ApiKeysMoved } from '../pages/api-keys/api-keys-moved';
 import { CategoryMappings } from '../pages/category-mappings/page';
 import { Distributors } from '../pages/distributors/page';
@@ -49,10 +51,12 @@ const Inventory = lazy(() => import('../pages/inventory/page').then(inventoryMod
 type PortalRoutesProps = {
     platform: PortalHost['platform'];
     hasTabs: boolean;
+    /** The host's extra tabs, each a route showing its element. */
+    extraTabs?: readonly PortalExtraTab[];
 };
 
-/** The route table: every screen under the platform's shell, the index and `dashboard` on the index screen, Support under each product's path (in the FFL Monkey account, a link to its own Support page), and a product-aware catch-all. */
-export function PortalRoutes({ platform, hasTabs }: PortalRoutesProps) {
+/** The route table: every screen under the platform's shell, the index and `dashboard` on the index screen, Support under each product's path (in the FFL Monkey account, a link to its own Support page), the host's extra tabs, and a product-aware catch-all. */
+export function PortalRoutes({ platform, hasTabs, extraTabs = [] }: PortalRoutesProps) {
     const support = platform === 'custom' ? <SupportInAccount /> : <Support />;
 
     return (
@@ -90,6 +94,12 @@ export function PortalRoutes({ platform, hasTabs }: PortalRoutesProps) {
                 <Route path="ffl-checkout/api-keys" element={<ApiKeysMoved />} />
                 <Route path="ffl-checkout/api-keys/new" element={<ApiKeysMoved />} />
                 <Route path="ffl-checkout/support/:code?" element={support} />
+
+                {extraTabs.map(tab => {
+                    const path = pathForRouteId(tab.id);
+
+                    return path === null ? null : <Route key={tab.id} path={path.slice(1)} element={<ElementTab tab={tab} />} />;
+                })}
 
                 <Route path="*" element={<ProductFallback />} />
             </Route>

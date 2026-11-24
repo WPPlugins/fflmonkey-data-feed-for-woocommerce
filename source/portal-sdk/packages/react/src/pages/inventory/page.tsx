@@ -25,7 +25,7 @@ import { InventoryFailedView, InventoryView } from './inventory-view';
 import { useInventoryPage } from './use-inventory-page';
 
 /**
- * In-house inventory: the merchant's own stock in a spreadsheet, with CSV import and export and FastBound.
+ * In-house inventory: the merchant's own stock in a spreadsheet, with CSV import and export.
  *
  * @returns The page in whichever state the inventory is in.
  */
@@ -48,10 +48,6 @@ export function Inventory() {
             gridBox={page.gridBox}
             columns={page.columns}
             localeText={page.localeText}
-            fastBound={page.fastBound}
-            fastBoundDialog={page.fastBoundDialog}
-            isFastBoundOfferable={page.isFastBoundOfferable}
-            managedFastBoundRows={page.managedFastBoundRows}
             csvImport={page.csvImport}
             csvExport={page.csvExport}
             newRows={page.newRows}

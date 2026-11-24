@@ -31,6 +31,7 @@ use WC_Product;
 use WC_Product_Simple;
 use Fflmonkey\Feed\Sync\Supersession;
 use Fflmonkey\Feed\Catalog\Writing\ProductLock;
+use Fflmonkey\Feed\Catalog\Visibility\HiddenMark;
 use Fflmonkey\Feed\Catalog\Writing\ProductFields;
 use Fflmonkey\Feed\Catalog\Writing\ProductImages;
 use Fflmonkey\Feed\Catalog\Writing\CategoryFiling;
@@ -254,6 +255,7 @@ final class ProductWriter {
 
         $savedId = $this->save($product);
 
+        HiddenMark::releaseAfterWrite($savedId);
         $this->locator->remember([$mapped->canonicalId => $savedId]);
 
         $this->filing->file($savedId, $mapped->categoryPath);

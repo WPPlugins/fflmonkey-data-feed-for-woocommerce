@@ -35,6 +35,7 @@ namespace Fflmonkey\Feed\Catalog\FastLane;
 
 use Fflmonkey\Feed\Sync\Supersession;
 use Fflmonkey\Feed\Catalog\ProductLocator;
+use Fflmonkey\Feed\Catalog\Visibility\HiddenMark;
 use Fflmonkey\Feed\Catalog\Attributes\InStoreAttribute;
 
 /**
@@ -61,6 +62,9 @@ final class CurrentState {
 
     /** Meta read only to tell whether a product has lost its photos: never rewritten here. */
     public const PHOTO_META = ['_thumbnail_id', '_fflmonkey_primary_image_url'];
+
+    /** Meta read to tell whether the product is a draft only because the licence stopped: added and removed by HiddenMarkWriter. */
+    public const HIDDEN_META = [HiddenMark::META];
 
     /**
      * @readonly
@@ -118,7 +122,7 @@ final class CurrentState {
         global $wpdb;
 
         $idPlaceholders   = implode(',', array_fill(0, count($postIds), '%d'));
-        $metaKeys         = array_merge(self::MANAGED_META, self::PHOTO_META, self::FILING_META);
+        $metaKeys         = array_merge(self::MANAGED_META, self::PHOTO_META, self::FILING_META, self::HIDDEN_META);
         $metaPlaceholders = implode(',', array_fill(0, count($metaKeys), '%s'));
 
         $rows = $wpdb->get_results(

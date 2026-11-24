@@ -30,6 +30,7 @@ namespace Fflmonkey\Feed\Catalog;
 use Fflmonkey\Feed\Support\Cursor;
 use Fflmonkey\Feed\Sync\Supersession;
 use Fflmonkey\Feed\Support\Transaction;
+use Fflmonkey\Feed\Support\LicenseState;
 use Fflmonkey\Feed\Catalog\FastLane\MetaWriter;
 use Fflmonkey\Feed\Catalog\FastLane\StockHooks;
 use Fflmonkey\Feed\Catalog\FastLane\CurrentState;
@@ -38,6 +39,7 @@ use Fflmonkey\Feed\Catalog\FastLane\PendingWrite;
 use Fflmonkey\Feed\Catalog\FastLane\ProductState;
 use Fflmonkey\Feed\Catalog\FastLane\StatusWriter;
 use Fflmonkey\Feed\Catalog\FastLane\VisibilityTerms;
+use Fflmonkey\Feed\Catalog\FastLane\HiddenMarkWriter;
 use Fflmonkey\Feed\Catalog\Teardown\CatalogueRemoval;
 use Fflmonkey\Feed\Catalog\FastLane\CacheInvalidation;
 use Fflmonkey\Feed\Catalog\FastLane\AttributeLookupWriter;
@@ -109,6 +111,13 @@ final class FastLaneWriter {
     private $stockHooks;
 
     /**
+     * @readonly
+     *
+     * @var HiddenMarkWriter
+     */
+    private $hiddenMarks;
+
+    /**
      * Wires the lane's pieces.
      *
      * @param ProductLocator|null $locator The canonical id lookup, or the default one.
@@ -123,6 +132,7 @@ final class FastLaneWriter {
         $this->visibilityTerms       = new VisibilityTerms();
         $this->caches                = new CacheInvalidation();
         $this->stockHooks            = new StockHooks();
+        $this->hiddenMarks           = new HiddenMarkWriter();
     }
 
     /**
@@ -175,8 +185,9 @@ final class FastLaneWriter {
      */
     private function pendingWrites(array $projections, string $cursor, FastLaneResult $result): array {
 
-        $isRemoved = (new CatalogueRemoval())->isMarked();
-        $states    = $this->currentState->read(array_map(static function (PriceProjection $projection): int {
+        $isRemoved    = (new CatalogueRemoval())->isMarked();
+        $isHeldByStop = (new LicenseState())->isStopped();
+        $states       = $this->currentState->read(array_map(static function (PriceProjection $projection): int {
 
             return $projection->productId;
         }, $projections));
@@ -207,7 +218,7 @@ final class FastLaneWriter {
                 $result->withoutPhotos[] = $projection->productId;
             }
 
-            $pending[] = new PendingWrite($projection, $state, $isWithoutPhotos, $isRemoved);
+            $pending[] = new PendingWrite($projection, $state, $isWithoutPhotos, $isRemoved, $isHeldByStop);
         }
 
         return $pending;
@@ -242,7 +253,7 @@ final class FastLaneWriter {
     }
 
     /**
-     * One transaction: postmeta, both lookup tables and post statuses land together or not at all.
+     * One transaction: postmeta, both lookup tables, post statuses and the hidden marks land together or not at all.
      *
      * @param list<PendingWrite> $batch The products.
      * @param string $cursor The event's outbox cursor.
@@ -257,6 +268,7 @@ final class FastLaneWriter {
             $this->lookupWriter->write($batch);
             $this->attributeLookupWriter->write($batch);
             $this->statusWriter->write($batch);
+            $this->hiddenMarks->write($batch);
         });
     }
 
