@@ -4,7 +4,7 @@ Tags: woocommerce, firearms, inventory, dropshipping, distributors
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 7.2
-Stable tag: 0.20.0
+Stable tag: 0.21.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -229,6 +229,9 @@ Icons (https://game-icons.net), by Lorc, Delapouite and contributors, licensed
 under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).
 
 == Changelog ==
+
+= 0.21.0 =
+* The wholesale cost, MAP and MSRP on each product stay current with every price and stock update, so your orders' sourcing box and profit figures read today's figures. When you connect a distributor with your own account, they are your account's figures.
 
 = 0.20.0 =
 * When your subscription stops (unpaid on day 3, or canceled), every product Data Feed imported is hidden from your website at once, and paying again puts exactly those back on sale. Your own products are never touched.

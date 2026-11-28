@@ -40,6 +40,13 @@ use Fflmonkey\Feed\Catalog\Mapping\PayloadIdentity;
  */
 final class ProjectionRowReader {
 
+    /** The row fields of the winning source's figures, and the meta each is kept in. */
+    public const SUPPLIER_FIGURES = [
+        'cost_price' => '_fflmonkey_cost_price',
+        'map_price'  => '_fflmonkey_map_price',
+        'msrp_price' => '_fflmonkey_msrp_price',
+    ];
+
     /**
      * The canonical product id, read as the slow lane reads it.
      *
@@ -122,6 +129,29 @@ final class ProjectionRowReader {
         $count = $row['in_house_stock'] ?? null;
 
         return is_int($count) ? $count : null;
+    }
+
+    /**
+     * The winning source's cost, MAP and MSRP as their meta, for the keys the row states.
+     *
+     * @param array<string,mixed> $row The row.
+     *
+     * @return array<string,string> Meta values by key; a key the row leaves out is left out, a null one is ''.
+     *
+     * @throws InvalidPayloadException When a stated figure is a float or not a decimal string.
+     */
+    public static function supplierFigures(array $row): array {
+
+        $money   = new PayloadMoney();
+        $figures = [];
+
+        foreach (self::SUPPLIER_FIGURES as $field => $metaKey) {
+            if (array_key_exists($field, $row)) {
+                $figures[$metaKey] = $money->read($row, $field) ?? '';
+            }
+        }
+
+        return $figures;
     }
 
     /**

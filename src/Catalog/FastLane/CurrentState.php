@@ -54,6 +54,9 @@ final class CurrentState {
         '_fflmonkey_price',
         '_fflmonkey_stock',
         '_fflmonkey_source',
+        '_fflmonkey_cost_price',
+        '_fflmonkey_map_price',
+        '_fflmonkey_msrp_price',
         Supersession::META_LAST_EVENT_ID,
     ];
 

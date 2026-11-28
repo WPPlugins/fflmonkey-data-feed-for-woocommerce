@@ -83,21 +83,32 @@ final class PriceProjection {
     public $inHouseStock;
 
     /**
+     * The winning source's cost, MAP and MSRP meta, for the figures the row states; empty when it states none.
+     *
+     * @readonly
+     *
+     * @var array<string,string>
+     */
+    public $supplierFigures;
+
+    /**
      * @param int $productId The canonical id.
      * @param string|null $price The shelf price, or null.
      * @param int $stock The units at the winning source.
      * @param string|null $sourcedFrom The winning source, or null.
      * @param bool $isVisible Whether the product is sellable on this store.
      * @param int|null $inHouseStock The units the shop holds itself, or null when unknown.
+     * @param array<string,string> $supplierFigures The cost, MAP and MSRP meta the row states.
      */
-    private function __construct(int $productId, ?string $price, int $stock, ?string $sourcedFrom, bool $isVisible, ?int $inHouseStock) {
+    private function __construct(int $productId, ?string $price, int $stock, ?string $sourcedFrom, bool $isVisible, ?int $inHouseStock, array $supplierFigures) {
 
-        $this->productId    = $productId;
-        $this->price        = $price;
-        $this->stock        = $stock;
-        $this->sourcedFrom  = $sourcedFrom;
-        $this->isVisible    = $isVisible;
-        $this->inHouseStock = $inHouseStock;
+        $this->productId       = $productId;
+        $this->price           = $price;
+        $this->stock           = $stock;
+        $this->sourcedFrom     = $sourcedFrom;
+        $this->isVisible       = $isVisible;
+        $this->inHouseStock    = $inHouseStock;
+        $this->supplierFigures = $supplierFigures;
     }
 
     /**
@@ -107,7 +118,7 @@ final class PriceProjection {
      *
      * @return self The projection.
      *
-     * @throws InvalidPayloadException When the id, the price or the stock is missing or the wrong shape.
+     * @throws InvalidPayloadException When the id, the price or the stock is missing or the wrong shape, or a stated cost, MAP or MSRP is not a decimal string.
      */
     public static function fromRow(array $row): self {
 
@@ -117,7 +128,8 @@ final class PriceProjection {
             ProjectionRowReader::stock($row),
             ProjectionRowReader::sourcedFrom($row),
             ProjectionRowReader::isVisible($row),
-            ProjectionRowReader::inHouseStock($row)
+            ProjectionRowReader::inHouseStock($row),
+            ProjectionRowReader::supplierFigures($row)
         );
     }
 
@@ -182,7 +194,7 @@ final class PriceProjection {
     }
 
     /**
-     * The WooCommerce and plugin meta this projection implies; `_sale_price` is always cleared. The shop's own count is the filing's to write, never this.
+     * The WooCommerce and plugin meta this projection implies; `_sale_price` is always cleared. The shop's own count is the filing's to write, never this. The cost, MAP and MSRP only when the row states them.
      *
      * @return array<string,string> Meta values by key.
      */
@@ -190,7 +202,7 @@ final class PriceProjection {
 
         $shelfPrice = $this->shelfPrice();
 
-        return [
+        return array_merge([
             '_price'            => $shelfPrice,
             '_regular_price'    => $shelfPrice,
             '_sale_price'       => '',
@@ -200,7 +212,7 @@ final class PriceProjection {
             '_fflmonkey_price'  => $this->price ?? '',
             '_fflmonkey_stock'  => (string) $this->stock,
             '_fflmonkey_source' => $this->sourcedFrom ?? '',
-        ];
+        ], $this->supplierFigures);
     }
 
     /**
